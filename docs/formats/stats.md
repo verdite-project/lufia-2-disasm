@@ -68,7 +68,7 @@ second byte: the leader is always the first. First byte $FF: a fixed set, the se
 `onBackground` (the enemy is drawn as a background), `special` (another party: 81:8000), `firstStrike` (who acts in the first round), four bytes without a reader.
 One record has no number: nothing points at it.
 
-**Capsule monster** (82:D283, 85:DA11). Record number = 7 × stage + monster. A name, `stage`, `element`, three `skills` and three `bondSkills`, eight values at level 1, six rows of the
+**Capsule monster** (82:D283, 85:DA11). Record number = 5 × kind + form - 1, with kind 0 to 6 and form 1 to 5 (82:C38B). A name, `stage`, `element`, three `skills` and three `bondSkills`, eight values at level 1, six rows of the
 growth table for `maxHp` and `strength` to `magicResistance`, and four words, of which the second (`turn`) and the third (`struck`) are scripts.
 **Its skill:** number of the name, picture, script.
 

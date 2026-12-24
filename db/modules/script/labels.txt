@@ -47,7 +47,7 @@
 80:A32B routine ScriptCmd_Shop
 80:A350 routine Script_ReloadMap
 80:A368 routine Script_ClearState
-80:A372 routine ScriptCmd_SaveMenu
+80:A372 routine ScriptCmd_Priest
 80:A392 routine ScriptCmd_Set
 80:A3AC routine ScriptCmd_Clear
 80:A3C6 routine ScriptCmd_Goto
@@ -67,7 +67,7 @@
 80:A4DD routine ScriptCmd_Heal
 80:A4F0 routine ScriptCmd_FillIp
 80:A50B routine ScriptCmd_TakeOff
-80:A51D routine ScriptCmd_CountStats
+80:A51D routine ScriptCmd_ShowReport
 80:A54A routine ScriptCmd_RaiseStat
 80:A596 table HeroBaseOffsets
 80:A5A4 table HeroStatOffsets

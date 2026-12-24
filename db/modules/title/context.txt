@@ -1,0 +1,32 @@
+# What the index registers point at (structs.txt), read from the code.
+86:8000-86:8B1C D=$0000 scope=title
+86:835B-86:838C Y=LightSprite
+86:838C-86:83C3 Y=TitleLight
+86:83C3-86:83F2 X=LightSprite Y=TitleLight
+86:83F2-86:8503 X=LightSprite Y=TitleLight
+86:8513-86:8530 X=TitleLight Y=LightSprite
+86:8530-86:856F X=LightSprite Y=TitleLight
+86:856F-86:85C2 X=LightSprite Y=LightSprite
+86:8637-86:8655 Y=LightSprite
+86:8655-86:866A Y=TitleLight
+86:866A-86:8695 X=TitleLight Y=LightSprite
+86:88BE-86:88E5 X=LightSprite
+86:88E5-86:8996 X=LightSprite
+86:89FD-86:8A17 X=LightSprite
+86:85CA-86:85CD X=ptr
+86:85D6-86:85D9 Y=ptr
+86:85ED-86:85F0 Y=ptr
+86:85F3-86:85F6 X=ptr
+86:85F6-86:85F9 Y=ptr
+86:8604-86:8607 Y=ptr
+86:860A-86:860D X=ptr
+86:860D-86:8610 Y=ptr
+86:8610-86:8613 X=ptr
+86:8613-86:8616 Y=ptr
+86:861C-86:861F Y=ptr
+86:8622-86:8625 X=ptr
+86:8625-86:8628 Y=ptr
+86:862A-86:862D Y=ptr
+86:8632-86:8635 Y=ptr
+86:8769-86:876C X=ptr
+86:87D6-86:87D9 X=ptr

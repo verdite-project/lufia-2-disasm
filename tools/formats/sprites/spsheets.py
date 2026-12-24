@@ -19,7 +19,7 @@ MONSTERS, MONSTERS_END, FIRST_MONSTER = 0xCFF6B5, 0xCFF730, 0x80
 EFFECTS, EFFECT_COUNT = 0x83F388, 30
 PALETTES = 0xA6BF00
 # Pictures that only effects have: number of an effect picture and how many frames lie there
-EFFECT_FRAMES = {1: 6, 2: 5, 3: 2, 4: 6, 5: 6, 6: 8, 7: 16, 8: 3, 9: 5, 10: 1, 11: 5, 13: 3, 14: 4, 15: 3, 16: 6, 17: 3, 18: 4, 19: 6, 20: 1, 21: 3, 23: 8, 24: 6, 28: 5}
+EFFECT_FRAMES = {1: 6, 2: 5, 3: 2, 4: 6, 5: 6, 6: 8, 7: 16, 8: 3, 9: 5, 10: 1, 11: 5, 13: 3, 14: 1, 15: 3, 16: 6, 17: 3, 18: 4, 19: 6, 20: 1, 21: 3, 23: 8, 24: 6, 28: 5}
 # Pictures of looks that go on behind the frames their kind names: an effect shows them, or things lie there one after the other
 MORE = {0x99FA6C: 10, 0x9FAB00: 2, 0x9FAC00: 4, 0x9FAE00: 3, 0x9FAF80: 9, 0x9FB400: 11, 0x9FB980: 2}
 # A picture inside the range of another codec: the last 128 bytes of font.png (docs/formats/text.md) are the picture of look $48

@@ -527,7 +527,7 @@
 86:E609 routine Oam_SetHigh3
 86:E617 routine Sprite_ClearTiles
 86:E640 routine Sprite_ClearUses
-86:E650 routine Oam_Clear
+86:E650 routine Scene_ClearOam
 86:E686 routine Sprite_Sort
 86:E6C4 routine Sprite_FreeAll
 86:E6F3 routine Unused_GetSprite

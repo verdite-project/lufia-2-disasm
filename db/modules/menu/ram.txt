@@ -1,0 +1,236 @@
+# Cells of the menus. 7E:0A00-0BAC, 119D-15BF and 7E:93C0 on are used for other things on the map and in a fight.
+7E:0022 2 menuHero             scope=menu note=a scratch cell too; Hero_Select takes the hero from here
+7E:002A 2 heroPtr              scope=menu note=record of the hero whom a page shows
+7E:0030 1 serviceNumber        scope=menu,title note=what Menu_Service does
+7E:0031 1 serviceArgument      scope=menu
+7E:005D 2 sourcePtr            scope=menu,title note=with sourceBank the source of a copy or a text
+7E:005F 1 sourceBank           scope=menu,title
+7E:00F2 1 hdmaChannels         scope=menu,title note=bit mask, for Hdma_Start and ScrollList_StepHdma
+7E:00F3 1 hdmaChannel          scope=menu,title note=times 16
+7E:00F4 3 hdmaSource           scope=menu,title
+7E:00F7 3 hdmaTable            scope=menu,title
+7E:00FA 1 hdmaRegister         scope=menu,title
+7E:00FB 1 hdmaMode             scope=menu,title
+7E:00FC 2 listPtr              scope=menu note=place in the list of the shop
+7E:04A0 32 spriteColors1       scope=title
+7E:04C0 32 spriteColors2       scope=title
+7E:04E0 32 spriteColors3       scope=title
+7E:0500 32 spriteColors4       scope=title
+7E:057D 4 copyCode             scope=menu note=an mvn with its banks, and rtl
+7E:0594 16 scrollValues        scope=menu,title note=words for the registers BG1HOFS to BG4VOFS
+7E:091E 8 keyItems             scope=menu note=a bit for each word of Item_KeyItems
+7E:097B 8 placesVisited        scope=menu
+7E:09BA 3 price                scope=menu
+7E:09BD 3 coinPrice            scope=menu note=coins counted in fives
+7E:09C0 1 fileRow              scope=menu
+7E:09C1 1 fileColumn           scope=menu
+7E:09C2 2 fileCursor           scope=menu note=the cursor of the page: 6 kinds of a new game, 7 files
+7E:09C4 2 capsuleRecordPtr     scope=menu note=in bank $97
+7E:09C8 1 wishState            scope=menu note=bit 0 the wish is shown, bit 1 on the page of the food
+7E:09C9 1 menuResult           scope=menu note=for the map: 1 Warp, 2 out of the dungeon, 3 the room begins anew
+7E:09CA 1 warpPlace            scope=menu
+7E:09CB 2 warpTarget           scope=menu
+7E:09CD 2 thingCount           scope=menu note=how many of foundItem or of a thing that is moved
+7E:09CF 2 foundItem            scope=menu
+7E:09D1 2 menuPage             scope=menu note=slot of the kept cursor places: 0 items, 2 spells, 4 food, 7 key items; $FF a found thing
+7E:09D3 2 keptPage             scope=menu note=slot for CursorPlaces_Keep and CursorPlaces_BringBack
+7E:09D5 4 expStep              scope=menu
+7E:09D9 2 capsuleKind1         scope=menu
+7E:09DB 2 capsuleKind3         scope=menu
+7E:09DD 2 capsuleKind5         scope=menu
+7E:0A10 1 spellCostHigh        scope=menu
+7E:0A11 2 descriptionPtr       scope=menu
+7E:0B4D 1 playHours            scope=menu
+7E:0B4E 1 playMinutes          scope=menu
+7E:0B4F 1 playSeconds          scope=menu
+7E:0B50 1 playFrames           scope=menu note=bit 7: the time stands still
+7E:0B54 1 monoSound            scope=menu
+7E:0B55 3 coins                scope=menu
+7E:0B76 1 keepMenuPlaces       scope=menu note=setting: the cursors stay where they were
+7E:0B77 13 thingName           scope=menu
+7E:0B80 1 spellFlags           scope=menu part
+7E:0B82 1 spellLearners        scope=menu part
+7E:0B83 1 spellCursor          scope=menu part
+7E:0B84 2 itemFlags            scope=menu note=of a spell: its cost
+7E:0B86 1 itemCursor           scope=menu
+7E:0B87 2 spellPrice           scope=menu
+7E:0B89 2 itemPrice            scope=menu
+7E:0B8B 1 itemSlots            scope=menu note=bit for each place of the equipment
+7E:0B8C 1 itemWearers          scope=menu note=bit for each hero
+7E:0B95 2 itemAttack           scope=menu
+7E:0B97 2 itemDefence          scope=menu
+7E:0B99 2 itemStrength         scope=menu
+7E:0B9B 2 itemAgility          scope=menu
+7E:0B9D 2 itemIntelligence     scope=menu
+7E:0B9F 2 itemGuts             scope=menu
+7E:0BA1 2 itemMagicResist      scope=menu
+7E:0BAB 2 itemIpSkill          scope=menu
+7E:119D 59 capsuleBlock        scope=menu note=the capsule monsters of the saved game
+7E:11A3 1 capsuleKind          scope=menu part note=0 to 6
+7E:11A4 1 capsuleForm          scope=menu part note=1 to 5
+7E:11A5 1 wishBits             scope=menu part note=bit for each kind: its wish has been heard
+7E:11A6 7 wishLevels           scope=menu part note=for each kind the list of Capsule_WishLists
+7E:11AD 14 wishes              scope=menu part note=for each kind the item that it wishes, words
+7E:11BB 7 capsuleReached       scope=menu part note=for each kind the highest form; bit 3: the fifth too
+7E:11C2 7 capsuleGrowth        scope=menu part note=for each kind how far the bar of the food is, 0 to 32
+7E:11CA 14 capsuleSkills       scope=menu part note=for each kind a bit for every skill of its forms, words
+
+# 48 sprites: 0-4 heroes, 5-10 cursors (cursor - 5 is the index of the cells from 14C1 on), 11 on hearts, stars, digits
+7E:11D8 48 spriteShown         scope=menu
+7E:1208 48 spritePicture       scope=menu note=number of the animation
+7E:1238 48 spriteBank          scope=menu
+7E:1268 48 spriteKindLow       scope=menu note=its set of animations
+7E:1298 48 spriteKindHigh      scope=menu
+7E:12C8 48 spriteListLow       scope=menu note=its animation: a list of pictures
+7E:12F8 48 spriteListHigh      scope=menu
+7E:1328 48 spriteFrameLow      scope=menu note=the picture that is shown
+7E:1358 48 spriteFrameHigh     scope=menu
+7E:1388 48 spriteX             scope=menu
+7E:13B8 48 spriteXHigh         scope=menu
+7E:13E8 48 spriteY             scope=menu
+7E:1418 48 spriteYHigh         scope=menu
+7E:1448 48 spriteStep          scope=menu note=place in the animation
+7E:1478 48 spriteTime          scope=menu note=frames that are left
+
+7E:14A9 2 cursorSprite         scope=menu note=sprite of the cursor that moves
+7E:14AB 1 padLow               scope=menu,title note=buttons for this frame, as in padPressedLow
+7E:14AC 1 padHigh              scope=menu,title
+7E:14AD 2 nameMapPlace         scope=menu
+7E:14AF 2 markedPlace          scope=menu note=place that A has marked; in a shop the choice above the list
+7E:14B1 2 secondPlace          scope=menu
+7E:14B3 2 cursorPlace          scope=menu note=place on the page: row * columns + column
+7E:14B5 2 listTop              scope=menu note=first place that is shown
+7E:14B7 2 listTopMax           scope=menu
+7E:14B9 2 listCount            scope=menu note=places of the list; on the page for a name its letters
+7E:14BB 2 scrollBarTime        scope=menu
+7E:14BD 2 placesOf             scope=menu note=slot to which the cursor places belong
+7E:14BF 2 chooseFlags          scope=menu
+7E:14C1 6 cursorFlags          scope=menu note=bit 0 a list that glides, 7 above its first row, 6 under its last
+7E:14C7 6 cursorCount          scope=menu note=columns * rows
+7E:14CD 6 cursorLeft           scope=menu
+7E:14D3 6 cursorLeftHigh       scope=menu
+7E:14D9 6 cursorColumn         scope=menu
+7E:14DF 6 cursorTop            scope=menu
+7E:14E5 6 cursorTopHigh        scope=menu
+7E:14EB 6 cursorRow            scope=menu
+7E:14F1 6 cursorColumns        scope=menu
+7E:14F7 6 cursorRows           scope=menu
+7E:14FD 6 cursorColumnWidth    scope=menu
+7E:1503 6 cursorRowHeight      scope=menu
+7E:1509 2 barTop               scope=menu note=in 1/256
+7E:150B 2 barLength            scope=menu
+7E:150D 2 barStep              scope=menu
+7E:150F 2 barRow               scope=menu
+7E:1511 2 infoPlace            scope=menu
+7E:1513 2 infoThing            scope=menu note=an item, or a spell + $200
+7E:1515 1 infoTextRows         scope=menu note=layout of the text rows with the window
+7E:1516 1 infoTextRowsBack     scope=menu note=and afterwards
+7E:1517 2 infoPage             scope=menu note=0 item, 1 spell, 2 IP skill
+7E:1519 2 infoSkill            scope=menu
+7E:151B 2 casterPlace          scope=menu
+7E:151D 2 casterMp             scope=menu
+7E:151F 2 popupKind            scope=menu
+7E:1521 2 popupPicture         scope=menu
+7E:1523 2 shopSlotOffset       scope=menu note=offset of the place of the equipment in Fighter
+7E:1525 6 wornColours          scope=menu note=for each place of the equipment 5 or 7
+7E:152E 2 barRows              scope=menu
+7E:1530 2 listRows             scope=menu note=from here to listColumns: the record ListLayout_Load has loaded
+7E:1532 2 listFirstLine        scope=menu
+7E:1534 2 listRowLine          scope=menu
+7E:1536 2 listLastScroll       scope=menu
+7E:1538 2 listTableStart       scope=menu
+7E:153A 2 listTableEnd         scope=menu
+7E:153C 2 listMapRow           scope=menu
+7E:153E 1 itemUse              scope=menu note=0 the menu, 1 food or a sale, 2 a found thing
+7E:153F 1 listColumns          scope=menu
+7E:1540 2 shopLists            scope=menu note=1 buys back, 2 coins, 4 goods, 8 weapons, $10 armor, $20 spells, $80 only sells
+7E:1542 1 shopChoices          scope=menu
+7E:1543 1 shopHasWares         scope=menu
+7E:1544 1 shopMode             scope=menu note=0 sell, 1 buy, 2 learn a spell, 3 buy back
+7E:1545 2 shopPrice            scope=menu
+7E:1547 1 tradeCount           scope=menu
+7E:1548 1 buyMax               scope=menu
+7E:1549 1 ownedCount           scope=menu
+7E:154A 1 wornCount            scope=menu
+7E:154B 1 stockCount           scope=menu
+7E:154C 1 shopCurrency         scope=menu note=0 gold, 1 coins, 2 coins for gold
+7E:154D 1 foodClass            scope=menu
+7E:154E 1 foodMessage          scope=menu
+7E:154F 1 feedGrowth           scope=menu
+7E:1550 1 statusPalette        scope=menu
+7E:1551 1 glowTime             scope=menu
+7E:1552 1 wishTime             scope=menu
+7E:1553 1 wishBlinks           scope=menu
+7E:1554 1 wishClock            scope=menu
+7E:1555 1 wishLevelShown       scope=menu
+7E:1556 1 wishItem             scope=menu
+7E:1558 1 serviceNow           scope=menu
+7E:1559 1 newGameKinds         scope=menu
+7E:155A 1 fromNewGame          scope=menu
+7E:155B 1 nameUntouched        scope=menu
+7E:155C 2 numberPalette        scope=menu
+7E:155E 2 backgroundTiles      scope=menu
+7E:1560 2 valueLimit           scope=menu note=always 999: the texts of the values compare with it through $E7 and show 999 from there on
+7E:1562 1 mustNotLeave         scope=menu
+7E:1565 1 hdmaAsked            scope=menu,title
+7E:1566 1 scrollAsked          scope=menu,title
+7E:1567 1 popupsMove           scope=menu
+7E:1568 1 mapsAsked            scope=menu,title note=for Vram_SendMaps: two bits for each map, upper bit all, lower bit half
+7E:156A 1 playTimeShown        scope=menu
+7E:156B 1 servicePageOpen      scope=menu
+7E:156C 2 buttonsYes           scope=menu note=masks for padLow and padHigh
+7E:156E 2 buttonsNo            scope=menu
+7E:1570 2 factorA              scope=menu,title
+7E:1572 2 factorB              scope=menu,title
+7E:1574 4 product              scope=menu,title
+7E:1583 1 productSign          scope=menu,title
+
+# Buffers
+7E:2000 $800 windowMap         scope=menu,title
+7E:2800 $800 backgroundMap     scope=menu,title
+7E:3000 $800 textMap           scope=menu,title
+7E:3800 $800 wideMap           scope=title
+7E:80C0 $100 textRowsTable     scope=menu note=HDMA table for the scroll of the text
+7E:81C0 $100 screenTable       scope=menu note=HDMA table of channel 5
+7E:80C0 $100 bandsTable1       scope=title
+7E:81C0 $100 bandsTable2       scope=title
+7E:82C0 $100 bandsTable3       scope=title
+7E:83C0 $800 windowMapKept     scope=menu
+7E:8BC0 $800 textMapKept       scope=menu
+7E:9CD8 24 sortLengths         scope=menu note=length of each list of Bag_SortLists
+7E:9CF0 48 wearableColours     scope=menu
+7E:9DB2 14 bestPlaces          scope=menu
+7E:A5F3 72 fileSummaries       scope=menu of=FileSummary
+7E:A920 16 stars               scope=menu of=Star
+7F:F080 233 soldThings         scope=menu note=how many of each item can be bought back, 4 bits each
+7F:F180 35 capsuleNames        scope=menu note=five letters for each kind
+7F:F1A3 7 capsuleLevels        scope=menu
+7F:F1AA 21 capsuleExps         scope=menu note=three bytes for each kind
+7F:FABA $D8 cursorPlaces       scope=menu note=12 slots of 18 bytes: column and row of six cursors, barRow, listTop, markedPlace
+
+# Buffers that pages share
+7E:93C0 $10D8 gameKept         in=Game_Keep,Game_BringBack note=7E:0100 to 11D7
+7E:A498 $15B soldThingsKept    in=Game_Keep,Game_BringBack
+7E:93C0 2 listTopKept          in=PlacesPage_Open,PlacesPage_Leave
+7E:93C2 2 listRowKept          in=PlacesPage_Open,PlacesPage_Leave
+7E:93C0 36 spellsKept          in=SpellList_Sort
+7E:93E4 36 spellsKept2         in=SpellList_Sort
+7E:93C0 16 shopListPtrs        in=Shop_AddList,Shop_SelectList note=address of each list of the shop
+7E:93D0 16 shopListLengths     in=Shop_CountGoods,Shop_CountSpells,Shop_ListSold,Shop_SelectList
+7E:93E0 $400 ownedCounts       in=BuyWindow_Open,List_DrawGoods
+7E:97E0 $400 soldList          in=Shop_ListSold
+7E:93C4 60 placeNumbers        in=PlacesPage_Run,Places_List
+7E:9400 60 placeTargets        in=PlacesPage_Run,Places_List
+7E:943C 62 placeNames          in=List_DrawPlaces,Places_List
+7E:96C8 194 sortList4          in=Bag_Sort
+7E:8000 192 bagCopy            in=Bag_Copy,Bag_CopyBack
+7E:9D20 $C00 changeMasks       in=CapsuleChange_DrawMasks note=64 lines of 48 bytes
+7E:9CF0 48 changeLine          in=CapsuleChange_DrawMasks
+7E:3810 1 readFilePlace        in=FilePage_DrawPlace note=the file that is looked at lies at 7E:3800
+7E:3BC8 5 readFileName         in=File_ReadSummary
+7E:3BF4 1 readFileFlags        in=File_ReadSummary
+7E:3BF7 1 readFileHours        in=File_ReadSummary
+7E:3BF8 1 readFileMinutes      in=File_ReadSummary
+7E:3BCE 4 readFileHeroes       in=File_ReadSummary
+7F:D100 20 mapFlags            in=Debug_Change,Debug_ShowPage
+7F:D114 20 mapVariables        in=Debug_Change,Debug_ShowPage

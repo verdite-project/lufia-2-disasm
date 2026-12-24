@@ -6,5 +6,5 @@
 83:B041 ^data_A5E2FC  # ptr24 bank byte of the pointer at 83:B03B
 83:B06E .loword(SpritePalettes)  # mvn source of 83:B077
 83:B077 SpritePalettes,$000000  # mvn bank of 83:B077
-83:B07A .loword(Sheet_effect_14+256)  # mvn source of 83:B083
-83:B083 Sheet_effect_14+256,$000000  # mvn bank of 83:B083
+83:B07A .loword(data_A6FB0D)  # mvn source of 83:B083
+83:B083 data_A6FB0D,$000000  # mvn bank of 83:B083
