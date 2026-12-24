@@ -207,8 +207,8 @@
 # Buffers that pages share
 7E:93C0 $10D8 gameKept         in=Game_Keep,Game_BringBack note=7E:0100 to 11D7
 7E:A498 $15B soldThingsKept    in=Game_Keep,Game_BringBack
-7E:93C0 2 listTopKept          in=PlacesPage_Open,PlacesPage_Leave
-7E:93C2 2 listRowKept          in=PlacesPage_Open,PlacesPage_Leave
+7E:93C0 2 barRowKept           in=PlacesPage_Open,PlacesPage_Leave
+7E:93C2 2 listTopKept          in=PlacesPage_Open,PlacesPage_Leave
 7E:93C0 36 spellsKept          in=SpellList_Sort
 7E:93E4 36 spellsKept2         in=SpellList_Sort
 7E:93C0 16 shopListPtrs        in=Shop_AddList,Shop_SelectList note=address of each list of the shop
