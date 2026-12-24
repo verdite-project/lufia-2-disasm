@@ -61,6 +61,7 @@ callers, or every use of a RAM address.
 | [docs/battle.md](docs/battle.md) | how a fight runs, with its formulas |
 | [docs/actor.md](docs/actor.md) | persons, monsters, the party and its tools on a map |
 | [docs/cave.md](docs/cave.md) | how a floor of the Ancient Cave is made |
+| [docs/casino.md](docs/casino.md) | the games of the casino: rules, odds, wins, random numbers |
 | [docs/script.md](docs/script.md), [docs/script-commands.md](docs/script-commands.md) | the language of the event scripts |
 | [docs/map-logic.md](docs/map-logic.md), [docs/logic-commands.md](docs/logic-commands.md) | the language of the switches, doors and riddles of the maps |
 | [docs/map.md](docs/map.md) | maps and the world map: how they are stored, loaded and drawn |

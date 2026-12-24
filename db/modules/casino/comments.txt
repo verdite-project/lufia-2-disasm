@@ -230,8 +230,8 @@
 84:BF67 head always calls; one without a pair calls if a number below 100 is under its nerve; the others weigh as in
 84:BF67 head Poker_Decide. Called with jsr. Needs 16-bit A and index. Clobbers A, X, Y, DB, $00-$01, $04-$05, $74 and in
 84:BF67 head what it calls more of the direct page.
-84:C028 head The player's turn: ten coins for each point of the raise so far are taken; whoever has not enough is out and
-84:C028 head loses them. Then a raise is chosen, up to 99 for the round, with the coins taken at once; A takes it, 0
+84:C028 head The player's turn: ten coins for each point of the raise so far are taken; whoever has not enough keeps them
+84:C028 head and is out. Then a raise is chosen, up to 99 for the round, with the coins taken at once; A takes it, 0
 84:C028 head being a call, B folds. Called with jsr. Needs 16-bit A and index. Clobbers A, X, Y, DB, $00-$03, $0B-$0C,
 84:C028 head $0E-$0F, $2D-$2E, $72, $74 and in what it calls more of the direct page.
 84:C1E8 head Gives the coins back for a raise that got smaller, ten for each point between paidBet and $0B. Called with
@@ -388,9 +388,10 @@
 84:DC87 head A game in a bonus state. The big bonus counts its 30 games and, between two small bonuses, stops the reels
 84:DC87 head so that neither bonus symbol wins; when bonusClock runs out the next game opens a small bonus. In a small
 84:DC87 head bonus game each reel slips to the next bonus symbol; one time in twelve, drawn for each reel except in the
-84:DC87 head last game, it slips by one symbol only. Out: A = 1 when the reels have been stopped here, 0 if the usual
-84:DC87 head stops shall follow. Called with jsr. Needs 16-bit A and index. Clobbers A, X, Y, $00-$05, $0E-$0F, $1C-$1D,
-84:DC87 head $1F-$20, $2A-$2B, $2D-$2E, $30-$31 and in what it calls more of the direct page.
+84:DC87 head last game, it does not, and goes one further if such a symbol stands there. A lost game does not count. Out:
+84:DC87 head A = 1 when the reels have been stopped here, 0 if the usual stops shall follow. Called with jsr. Needs
+84:DC87 head 16-bit A and index. Clobbers A, X, Y, $00-$05, $0E-$0F, $1C-$1D, $1F-$20, $2A-$2B, $2D-$2E, $30-$31 and in
+84:DC87 head what it calls more of the direct page.
 84:DE6E head Runs frames until a button stops a reel that turns: Y the left one, X the middle one, A the right one, R the
 84:DE6E head first that still turns. Out: stoppedReel. Called with jsr. Needs 16-bit A and index. Clobbers A, X and in
 84:DE6E head what it calls more of the direct page; keeps Y.

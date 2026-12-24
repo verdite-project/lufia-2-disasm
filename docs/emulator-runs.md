@@ -107,6 +107,8 @@ run count them. A requirement that is not met is a line with FAILED. `saved.json
 
 All 1,960 jobs (1,774,750 frames) do what they say. One full run takes about 35 minutes with 6 workers on a machine that has other work too.
 
+`python tools/game/casinoplay.py check` plays the games of the casino by rounds and reckons them again ([casino.md](casino.md)).
+
 Some requirements prove less than others: `shops.jsonl`, `casino.jsonl`, `menu.jsonl` and the spells of the menu ask only that the page or the game was opened, not that something was
 bought, won or changed; `tools.jsonl` asks that the tool was used, not that a puzzle was solved; 14 maps (`STILL` in `make.py`) ask only that the map was there.
 
