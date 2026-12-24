@@ -1,0 +1,213 @@
+# The record of a fighter: seven heroes from 7E:0BAD, the capsule monster at 7E:10DF, six enemies from 7E:161B.
+# The values of each kind come in one order: maxHp maxMp strength agility intelligence guts magicResist, where a kind has all of them.
+struct Fighter size=$BE
+  $00 13 name              note=heroes: 5 letters and a 0
+  $0E 1 level              note=of an enemy the chance for the front row
+  $0F 1 status             note=$01 poison, $02 seal, $04 death, $08 paralysis, $10 confusion, $20 sleep, $40 mirror for blows, $80 mirror for magic
+  $10 1 defending          note=bit 0; until the next round
+  $11 2 hp
+  $13 2 mp
+  $15 16 own               note=eight variables of the scripts, own0 to own7
+  $25 2 maxHp              note=from here to magicResist: reckoned by Fighter_AddUp
+  $27 2 maxMp
+  $29 2 attack
+  $2B 2 defence
+  $2D 2 strength
+  $2F 2 agility
+  $31 2 intelligence
+  $33 2 guts
+  $35 2 magicResist
+  $37 2 attackChange       note=from here to magicResistChange: only during the fight
+  $39 2 defenceChange
+  $3B 2 strengthChange
+  $3D 2 agilityChange
+  $3F 2 intelligenceChange
+  $41 2 gutsChange
+  $43 2 magicResistChange
+  $45 3 scriptRecord       note=enemies: address of the record, to which the scripts count
+  $48 2 scriptUnread       note=the script of number 6 of an enemy's record; nothing reads it
+  $4A 2 turnScript
+  $4C 2 struckScript
+  $50 1 monster            note=number of the enemy
+  $51 2 baseMaxHp
+  $53 2 baseMaxMp
+  $55 2 baseStrength
+  $57 2 baseAgility
+  $59 2 baseIntelligence
+  $5B 2 baseGuts
+  $5D 2 baseMagicResist
+  $5F 3 exp
+  $62 3 nextExp
+  $66 2 weapon             note=item numbers; 0: nothing
+  $68 2 armor
+  $6A 2 shield
+  $6C 2 helmet
+  $6E 2 ring
+  $70 2 jewel
+  $72 2 tool               note=of Maxim: the tool for the map
+  $74 2 extraMaxHp         note=from here to extraMagicResist: added for good
+  $76 2 extraMaxMp
+  $78 2 fixedAttack        note=not 0: stands in place of attack
+  $7A 2 fixedDefence
+  $7C 2 extraStrength
+  $7E 2 extraAgility
+  $80 2 extraIntelligence
+  $82 2 extraGuts
+  $84 2 extraMagicResist
+  $86 2 wornAttack         note=from here to wornMagicResist: sums of the equipment
+  $88 2 wornDefence
+  $8A 2 wornStrength
+  $8C 2 wornAgility
+  $8E 2 wornIntelligence
+  $90 2 wornGuts
+  $92 2 wornMagicResist
+  $94 2 unread94           note=set from the start values, read by nothing
+  $96 36 spells            note=numbers, $FF for none
+  $BA 2 deaths
+  $BC 1 ip
+end
+
+# A value of an action: what is added, what chance adds in 1/256 of it, and a percentage in place of the number
+struct ActionValue size=6
+  $00 2 value
+  $02 2 range
+  $04 2 percent
+end
+
+# The action that is being reckoned (7F:F44E) and its copy (7F:F4D6)
+struct Action size=$88
+  $00 2 actor              note=bit mask; bit 7: enemies
+  $02 2 targets
+  $04 2 cover              note=what row and defence take off, in 1/256
+  $06 2 kind
+  $08 2 argument
+  $0A 2 special
+  $0C 2 flags              note=bit 0 no more effect, 1 drains, 3 against magic resistance, 4 and 5 thrown back by a mirror for magic or blows, 6 rows and 7 defence do not count, 8 split among the targets
+  $0E 2 elements
+  $10 2 criticalChance
+  $12 2 criticalFactor     note=in sixteenths
+  $14 6 hp                 of=ActionValue
+  $1A 6 mp                 of=ActionValue
+  $20 6 maxHp              of=ActionValue
+  $26 6 maxMp              of=ActionValue
+  $2C 6 attack             of=ActionValue
+  $32 6 defence            of=ActionValue
+  $38 6 strength           of=ActionValue
+  $3E 6 agility            of=ActionValue
+  $44 6 intelligence       of=ActionValue
+  $4A 6 guts               of=ActionValue
+  $50 6 magicResist        of=ActionValue
+  $5C 32 statusChances     note=for each of the 8 statuses two words: the chance to inflict it, the chance to cure it
+  $7C 2 extraAttack
+  $7E 2 usedDefence
+  $82 2 marks              note=bit 1: the target nullifies it
+end
+
+# What an action has done to one fighter (7F:F60C, 11 of them)
+struct HitResult size=$1E
+  $00 2 outcome            note=0 nobody, $80 done, 2 thrown back by the mirror for blows, 3 by that for magic, 4 what the actor has drained
+  $02 2 message
+  $04 22 changes           note=11 words in the order of the action's values
+  $1A 2 cured
+  $1C 2 inflicted
+end
+
+# The order of a fighter for this round (7F:F55E, 11 of them)
+struct Order size=$0C
+  $00 2 actor
+  $02 2 targets
+  $06 2 kind
+  $08 2 argument
+end
+
+# The picture of one of the party or the capsule monster
+struct HeroSprite size=$0D
+  $01 1 flags              note=bit 7 visible, bit 5 mirrored
+  $03 1 palette
+  $04 1 tile
+  $05 2 xPos
+  $07 2 yPos
+  $09 2 xMove
+  $0B 2 yMove
+end
+
+struct EnemySprite size=$0F
+  $00 1 motion             note=bit 0 up and down, bit 1 to and fro, bit 5 by chance
+  $01 1 flags              note=bit 7 visible, bit 5 mirrored
+  $02 1 unread02
+  $03 1 palette
+  $04 1 tile
+  $05 2 xPos
+  $07 2 yPos
+  $09 2 xMove
+  $0B 2 yMove
+  $0D 1 width
+  $0E 1 height
+end
+
+# A track of an animation has the first $2C bytes, a sprite all.
+struct AnimThread size=$2D
+  $00 1 used
+  $01 1 clock
+  $02 1 delay
+  $03 2 script
+  $05 2 returnTo
+  $07 1 loop1              note=turns that are left
+  $08 2 loop1Start
+  $0A 1 loop2
+  $0B 2 loop2Start
+  $0D 1 loop3
+  $0E 2 loop3Start
+  $10 1 loop4
+  $11 2 loop4Start
+  $13 2 value1
+  $15 2 value2
+  $17 2 value3
+  $19 2 value4
+  $1B 2 xOffset
+  $1D 2 yOffset
+  $1F 2 xBase
+  $21 2 yBase
+  $23 1 angle              note=or a width
+  $24 1 startAngle         note=or a height
+  $25 1 owner              note=a fighter (bit 7 enemies), or the track of a sprite
+  $26 1 visible
+  $27 1 tile
+  $28 1 colors
+  $29 1 layer
+  $2A 1 large
+  $2B 1 mirror
+end
+
+# A line of 7E:1AEF: what an HDMA channel is set to
+struct HdmaSetup size=5
+  $00 1 mode
+  $01 1 port
+  $02 2 table
+  $04 1 bank
+end
+
+# A light effect with a clock
+struct Effect size=8
+  $00 1 running
+  $01 1 clock
+  $02 1 routine
+  $03 5 own
+end
+
+struct Transfer size=6
+  $00 2 length             note=0: the place is free
+  $02 2 source             note=in bank $7E
+  $04 2 target             note=in the video memory
+end
+
+# An entry of the list of results for the animations: 7E:4F0A how many, then these
+struct ShownResult size=$0B
+  $00 1 xPos
+  $01 1 yPos
+  $02 1 width
+  $03 1 height
+  $04 5 digits             note=the last one is the kind, if it is a word and no number
+  $09 1 column             note=bit 0: a second number for this fighter
+  $0A 1 owner              note=the fighter, plus 1
+end

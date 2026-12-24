@@ -144,7 +144,7 @@ one of these names may stand; which of the two is bit 15 of the word.
 | `animation n`, `effect n` | an animation at once; the one that the action will show |
 | `results n`, `resultsDrained` | shows the numbers of one kind |
 | `nullify`, `mark52` | the blow is made nothing, unless flag 0 of the action is set; the second mark has no reader |
-| `ifWearing n, f` | when the actor wears the ring n: `hp`, its percentage and the chances of a status become f / 64 of what they were, chances at most 100 |
+| `ifWearing n, f` | when the actor wears the ring n, `hp` and the percentages of `attack` and `agility` become f / 64 of what they were, the last two at most 100 |
 | `clearParty`, `clearEnemies` | the changes of values during the fight are taken back |
 | `noVictory` | the fight does not count among those won |
 | `lastBreath` | the action goes on although the actor is dead |

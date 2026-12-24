@@ -1,0 +1,6 @@
+7E:00B2 3 fighterPtr           in=81:EC35-81:EF93,81:FC0B-81:FCE2
+7E:09FA 2 growthHero           in=81:EC35-81:EF93,81:F7CA-81:FAC9,85:CBDC-85:CCCE
+7E:09FE 2 growthLevel          in=81:EC35-81:EF93,81:F7CA-81:FAC9,85:CBDC-85:CCCE
+7E:0A1C 14 growthSums          in=81:EC35-81:EF93,81:F7CA-81:FAC9,85:CBDC-85:CCCE note=seven base values: maxHp maxMp strength agility intelligence guts magicResist
+7E:0A2A 3 levelExp             in=81:EC35-81:EF93,81:F7CA-81:FAC9,85:CBDC-85:CCCE
+7E:0A38 7 levelGains           in=81:F7CA-81:FAC9,81:D9E1-81:DEA9,82:CD83-82:D400

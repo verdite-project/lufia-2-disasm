@@ -3,7 +3,6 @@
 83:9F73 +$C ptr24  # loaded at 83:9F0E/83:9F18 as address and bank
 83:F388 +$3 ptr24  # loaded at 83:ECA7/83:ECB4 as address and bank
 84:8F10 +$150 ptr16 bank=84  # stats: table of the IP skills
-85:EFD3 +$E ptr16 bank=85  # loaded at 85:917C, used as the index of 85:918A
 86:88B5 +$9 ptr24  # loaded at 86:8878/86:8886 as address and bank
 86:EBA7 +$5E ptr16 bank=86  # loaded at 86:E18F into pointer $0000
 8E:D06E +$38 ptr16 bank=8E  # loaded at 82:9457, used as the index of 82:9465

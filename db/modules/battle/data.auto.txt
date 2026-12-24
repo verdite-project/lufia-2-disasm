@@ -1,0 +1,3 @@
+# Pointer fields derived by tools/dis/reloc.py (toolkit/snesdis/model/ptrs.py) -- do not edit.
+# Words/longs inside data or codec ranges that the generator writes as label references.
+85:EFD3 +$E ptr16 bank=85  # loaded at 85:917C, used as the index of 85:918A

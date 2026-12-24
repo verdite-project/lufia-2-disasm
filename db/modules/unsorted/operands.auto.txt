@@ -1,34 +1,5 @@
 # Operand expressions derived by tools/dis/reloc.py (toolkit/snesdis/model/ptrs.py) -- do not edit.
 # A hand-written operands.txt line for the same address always wins. After `#`: the evidence.
-81:867F .loword(data_9F8500)  # ptr24 low word to 81:867F, used by [$4302]
-81:8685 ^data_9F8500  # ptr24 bank byte of the pointer at 81:867F
-81:86A5 .loword(data_96FF3C)  # ptr24 low word to 81:86A5, used by [$4302]
-81:86AB ^data_96FF3C  # ptr24 bank byte of the pointer at 81:86A5
-81:8754 .loword(data_85F291)  # xptr X holds the address, used as the index of 85:94FE
-81:8759 .loword(data_85F283)  # xptr X holds the address, used as the index of 85:94FE
-81:8A92 .loword(sub_818AA9-1)  # retaddr pushed for RTS/RTL, $8AA8+1 is a labelled instruction
-81:8B05 .loword(sub_818B1A-1)  # retaddr pushed for RTS/RTL, $8B19+1 is a labelled instruction
-81:92E1 .loword(sub_8192E7-1)  # retaddr pushed for RTS/RTL, $92E6+1 is the instruction after the jump
-81:A9ED .loword(data_85F1FE)  # xptr X holds the address, used as the index of 85:94FE
-81:A9F4 .loword(data_85F20C)  # xptr X holds the address, used as the index of 85:94FE
-81:AB6D .loword(data_85F21B)  # xptr X holds the address, used as the index of 85:94FE
-81:AC0A .loword(data_85F1F0)  # xptr X holds the address, used as the index of 85:94FE
-81:AC37 .loword(data_85F1E7)  # xptr X holds the address, used as the index of 85:94FE
-81:AC7C .loword(data_85F245)  # xptr X holds the address, used as the index of 85:94FE
-81:AC9F .loword(data_85F26A)  # xptr X holds the address, used as the index of 85:94FE
-81:ACC0 .loword(data_85F245)  # xptr X holds the address, used as the index of 85:94FE
-81:AD14 .loword(data_85F257)  # xptr X holds the address, used as the index of 85:94FE
-81:AD96 .loword(data_85F2B8)  # xptr X holds the address, used as the index of 85:94FE
-81:ADE8 .loword(data_85F2B8)  # xptr X holds the address, used as the index of 85:94FE
-81:AEEA .loword(data_85F2B8)  # xptr X holds the address, used as the index of 85:94FE
-81:B0D1 .loword(data_85F1F0)  # xptr X holds the address, used as the index of 85:94FE
-81:B0FE .loword(data_85F1E7)  # xptr X holds the address, used as the index of 85:94FE
-81:C625 .loword(data_85F2CC)  # xptr X holds the address, used as the index of 85:94FE
-81:D14C .loword(data_85F05E)  # xcell stored to $001C, which indexes 81:D1C1
-81:D97C .loword(data_85F077)  # xptr X holds the address, used as the index of 81:D98B
-81:EC8A .loword(Hero_NewGame)  # xptr X holds the address, used as the index of 81:EC90
-81:ED4C .loword(Hero_SecondGame)  # xptr X holds the address, used as the index of 81:EEA1
-81:FC35 .loword(Enemy_Records)  # xptr adc base, then the index of 81:FC43
 82:A55D ^data_82A604  # ptr24 bank byte of the pointer at 82:A561
 82:A561 .loword(data_82A604)  # ptr24 low word to 82:A561, used by [$0008]
 82:C88E .loword(data_9F8366)  # mvn source of 82:C897
@@ -127,8 +98,6 @@
 84:F3AD .loword(data_A6F220)  # mvn source of 84:F3B6
 84:F3B6 data_A6F220,$000000  # mvn bank of 84:F3B6
 84:F3CA .loword(sub_868000)  # ptr16 stored to $0000, used as ($0000) at a known data bank
-85:8F33 .loword(sub_858F3C-1)  # retaddr pushed for RTS/RTL, $8F3B+1 is a labelled instruction
-85:EAEF .loword(data_85F22A)  # xptr X holds the address, used as the index of 85:94FE
 86:815A .loword(data_A6B000)  # mvn source of 86:8163
 86:8163 data_A6B000,$000000  # mvn bank of 86:8163
 86:8166 .loword(data_A6B100)  # mvn source of 86:816F
