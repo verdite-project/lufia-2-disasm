@@ -8,3 +8,7 @@
 83:B077 SpritePalettes,$000000  # mvn bank of 83:B077
 83:B07A .loword(data_A6FB0D)  # mvn source of 83:B083
 83:B083 data_A6FB0D,$000000  # mvn bank of 83:B083
+8E:B741 .loword(Text_Locked)  # ptrimm, trace.txt:4
+8E:B747 ^Text_Locked  # ptrimm bank, trace.txt:4
+8E:B764 .loword(Text_Used)  # ptrimm, trace.txt:5
+8E:C1EF .loword(Text_Found)  # ptrimm, trace.txt:6

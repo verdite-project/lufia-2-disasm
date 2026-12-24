@@ -73,3 +73,7 @@
 83:9F73 head Record of the map with the ways and the patterns, far addresses; the last is that of map $F1.
 83:9F7F head Offset of the four palettes of the tileset, words. Behind them the palettes, far addresses: one for two floors
 83:9F7F head each, by bits 1 and 2 of the floor.
+8E:B847 head Writes the tables of the finished floor into mapRecord, where other maps have them from the ROM: the stairs as
+8E:B847 head the only exit (to map $F0, which means one floor further), the enemies as persons, a door for each way between
+8E:B847 head two rooms and the chests, blue ones for what may be kept. Called with jsl. Needs 16-bit index; returns with
+8E:B847 head 8-bit A. Keeps DB. Clobbers A, X, Y, $54-$55, $58-$59.

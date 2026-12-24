@@ -11,3 +11,10 @@
 7F:D085 2 windowMapPlace
 7F:D087 2 textLine       note=number of the line that is written
 7F:D089 2 windowWidth
+# Credits
+7E:0055 1 creditsMoves       in=8E:B2EE-8E:B5FB
+7E:0058 2 creditsLetters     in=8E:B4FC-8E:B50F,8E:B2EE-8E:B4FC
+7E:005D 2 creditsScroll      in=8E:B2EE-8E:B4FC
+7E:0060 2 creditsRow         in=8E:B2EE-8E:B4FC,8E:B578-8E:B59B note=place of the row that is written; first the target of the unpacker
+7E:0065 1 creditsRowsLeft    in=8E:B2EE-8E:B5FB note=rows of 16 dots to move on
+7E:6000 $1800 creditsTiles   in=8E:B2EE-8E:B5FB note=letters and pictures, 2 bpp made to 4 bpp

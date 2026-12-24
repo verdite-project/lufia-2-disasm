@@ -91,7 +91,3 @@
 84:F56E .loword(Text_Casino+35)  # ptrarg Y of the call at 84:F571
 84:F77B ^(Text_Casino+35)  # ptrarg bank (DMA source bank register) of the call at 84:F787
 84:F784 .loword(Text_Casino+35)  # ptrarg Y of the call at 84:F787
-8E:B741 .loword(Text_Locked)  # ptrimm, trace.txt:4
-8E:B747 ^Text_Locked  # ptrimm bank, trace.txt:4
-8E:B764 .loword(Text_Used)  # ptrimm, trace.txt:5
-8E:C1EF .loword(Text_Found)  # ptrimm, trace.txt:6

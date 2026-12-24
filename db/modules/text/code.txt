@@ -19,3 +19,6 @@ code 80:C825-80:C87A m8 x8 t1
 code 80:C87A-80:C9C0 m16 x16 t1
 code 80:C9C0-80:CA13 m16 x16 t1
 code 80:CA13-80:CA14 m16 x16 t1
+code 8E:B2EE-8E:B534 m8 x16 t1
+code 8E:B534-8E:B550 m16 x16 t1
+code 8E:B550-8E:B59B m8 x16 t1

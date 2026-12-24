@@ -1,8 +1,11 @@
 # <range, end exclusive>  <module>  <source file>  [run=BB] [fixed]     (docs/database.md of the toolkit)
-# A first cut: split and name the files as the subsystems become known.
-80:8000-80:8E9D  system  system/bank_80.s  run=80
+80:8000-80:8299  system  system/start.s  run=80
+80:8299-80:862D  system  system/math.s  run=80
+80:862D-80:8866  system  system/nmi.s  run=80
+80:8866-80:8E9D  system  system/print.s  run=80
 80:8E9D-80:9037  packing  packing/unpack.s  run=80
-80:9037-80:9383  system  system/bank_80_9037.s  run=80
+80:9037-80:91DF  system  system/savefile.s  run=80
+80:91DF-80:9383  system  system/logos.s  run=80
 80:9383-80:9C72  sound  sound/sound.s  run=80
 80:9C72-80:BCE4  script  script/commands.s  run=80
 80:BCE4-80:BD6C  text  text/letter.s  run=80
@@ -92,7 +95,15 @@
 8C:8000-8D:0000  script  script/maps_8c.s
 8D:8000-8E:0000  script  script/maps_8d.s
 8E:8000-8E:B000  script  script/maps_8e.s
-8E:B000-8E:CB9F  unsorted  unsorted/bank_8e.s
+8E:B000-8E:B2EE  field  field/menu.s
+8E:B2EE-8E:B5FB  text  text/credits_run.s
+8E:B5FB-8E:B847  field  field/keys.s
+8E:B847-8E:B993  cave  cave/record.s
+8E:B993-8E:BA81  stats  stats/save_place.s
+8E:BA81-8E:BD77  field  field/state.s
+8E:BD77-8E:C05F  field  field/camera.s
+8E:C05F-8E:C37D  field  field/chests.s
+8E:C37D-8E:CB9F  menu  menu/texts.s
 8E:CB9F-8E:EA00  menu  menu/data.s
 8E:EA00-8F:0000  text  text/dictionary.s
 8F:8000-90:0000  logic  logic/programs_8f.s

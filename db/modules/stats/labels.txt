@@ -53,3 +53,5 @@
 85:CBD2 routine Save_PackBits
 85:CBDC routine Save_AddGrowth
 85:CC69 routine Save_SubGrowth
+8E:B993 routine Save_UnpackPlace
+8E:BA0D routine Save_PackPlace

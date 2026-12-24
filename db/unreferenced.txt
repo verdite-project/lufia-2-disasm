@@ -101,3 +101,26 @@ CF:FF92  raw    Unused_BankCF
 82:F8AF code  Hero_TakeOffCursed
 82:FBC6 code  Bag_CopyBack
 85:831F code  Unused_DebugSaves
+
+# modules system and field: routines that nothing calls, tools of the makers that nothing starts any more
+80:8866 code  Unused_PrintColumns
+80:8AF7 code  Unused_PrintFromRecord
+80:9073 code  Unused_ReadSaveFile
+80:9378 code  Unused_WaitFrame
+8E:B0D4 code  Unused_DebugKeys
+8E:B288 code  Unused_WaitNmi
+8E:BBA1 code  Unused_TakePad2High
+80:C1C3 code  Person_FindFree
+83:8D9D code  Unused_LayersSkip
+83:9D57 code  Unused_PutLower
+83:AC04 raw   Unused_Bits
+83:AC0C raw   Unused_SpriteHighMasks
+83:C17F code  Unused_PlayerReturn
+83:C442 code  Unused_PieceEffect
+83:D858 code  Unused_MotionIfFree
+83:DB3A code  Unused_MotionEndInTown
+83:F192 code  Unused_EffectDirection
+83:F97C raw   Unused_LayerVram
+83:FB61 code  Unused_GetTraitsHigh
+83:FD0B raw   Unused_Leftover83
+85:8523 codec Text_Debug
