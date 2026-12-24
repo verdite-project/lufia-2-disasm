@@ -173,7 +173,7 @@
 80:AC18 head Script command $AA `clear_switches`, goes on. Clear the 32 switches of the map's machines (7F:D100).
 80:AC28 head Script command $AB `if_dragon_eggs n:n`, goes on. Flag $FF is set when the party has n or more of item 43.
 80:AC48 head Script command $AC `safe_place place:place dir:x`, goes on. Place to which `reset` brings the party back (7E:05BD).
-80:AC6A head Script command $AD `cave_treasure`, waits. Give all that the chests that are still closed would hold.
+80:AC6A head Script command $AD `hide_eggs`, waits. Eight of the opened chests hold a dragon egg again, and the eggs leave the bag.
 80:AC73 head Script command $AE `mute n:x`, goes on. Sounds of scripts and letters off; $FF: on again.
 80:AC8A head Script command $B6 `priority who:who n:x`, goes on. 7F:E316 of the person: in front of or behind the map.
 80:ACA7 head Script command $B7 `revive_enemy who:who`, goes on. The enemy is there again, and moves (behaviour byte 2).

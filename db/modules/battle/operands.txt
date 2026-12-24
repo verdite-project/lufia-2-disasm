@@ -22,3 +22,5 @@
 81:CCD2 OrderPictures_Action+2
 81:9137 .loword(Battle_AnimationColors)
 81:913E ^Battle_AnimationColors
+81:92D3 Anim_Routines+1
+81:92D9 Anim_Routines+2

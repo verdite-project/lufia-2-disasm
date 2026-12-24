@@ -123,3 +123,4 @@ Codec `tools/formats/font/`, files `assets/font/`. 16 letters or tiles stand in 
 | `bars.png` | 96:FF3C +$B0 | 11 tiles, 4 colours | windows and bars of the fights: `Battle_SetupScreen` 81:86A5 |
 
 The picture of look $48 (9A:FF70) stands behind the last letter and is with the [sprites](sprites.md).
+`python tools/game/pictureproof.py play` shows changed tiles of `small.png`, `window.png` and `bars.png` in the game; `tall.png` has not been tried.

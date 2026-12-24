@@ -7,7 +7,7 @@ codec has. Those of the maps, the backgrounds of the fights, the persons, the en
 python tools/formats/colours/cli.py extract
 python tools/formats/colours/cli.py verify        both ways in a fresh directory, compared with the ROM
 python tools/formats/colours/cli.py errors        wrong files must give their messages
-python tools/formats/colours/cotest.py            changed palettes in the running game
+python tools/game/pictureproof.py play            changed palettes in the running game, beside the original
 ```
 
 A file `.gpl` is a palette for GIMP, Inkscape, Aseprite and others: a line for each colour, red, green and blue from 0 to 255 and the number of the
@@ -29,3 +29,6 @@ file keeps its number of lines.
 | `unused_...` | 12 ranges, 2,912 bytes | nothing reads these. Most are copies of others | |
 
 `96:FE3C` and `97:FC40` hold the same 128 colours.
+
+`pictureproof.py` has seen changed colours of `animations`, `heroes`, `battle_marks`, `battle_windows`, `battle_letters`, `menu`, `menu_windows`, `menu_sprites`, `title`, `title_sprites` and `field_windows` in the game;
+its `control` shows that each of the comparisons fails without a change. `capsules`, `battle_orders`, `menu_glow`, `menu_stars`, `menu_found` and `world_shadow` have not been tried.

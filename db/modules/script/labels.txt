@@ -121,7 +121,7 @@
 80:AC18 routine ScriptCmd_ClearSwitches
 80:AC28 routine ScriptCmd_IfDragonEggs
 80:AC48 routine ScriptCmd_SafePlace
-80:AC6A routine ScriptCmd_CaveTreasure
+80:AC6A routine ScriptCmd_HideEggs
 80:AC73 routine ScriptCmd_Mute
 80:AC8A routine ScriptCmd_Priority
 80:ACA7 routine ScriptCmd_ReviveEnemy

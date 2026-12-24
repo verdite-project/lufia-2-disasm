@@ -8,7 +8,7 @@ python tools/formats/animations/cli.py extract
 python tools/formats/animations/cli.py verify          both ways in a fresh directory, compared with the ROM
 python tools/formats/animations/cli.py handlers        how far the code of every command reads, against commands.txt
 python tools/formats/animations/cli.py errors          wrong files must give their messages
-python tools/formats/animations/antest.py              a changed animation in the running game
+python tools/game/pictureproof.py play                 changed animations in the running game, beside the original
 ```
 
 ## In the ROM

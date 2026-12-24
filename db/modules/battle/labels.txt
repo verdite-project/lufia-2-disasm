@@ -27,6 +27,8 @@
 81:8B1A entry Anim_SpriteDone
 81:8C58 routine Anim_Leave
 81:8C5A routine Anim_CmdHang
+81:8C5C table Anim_Commands
+81:8E5C table Anim_Routines
 81:8E92 routine Anim_PlaceSprites
 81:8EEA routine Anim_PlaceSprite
 81:8F91 routine Anim_FindSprite
@@ -177,6 +179,7 @@
 81:A770 routine Anim_CmdForward4
 81:A79A routine Battle_TakeTurn
 81:A832 routine Action_Perform
+81:A867 table Action_Kinds
 81:A8A7 routine Action_None
 81:A8A8 routine Action_Attack
 81:A968 routine Action_CastNamed
@@ -199,6 +202,7 @@
 81:AF7A routine Action_CastFreeNamed
 81:AF89 routine Action_CastFree
 81:AFC4 routine Actor_Move
+81:AFD9 table Actor_Moves
 81:AFF9 routine Actor_Step
 81:B002 routine Actor_StepOfBackground
 81:B012 routine Actor_Gesture
@@ -234,6 +238,7 @@
 81:B9AF routine Palette_ToScreen
 81:B9C7 routine Background_Load
 81:BACB routine Background_StartEffect
+81:BAD4 table Background_Effects
 81:BADC routine Background_NoEffect
 81:BADD routine Background_Waves
 81:BAE2 routine Background_Sea
@@ -415,6 +420,7 @@
 85:937D routine TurnList_Remove
 85:93B7 routine Battle_CheckEnd
 85:9419 routine Party_Turn
+85:9422 table Party_Turns
 85:942C routine Party_Turn1
 85:942D routine Party_Turn2
 85:9445 routine Party_Turn3
@@ -593,6 +599,7 @@
 85:B45E entry Script_Next
 85:B473 routine Script_CmdEnd
 85:B476 routine Script_CmdCancel
+85:B483 table Script_Commands
 85:B53D routine Script_CmdAct
 85:B550 routine Script_CmdCrash02
 85:B551 routine Script_CmdGoto
@@ -648,6 +655,7 @@
 85:BB7E routine Script_CmdCountSide
 85:BBA1 routine Script_CmdCrash31
 85:BBA2 routine Script_CmdTarget
+85:BBB6 table Script_Targets
 85:BBCA routine Target_Same
 85:BBCD routine Target_OneOpponent
 85:BBF8 routine Target_Lowest
@@ -812,6 +820,7 @@
 85:EF24 data Script_EnemyHit
 85:EF26 data Script_HeroHit
 85:EF53 data Anim_PictureBlocks
+85:EFD3 data Text_Endings
 95:8000 table Anim_Scripts
 95:8200 table Anim_DigitScripts
 95:FFEE data Result_Fighters

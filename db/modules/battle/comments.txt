@@ -57,6 +57,10 @@
 81:8C58 head The end of a command that ends the turn of its script: the return address of the interpreter's loop is dropped.
 81:8C58 head Reached by a jump. Any widths. Clobbers X; keeps A, Y.
 81:8C5A head The entry of every number that is no command: runs forever. Reached through a table. Any widths.
+81:8C5C head The routines of the commands of the animation scripts, by the number of the command
+81:8C5C head (docs/formats/animations.md).
+81:8E5C head The routines that the command `routine n` of the animation scripts calls, far addresses: each pair starts and
+81:8E5C head stops an effect.
 81:8E92 head Writes the sprites that are visible into the three lists of the layers. In: the sprites at 7E:54B7. Out: the
 81:8E92 head lists at 7E:4B4A, 7E:4C8A and 7E:4DCA with their counts. Called with jsr. Needs 8-bit A and 16-bit index.
 81:8E92 head Clobbers A, X, Y, $00-$05, $0E-$0F.
@@ -336,6 +340,7 @@
 81:A832 head Carries out the action that is prepared, by its kind (table 81:A867). Called with jsl, also by the command `act`
 81:A832 head of a script. In: the action (7F:F44E); targets that are dead are replaced. Out: targetsAsked = the targets as
 81:A832 head they were asked for. Needs 8-bit A and 16-bit index. Clobbers A, X, Y, DB, $22-$25.
+81:A867 head What a fighter does, by the kind of the action.
 81:A8A7 head Kind 0: nothing. Reached through a table. Any widths. Keeps A, X, Y.
 81:A8A8 head Kind 1, an attack with the weapon: runs the script `hit` of the weapon (without one the script at 85:EF26, for
 81:A8A8 head an enemy 85:EF24) and then that of the ring. Reached through a table. Needs 16-bit index; returns with 8-bit A.
@@ -386,6 +391,7 @@
 81:AF89 head DB and in what it calls more of the direct page.
 81:AFC4 head The actor's movement before the action, once in a turn, by the kind of the action (table 81:AFD9). Called with
 81:AFC4 head jsr. Needs 8-bit A and 16-bit index. Clobbers A, X, Y, DB.
+81:AFD9 head The movement of the actor before the action, by the kind of the action.
 81:AFF9 head The actor flashes or steps forward. Reached through a table. Needs 8-bit A; returns with 16-bit index. Clobbers
 81:AFF9 head A, X, Y, DB and in what it calls more of the direct page.
 81:B002 head As Actor_Step, only for an enemy that is drawn as the background: the others have the movement in the animation
@@ -470,6 +476,7 @@
 81:B9C7 head $D9-$DB.
 81:BACB head Starts the movement of the background: 1 waves, 2 as Background_StartSea. Nothing calls it. Needs 8-bit A and
 81:BACB head 16-bit index. Clobbers A, X, Y.
+81:BAD4 head What moves in the background of a fight, by the last number of its record.
 81:BADC head Nothing moves. Reached through a table. Any widths. Keeps A, X, Y.
 81:BADD head Starts the waves. Reached through a table. Needs 8-bit A and 16-bit index. Clobbers A, X, Y, $33, $DA-$DB.
 81:BAE2 head Starts the second kind. Reached through a table. Needs 8-bit A and 16-bit index. Clobbers A, X, Y, $33-$34,
@@ -834,6 +841,7 @@
 85:93B7 head both are, the party has lost. Called with jsl. Needs 8-bit A and 16-bit index. Clobbers A, X, Y, $11-$12.
 85:9419 head The party stands the other way round, because the enemies strike first: the front row is behind. Called with
 85:9419 head jsl. Needs 8-bit A and 16-bit index. Clobbers A, X, Y.
+85:9422 head The turn of the heroes round the middle, by the number of heroes.
 85:942C head One alone: nothing. Reached through a table. Any widths. Keeps A, X, Y.
 85:942D head Two change places. Reached through a table. Needs 16-bit index; returns with 8-bit A. Clobbers A, X; keeps Y.
 85:9445 head The first and the third change places. Reached through a table. Needs 8-bit A and 16-bit index. Clobbers A, X,
@@ -1088,6 +1096,7 @@
 85:B473 head 00 end. Reached through a table. Needs 8-bit A; returns with 16-bit A and 16-bit index. Clobbers A, X, Y, DB.
 85:B476 head 4F cancel: the action does not take place. Reached through a table. Needs 8-bit A; returns with 16-bit A and
 85:B476 head 16-bit index. Clobbers A, X, Y, DB.
+85:B483 head The routines of the commands of the fight scripts, by the number of the command (docs/formats/stats.md).
 85:B53D head 01 act: carries out the action, then begins an empty one. The place in the script lies on a stack of its own
 85:B53D head (7F:F986). Reached through a table. Needs 8-bit A and 16-bit index; returns with 16-bit A. Clobbers A, X, Y, DB,
 85:B53D head $22-$25, $BB-$BF, $C1-$C2.
@@ -1199,6 +1208,7 @@
 85:BB7E head 16-bit index; returns with 16-bit A. Clobbers A, X, Y, DB, $BB-$BC, $BE-$BF, $C1-$C2.
 85:BBA1 head 31: BRK. Reached through a table. Any widths.
 85:BBA2 head 32 target t: by the table 85:BBB6. Reached through a table. Needs 16-bit index. Clobbers A, X, Y, DB, $BB-$BC.
+85:BBB6 head How the command `target` of the fight scripts chooses, by its number.
 85:BBCA head target same. Reached through a table. Any widths; returns with 16-bit A and 16-bit index. Clobbers A, X, Y, DB,
 85:BBCA head $BB-$BC, $BE-$BF, $C1-$C2.
 85:BBCD head target oneOpponent: one of the living of the other side, by chance. Reached through a table. Needs 8-bit A and
@@ -1525,6 +1535,7 @@
 85:EF24 head Fight script of the blow of an enemy, and of a weapon that has none for the turn: the command `weapon` alone.
 85:EF26 head Fight script of the blow of a hero whose weapon has none.
 85:EF53 head Packed block of each picture that the scripts of the animations can load, 64 words, 0 for none.
+85:EFD3 head Address of each text that Message_Append puts behind another one.
 95:8000 head Address of the script of each animation in this bank, 256 words (docs/formats/animations.md).
 95:8200 head Address of the script of each sprite that shows a digit (10 to 19) or a word (20 to 24) over a fighter, 25 words.
 95:FFEE head For the results of a round, from the last on: the fighter it belongs to, bit 7 for an enemy. The number in the

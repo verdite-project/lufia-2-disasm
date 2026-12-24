@@ -51,3 +51,5 @@ Files of other pictures in the same form:
 | `world_ships`, `world_town`, `world_island` | 9C:A400, 9C:AC00, A1:A0F2 | sprites of the world map |
 | `unused_1` | A1:8100 | 21 small frames behind the picture of effect 3; nothing reads them |
 | `unused_2` | CF:E300 | six frames of a monster behind the end of the archive; nothing reads them. Behind it (CF:EF00) stands the upper half of a seventh |
+
+`python tools/game/pictureproof.py play` shows changed frames of `hero_0` and `menu_signs` in the game.
