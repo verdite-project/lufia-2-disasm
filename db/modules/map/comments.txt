@@ -2,10 +2,9 @@
 80:EA5B head metatile under it, starts event 2 of the map's logic and runs the logic once. Keeps DB and the widths. Called with
 80:EA5B head jsl. Any widths. Clobbers A, X, Y, $8F, $91 and in what it calls more of the direct page.
 80:EAE7 head Unpacks the layers and the metatiles of a map into bank $7F. In: A = the map. Out: the descriptors of the layers
-80:EAE7 head (layerData and what follows), cellBits, mapWidth, mapHeight. The block of a map is $3F + its number; MapPairIndex
+80:EAE7 head (layerData and what follows), roomBits, mapWidth, mapHeight. The block of a map is $3F + its number; MapPairIndex
 80:EAE7 head says whether it has a further layer and further metatiles. Keeps A, X, Y, DB and the widths. Called with jsl. Needs
-80:EAE7 head 8-bit A. Clobbers $22-$25, $28-$29, $2D-$2E, $54-$55, $5D-$5E, $60-$62 and in what it calls more of the direct
-80:EAE7 head page.
+80:EAE7 head 8-bit A. Clobbers $22-$25, $28-$29, $2D-$2E, $54-$55, $5D-$5E, $60-$62 and in what it calls more of the direct page.
 80:EBAA head Enters the layers of an unpacked map into the descriptors, behind those that are there. In: $5D = address of the
 80:EBAA head block in bank $7F. Out: layerData, layerCells, layerWidth, layerHeight, layerMode, layerCount. Returns with DB =
 80:EBAA head $7F and 8-bit A. Called with jsl. Needs 8-bit A and 16-bit index. Clobbers A, X, Y, DB, $58-$59, $5D-$5E.

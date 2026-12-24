@@ -2,8 +2,8 @@
 
     python tools/formats/backdrops/bdemu.py compare [--build-dir build/maps-emu] [--rom ROM] [--assets assets/backdrops]
         A fight is started before each of the 24 backgrounds. Compared are the tiles (at $3000 of the video memory), the tile map (at $0000), the colours 32 to 63, and
-        the pixels of the lines 0 to 127 that no sprite covers (the fight makes 8 at both sides black, and has its windows below). A background with an effect moves:
-        its pixels are not compared.
+        the pixels of the lines 0 to 127 that no sprite covers (the fight makes 8 at both sides black, and has its windows below). Background 0 moves in waves: its
+        pixels are not compared.
 """
 import argparse
 import collections
@@ -22,6 +22,7 @@ from snesdis import profile     # noqa: E402
 FRAMES = 400
 ASKED, BACKGROUND, FIGHT = 0x1F8A0, 0x11E1, 0x0A13
 TILES_AT, LINES = 0x6000, range(0, 128)
+MOVES = 0                               # the one background with waves (BackEffect_StartWaves)
 
 
 def visit(m, folder, state, number):
@@ -46,7 +47,7 @@ def visit(m, folder, state, number):
 
 def compare(t, number, got):
     out = collections.Counter()
-    m, s, p, effect = t.records[number]
+    m, s, p, _effect = t.records[number]
     vram, cgram = got["vram"], got["cgram"]
     for i in range(0, len(t.tiles[s]), 32):
         out["tiles", vram[TILES_AT + i:TILES_AT + i + 32] == t.tiles[s][i:i + 32]] += 1
@@ -56,7 +57,7 @@ def compare(t, number, got):
         out["colours", cgram[64 + i:66 + i] == t.palettes[p][i:i + 2]] += 1
     _w, _h, pixels, _c = T.picture(t, number)
     real, skip = mpemu.read_rgb(got["shot"]), mpemu.sprites(got["oam"])
-    for y in LINES if not effect else ():
+    for y in LINES if number != MOVES else ():
         for x in range(8, 248):
             if 256 * y + x not in skip:
                 c = pixels[256 * y + x]

@@ -50,8 +50,8 @@ callers, or every use of a RAM address.
 |---|---|---|
 | ROM | byte-identical | `python tools/build.py --build-dir build/x --strict-assets` |
 | Code found | 201,933 bytes | `python tools/dis/trace.py` |
-| Data | 827 ranges rebuilt from decoded files: enemies, items, spells, heroes, capsule monsters and shops, the event scripts of 242 maps with their dialogue, all other texts, the font, 680 packed blocks (enemies and tiles as PNG, the rest not yet decoded further), songs, effects and samples | the first command |
-| Names | fights and their numbers, items and spells, the event scripts and their 205 commands, texts, the unpacker and the sound; menus, maps, graphics and the engine are not begun | `python tools/show.py --modules` |
+| Data | 1,195 ranges rebuilt from decoded files: enemies, items, spells, heroes, capsule monsters and shops, the event scripts of 242 maps with their dialogue, all other texts, the font, 240 maps for the editor Tiled with metatiles, tiles, palettes, exits, doors and chests, the world map, the backgrounds of the fights, 680 packed blocks (enemies and tiles as PNG, some not yet decoded further), songs, effects and samples | the first command |
+| Names | fights and their numbers, items and spells, the event scripts and their 205 commands, texts, the unpacker and the sound, maps and their logic, the world map; menus and the engine are not begun | `python tools/show.py --modules` |
 | Moved ROM | builds, and does not yet play like the original | `make moved` |
 
 | Read | For |
@@ -59,4 +59,5 @@ callers, or every use of a RAM address.
 | [docs/battle.md](docs/battle.md) | how a fight runs, with its formulas |
 | [docs/script.md](docs/script.md), [docs/script-commands.md](docs/script-commands.md) | the language of the event scripts |
 | [docs/map-logic.md](docs/map-logic.md), [docs/logic-commands.md](docs/logic-commands.md) | the language of the switches, doors and riddles of the maps |
+| [docs/map.md](docs/map.md) | maps and the world map: how they are stored, loaded and drawn |
 | [docs/formats/](docs/formats/README.md) | the data formats: packed blocks, sound, texts |

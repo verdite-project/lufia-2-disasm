@@ -13,7 +13,7 @@ EMPTY, HEAD = 0x2C, 0x2D
 D, X = "d", "x"                         # decimal: places in squares; hexadecimal: everything else
 AT, AREA = ("at", 2, D), ("area", 4, D)
 TABLES = {                              # offset of the word: name, fields behind the number (name, bytes, how written)
-    0x02: ("doors", (AREA, ("inside", 4, D), ("outside", 4, D), ("kind", 1, X), ("way", 1, X))),
+    0x02: ("doors", (AREA, ("stand_a", 4, D), ("stand_b", 4, D), ("kind", 1, X), ("way", 1, X))),
     0x04: ("door_kinds", (("layers", 1, X), ("open", 2, D), ("open_size", 2, D), ("closed", 2, D), ("closed_size", 2, D))),
     0x06: ("exits", (AREA, ("how", 1, X), ("to", 2, D), ("map", 1, X))),
     0x08: ("table_08", (AREA,)),
