@@ -190,6 +190,7 @@
 7E:155B 1 nameUntouched        scope=menu
 7E:155C 2 numberPalette        scope=menu
 7E:155E 2 backgroundTiles      scope=menu
+7E:1560 2 valueLimit           scope=menu note=always 999: the texts of the values compare with it through $E7 and show 999 from there on
 7E:1562 1 mustNotLeave         scope=menu
 7E:1565 1 hdmaAsked            scope=menu,title
 7E:1566 1 scrollAsked          scope=menu,title

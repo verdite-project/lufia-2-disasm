@@ -787,6 +787,7 @@
 86:906A routine Tiles_CopyHalfPage
 86:9093 routine Tiles_SendSmallHeroes
 86:90AB data Hero_SmallPictures
+86:90AD data Hero_SmallPictureBanks
 86:90C0 routine Palette_LoadMenus
 86:90D3 routine Palette_LoadFound
 86:90E6 routine Palette_LoadWindows
@@ -833,13 +834,16 @@
 8E:E4C4 data Capsule_StartLevels
 8E:E4D8 data Popup_Heights
 8E:E52E table Bag_SortLists
+8E:E538 data Bag_WornLists
 8E:E546 table Bag_SortLengths
+8E:E550 data Bag_WornLengths
 8E:E55E data Bag_SortFlags
 8E:E568 data Bag_SortSlots
 8E:E576 data HeroPlaces_Mark
 8E:E57E data Menu_WindowScroll
 8E:E5A0 table Menu_TextRows
 8E:E5C2 data Hero_Pictures
+8E:E5C4 data Hero_PictureBanks
 8E:E5D7 table CursorPlaces_Slots
 8E:E5EF routine ReportPage_Run
 8E:E642 routine ReportPage_Draw

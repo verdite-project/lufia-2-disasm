@@ -2,5 +2,3 @@
 86:8528 Title_LightPictures+1
 86:859D Title_TrailPictures+1
 86:870E Title_BandSpeeds+1
-86:8880 Title_HdmaTargets+2
-86:8886 Title_HdmaTables+2

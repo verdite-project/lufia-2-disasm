@@ -100,8 +100,6 @@
 82:A6FE 30*$100+10
 82:A8C1 13*64+1*2
 82:A8C4 30*$100+19
-82:AA90 Bag_SortLengths+10
-82:AA9F Bag_SortLists+10
 82:AC86 16*64+1*2
 82:AC89 30*$100+16
 82:B054 16*64+7*2
@@ -115,11 +113,6 @@
 82:B6BC 30*$100+10
 82:BC98 18*64+1*2
 82:BC9B 30*$100+14
-82:BDBD Bag_SortLengths+10
-82:BDCC Bag_SortLists+10
-82:BDE7 Bag_SortLengths+10
-82:BDF0 Bag_SortLists+10
-82:BE0C Bag_SortLists+10
 82:C194 13*64+12*2
 82:C197 18*$100+11
 82:C52C Capsule_WishStart-1
@@ -275,6 +268,4 @@
 86:8D79 List_Layouts+ListLayout::tableEnd
 86:8D82 List_Layouts+ListLayout::mapRow
 86:8D8B List_Layouts+ListLayout::columns
-86:8F88 Hero_Pictures+2
-86:902E Hero_SmallPictures+2
 8E:E6C4 HeroPlaces_Report+1

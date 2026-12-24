@@ -61,7 +61,7 @@ The three layers are windows (map 7E:2000, VRAM $1000), background (7E:2800, $14
 | `hdmaAsked`, 7E:1565 | HDMA: copy a table, switch the channels on, add layers |
 | `scrollAsked`, 7E:1566; `popupsMove`, 7E:1567 | the list glides; numbers jump |
 
-The last two rows are looked at by `Menu_Nmi` (82:939C), which hangs in the hook of the NMI at 7E:0067 (bank at 7E:006A) from `Screen_StartMenus` to `Screen_StopTransfers`.
+The last two rows are looked at by `Menu_Nmi` (82:939C), which hangs in the hook of the NMI (7E:0068, its bank at 7E:006A; none if that is 0) from `Screen_StartMenus` to `Screen_StopTransfers`.
 
 ## The pages
 
@@ -134,6 +134,9 @@ centres on ellipses; a second angle is their distance, by which their size and s
 
 **Values** (`Capsule_SetValues`, 82:D283) come from sums of growth by level, `Capsule_SumGrowth` (82:D31C); **exp for the next level** (`Capsule_SetNextExp`, 82:CE52) and the formula: [battle.md](battle.md). After a won fight a monster learns with chance 1/8 one of its three
 skills, taken by chance, if the kind and form have it.
+
+The Ancient Cave takes all monsters back to level 1 and form 1 (`Capsule_ResetForCave`, 82:C2FD). `Capsule_ClearProgress` (82:C37B) clears 20 bytes for growth and skills where 22 are used, so the seventh kind keeps its learned skills there: a fault of
+the original, read from the code only.
 
 ```
 python tools/game/menuplay.py capsules      7 kinds in 5 forms at 16 levels, 48 won fights, 13 meals, each against the rule: 0 differ

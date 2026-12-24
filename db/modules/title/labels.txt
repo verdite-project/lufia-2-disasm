@@ -39,7 +39,9 @@
 86:88A6 data Title_HdmaChannels
 86:88A9 data Title_HdmaRegisters
 86:88AC data Title_HdmaTargets
+86:88AE data Title_HdmaTargetBanks
 86:88B5 table Title_HdmaTables
+86:88B7 data Title_HdmaTableBanks
 86:88BE routine Title_BuildSprites
 86:88E5 routine Title_BuildSprite
 86:8996 routine Title_TurnColours
