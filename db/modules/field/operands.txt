@@ -36,4 +36,6 @@
 8E:BCD9 ChestLists+1
 8E:C346 ChestLists+1
 8E:C378 ChestLists+2
-
+# Texts at the start of bank $85; the first address of a bank
+8E:B607 ^Text_Found << 16
+8E:B7DE $8000

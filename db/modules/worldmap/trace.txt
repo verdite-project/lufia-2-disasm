@@ -282,10 +282,6 @@ ptrfield 86:CE62 ptr24
 ptrfield 86:CE65 ptr24
 
 # 86:C246 pushes 86:C271 and 86:C282 before its jumps through $00: the handlers return to 86:C272 and 86:C283
-seed 86:C272 m8 x16 t1 entry
-seed 86:C283 m8 x16 t1 entry
-preserve 86:C246
-seed 86:B90A m8 x16 t1 entry      # 86:B903 pushes 86:B909 before the jump through $122E
 
 # 86:AEF6 comes with X = $54 * 2; entry 0 is empty, and 86:AF38 behind the table is two rts
 tablelen 86:AEF6 23

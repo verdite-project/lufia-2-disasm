@@ -64,7 +64,7 @@
 84:C83C .loword(Casino_Colors+512)  # mvn source of 84:C845
 84:C845 Casino_Colors+512,$000000  # mvn bank of 84:C845
 84:C888 ^(Text_Casino+35)  # ptrarg bank (DMA source bank register) of the call at 84:C892
-84:C88F .loword(Text_Casino+35)  # ptrarg Y of the call at 84:C892
+84:C88F .loword(Text_Casino+35)  # ptrimm, seeds.txt:225
 84:C8F8 .loword(Text_Casino+519)  # ptrimm, trace.txt:32
 84:C96C .loword(Text_Casino+374)  # ptrimm, trace.txt:33
 84:CA13 .loword(Text_Casino+410)  # ptrimm, trace.txt:34
@@ -88,7 +88,7 @@
 84:D0F2 ^Bingo_BlockCells  # ptr24 bank byte of the pointer at 84:D0F6
 84:D0F6 .loword(Bingo_BlockCells)  # ptr24 low word to 84:D0F6, used by [$0008]
 84:D11E .loword(Bingo_RingWide)  # ptrimm, trace.txt:40
-84:D123 .loword(Bingo_RingHigh)  # ptr24 low word to 84:D123, used by [$0008]
+84:D123 .loword(Bingo_RingHigh)  # ptrimm, seeds.txt:313
 84:D17D ^Bingo_NumberTiles  # ptr24 bank byte of the pointer at 84:D181
 84:D181 .loword(Bingo_NumberTiles)  # ptr24 low word to 84:D181, used by [$0019]
 84:D20B .loword(Text_Casino+50)  # ptrimm, trace.txt:41
@@ -108,19 +108,19 @@
 84:DABE .loword(Casino_Colors+768)  # mvn source of 84:DAC7
 84:DAC7 Casino_Colors+768,$000000  # mvn bank of 84:DAC7
 84:DB3E ^(Text_Casino+35)  # ptrarg bank (DMA source bank register) of the call at 84:DB48
-84:DB45 .loword(Text_Casino+35)  # ptrarg Y of the call at 84:DB48
+84:DB45 .loword(Text_Casino+35)  # ptrimm, seeds.txt:226
 84:DC06 ^(Text_Casino+35)  # ptrarg bank (DMA source bank register) of the call at 84:DC12
-84:DC0F .loword(Text_Casino+35)  # ptrarg Y of the call at 84:DC12
+84:DC0F .loword(Text_Casino+35)  # ptrimm, seeds.txt:227
 84:E2FB ^(Text_Casino+35)  # ptrarg bank (DMA source bank register) of the call at 84:E307
-84:E304 .loword(Text_Casino+35)  # ptrarg Y of the call at 84:E307
+84:E304 .loword(Text_Casino+35)  # ptrimm, seeds.txt:228
 84:E398 ^(Text_Casino+35)  # ptrarg bank (DMA source bank register) of the call at 84:E3A4
-84:E3A1 .loword(Text_Casino+35)  # ptrarg Y of the call at 84:E3A4
+84:E3A1 .loword(Text_Casino+35)  # ptrimm, seeds.txt:229
 84:EE58 .loword(Casino_Colors+1280)  # mvn source of 84:EE61
 84:EE61 Casino_Colors+1280,$000000  # mvn bank of 84:EE61
 84:EEF8 .loword(Casino_Colors+1024)  # mvn source of 84:EF01
 84:EF01 Casino_Colors+1024,$000000  # mvn bank of 84:EF01
 84:EF28 ^(Text_Casino+35)  # ptrarg bank (DMA source bank register) of the call at 84:EF33
-84:EF30 .loword(Text_Casino+35)  # ptrarg Y of the call at 84:EF33
+84:EF30 .loword(Text_Casino+35)  # ptrimm, seeds.txt:230
 84:F178 ^Slot_LineColours  # ptr24 bank byte of the pointer at 84:F17C
 84:F17C .loword(Slot_LineColours)  # ptr24 low word to 84:F17C, used by [$0008]
 84:F3A1 .loword(Casino_Colors+1792)  # mvn source of 84:F3AA
@@ -128,8 +128,8 @@
 84:F3AD .loword(Casino_Colors+1536)  # mvn source of 84:F3B6
 84:F3B6 Casino_Colors+1536,$000000  # mvn bank of 84:F3B6
 84:F430 ^(Text_Casino+35)  # ptrarg bank (DMA source bank register) of the call at 84:F43A
-84:F437 .loword(Text_Casino+35)  # ptrarg Y of the call at 84:F43A
+84:F437 .loword(Text_Casino+35)  # ptrimm, seeds.txt:231
 84:F567 ^(Text_Casino+35)  # ptrarg bank (DMA source bank register) of the call at 84:F571
-84:F56E .loword(Text_Casino+35)  # ptrarg Y of the call at 84:F571
+84:F56E .loword(Text_Casino+35)  # ptrimm, seeds.txt:232
 84:F77B ^(Text_Casino+35)  # ptrarg bank (DMA source bank register) of the call at 84:F787
-84:F784 .loword(Text_Casino+35)  # ptrarg Y of the call at 84:F787
+84:F784 .loword(Text_Casino+35)  # ptrimm, seeds.txt:233

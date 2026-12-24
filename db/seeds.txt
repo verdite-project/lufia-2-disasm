@@ -11,3 +11,447 @@ seed 00:FFAA m16 x16 t1      # Cop, Brk, EmulationCop
 anybank 80:8000-80:8035
 anybank 80:862D-80:8638
 anybank 80:86C0-80:86C1
+
+# 82:8028 takes its return address as the base of a table of words behind the call and jumps to entry A.
+inlinetable 82:8028 m8 x16 site=82:8041
+
+# ---------------------------------------------------------------- addresses in data
+# The archive of packed blocks (80:8E9D): 3 bytes for each block, the distance from A7:8000 in the file. 680 blocks, one behind
+# the other up to CF:E2FE; the last value is that end. Blocks that go on in the next bank
+ptrfield A7:8000 ptr24 lin=A7 count=680
+unit A7:8000-A7:87FB
+# Rooms: distances from 87:8000, bank and low word added apart. First the scripts of each room (83:B5B0), one behind the other
+# through eight banks; then two fields into what lies in front of them (80:BEAF, 80:C89A), which the texts of 80:C9C0 share as
+# their dictionary with 12-bit distances from 87:8000
+ptrfield 87:8010 ptr24 base=87 org=$8000 stride=8 count=242
+unit 87:8000-87:AF4E
+align 87:8000-87:AF4E $8000      # stays at the start of the bank: the code adds $8000 itself (80:C89E)
+unit 87:FF3C-88:80F0
+unit 88:F52C-89:95DD
+unit 89:FDA0-8A:9299
+unit 8A:FF9F-8B:8230
+unit 8B:FD97-8C:854C
+unit 8C:F9C3-8D:8101
+unit 8D:F912-8E:8198
+# One more distance for each room, from 8F:8000 (80:E86A); a room without has $FFFFFF
+unit 8F:8000-8F:82D6
+ptrfield 8F:800F ptr24 base=8F org=$8000 count=3
+ptrfield 8F:801E ptr24 base=8F org=$8000 count=3
+ptrfield 8F:8033 ptr24 base=8F org=$8000 count=4
+ptrfield 8F:8048 ptr24 base=8F org=$8000 count=4
+ptrfield 8F:805A ptr24 base=8F org=$8000 count=7
+ptrfield 8F:8075 ptr24 base=8F org=$8000 count=4
+ptrfield 8F:8090 ptr24 base=8F org=$8000 count=5
+ptrfield 8F:80A5 ptr24 base=8F org=$8000 count=7
+ptrfield 8F:80C0 ptr24 base=8F org=$8000 count=5
+ptrfield 8F:80D5 ptr24 base=8F org=$8000 count=15
+ptrfield 8F:8105 ptr24 base=8F org=$8000 count=7
+ptrfield 8F:8120 ptr24 base=8F org=$8000 count=8
+ptrfield 8F:8144 ptr24 base=8F org=$8000 count=7
+ptrfield 8F:815F ptr24 base=8F org=$8000 count=4
+ptrfield 8F:8174 ptr24 base=8F org=$8000
+ptrfield 8F:817A ptr24 base=8F org=$8000 count=7
+ptrfield 8F:81A4 ptr24 base=8F org=$8000 count=5
+ptrfield 8F:81B9 ptr24 base=8F org=$8000 count=6
+ptrfield 8F:81E9 ptr24 base=8F org=$8000 count=3
+ptrfield 8F:81F8 ptr24 base=8F org=$8000 count=4
+ptrfield 8F:820D ptr24 base=8F org=$8000 count=6
+ptrfield 8F:8225 ptr24 base=8F org=$8000 count=7
+ptrfield 8F:8240 ptr24 base=8F org=$8000 count=8
+ptrfield 8F:8276 ptr24 base=8F org=$8000 count=4
+ptrfield 8F:828E ptr24 base=8F org=$8000 count=12
+unit 8F:FFEC-90:80AF
+# Sound: distances from 98:8000 in the file (80:98C0); the last block ends in 99
+ptrfield 98:8000 ptr24 lin=98 count=57
+# Tables of words that count from their own base: the reader adds the base, table and blocks stay one piece
+unit 8E:EA00-8E:FD2E
+ptrimm 80:9E70 bank=8E
+unit 91:8000-91:8EC7
+ptrimm 83:D406 bank=91
+ptrimm 83:D61D bank=91
+ptrimm 83:D86C bank=91
+unit 91:8EC7-91:9AFF
+ptrimm 83:CA89 bank=91
+ptrimm 83:E008 bank=91
+ptrimm 83:ED3E bank=91
+ptrimm 83:F15B bank=91
+unit 91:A1D4-91:B8B5
+ptrimm 83:D1DD bank=91
+ptrimm 83:D216 bank=91
+ptrimm 83:D2AA bank=91
+ptrimm 83:D2BA bank=91
+ptrimm 83:D336 bank=91
+ptrimm 83:D427 bank=91
+unit 95:F1EF-95:FA5B
+unit 95:FA5B-95:FF16
+unit 96:8000-96:85C0      # palettes of 32 bytes
+ptrimm 81:9137 bank=96
+unit 96:85C0-96:CF69
+ptrimm 81:F2A1 bank=96
+unit 96:FADD-96:FE40
+unit 97:DCB8-97:EE9F
+unit 97:EE9F-97:F63B
+unit 97:F63B-97:FC40
+unit A5:DF00-A5:E2FC
+# Rooms again: 5-byte records with the graphics of each (word table CF:F000 of all of them), the packed block of each, sprites
+ptrfield CF:F1F8 ptr24 stride=5 count=242
+ptrfield 83:F388 ptr24 stride=4 count=30
+# Animations: a list of frames for each number (86:8521, 86:8596), and lists of lists of frames for the figures of the menus
+# (86:8CDA takes the first step, 86:8CF5 the others): all words from 8E:D9A9 on
+ptrfield 8E:D9A9 ptr16 count=378
+# The state every hero starts with, 112 bytes for each of seven
+unit 97:B62C-97:B93C
+# The ends of the banks were never written: the bits that an erased chip holds, with here and there a cleared one. Not one run of one
+# value, so the tools cannot see it is free. At the end of 83 and 85 stands a rest of another version of the program in front of it
+filler 81:FD00-82:0000
+filler 83:FD0B-84:0000
+filler 85:FAB9-86:0000
+# Pictures and palettes of a scene, seven of them (81:8464, 86:9120)
+ptrfield 86:88B5 ptr24 count=3
+# Tables of records or of several bytes for each entry, which the code reads through more than one address
+unit 80:8A57-80:8A6C
+unit 80:C514-80:C52C
+unit 80:C744-80:C784
+unit 83:B15E-83:B18E
+unit 86:8726-86:8740
+unit 86:88AC-86:88BE
+unit 91:B8B5-91:FFCA      # words for each room, distances from 91:B8B5
+unit 98:8000-98:80AB
+unit A6:BF00-A6:C000      # palettes of 32 bytes
+unit A6:F420-A6:F60D
+unit CF:F6B5-CF:F72E      # one byte for each room or picture
+# Tables with a byte or a word for each room. Three of them have 240 entries, so the rooms $F0 and $F1 read the table behind
+unit CF:F72E-CF:FC98
+unit CF:FCBC-CF:FF92
+unit 9F:8100-9F:8200      # palettes of 32 bytes
+# Texts of the menus: a text runs on over the places others jump to
+unit 84:F922-84:FD41
+unit 85:802B-85:8045
+unit 85:85CD-85:8850
+unit 8E:C37D-8E:CB9F
+unit 8E:CBE6-8E:D06E
+unit 8E:D1E9-8E:D558
+unit 8E:D57C-8E:D8BB
+# Samples are sent two bytes at a time, so an odd length takes one byte of the next; and the silent ones, 8 bytes in the table,
+# have a head that asks for 8 more. What is read as one stands in one piece
+unit 98:A805-98:B6DC
+unit 98:BB2C-98:C067
+unit 98:C4B9-98:D53F
+unit 98:F2A1-98:FD22
+unit 98:FD22-99:83E9
+unit 99:83E9-99:87F2
+unit 99:87F2-99:8B86
+unit 99:8B86-99:92EF
+unit 99:95FD-99:9CFA
+unit 99:9CFA-99:A865
+unit 99:A865-99:B56D
+unit 99:B56D-99:C0EA
+unit 99:C0EA-99:CAA5
+unit 9F:8500-9F:9500      # font, 16 bytes for each character, read byte by byte
+# Jumps and pointers to other texts inside the texts of the menus (the interpreter at 80:8878), and where a text is called
+ptrfield 84:FC37 ptr16
+ptrfield 84:FC3F ptr16
+ptrfield 84:FC57 ptr16 stride=8 count=9
+ptrfield 85:85F6 ptr16
+ptrfield 85:8685 ptr16 stride=24 count=4
+ptrfield 8E:C413 ptr16 stride=4 count=7
+ptrfield 8E:C43B ptr16 stride=22 count=7
+ptrfield 8E:C50E ptr16 stride=4 count=7
+ptrfield 8E:C52C ptr16 stride=4 count=7
+ptrfield 8E:C554 ptr16
+ptrfield 8E:C560 ptr16
+ptrfield 8E:C564 ptr16
+ptrfield 8E:C573 ptr16
+ptrfield 8E:C57F ptr16
+ptrfield 8E:C583 ptr16
+ptrfield 8E:C592 ptr16
+ptrfield 8E:C59E ptr16
+ptrfield 8E:C5A2 ptr16
+ptrfield 8E:C5B1 ptr16
+ptrfield 8E:C5BD ptr16
+ptrfield 8E:C5C1 ptr16
+ptrfield 8E:C5D0 ptr16
+ptrfield 8E:C5DC ptr16
+ptrfield 8E:C5E0 ptr16
+ptrfield 8E:C5EF ptr16
+ptrfield 8E:C5FB ptr16
+ptrfield 8E:C5FF ptr16
+ptrfield 8E:C60E ptr16
+ptrfield 8E:C61A ptr16
+ptrfield 8E:C61E ptr16
+ptrfield 8E:C63C ptr16 stride=22 count=7
+ptrfield 8E:C7C8 ptr16 stride=8 count=8
+ptrfield 8E:C871 ptr16 stride=8 count=8
+ptrfield 8E:C9C9 ptr16
+ptrfield 8E:C9D1 ptr16
+ptrfield 8E:CA53 ptr16
+ptrfield 8E:CA7B ptr16
+ptrfield 8E:CA84 ptr16
+ptrfield 8E:CAA5 ptr16
+ptrfield 8E:CBF1 ptr16 stride=8 count=4
+ptrfield 8E:CC42 ptr16
+ptrfield 8E:CC4E ptr16
+ptrfield 8E:CC8D ptr16
+ptrfield 8E:CD17 ptr16
+ptrfield 8E:CD24 ptr16
+ptrfield 8E:CD7F ptr16
+ptrfield 8E:CD83 ptr16
+ptrfield 8E:CD9C ptr16
+ptrfield 8E:CDBD ptr16
+ptrfield 8E:CE05 ptr16
+ptrfield 8E:CE31 ptr16 stride=8 count=19
+ptrfield 8E:D22E ptr16
+ptrfield 8E:D245 ptr16
+ptrfield 8E:D24D ptr16
+ptrfield 8E:D36C ptr16 stride=8 count=7
+ptrfield 8E:D3A7 ptr16 stride=10 count=3
+ptrfield 8E:D3C7 ptr16 stride=11 count=3
+ptrfield 8E:D3E7 ptr16
+ptrfield 8E:D3F1 ptr16
+ptrfield 8E:D409 ptr16
+ptrfield 8E:D419 ptr16
+ptrfield 8E:D473 ptr16 stride=4 count=4
+ptrfield 8E:D48F ptr16 stride=22 count=4
+ptrfield 8E:D4E4 ptr16 stride=8 count=4
+ptrfield 8E:D526 ptr16
+ptrfield 8E:D531 ptr16
+ptrfield 8E:D542 ptr16
+ptrfield 8E:D597 ptr16
+ptrfield 8E:D5B1 ptr16
+ptrfield 8E:D5D2 ptr16
+ptrfield 8E:D5DA ptr16
+ptrfield 8E:D647 ptr16
+ptrfield 8E:D64F ptr16
+ptrimm 84:C88F bank=84
+ptrimm 84:DB45 bank=84
+ptrimm 84:DC0F bank=84
+ptrimm 84:E304 bank=84
+ptrimm 84:E3A1 bank=84
+ptrimm 84:EF30 bank=84
+ptrimm 84:F437 bank=84
+ptrimm 84:F56E bank=84
+ptrimm 84:F784 bank=84
+ptrimm 84:873C bank=85
+ptrimm 85:8087 bank=85
+ptrimm 85:82C8 bank=85
+ptrimm 85:82EC bank=85
+ptrimm 85:832D bank=85
+ptrimm 85:8357 bank=85
+ptrimm 85:818F bank=85
+ptrimm 82:A3B4 bank=8E
+ptrimm 82:A3F0 bank=8E
+ptrimm 82:B98E bank=8E
+ptrimm 82:A3BB bank=8E
+ptrimm 82:B97C bank=8E
+ptrimm 82:D091 bank=8E
+ptrimm 82:D132 bank=8E
+ptrimm 82:C67B bank=8E
+ptrimm 82:D0CF bank=8E
+ptrimm 82:C5E5 bank=8E
+ptrimm 82:D0A8 bank=8E
+ptrimm 82:D0DA bank=8E
+ptrimm 82:D114 bank=8E
+ptrimm 82:A2D8 bank=8E
+ptrimm 82:A059 bank=8E
+ptrimm 82:A08C bank=8E
+ptrimm 82:A09D bank=8E
+ptrimm 82:A0BF bank=8E
+ptrimm 82:A0AE bank=8E
+ptrimm 82:B29E bank=8E
+ptrimm 82:8614 bank=8E
+ptrimm 82:865F bank=8E
+ptrimm 82:EEE3 bank=8E
+ptrimm 82:F076 bank=8E
+ptrimm 82:F1E2 bank=8E
+ptrimm 82:F33E bank=8E
+ptrimm 82:F45C bank=8E
+ptrimm 82:F06B bank=8E
+ptrimm 82:EFEE bank=8E
+ptrimm 82:F10C bank=8E
+ptrimm 82:F12D bank=8E
+ptrimm 82:F64F bank=8E
+ptrimm 82:D759 bank=8E
+ptrimm 82:DC7F bank=8E
+ptrimm 82:D769 bank=8E
+ptrimm 82:D867 bank=8E
+ptrimm 82:D9D8 bank=8E
+ptrimm 82:D87E bank=8E
+ptrimm 82:D9EC bank=8E
+ptrimm 82:E284 bank=8E
+ptrimm 82:D92B bank=8E
+ptrimm 82:DE5E bank=8E
+ptrimm 82:9CE6 bank=8E
+ptrimm 82:86A2 bank=8E
+ptrimm 82:A330 bank=8E
+ptrimm 82:9BC2 bank=8E
+ptrimm 82:A3C2 bank=8E
+ptrimm 82:9F8E bank=8E
+ptrimm 82:A163 bank=8E
+ptrimm 82:A1F4 bank=8E
+ptrimm 82:A052 bank=8E
+ptrimm 82:9E5F bank=8E
+ptrimm 82:E4A7 bank=8E
+ptrimm 82:EF8D bank=8E
+ptrimm 82:F166 bank=8E
+ptrimm 82:9506 bank=8E
+ptrimm 82:9321 bank=8E
+ptrimm 82:A33B bank=8E
+ptrimm 82:EE1D bank=8E
+ptrimm 82:F084 bank=8E
+ptrimm 82:F1F0 bank=8E
+ptrimm 82:9C93 bank=8E
+ptrimm 82:A3CD bank=8E
+ptrimm 82:A3FB bank=8E
+ptrimm 82:D8AF bank=8E
+ptrimm 82:EED8 bank=8E
+ptrimm 82:FFAF bank=8E
+# Texts
+ptrimm 80:D620 bank=85
+# Text
+ptrimm 8E:E678 bank=8E
+# Tables of bank 84 read through $2A and $08
+ptrimm 84:D123 bank=84
+# ... records of sprites in Y
+ptrimm 86:B0C8 bank=86
+ptrimm 86:B0CF bank=86
+ptrimm 86:B0D6 bank=86
+ptrimm 86:B0DD bank=86
+ptrimm 86:B0E4 bank=86
+ptrimm 86:B264 bank=86
+ptrimm 86:B272 bank=86
+ptrimm 86:B277 bank=86
+ptrimm 86:B27C bank=86
+ptrimm 86:B292 bank=86
+ptrimm 86:B297 bank=86
+ptrimm 86:B2B1 bank=86
+ptrimm 86:B2B6 bank=86
+ptrimm 86:B2BD bank=86
+ptrimm 86:B2C3 bank=86
+ptrimm 86:B2C9 bank=86
+ptrimm 86:B2D5 bank=86
+ptrimm 86:B2DB bank=86
+ptrimm 86:B7F7 bank=86
+ptrimm 86:B7FE bank=86
+ptrimm 86:BAFA bank=86
+ptrimm 86:BB01 bank=86
+ptrimm 86:BB08 bank=86
+ptrimm 86:BB0F bank=86
+# ... pictures that are rows of a sheet other code reads as a whole
+unit 9C:8000-9C:B400
+unit A0:BC00-A0:C800
+unit A1:A0F2-A1:A8F2
+unit A5:9200-A5:9700
+unit A6:E120-A6:E220
+unit A6:E220-A6:E320
+unit 86:EEB9-86:EF05      # two of them count one step more than they hold
+# Pictures of a fight: two numbers of blocks, a number, four far addresses
+ptrfield 84:FBA6 ptr16 stride=8 count=7
+ptrfield 84:8F10 ptr16 count=168
+unit 97:8000-97:B126      # words count from the start: 85:C508
+unit 9E:DDCC-9E:F37B      # the same: 85:C589
+# Tables of several columns: the columns have their own labels, a few bytes apart, and one index
+unit 80:8211-80:825E
+unit 80:9B80-80:9C0F
+unit 81:8E5C-81:8E92
+unit 81:EBE0-81:EBF4
+unit 82:82DA-82:82E0
+unit 83:C6FB-83:C729
+unit 83:F388-83:F400
+unit 84:8B20-84:8B59
+unit 84:8B59-84:8B9C
+unit 85:EF24-85:EF53
+unit 86:8A87-86:8A9D
+unit 86:8AC0-86:8ADA
+unit 86:8D93-86:8DBB
+unit 86:90AB-86:90C0
+unit 86:AE97-86:AEB1
+unit 86:B020-86:B039
+unit 86:B1AD-86:B1DE
+unit 86:B448-86:B450
+unit 86:B5D2-86:B5DF
+unit 86:B732-86:B748
+unit 86:B835-86:B857
+unit 86:BBF9-86:BC0F
+unit 86:BED9-86:BEE6
+unit 86:BFDE-86:BFEB
+unit 86:C01C-86:C02C
+unit 86:C09F-86:C0AC
+unit 86:CE32-86:CE68
+unit 86:D26B-86:D271
+unit 86:D2D0-86:D2D6
+unit 86:EC45-86:EC75
+unit 86:EC75-86:EC9D
+unit 86:F34C-86:F8A1
+unit 8E:D8E3-8E:D8EB
+unit 8E:D8FB-8E:D903
+unit 8E:D903-8E:D911
+unit 8E:D9A9-8E:D9BB
+unit 8E:E289-8E:E2AA
+unit 8E:E458-8E:E466
+unit 8E:E5C2-8E:E5D7
+unit 93:D69B-93:D787
+unit 94:EEA0-94:EEF2
+unit 95:FF16-95:FFED
+unit 97:B55E-97:B567
+unit 97:B567-97:B576
+unit 97:BE93-97:C493
+unit 97:C493-97:C53D
+unit 97:CA64-97:CCF8
+unit 97:FD40-97:FDA0
+# Tables in the bank of the program, read where the data bank is not known
+ptrimm 83:C477 bank=83
+ptrimm 83:C47D bank=83
+ptrimm 83:C613 bank=83
+ptrimm 83:C621 bank=83
+ptrimm 83:C628 bank=83
+ptrimm 86:E0C2 bank=86
+# Palettes of the places behind a fight: a byte for each room (CF:FA08), the addresses, and a copy of 208 or 224 bytes from there
+# whatever their length (80:F2D2, 80:F338)
+# The last one is that of the Ancient Cave; it takes the two bytes at which the table of the next byte for each room begins (CF:FBA6)
+unit 9B:BC08-9C:0000
+# The sine table: the cosine begins $40 bytes later
+unit 80:84ED-80:862D
+# The people of the party: four sheets each, and the number of a picture counts through all of them (83:AB04)
+unit 9C:E800-9D:0000
+unit 9D:8000-9D:9800
+unit 9D:9800-9D:B000
+unit 9D:B000-9D:C800
+unit 9D:C800-9D:E000
+# Records of 37 bytes for 85:94E7, which overlap
+unit 85:F1DB-85:F2F1
+# The table 86:DBB9 where the data bank is not known
+ptrimm 86:CB72 bank=86
+ptrimm 86:CBB1 bank=86
+unit 8E:E52E-8E:E55E       # twelve addresses in work RAM, read from the seventh and the eleventh on as well
+unit 83:C633-83:C63F       # entries of two bytes, read as two bytes
+unit 9F:A900-9F:DA80       # sheets of small figures (records 120-128, and number 10 at 83:F388): a picture may lie in a later sheet
+# The scripts of the battle animations (81:895E, commands 81:8C5C), with a table of their addresses in front: they jump to and start
+# each other by addresses inside the commands, which are not typed. So they stay where they are
+align 95:8000-95:F1EF $8000
+# The table 1/n; the index passes 86:D8B6
+unit 86:D3B7-86:DBB9
+# One byte for each of up to 128 numbers (81:931A), with other labels inside
+unit 97:FE26-97:FEA6
+# Lines of the battle: 37 bytes are copied from each start, whatever its length (85:954D)
+unit 85:F3EB-85:FAB9
+# Scenes with a fight: 256 bytes of palette are sent from each of these (86:CD91)
+unit A6:B200-A6:B300
+unit A6:B400-A6:B500
+unit A6:EB20-A6:EC20
+# The Ancient Cave: a floor is one of three kinds (83:9EA2). The addresses of the sheets (83:9F6B, bank A1) and three lists of
+# four palettes, the first words of 83:9F7F are the distances of the lists
+unit 83:9F3F-83:9FA9
+# What lies in its chests: tables of words that 83:9E11 and 83:9DE4 choose from
+unit 94:F13D-94:F17B
+unit 91:FFDC-91:FFEE
+# The games for coins (84:A689): each program reads its tables from the address of a neighbour
+unit 84:B603-84:B827
+unit 84:D8ED-84:DA9B
+unit 84:F19D-84:F38A
+# The palettes of the party in a fight; a place without a hero has the number $FF and reads in the table behind (81:8570)
+unit 97:B411-97:B518
+unit 86:AF6D-86:AF71
+unit 86:AFDD-86:AFE1
+# Found with the job lists: an HDMA table with one address, and the palettes of four figures (83:E4B5)
+ptrfield 80:BB63 ptr16 bank=80
+ptrfield 83:F408 ptr16 bank=96 stride=2 count=4

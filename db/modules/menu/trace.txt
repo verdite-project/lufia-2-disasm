@@ -36,53 +36,10 @@ returns 82:859B m16 x16     # the path to the rts at 82:859A takes the return ad
 
 # 82:8028 takes its return address as the base of a table of words behind the call and jumps to entry A.
 # Each table ends where its first target or the code behind it begins.
-codetable 82:A0D4-82:A0DA m8 x16 site=82:8041
-codetable 82:A322-82:A32C m8 x16 site=82:8041
-codetable 82:A4C1-82:A4D1 m8 x16 site=82:8041
-codetable 82:B14E-82:B158 m8 x16 site=82:8041
-codetable 82:B80E-82:B818 m8 x16 site=82:8041
-codetable 82:BF52-82:BF58 m8 x16 site=82:8041
-codetable 82:BF5E-82:BF66 m8 x16 site=82:8041
-codetable 82:C047-82:C04D m8 x16 site=82:8041
-codetable 82:C107-82:C10D m8 x16 site=82:8041
-codetable 82:DBCC-82:DBD4 m8 x16 site=82:8041
-codetable 82:DC16-82:DC1E m8 x16 site=82:8041
-codetable 82:DC4C-82:DC54 m8 x16 site=82:8041
-codetable 82:DCA6-82:DCAE m8 x16 site=82:8041
-codetable 82:DD2A-82:DD32 m8 x16 site=82:8041
-codetable 82:DDC3-82:DDCB m8 x16 site=82:8041
-codetable 82:DFA8-82:DFAE m8 x16 site=82:8041
-codetable 82:E293-82:E297 m8 x16 site=82:8041
-codetable 82:E74B-82:E75D m8 x16 site=82:8041
-codetable 82:E8CE-82:E8DE m8 x16 site=82:8041
-codetable 82:FDF2-82:FDF6 m8 x16 site=82:8041
 
 # The entries return for the caller of the routine that calls 82:8028
-preserve 82:A0C7
-preserve 82:A318
-preserve 82:A4BE
-preserve 82:B14B
-preserve 82:B7E5
-preserve 82:BEF0
-preserve 82:C044
-preserve 82:C0AC
-preserve 82:DBC9
-preserve 82:DC10
-preserve 82:DC49
-preserve 82:DCA3
-preserve 82:DD18
-preserve 82:DDAE
-preserve 82:DFA5
-preserve 82:E290
-preserve 82:E746
-preserve 82:E8CB
-preserve 82:FDEC
 
 # Behind four calls after which the path leads to a table of 82:8028
-seed 82:BF26 m8 x16 t1 entry
-seed 82:BF2B m8 x16 t1 entry
-seed 82:BFB9 m8 x16 t1 entry
-seed 82:BFBE m8 x16 t1 entry
 
 # 82:BADE: X runs over 0, 2, 4, 6 (82:BAE7)
 codetable 82:BB66-82:BB6E m16 x16 site=82:BADE

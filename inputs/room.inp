@@ -1,0 +1,6 @@
+# With a battery file (tools/game/rooms.py writes one for each room): loads slot 1 and plays with random keys.
+wait 620
+press Start 4 190
+press A 4 120
+press A 4 330
+random 500 seed=11
