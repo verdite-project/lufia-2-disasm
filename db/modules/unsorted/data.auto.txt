@@ -473,7 +473,7 @@
 8E:D9A9 +$2F4 ptr16  # ptrfield, seeds.txt:318
 8E:E5A0 +$22 ptr16  # ptrfield, seeds.txt:321
 8E:E5C2 +$15 ptr24  # ptrfield, seeds.txt:341
-98:8000 +$AB ptr24 lin=98  # ptrfield, seeds.txt:267
+A7:8000 +$7FB ptr24 lin=27  # packed: directory
 CF:F000 +$1F6 ptr16 bank=CF  # loaded at 83:9A55, used as the index of 83:9A5C
 CF:F1F8 +$3 ptr24  # ptrfield, seeds.txt:308
 CF:F1FD +$3 ptr24  # ptrfield, seeds.txt:308

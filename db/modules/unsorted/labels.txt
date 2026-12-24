@@ -1,0 +1,3 @@
+# <address> <kind> <name>
+96:CF69 table ItemRecords
+9E:C7E8 data ItemNames

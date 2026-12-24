@@ -1,8 +1,14 @@
 # <range, end exclusive>  <module>  <source file>  [run=BB] [fixed]     (docs/database.md of the toolkit)
 # A first cut: split and name the files as the subsystems become known.
-80:8000-80:FFAA  system  system/bank_80.s  run=80
+80:8000-80:8E9D  system  system/bank_80.s  run=80
+80:8E9D-80:9037  packing  packing/unpack.s  run=80
+80:9037-80:9383  system  system/bank_80_9037.s  run=80
+80:9383-80:9C72  sound  sound/sound.s  run=80
+80:9C72-80:FFAA  system  system/bank_80_9c72.s  run=80
 80:FFAA-81:0000  system  system/header.s  run=00  fixed
-81:8000-82:0000  unsorted  unsorted/bank_81.s
+81:8000-81:F194  unsorted  unsorted/bank_81.s
+81:F194-81:F2E7  packing  packing/record.s
+81:F2E7-82:0000  unsorted  unsorted/bank_81_rest.s
 82:8000-83:0000  unsorted  unsorted/bank_82.s
 83:8000-84:0000  unsorted  unsorted/bank_83.s
 84:8000-85:0000  unsorted  unsorted/bank_84.s
@@ -17,7 +23,9 @@
 8D:8000-8E:0000  unsorted  unsorted/bank_8d.s
 8E:8000-8F:0000  unsorted  unsorted/bank_8e.s
 8F:8000-90:0000  unsorted  unsorted/bank_8f.s
-90:8000-91:0000  unsorted  unsorted/bank_90.s
+90:8000-90:C000  unsorted  unsorted/bank_90.s
+90:C000-90:FD37  sound  sound/driver.s
+90:FD37-91:0000  unsorted  unsorted/bank_90_fd37.s
 91:8000-92:0000  unsorted  unsorted/bank_91.s
 92:8000-93:0000  unsorted  unsorted/bank_92.s
 93:8000-94:0000  unsorted  unsorted/bank_93.s
@@ -25,8 +33,9 @@
 95:8000-96:0000  unsorted  unsorted/bank_95.s
 96:8000-97:0000  unsorted  unsorted/bank_96.s
 97:8000-98:0000  unsorted  unsorted/bank_97.s
-98:8000-99:0000  unsorted  unsorted/bank_98.s
-99:8000-9A:0000  unsorted  unsorted/bank_99.s
+98:8000-99:0000  sound  sound/samples_98.s
+99:8000-99:DE6C  sound  sound/samples_99.s
+99:DE6C-9A:0000  unsorted  unsorted/bank_99.s
 9A:8000-9B:0000  unsorted  unsorted/bank_9a.s
 9B:8000-9C:0000  unsorted  unsorted/bank_9b.s
 9C:8000-9D:0000  unsorted  unsorted/bank_9c.s

@@ -1,0 +1,9 @@
+# Power-on, a new game with the name the game offers, the opening scenes; ends at the first moment of control, in the shop.
+wait 620
+press Start 4 150       # title: file menu
+press A 4 60            # START: the page with the name
+press Start 4 60        # END
+mash A 1640 12          # the shop scene
+wait 60
+save control
+wait 10

@@ -1,0 +1,16 @@
+7E:0054 2 blockNumber in=80:8E9D-80:9037
+7E:0056 2 copyCount in=80:8E9D-80:9037   note=bytes of the copy less one, as mvn wants it
+7E:0058 2 blockSize in=80:8E9D-80:9037
+7E:005A 2 copyDest in=80:8E9D-80:9037   note=also takes the third byte of a long copy, for its two highest bits
+7E:005D 3 blockPtr in=80:8E9D-80:9037   note=the offset is 0 and Y the address
+7E:0060 2 unpackDest in=80:8E9D-80:9037
+7E:0062 1 unpackBank in=80:8E9D-80:9037   note=$7E or $7F; only bit 0 counts
+7E:0063 2 unpackEnd in=80:8E9D-80:9037
+7E:0065 1 copyFlags in=80:8E9D-80:9037
+7E:0066 1 flagsLeft in=80:8E9D-80:9037
+7E:09FC 4 recordMask in=81:F194-81:F2E7
+7E:0A00 1 maskBits in=81:F194-81:F2E7
+7E:0A06 2 itemNumber in=81:F194-81:F2E7
+7E:0A09 2 itemRecord in=81:F194-81:F2E7
+7E:0B77 13 itemName in=81:F194-81:F2E7
+7E:0B84 73 itemFields in=81:F194-81:F2E7

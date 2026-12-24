@@ -43,7 +43,6 @@
 81:D97C .loword(data_85F077)  # xptr X holds the address, used as the index of 81:D98B
 81:EC8A .loword(data_85B2A1)  # xptr X holds the address, used as the index of 81:EC90
 81:ED4C .loword(data_85B395)  # xptr X holds the address, used as the index of 81:EEA1
-81:F2A1 .loword(data_96CF69)  # ptrimm, seeds.txt:297
 81:F455 .loword(data_95FA5B)  # ptrimm, seeds.txt:290
 81:F472 .loword(data_95F1EF)  # ptrimm, seeds.txt:288
 81:F47D .loword(data_97F63B)  # ptrimm, seeds.txt:304
