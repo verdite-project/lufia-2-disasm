@@ -56,6 +56,7 @@ callers, or every use of a RAM address.
 
 | Read | For |
 |---|---|
+| [docs/emulator-runs.md](docs/emulator-runs.md) | input scripts, save files, and 1,960 test jobs for maps, fights, shops and menus |
 | [docs/battle.md](docs/battle.md) | how a fight runs, with its formulas |
 | [docs/script.md](docs/script.md), [docs/script-commands.md](docs/script-commands.md) | the language of the event scripts |
 | [docs/formats/](docs/formats/README.md) | the data formats: packed blocks, sound, texts |
