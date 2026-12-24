@@ -1,3 +1,4 @@
 # Pointer fields derived by tools/dis/reloc.py (toolkit/snesdis/model/ptrs.py) -- do not edit.
 # Words/longs inside data or codec ranges that the generator writes as label references.
+A7:8000 +$7F8 ptr24 lin=A7  # ptrfield, seeds.txt:21
 A7:8000 +$7FB ptr24 lin=27  # packed: directory

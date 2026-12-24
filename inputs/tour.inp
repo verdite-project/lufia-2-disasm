@@ -1,0 +1,20 @@
+# With a battery file (--sram build/example.srm): the menu of the loaded game, then three long walks with random keys.
+include load.inp
+press X 4 80
+repeat 5
+press A 4 60
+press A 4 60
+press Down 4 20
+press Right 4 20
+press A 4 60
+press B 4 60
+press B 4 60
+press B 4 60
+press X 4 80
+press Down 4 20
+end
+press B 4 80
+press B 4 80
+random 3000 seed=5
+random 3000 seed=6
+random 3000 seed=7

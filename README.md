@@ -53,12 +53,13 @@ callers, or every use of a RAM address.
 | Data | 1,558 ranges rebuilt from decoded files: enemies, items, spells, heroes, capsule monsters and shops, the event scripts of 242 maps with their dialogue, all other texts, the font, 240 maps for the editor Tiled with metatiles, tiles, palettes, exits, doors and chests, the world map, the backgrounds of the fights, the movement of persons, the tables of the Ancient Cave, the windows and lists of the menus, the title, the casino, the animations of the fights as text, 249 files of pictures and 29 palettes, 680 packed blocks (enemies and tiles as PNG, some not yet decoded further), songs, effects and samples | the first command |
 | Bytes | all are code, files, tables or free space, but for 11,922 for which no reader was found | `python tools/game/coverage.py` |
 | Names | every routine and every table; loops and exits inside of routines keep the label the tool gave them | `python tools/show.py --modules` |
-| Moved ROM | builds, and does not yet play like the original | `make moved` |
+| Moved ROM | plays like the original on everything tried, but for the differences explained in [docs/relocation.md](docs/relocation.md) | `make moved` |
 
 | Read | For |
 |---|---|
 | [docs/engine.md](docs/engine.md) | from power-on to the first picture, what gives control to what, NMI, transfers, random numbers, saved games |
 | [docs/rom-map.md](docs/rom-map.md), [docs/ram-map.md](docs/ram-map.md) | what stands where in the ROM and in work RAM |
+| [docs/survey.md](docs/survey.md), [docs/relocation.md](docs/relocation.md) | what each bank holds and who reads it; ROMs with every piece in another place, and what differs on them |
 | [docs/emulator-runs.md](docs/emulator-runs.md) | input scripts, save files, and 1,960 test jobs for maps, fights, shops and menus |
 | [docs/menu.md](docs/menu.md) | the menus, shops and the title |
 | [docs/battle.md](docs/battle.md) | how a fight runs, with its formulas |

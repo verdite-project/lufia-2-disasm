@@ -39,24 +39,24 @@ code 82:994E-82:9984 m8 x16 t1
 code 82:9984-82:A00F m8 x16 t1
 code 82:A00F-82:A023 m8 x16 t2
 code 82:A023-82:A0D4 m8 x16 t1
-jumptable 82:A0D4-82:A0DA site=82:8041 bank=82 m8 x16
+jumptable 82:A0D4-82:A0DA site=82:A0D1 bank=82 m8 x16
 code 82:A0DA-82:A322 m8 x16 t1
-jumptable 82:A322-82:A32C site=82:8041 bank=82 m8 x16
+jumptable 82:A322-82:A32C site=82:A31F bank=82 m8 x16
 code 82:A32C-82:A36B m8 x16 t1
 code 82:A373-82:A425 m8 x16 t1
 code 82:A42D-82:A432 m8 x16 t1
 code 82:A432-82:A4C1 m8 x16 t1
-jumptable 82:A4C1-82:A4D1 site=82:8041 bank=82 m8 x16
+jumptable 82:A4C1-82:A4D1 site=82:A4BE bank=82 m8 x16
 code 82:A4D1-82:A54D m8 x16 t1
 code 82:A557-82:A604 m8 x16 t1
 code 82:A62D-82:B14E m8 x16 t1
-jumptable 82:B14E-82:B158 site=82:8041 bank=82 m8 x16
+jumptable 82:B14E-82:B158 site=82:B14B bank=82 m8 x16
 code 82:B158-82:B19B m8 x16 t1
 code 82:B19B-82:B19F m8 x16 t2
 code 82:B19F-82:B2FE m8 x16 t1
 code 82:B2FE-82:B7B2 m8 x16 t1
 code 82:B7B2-82:B80E m8 x16 t1
-jumptable 82:B80E-82:B818 site=82:8041 bank=82 m8 x16
+jumptable 82:B80E-82:B818 site=82:B80B bank=82 m8 x16
 code 82:B818-82:B830 m8 x16 t1
 code 82:B830-82:B846 m8 x16 t2
 code 82:B846-82:BB3B m8 x16 t1
@@ -69,14 +69,14 @@ code 82:BED9-82:BF04 m8 x16 t1
 code 82:BF04-82:BF0D m16 x16 t1
 code 82:BF0D-82:BF13 m16 x16 t1
 code 82:BF13-82:BF52 m8 x16 t1
-jumptable 82:BF52-82:BF58 site=82:8041 bank=82 m8 x16
+jumptable 82:BF52-82:BF58 site=82:BF4F bank=82 m8 x16
 code 82:BF58-82:BF5E m8 x16 t1
-jumptable 82:BF5E-82:BF66 site=82:8041 bank=82 m8 x16
+jumptable 82:BF5E-82:BF66 site=82:BF5B bank=82 m8 x16
 code 82:BF66-82:BFC5 m8 x16 t1
 code 82:BFC5-82:C047 m8 x16 t1
-jumptable 82:C047-82:C04D site=82:8041 bank=82 m8 x16
+jumptable 82:C047-82:C04D site=82:C044 bank=82 m8 x16
 code 82:C04D-82:C107 m8 x16 t1
-jumptable 82:C107-82:C10D site=82:8041 bank=82 m8 x16
+jumptable 82:C107-82:C10D site=82:C104 bank=82 m8 x16
 code 82:C10D-82:C515 m8 x16 t1
 code 82:C515-82:C554 m8 x16 t1
 code 82:C554-82:C577 m16 x16 t1
@@ -97,36 +97,37 @@ code 82:D68C-82:D69C m16 x16 t1
 code 82:D69C-82:DA13 m8 x16 t1
 code 82:DA13-82:DA5C m16 x16 t1
 code 82:DA5C-82:DBCC m8 x16 t1
-jumptable 82:DBCC-82:DBD4 site=82:8041 bank=82 m8 x16
+jumptable 82:DBCC-82:DBD4 site=82:DBC9 bank=82 m8 x16
 code 82:DBD4-82:DC16 m8 x16 t1
-jumptable 82:DC16-82:DC1E site=82:8041 bank=82 m8 x16
-code 82:DC1E-82:DC4C m8 x16 t1
-jumptable 82:DC4C-82:DC54 site=82:8041 bank=82 m8 x16
+jumptable 82:DC16-82:DC1E site=82:DC13 bank=82 m8 x16
+code 82:DC1E-82:DC36 m8 x16 t1
+code 82:DC36-82:DC4C m16 x16 t1
+jumptable 82:DC4C-82:DC54 site=82:DC49 bank=82 m8 x16
 code 82:DC54-82:DC5A m8 x16 t1
 code 82:DC5A-82:DC60 m8 x16 t1
 code 82:DC60-82:DC69 m8 x16 t1
 code 82:DC69-82:DCA6 m8 x16 t1
-jumptable 82:DCA6-82:DCAE site=82:8041 bank=82 m8 x16
+jumptable 82:DCA6-82:DCAE site=82:DCA3 bank=82 m8 x16
 code 82:DCAE-82:DCDD m8 x16 t1
 code 82:DCDD-82:DD18 m16 x16 t1
 code 82:DD18-82:DD2A m8 x16 t1
-jumptable 82:DD2A-82:DD32 site=82:8041 bank=82 m8 x16
+jumptable 82:DD2A-82:DD32 site=82:DD27 bank=82 m8 x16
 code 82:DD32-82:DD41 m8 x16 t1
 code 82:DD41-82:DD50 m8 x16 t1
 code 82:DD50-82:DD78 m8 x16 t1
 code 82:DD78-82:DDC3 m16 x16 t1
-jumptable 82:DDC3-82:DDCB site=82:8041 bank=82 m8 x16
+jumptable 82:DDC3-82:DDCB site=82:DDC0 bank=82 m8 x16
 code 82:DDCB-82:DDDE m8 x16 t1
 code 82:DDDE-82:DDF1 m8 x16 t1
 code 82:DDF1-82:DE1D m8 x16 t1
 code 82:DE1D-82:DEE6 m16 x16 t1
 code 82:DEE6-82:DEEA m8 x16 t2
 code 82:DEEA-82:DFA8 m8 x16 t1
-jumptable 82:DFA8-82:DFAE site=82:8041 bank=82 m8 x16
+jumptable 82:DFA8-82:DFAE site=82:DFA5 bank=82 m8 x16
 code 82:DFAE-82:E0E2 m8 x16 t1
 code 82:E0E2-82:E0F0 m16 x16 t1
 code 82:E0F8-82:E293 m8 x16 t1
-jumptable 82:E293-82:E297 site=82:8041 bank=82 m8 x16
+jumptable 82:E293-82:E297 site=82:E290 bank=82 m8 x16
 code 82:E297-82:E3E3 m8 x16 t1
 code 82:E3E3-82:E413 m8 x16 t1
 code 82:E413-82:E4D0 m8 x16 t1
@@ -143,10 +144,10 @@ code 82:E6BE-82:E6FC m8 x16 t1
 code 82:E6FC-82:E729 m16 x16 t1
 code 82:E729-82:E746 m8 x16 t1
 code 82:E746-82:E74B m8 x16 t1
-jumptable 82:E74B-82:E75D site=82:8041 bank=82 m8 x16
+jumptable 82:E74B-82:E75D site=82:E748 bank=82 m8 x16
 code 82:E75D-82:E8CE m8 x16 t1
 immptr 82:E783 82:939C
-jumptable 82:E8CE-82:E8DE site=82:8041 bank=82 m8 x16
+jumptable 82:E8CE-82:E8DE site=82:E8CB bank=82 m8 x16
 code 82:E8DE-82:E9F2 m8 x16 t1
 code 82:E9F2-82:E9F6 m8 x16 t2
 code 82:E9F6-82:EA1D m8 x16 t1
@@ -187,7 +188,7 @@ code 82:FBE5-82:FD14 m16 x16 t1
 code 82:FD14-82:FD3D m16 x16 t1
 code 82:FD3D-82:FD81 m8 x16 t1
 code 82:FD81-82:FDF2 m8 x16 t1
-jumptable 82:FDF2-82:FDF6 site=82:8041 bank=82 m8 x16
+jumptable 82:FDF2-82:FDF6 site=82:FDEF bank=82 m8 x16
 code 82:FDF6-82:FFB7 m8 x16 t1
 code 86:8B1C-86:8B87 m8 x16 t1
 code 86:8B87-86:8BCF m8 x8 t1
