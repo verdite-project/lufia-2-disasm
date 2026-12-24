@@ -8,7 +8,5 @@
 #   (minus1: of the byte before it)
 code 80:8E9D-80:8F93 m16 x16 t1
 code 80:8F93-80:9037 m8 x16 t1
-code 81:F194-81:F1AB m8 x16 t1
-code 81:F1AB-81:F1C5 m8 x16 t2
-code 81:F1C5-81:F2A8 m8 x16 t1
+code 81:F194-81:F2A8 m8 x16 t1
 code 81:F2A8-81:F2E7 m8 x16 t1
