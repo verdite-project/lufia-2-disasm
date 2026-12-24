@@ -155,7 +155,7 @@ def parse(s, target):
         return bytes((3, f | 8)) + lo_hi(value(m[3]), value(m[4]), value(m[6]), value(m[7]), target(m[10]))
     m = re.fullmatch(r"(tile|style|colour) " + NUM, s)
     if m:
-        return bytes(({"tile": 4, "style": 9, "colour": 0xC}[m[1]], value(m[2], 255)))
+        return bytes(({"tile": 4, "style": 9, "colour": 0xC}[m[1]], value(m[2], 7 if m[1] == "colour" else 255)))
     m = re.fullmatch(r"from_mark ([+-]\d+)", s)
     if m:
         return b"\6" + lo_hi(int(m[1]) & 0xFFFF)
@@ -215,9 +215,13 @@ class Area:
         return self.start & 0xFFFF <= w < self.end & 0xFFFF
 
     def pointers(self, b):
-        """[(offset of the word, address it holds)] of all addresses of texts."""
+        """[(offset of the word, address it holds)] of all addresses of texts of this area."""
+        return [(p, a) for p, a in self.addresses(b) if self.inside(a & 0xFFFF)]
+
+    def addresses(self, b):
+        """The same with those of texts that stand elsewhere."""
         at = [p + pointer_at(b, p) for p, _n in self.spans(b) if b[p] < 0x10 and pointer_at(b, p)]
-        return [(p, (self.start & 0xFF0000) | word(b, p)) for p in at if self.inside(word(b, p))]
+        return [(p, (self.start & 0xFF0000) | word(b, p)) for p in at]
 
     def labels(self, b):
         """Offsets at which a piece begins: behind every end, and wherever code or data points."""

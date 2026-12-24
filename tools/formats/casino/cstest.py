@@ -16,6 +16,14 @@ def lower(w, h, p):
     return w, h + 8, p + p[:8 * w]
 
 
+def half(top):
+    path = os.path.join(top, "tiles", "slot.png")
+    with open(path, "rb") as f:
+        data = f.read()
+    with open(path, "wb") as f:
+        f.write(data[:len(data) // 2])
+
+
 CASES = [
     ("another tile", change(SCREEN, r'(csv">\n)\d+', r"\g<1>9"), None),
     ("a tile turned over", change(SCREEN, r'(csv">\n)\d+', r"\g<1>3221225481"), None),
@@ -35,9 +43,11 @@ CASES = [
     ("a tile that is not there", change("screens/cards_table.tmx", r'(csv">\n)\d+', r"\g<1>1000"), "no set of tiles has tile 999"),
     ("a tile on its side", change(SCREEN, r'(csv">\n)\d+', r"\g<1>536870921"), "not by 90 degrees"),
     ("a tile missing", change(SCREEN, r'(csv">\n)\d+,', r"\g<1>"), "the list has 927"),
+    ("another width", change(SCREEN, r'width="32" height="29" tilewidth', 'width="29" height="32" tilewidth'), "not 29 x 32"),
     ("a broken screen", change(SCREEN, r"</map>", ""), "no TMX file"),
     ("another tileset", change(SCREEN, r'firstgid="1025"', 'firstgid="1000"'), "eight tilesets must stay"),
     ("no picture", lambda top: os.remove(os.path.join(top, "tiles", "slot.png")), "slot.png is missing"),
+    ("half a picture", half, "slot.png is cut off"),
     ("a colour missing", change("palettes/slot.gpl", r"^ *\d+ +\d+ +\d+\t9,.*\n", ""), "must keep its 128 colours, not 127"),
     ("an unknown symbol", change(SLOTS, r"^(Slot_ReelStrips 0  )\w+", r"\1plum"), "'plum' is none of seven"),
     ("a reel too short", change(SLOTS, r"^(Slot_ReelStrips 0  )\w+ ", r"\1"), "28 values, not 29"),

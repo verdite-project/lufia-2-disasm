@@ -10,6 +10,7 @@ The tables are in cstables.py.
 import collections
 import os
 import re
+import zlib
 import sys
 import xml.etree.ElementTree as ET
 
@@ -164,6 +165,9 @@ def load_screen(path, have):
         firsts = [x.get("firstgid") for x in root.findall("tileset")]
         if firsts != [str(1 + p * TILES) for p in range(8)]:
             raise MapError("the eight tilesets must stay as they are, with the first numbers 1, %d, ..." % (1 + TILES))
+        for x in [root] + root.findall("layer"):
+            if (x.get("width"), x.get("height")) != (str(WIDTH), str(HEIGHT)):
+                raise MapError("the screen must stay %d x %d tiles, not %s x %s" % (WIDTH, HEIGHT, x.get("width"), x.get("height")))
         data = root.findall("layer/data")
         if len(data) != 1 or data[0].get("encoding") != "csv":
             raise MapError("want one layer, stored as CSV")
@@ -183,6 +187,13 @@ def load_screen(path, have):
                 raise MapError("%s: no set of tiles has tile %d" % (at, n % TILES))
             out.append(n % TILES | n // TILES << 10 | (0x4000 if v & ACROSS else 0) | (0x8000 if v & DOWN else 0))
     return out
+
+
+def load_tiles(path, top):
+    try:
+        return mptiles.load(path, "4", top=top)
+    except zlib.error:
+        raise MapError("%s is cut off or damaged" % path) from None
 
 
 def write_tree(t, top, look=True):
@@ -206,7 +217,7 @@ def read(top):
     def path(*names):
         return os.path.join(top, *names)
     t.palettes = {n: load_palette(path("palettes", n + ".gpl"), COLOUR_BYTES) for n in PALETTES}
-    t.sheets = {s.name: mptiles.load(path("tiles", s.name + ".png"), "4", top=ROOM[s.name]) for s in SHEETS}
+    t.sheets = {s.name: load_tiles(path("tiles", s.name + ".png"), ROOM[s.name]) for s in SHEETS}
     for s in SCREENS:
         have = {0}
         for sheet in SHEETS:
