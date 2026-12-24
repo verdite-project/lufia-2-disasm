@@ -117,7 +117,7 @@ number n of the table 85:9E9B, in 1/256: 1 / sqrt(n + 1), and 1 / 256 for six (s
 | 6, 7 | rows, defending do not count |
 | 8 | split among the targets |
 
-Attacks have $20, magic $01DC. **Elements** (a word) are only for the scripts `struck`; $02 fire, $04 water, $400 ice, $800 thunder, $10 light stand in spells.
+An attack with a weapon has none of them, `strike` and `hurt` have $20, magic and spells $01DC. **Elements** (a word) are only for the scripts `struck`; $02 fire, $04 water, $400 ice, $800 thunder, $10 light stand in spells.
 
 **IP** (85:D508): a hero who is hurt by an enemy and lives. With damage a (at most the HP before), HP before h, guts g:
 
