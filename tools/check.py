@@ -54,6 +54,8 @@ def parts(build):
     yield "sprites-edits", [py, "tools/formats/sprites/cli.py", "errors", "--build-dir", build + "-sprites"]
     yield "cave", [py, "tools/formats/cave/cli.py", "verify", "--build-dir", build + "-cave"]
     yield "cave-edits", [py, "tools/formats/cave/cli.py", "errors", "--build-dir", build + "-cave"]
+    yield "menu", [py, "tools/formats/menu/cli.py", "verify", "--build-dir", build + "-menu"]
+    yield "menu-edits", [py, "tools/formats/menu/menutest.py", "errors", "--build-dir", build + "-menu-errors"]
     yield "build", [py, "tools/build.py", "--build-dir", build]
     for name in test_classes():
         yield "unit-" + name.split(".tests.")[-1], [py, "-m", "unittest", name]

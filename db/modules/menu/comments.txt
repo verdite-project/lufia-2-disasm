@@ -1,0 +1,1398 @@
+# <address> head|pre|eol <text>
+82:8000 head Two 16-bit numbers. In: factorA, factorB. Out: product, 32 bits; factorB is used up. Called with jsl. Any
+82:8000 head widths. Clobbers A; keeps X, Y.
+82:8028 head A switch: a table of words, the addresses of the cases, stands in the ROM behind the jsr, and case A is
+82:8028 head jumped to with 8-bit A. The return address is taken from the stack, so the rts of the case returns to the
+82:8028 head caller of the routine with the switch, and what stands behind the table is never reached from here. In: A =
+82:8028 head the case, from 0. Called with jsr. Needs 16-bit index. Clobbers A, Y, $5D-$61.
+82:8044 head Sends bytes to VRAM in the next NMI with DMA channel 0 and waits for it. In: $5D-$5F the source, $58 the
+82:8044 head number of bytes, $60 the address in VRAM. Called with jsl. Needs 8-bit A and 16-bit index. Clobbers A, X,
+82:8044 head $75, $79-$7A; keeps Y.
+82:8069 head Covers the map of the background (layer 2) with the pattern of the menus: eight rows of eight pieces of 4x4
+82:8069 head tiles, all the same. In: backgroundTiles, added to tile $0C10. Sends the map and waits for it. Called with
+82:8069 head jsr. Needs 16-bit index. Clobbers A, X, Y, $54-$5B, $63-$66, $74.
+82:80A5 head One piece of 4x4 tiles with rising numbers. In: $54 its place in the map, $5A its first tile. Called with
+82:80A5 head jsr. Needs 16-bit A and index. Clobbers A, X, Y, $56-$59.
+82:80CA head Another palette for a rectangle of the background. In: A = place in the map, X = width * 256 + height, Y =
+82:80CA head the palette. Sends the map and waits for it. Called with jsr. Needs 16-bit A and index. Clobbers A, X, Y,
+82:80CA head $54-$5B, $74.
+82:810E head Draws a window into the first map: the inside, then frame and corners. The map is not sent. In: A = place of
+82:810E head the upper left corner in the map (row * 64 + column * 2), X = width * 256 + height, with the frame. A window
+82:810E head of height 3 has ends of its own. Called with jsr. Needs 16-bit A and index. Clobbers A, X, Y, $54-$5B,
+82:810E head $5D-$5E, $63-$64.
+82:81E6 head Upper or lower edge between the corners: two tiles in turns. In: A = place in the map, Y = place in
+82:81E6 head Window_Shapes, $56 the width of the window. Called with jsr. Needs 16-bit A and index. Clobbers A, X, Y,
+82:81E6 head $5A-$5B, $5D-$5E.
+82:820B head A corner of 2x2 tiles. In: A = place in the map, Y = place in Window_Shapes. Called with jsr. Needs 16-bit A
+82:820B head and index. Clobbers A, X, Y, $5D-$5E.
+82:8230 head Left or right side between the corners: two tiles in turns. In: A = place in the map, Y = place in
+82:8230 head Window_Shapes, $58 the height of the window. Called with jsr. Needs 16-bit A and index. Clobbers A, X, Y,
+82:8230 head $5A-$5B, $5D-$5E.
+82:8259 head Left or right end of a window of height 3, 2x3 tiles. In: A = place in the map, Y = place in Window_Shapes.
+82:8259 head Called with jsr. Needs 16-bit A and index. Clobbers A, X, Y, $5D-$5E.
+82:827E head Ten addresses, by the place that the drawing routines take in Y: upper and lower edge, the corners upper
+82:827E head left, upper right, lower left, lower right, left and right side, left and right end of a low window. Behind
+82:827E head them the tiles they point at, as words of the map.
+82:8292 head Upper edge: two columns of two tiles in turns.
+82:8296 head Lower edge: two rows of two tiles in turns.
+82:829A head 2x2 tiles.
+82:82A2 head 2x2 tiles.
+82:82AA head 2x2 tiles.
+82:82B2 head 2x2 tiles.
+82:82BA head Left side: two tiles in turns.
+82:82BE head Right side: two tiles in turns.
+82:82C2 head Left end of a window of height 3, 2x3 tiles.
+82:82CE head Right end of a window of height 3, 2x3 tiles.
+82:82DA head Left end of a dividing line, a word of the map.
+82:82DC head Middle of a dividing line, two words that take turns.
+82:82E0 head Right end of a dividing line.
+82:82E2 head A dividing line in a window. In: A = place of its left end in the first map, X = its width. Called with jsr.
+82:82E2 head Needs 16-bit index. Clobbers A, X, Y, $56-$57.
+82:831A head A rectangle of the first map with rising tile numbers, a picture for example. In: A = place in the map, X =
+82:831A head width * 256 + height, Y = the first tile with its palette. Out: Y = the tile after the last one. Called with
+82:831A head jsr. Needs 16-bit A and index. Clobbers A, X, Y, $56-$59.
+82:8345 head Keeps the maps of windows (layer 1) and text (layer 3) at 7E:83C0 and 7E:8BC0. Called with jsr. Needs 16-bit
+82:8345 head index. Clobbers A, X; keeps Y.
+82:836A head Brings back what Map_Keep has kept. The maps are not sent. Called with jsr. Needs 16-bit index. Clobbers A,
+82:836A head X; keeps Y.
+82:838F head Clears the maps of windows and text, sends both and waits. Called with jsr. Needs 16-bit index. Clobbers A,
+82:838F head X, $74; keeps Y.
+82:83B5 head Clears a rectangle of the maps of windows and text. In: A = place in the map, X = width * 256 + height. The
+82:83B5 head maps are not sent. Called with jsr. Needs 16-bit A and index. Clobbers A, X, Y, $54-$59.
+82:83EB head Clears a rectangle of the map of the text only. In: A = place in the map, X = width * 256 + height. The map
+82:83EB head is not sent. Called with jsr. Needs 16-bit A and index. Clobbers A, X, Y, $54-$59.
+82:841E head Colour of an item in a list. In: itemNumber, itemUse: 0 to use it from the menu, 1 as food, 2 on the page
+82:841E head of a found thing. Out: textTiles: $28 for a thing that has to be kept (flag $20 of its record), $20 for one
+82:841E head that can be used so: with flag $40 in the menu, with flag $01 on the page of a found thing, always as food;
+82:841E head else $24. The items $29, $2A and $2D depend on what the map allows (textStyle). Called with jsr. Needs 8-bit
+82:841E head A and 16-bit index. Clobbers A, X, Y.
+82:8483 head Colour of a spell in a list. In: spellNumber, casterMp. Out: textTiles: $20 if it can be cast now, $24 if
+82:8483 head not. The spells $24, $25 and $26 depend on what the map allows (textStyle), the others on bit 6 of
+82:8483 head Spell_GetIcon; all on the cost. Called with jsr. Needs 8-bit A and 16-bit index. Clobbers A, X, Y.
+82:84D5 head Rows of the bag, one item each. In: $00 the first place, $11 place in the map, $15 the number of rows.
+82:84D5 head Called with jsr. Needs 8-bit A and 16-bit index. Clobbers A, X, Y, DB, $11-$12, $15-$16, $5F, $74 and in
+82:84D5 head what it calls more of the direct page.
+82:84F7 head One item of the bag with how many there are; nothing for an empty place. In: X = place in bag, A = place in
+82:84F7 head the map. Out: X two further. Called with jsr. Needs 16-bit A and index. Clobbers A, X, Y, DB, $00-$01,
+82:84F7 head $17-$18 and in what it calls more of the direct page.
+82:8526 head Rows of the spells of a hero, two in a row. In: $00 the first place, $2A the spells in the record of the
+82:8526 head hero, $11 place in the map, $15 the number of rows. Called with jsr. Needs 8-bit A and 16-bit index.
+82:8526 head Clobbers A, X, Y, DB, $11-$12, $15-$16, $5F, $74 and in what it calls more of the direct page.
+82:854F head One spell with its icon, name and cost; nothing for an empty place. In: Y = place among the spells ($2A), A
+82:854F head = place in the map. Out: Y one further. Called with jsr. Needs 16-bit A and index. Clobbers A, X, Y, DB,
+82:854F head $00, $17-$18 and in what it calls more of the direct page.
+82:8579 head Rows of the things for a place of the equipment. In: $FC-$FE the list, places in bag, $00 the first place in
+82:8579 head the list, wearableColours, $11 place in the map, $15 the number of rows. Called with jsr. Needs 8-bit A and
+82:8579 head 16-bit index. Clobbers A, X, Y, DB, $11-$12, $15-$16, $5F, $74 and in what it calls more of the direct page.
+82:8594 head The end of a list: 8-bit A, and the map of the text is sent.
+82:859B head One thing for a place of the equipment. In: X = place in the list, A = place in the map. Out: X two further.
+82:859B head At the end of the list ($FFFF) it draws nothing, takes its own return address from the stack and so ends the
+82:859B head whole list. Called with jsr. Needs 16-bit A and index. Clobbers A, X, Y, DB, $00-$01, $17-$18, $74 and in
+82:859B head what it calls more of the direct page.
+82:85D2 head Rows of the goods of a shop with their prices. In: $FC-$FE the list of items, 0 at its end, $00 the first
+82:85D2 head place, $11 place in the map, $15 the number of rows, shopCurrency: 1 for prices in coins. Called with jsr.
+82:85D2 head Needs 8-bit A and 16-bit index. Clobbers A, X, Y, DB, $00-$03, $11-$12, $15-$16, $19-$1A, $5F, $74 and in
+82:85D2 head what it calls more of the direct page.
+82:8636 head Rows of the spells of a shop with their prices. In: $FC-$FE the list of spells, $FF at its end, $00 the
+82:8636 head first place, $11 place in the map, $15 the number of rows. Called with jsr. Needs 8-bit A and 16-bit index.
+82:8636 head Clobbers A, X, Y, DB, $00, $11-$12, $15-$16, $19-$1A, $5F, $74 and in what it calls more of the direct page.
+82:8680 head Rows of the names of places. In: placeNames, $FFFF at its end, $00 the first place, $11 place in the map,
+82:8680 head $15 the number of rows. Called with jsr. Needs 8-bit A and 16-bit index. Clobbers A, X, Y, DB, $08-$0A,
+82:8680 head $11-$12, $15-$16, $19-$1A, $5F, $74 and in what it calls more of the direct page.
+82:86C4 head Rows of the key items, two in a row. In: $00 the first place, $11 place in the map, $15 the number of rows.
+82:86C4 head Called with jsr. Needs 8-bit A and 16-bit index. Clobbers A, X, Y, DB, $11-$12, $15-$16, $5F, $74 and in
+82:86C4 head what it calls more of the direct page.
+82:86E5 head One key item; nothing if there are fewer. In: X = its place among those in hand, A = place in the map. Out:
+82:86E5 head X one further. Called with jsr. Needs 16-bit A and index. Clobbers A, X, Y, DB, $00-$01, $17-$18 and in what
+82:86E5 head it calls more of the direct page.
+82:8704 head A page is ready: forgets the buttons pressed until now, builds the sprites, sends the maps and fades in.
+82:8704 head Called with jsr. Needs 8-bit A and 16-bit index. Clobbers A, X, Y, $4A-$4D, $72, $74 and in what it calls
+82:8704 head more of the direct page.
+82:8720 head Moves a cursor by the buttons pressed or tells which other one is. In: X = the cursor, padHigh, padLow. Out:
+82:8720 head carry clear and A = 1 moved, 2 button A, 3 B, 4 X, 5 Y, 6 L, 7 R, 8 Start, 9 Select; carry set: none.
+82:8720 head cursorPlace = the place in the list. At an edge the cursor comes in again on the other side; a cursor that
+82:8720 head scrolls stays and gets bit 7 (up) or bit 6 (down) of its flags instead. With a count of places in
+82:8720 head cursorCount it does not go behind the last one. Called with jsr. Needs 8-bit A and 16-bit index. Clobbers A;
+82:8720 head keeps X, Y.
+82:88A0 head In: X = the cursor. Out: cursorPlace = row * columns + column. Called with jsr. Needs 16-bit index. Clobbers
+82:88A0 head A; keeps X, Y.
+82:88CB head Sets the place of the cursor's sprite from its first place, row, column and their distances. In: X = the
+82:88CB head cursor. Called with jsr. Needs 8-bit A and 16-bit index. Clobbers A; keeps X, Y.
+82:891E head Loads a record of Cursor_Records and places the cursor. Row and column stay as they are. In: X = the cursor,
+82:891E head Y = the place of the record in the table. Clears cursorCount. Called with jsr. Needs 8-bit A and 16-bit
+82:891E head index. Clobbers A; keeps X, Y.
+82:895B head Shows a cursor with one of the looks 1 to 8. In: X = its sprite, 5 above the number of the cursor; A = the
+82:895B head look. Out: cursorSprite = X. Called with jsr. Needs 16-bit index. Clobbers A, X, $5D-$5F; keeps Y.
+82:897D head Two bytes for each look: the step of the animation, and the picture.
+82:898D head A cursor on the heroes that is on an empty place goes to the first. In: X = the cursor. Called with jsr.
+82:898D head Needs 8-bit A and 16-bit index. Clobbers A; keeps X, Y.
+82:89A4 head All cursors at row 0 and column 0, their sprites as new. Called with jsr. Needs 8-bit A. Clobbers A, X, Y.
+82:89BC head Hides a cursor and makes another one the present one. In: X = the sprite that is hidden, Y = that of the
+82:89BC head other, A = its look. Called with jsr. Needs 8-bit A and 16-bit index. Clobbers A, X, $5D-$5F; keeps Y.
+82:89C4 head Opens the next cursor. In: X = the sprite of the old one, Y = that of the new one, $54 the record of the new
+82:89C4 head one, $56 its look, $57 the look that the old one keeps, 0 to hide it. Called with jsr. Needs 8-bit A and
+82:89C4 head 16-bit index. Clobbers A, X, Y, $58-$5B, $5D-$5F, $63-$64.
+82:89EC head The same, and the new cursor glides from the old one to its place. In: as for Cursor_Follow. Called with
+82:89EC head jsr. Needs 8-bit A and 16-bit index. Clobbers A, X, Y and in what it calls more of the direct page.
+82:89FA head Lets a cursor glide in a straight line between two places, one frame for each 16 points, and stops at its
+82:89FA head end. In: X, Y = two sprites, A = 0: the one in X moves from its place, else the one in Y from the place of
+82:89FA head X. Out: it stands where the one in Y was. Called with jsr. Needs 8-bit A and 16-bit index. Clobbers A, X, Y,
+82:89FA head $00-$01, $DF-$E6, $ED and in what it calls more of the direct page.
+82:8AD8 head A step to the side on a steep line. In: Y = the sprite. Called with jsr. Needs 8-bit A and 16-bit index.
+82:8AD8 head Clobbers A, $E4; keeps X, Y.
+82:8AE9 head A step up or down on a flat line. In: Y = the sprite. Called with jsr. Needs 8-bit A and 16-bit index.
+82:8AE9 head Clobbers A, $E3; keeps X, Y.
+82:8AFA head Shows a frame after each 16 points of the line. Called with jsr. Needs 8-bit A. Clobbers A, $ED and in what
+82:8AFA head it calls more of the direct page; keeps X, Y.
+82:8B07 head End of a glide.
+82:8B08 head Waits until a button does something. In: cursorSprite; A = 0 at once with the pad, else first a frame with
+82:8B08 head play time and wish of the capsule monster drawn. Out: A = as for Cursor_Step, and $0A or $0B if a list has
+82:8B08 head to scroll up or down. Repeats of a held button come from the NMI. Called with jsr. Needs 8-bit A and 16-bit
+82:8B08 head index. Clobbers A, X, Y, DB and in what it calls more of the direct page.
+82:8B4B head The buttons that are new or repeated, and still held. Out: padLow (A, X, L, R), padHigh (B, Y, Select,
+82:8B4B head Start, the arrows), and carry set if there is none. They are taken out of $4A and $4B. Called with jsl.
+82:8B4B head Needs 8-bit A. Clobbers A, $4A-$4B; keeps X, Y.
+82:8C43 head Sets the sprite of the scroll bar from the first row shown, with another picture at both ends. In: barRow,
+82:8C43 head barStep, barTop, barRows. Called with jsr. Needs 8-bit A and 16-bit index. Clobbers A, X, Y, $5D-$5F.
+82:8C85 head The number of rows of a list. In: X = the number of things; carry set: two in a row. Out: barRows = rows
+82:8C85 head that do not fit in listRows; the bar is hidden if all do. Called with jsr. Needs 16-bit index. Clobbers A,
+82:8C85 head X, Y and in what it calls more of the direct page.
+82:8C9C head The sprite of the scroll bar. In: Y = its place, x * 256 + y. Called with jsr. Needs 16-bit index. Clobbers
+82:8C9C head A, X, $5D-$5F; keeps Y.
+82:8CC1 head Points per row = barLength / barRows; without rows to scroll the bar is hidden. Called with jsr. Needs 8-bit
+82:8CC1 head A and 16-bit index. Clobbers A, X, $4E-$4F, $51-$52; keeps Y.
+82:8CE9 head A page up or down. In: carry clear: down. Out: carry set if the list stays; else barRow and listTop. Called
+82:8CE9 head with jsr. Needs 8-bit A. Clobbers A; keeps X, Y.
+82:8D44 head In the NMI: sends the maps asked for in mapsAsked to VRAM: bits 6-7 the first ($1000), 4-5 the second
+82:8D44 head ($1400), 2-3 the third ($1800). Called with jsl. Any widths. Clobbers A, X, Y.
+82:8D83 head One map with DMA channel 6. In: X = its address in bank $7E, Y = that in VRAM. Called with jsr. Needs 8-bit
+82:8D83 head A and 16-bit index. Clobbers X; keeps A, Y.
+82:8DA6 head In the NMI, by hdmaAsked: bit 0 copies the table at $F4 to $F7 and sets the channel $F3 (register $FA, mode
+82:8DA6 head $FB), bit 1 switches on the channels $F2, bit 2 adds the text layer to the sprites (color math). Called with
+82:8DA6 head jsl. Needs 8-bit A and 16-bit index. Clobbers A, X, Y.
+82:8E12 head In the NMI, by scrollAsked: the table of the text rows (Menu_SetTextRows), so that a list glides in its
+82:8E12 head window. Bit 0 copies the table at $F4 to $F7; bit 1 builds the entries of a list of listRows rows; bit 2
+82:8E12 head moves its rows down by 3 points, bits 3 and 4 up. Called with jsr. Needs 8-bit A and 16-bit index. Clobbers
+82:8E12 head A, X, Y, $33-$36.
+82:8F5E head Moves the rows of a list down by one in the map of the text; the row behind the window, where the new one
+82:8F5E head was drawn, becomes the first and is then cleared. In: listRows, listMapRow. Called with jsr. Needs 16-bit
+82:8F5E head index. Clobbers A, X, Y, $08-$09, $0B-$0C, $1C-$1D.
+82:9009 head Moves the rows of a list up by one in the map of the text; the row behind the window, where the new one was
+82:9009 head drawn, becomes the last and is then cleared. In: listRows, listMapRow. Called with jsr. Needs 16-bit index.
+82:9009 head Clobbers A, X, Y, $08-$09, $0B-$0C, $1C-$1D.
+82:9073 head Draws text in the letters of the dialogues into the buffer 7E:D000. In: $08-$0A the text, X = letters in a
+82:9073 head line * 256 + lines, carry set: go on behind the letters that are there. Short lines are filled with blanks.
+82:9073 head Knows 0 the end, $0A a new line, 5-7 and $15 letters of other pages. Called with jsr. Needs 8-bit A and
+82:9073 head 16-bit index. Clobbers A, X, Y, $02-$09, $0B-$0C, $57-$58.
+82:90F6 head Blanks up to the end of the line. In: $02 how many, $0B the place in the buffer. Called with jsr. Needs
+82:90F6 head 8-bit A and 16-bit index. Clobbers A, X, Y, $02-$03, $0B-$0C, $57-$58.
+82:9113 head Sends the letters drawn. In: X = the address in VRAM, $0B from BigText_Draw. Called with jsr. Needs 16-bit
+82:9113 head index. Clobbers A, X, Y, $0B-$0C, $58-$59, $5D-$61, $75, $79-$7A.
+82:9133 head Puts the letters into the map of the text, two tiles above each other. In: $00 the first tile, X = letters
+82:9133 head in a line * 256 + lines, Y = place in the map. Called with jsr. Needs 8-bit A and 16-bit index. Clobbers A,
+82:9133 head X, Y, $00-$01, $04-$07.
+82:9169 head A number of up to three digits in the numbers of the menus, hundreds only when there are some. In: A = the
+82:9169 head number, 999 at most; X = place in the map; numberPalette. Called with jsr. Needs 16-bit A and index.
+82:9169 head Clobbers A, $11-$12 and in what it calls more of the direct page; keeps X, Y.
+82:9189 head The same with a half digit in front, so that the number stands in the middle. In: as for BigNumber_Draw.
+82:9189 head Called with jsr. Needs 16-bit A and index. Clobbers A, $11-$12 and in what it calls more of the direct page;
+82:9189 head keeps X, Y.
+82:91AB head Out: $00 the hundreds, $02 the tens, $04 the ones. In: A = the number, 999 at most. Called with jsr. Needs
+82:91AB head 16-bit A. Clobbers A, $00-$05; keeps X, Y.
+82:91D2 head In: A = 100 or more. Out: A = the rest, $00 the hundreds. Called with jsr. Needs 16-bit A. Clobbers A,
+82:91D2 head $00-$01; keeps X, Y.
+82:91DE head In: A = 10 or more. Out: A = the rest, $02 higher by the tens. Called with jsr. Needs 16-bit A. Clobbers A,
+82:91DE head $02-$03; keeps X, Y.
+82:91EA head In: A = 1 or more. Out: A = 0, $04 the ones. Called with jsr. Needs 16-bit A. Clobbers A, $04-$05; keeps X,
+82:91EA head Y.
+82:91F0 head Tens and ones of a number as one tile. In: $02 the tens, $04 the ones, $11 the first tile of the kind, X =
+82:91F0 head place in the map. Called with jsr. Needs 16-bit A and index. Clobbers A, $11-$12, $15-$16; keeps X, Y.
+82:9214 head Hides sprites 0 to 15. In: X = a bit for each. Called with jsl. Any widths. Clobbers A, X; keeps Y.
+82:922D head Hides sprites 16 to 31. In: X = a bit for each. Called with jsl. Any widths. Clobbers A, X; keeps Y.
+82:9246 head Chooses a hero with the present cursor. In: cursorSprite, chooseFlags: bit 0 a sound with A and Down, bit 1
+82:9246 head with B the cursor glides back, bit 2 the heroes are side by side, bits 3, 4 and 5: L or R, X, Down also end
+82:9246 head it. Out: carry set: left with B; carry clear and A = 0 chosen, 1 left with L or R, 2 with X, 3 with Down.
+82:9246 head Called with jsr. Needs 8-bit A and 16-bit index. Clobbers A, X, Y, DB and in what it calls more of the
+82:9246 head direct page.
+82:92F9 head The present cursor stands still, look 6. Called with jsr. Needs 8-bit A and 16-bit index. Clobbers A, X,
+82:92F9 head $5D-$5F; keeps Y.
+82:9302 head In: Y = a place in the party. Out: A = a mask with the bit of the hero there. Called with jsr. Needs 8-bit
+82:9302 head A. Clobbers A, Y; keeps X.
+82:9313 head Hours and minutes played, if the page shows them (playTimeShown). Called with jsr. Needs 8-bit A and 16-bit
+82:9313 head index. Clobbers A, X, Y, DB, $5F, $74 and in what it calls more of the direct page.
+82:9330 head Waits some frames, or until A or B is pressed. In: A = the number of frames, 0: none. Called with jsr. Needs
+82:9330 head 8-bit A. Clobbers A and in what it calls more of the direct page; keeps X, Y.
+82:9353 head In: A = the number of frames. Called with jsr. Needs 8-bit A. Clobbers A and in what it calls more of the
+82:9353 head direct page; keeps X, Y.
+82:935D head Waits for one of the buttons asked for. In: buttonsYes, buttonsNo: masks as in padHigh and padLow. Out:
+82:935D head carry clear for the first, set for the second. Called with jsl. Needs 8-bit A. Clobbers A and in what it
+82:935D head calls more of the direct page; keeps X, Y.
+82:9380 head Waits until the numbers have stopped jumping, or A or B is pressed. Called with jsr. Needs 8-bit A. Clobbers
+82:9380 head A and in what it calls more of the direct page; keeps X, Y.
+82:939C head What the menus do in the NMI, called through $67: HDMA, a gliding list, jumping numbers. Called with jsl.
+82:939C head Any widths. Clobbers $33-$36; keeps A, X, Y.
+82:93C2 head Waits for the next NMI and does nothing else. Called with jsr. Any widths. Keeps A, X, Y.
+82:93CF head New sprites for the heroes of the party at given places. In: $5D-$5F a list of places, x and y for each.
+82:93CF head Called with jsr. Needs 8-bit A. Clobbers A, X, Y.
+82:93F6 head Where the rows of the text lie on the screen: in the map they are 16 points apart, and HDMA channel 4
+82:93F6 head scrolls the text layer line by line so that they come closer. In: A = a layout of Menu_TextRows; the scroll
+82:93F6 head of the windows comes from Menu_WindowScroll. The table goes to 7E:80C0, where lists change it while they
+82:93F6 head glide. Called with jsr. Needs 16-bit index. Clobbers A, X, $F2-$FB; keeps Y.
+82:942F head In: X = a hero. Out: $08-$0A the points missing for the next level. Called with jsr. Needs 8-bit A and
+82:942F head 16-bit index. Clobbers A, $08-$0A; keeps X, Y.
+82:9449 head Lists the places to which a warp can go: those of Text_Places whose bit in placesVisited is set. Out:
+82:9449 head placeNames, placeNumbers and placeTargets, words; placeNames ends with $FFFF; A = the number of places.
+82:9449 head Called with jsr. Needs 8-bit A and 16-bit index. Clobbers A, X, Y, $11-$1A, $1C-$1D.
+82:94C0 head Name, level, HP and MP of a hero in small letters. In: $2A the record, X = place in the map. The colour of
+82:94C0 head the HP goes to statusPalette: 7 good, 3 a quarter or less, 5 an eighth or less, poisoned or dead. Called
+82:94C0 head with jsr. Needs 8-bit A and 16-bit index. Clobbers A, X, Y, DB, $5F, $E7-$E8 and in what it calls more of
+82:94C0 head the direct page.
+82:950E head Level, HP and MP of a hero in the big numbers. In: $2A the record, X = place in the map. The same three
+82:950E head colours as in Hero_DrawStatus. Called with jsr. Needs 16-bit index. Clobbers A, X, Y and in what it calls
+82:950E head more of the direct page.
+82:9588 head The eight sprites of each hero in menuTargets, from sprite 16 on, as new and hidden, for the numbers that
+82:9588 head jump up. Called with jsr. Needs 8-bit A. Clobbers A, X, Y, $00, $04.
+82:95BF head Shows what a thing or spell has done to the heroes as numbers that jump up, and lets them start one after
+82:95BF head the other. In: actionMessage (the kind of the result), menuTargets, menuResults. Called with jsr. Needs
+82:95BF head 8-bit A and 16-bit index. Clobbers A, X, Y and in what it calls more of the direct page.
+82:95FA head Places the sprites of one hero and gives them the digits. In: X = the hero, Y = the hero's first sprite,
+82:95FA head popupKind: 8 shows no number, $12 and more nothing, the hero is then taken out of menuTargets. Called with
+82:95FA head jsr. Needs 8-bit A and 16-bit index. Clobbers A, $00-$05, $08-$09; keeps X, Y.
+82:9699 head Gives all sprites of the numbers their pictures, and the digits a step of the animation for each value; goes
+82:9699 head on with Popup_Start. Reached by a jump. Needs 8-bit A and 16-bit index. Clobbers A, X, $00, $02-$05 and in
+82:9699 head what it calls more of the direct page; keeps Y.
+82:970B head In: X = a sprite with its digit in spritePicture. Called with jsr. Needs 8-bit A and 16-bit index. Clobbers
+82:970B head A, $5D-$5F; keeps X, Y.
+82:971C head Shows the parts one after the other, two frames between them. Reached by a jump. Needs 8-bit A and 16-bit
+82:971C head index. Clobbers A, X, $00, $02-$05 and in what it calls more of the direct page; keeps Y.
+82:975D head In: $02 the first sprite of the hero. Shows sprite 3. A case of Menu_Switch. Needs 8-bit A and 16-bit index.
+82:975D head Clobbers A, X; keeps Y.
+82:9765 head In: $02 the first sprite of the hero. Shows sprites 0 and 4. A case of Menu_Switch. Needs 8-bit A and 16-bit
+82:9765 head index. Clobbers A, X; keeps Y.
+82:9770 head In: $02 the first sprite of the hero. Shows sprites 1 and 5. A case of Menu_Switch. Needs 8-bit A and 16-bit
+82:9770 head index. Clobbers A, X; keeps Y.
+82:977B head In: $02 the first sprite of the hero. Shows sprites 2 and 6. A case of Menu_Switch. Needs 8-bit A and 16-bit
+82:977B head index. Clobbers A, X; keeps Y.
+82:9786 head In: $02 the first sprite of the hero. Shows sprite 7. A case of Menu_Switch. Needs 8-bit A and 16-bit index.
+82:9786 head Clobbers A, X; keeps Y.
+82:978E head The five steps of Popup_Start.
+82:9798 head The picture for each kind of result, from kind 4 on.
+82:97A6 head In the NMI: moves the sprites 16 to 47 by Popup_Heights and clears popupsMove when all have come down.
+82:97A6 head Called with jsr. Needs 8-bit A. Clobbers A, X, Y, $33.
+82:97E3 head What was asked is not possible: a sound, and the mosaic goes up and down once. Called with jsr. Needs 8-bit
+82:97E3 head A and 16-bit index. Clobbers A, X and in what it calls more of the direct page; keeps Y.
+82:9800 head Eight values for the register MOSAIC, one for each frame.
+82:9808 head In: price. Out: gold, 9999999 at most. Called with jsr. Needs 16-bit index. Clobbers A, X; keeps Y.
+82:983D head In: price, which must not be more than gold. Called with jsr. Any widths. Clobbers A; keeps X, Y.
+82:9855 head Out: carry clear if gold is less than price. Called with jsr. Any widths. Clobbers A; keeps X, Y.
+82:9867 head In: coinPrice. Out: coins, 9999999 at most; carry set if that is reached. Called with jsl. Needs 16-bit
+82:9867 head index. Clobbers A, X; keeps Y.
+82:989D head In: coinPrice, which must not be more than coins. A case of Menu_Switch. Any widths. Clobbers A; keeps X, Y.
+82:98B5 head Out: carry clear if coins is less than coinPrice. Called with jsr. Any widths. Clobbers A; keeps X, Y.
+82:98C7 head In: X = a number of thing's price in coins. Out: coinPrice = X * 200. Called with jsr. Needs 8-bit A and
+82:98C7 head 16-bit index. Clobbers A, X, $54-$59; keeps Y.
+82:9918 head The price in a shop: half of it, rounded up, when selling, and when buying if Selan is in the party and
+82:9918 head wears ring $167. In: X = the price, shopMode. Out: X. Called with jsr. Any widths. Clobbers A, X; keeps Y.
+82:994E head Values of all seven heroes: the sums of what they wear, then Fighter_UpdateStats. Called with jsl. Needs
+82:994E head 16-bit index. Clobbers A, X, Y, $2A-$2B, $C1-$C2.
+82:9971 head In: menuHero, a place in the party. Out: $2A the record of the hero. Called with jsr. Any widths. Clobbers
+82:9971 head A, $2A-$2B; keeps X, Y.
+82:9984 head Another palette for the background behind the hero at cursorPlace in the main page. Called with jsr. Needs
+82:9984 head 16-bit index. Clobbers A, X, Y and in what it calls more of the direct page.
+82:999B head Shows the heroes of the party as sprites 0 to 3, each with the picture that fits the hero's state. Called
+82:999B head with jsr. Needs 16-bit index. Clobbers A, X, Y, $5D-$5F.
+82:99BE head In: X = the sprite, Y = the record of the hero. Picture 4: dead, 1 poisoned, 2 an eighth of the HP or less,
+82:99BE head else 0. Called with jsr. Needs 8-bit A and 16-bit index. Clobbers A, $5D-$5F; keeps X, Y.
+82:99F3 head The same picture for all heroes of the party. In: A = the picture. Called with jsr. Needs 8-bit A and 16-bit
+82:99F3 head index. Clobbers X, $5D-$5F; keeps A, Y.
+82:9A14 head The next or previous hero of the party becomes menuHero, and sprite 4 shows them. In: carry clear: next,
+82:9A14 head set: previous. Out: $2A. Called with jsr. Needs 8-bit A and 16-bit index. Clobbers A, X, Y, $22-$23,
+82:9A14 head $2A-$2B, $5D-$5F.
+82:9A4E head The main menu from start to end; called from the map and the world map with the screen dark. Loads letters,
+82:9A4E head pictures and colours, lets Menu_Run work, and starts the clock of the play time again. Called with jsl. Any
+82:9A4E head widths. Clobbers A, X, Y, DB, $71, $73 and in what it calls more of the direct page.
+82:9AA3 head Settings of a new game: play time 0, text at its fastest, cursor places kept, stereo or mono as the sound
+82:9AA3 head driver tells, the capsule monsters of the start. Called with jsl. Any widths. Clobbers A, X; keeps Y.
+82:9AE0 head Draws the main page anew and fades in. Called with jsr. Needs 8-bit A and 16-bit index. Clobbers A, X, Y,
+82:9AE0 head DB, $5D-$5F, $73 and in what it calls more of the direct page.
+82:9B10 head The windows, cursor and texts of the main page: the heroes, the eight choices, gold and play time. Called
+82:9B10 head with jsr. Needs 8-bit A and 16-bit index. Clobbers A, X, Y, DB and in what it calls more of the direct page.
+82:9B51 head Draws the page of the items, spells or key items. In: menuPage. The page of the key items has only one
+82:9B51 head window above the list. Called with jsr. Needs 8-bit A and 16-bit index. Clobbers A, X, Y, DB, $5F, $74 and
+82:9B51 head in what it calls more of the direct page.
+82:9C10 head The scroll bar of the list: 96 items in rows of one, 36 spells in rows of two, or 64 key items. Called with
+82:9C10 head jsr. Needs 8-bit A and 16-bit index. Clobbers A, X, Y and in what it calls more of the direct page.
+82:9C52 head The cursor goes from the choices above into the list. Called with jsr. Needs 8-bit A and 16-bit index.
+82:9C52 head Clobbers A, X, Y, $54-$57 and in what it calls more of the direct page.
+82:9C7D head Opens the cursor on the heroes for the target of a thing or spell; the page of the spells also shows a text.
+82:9C7D head Called with jsr. Needs 8-bit A and 16-bit index. Clobbers A, X, Y, DB, $54-$57, $5F, $74 and in what it
+82:9C7D head calls more of the direct page.
+82:9CB2 head Draws the list of places for a warp over the list of the page. Called with jsr. Needs 8-bit A and 16-bit
+82:9CB2 head index. Clobbers A, X, Y, DB, $54-$57, $5F, $74 and in what it calls more of the direct page.
+82:9D55 head Draws the page that opens when something is found and the bag is to be put in order first, and fades in.
+82:9D55 head Called with jsr. Needs 8-bit A and 16-bit index. Clobbers A, X, Y, DB, $54-$57, $5D-$5F and in what it calls
+82:9D55 head more of the direct page.
+82:9DD3 head The heroes and the window with the found thing. Called with jsr. Needs 8-bit A and 16-bit index. Clobbers A,
+82:9DD3 head X, Y, DB and in what it calls more of the direct page.
+82:9DF3 head The cursor goes to the heroes, for a thing that is used. Called with jsr. Needs 8-bit A and 16-bit index.
+82:9DF3 head Clobbers A, X, Y, $54-$57 and in what it calls more of the direct page.
+82:9E07 head The same, and the old cursor stays to be seen. Called with jsr. Needs 8-bit A and 16-bit index. Clobbers A,
+82:9E07 head X, Y, $54-$57 and in what it calls more of the direct page.
+82:9E1B head The cursor goes from the list to the choices above. Called with jsr. Needs 8-bit A and 16-bit index.
+82:9E1B head Clobbers A, X, Y, $54-$57 and in what it calls more of the direct page.
+82:9E2F head Tells whether the found thing has room in the bag. In: foundItem; does nothing on other pages. The text gets
+82:9E2F head $00 = 1 if it has none. Called with jsr. Needs 8-bit A and 16-bit index. Clobbers A, X, Y, DB, $00-$01, $5F
+82:9E2F head and in what it calls more of the direct page.
+82:9E67 head Draws the page with the state of the hero at cursorPlace and fades in. Called with jsr. Needs 8-bit A and
+82:9E67 head 16-bit index. Clobbers A, X, Y, DB, $22, $54-$57 and in what it calls more of the direct page.
+82:9EF2 head The cursor goes from the choices to the heroes. Called with jsr. Needs 8-bit A and 16-bit index. Clobbers A,
+82:9EF2 head X, Y, $54-$57 and in what it calls more of the direct page.
+82:9F0C head Heroes, their values and layout of the page of the equipment. In: cursorPlace, the hero. Called with jsr.
+82:9F0C head Needs 8-bit A and 16-bit index. Clobbers A, X, Y, DB, $22 and in what it calls more of the direct page.
+82:9F6F head The window with what can be done there, and the cursor in it. Called with jsr. Needs 16-bit index. Clobbers
+82:9F6F head A, X, Y, DB, $5F, $74 and in what it calls more of the direct page.
+82:9FB0 head The list of the things that fit into a place, with cursor and scroll bar. Called with jsr. Needs 8-bit A and
+82:9FB0 head 16-bit index. Clobbers A, X, Y, DB, $54-$57, $74 and in what it calls more of the direct page.
+82:9FFB head The cursor goes into the list of things. Called with jsr. Needs 8-bit A and 16-bit index. Clobbers A, X, Y,
+82:9FFB head $54-$57 and in what it calls more of the direct page.
+82:A00F head The cursor goes to the six places. Nothing calls it. Called with jsr. Needs 8-bit A and 16-bit index.
+82:A00F head Clobbers A, X, Y, $54-$57 and in what it calls more of the direct page.
+82:A023 head Draws the page of the settings and fades in. Called with jsr. Needs 8-bit A and 16-bit index. Clobbers A, X,
+82:A023 head Y, DB, $5F and in what it calls more of the direct page.
+82:A07D head The four settings: speed of the text, places kept in the lists of the fights and in those of the menu,
+82:A07D head sound. Called with jsr. Needs 8-bit A and 16-bit index. Clobbers A, X, Y, DB, $5F and in what it calls more
+82:A07D head of the direct page.
+82:A0C7 head Marks one of three values for the text. In: A = the value. Out: $00, $01, $02: 0 for the chosen one, 1 for
+82:A0C7 head the others. Called with jsr. Needs 8-bit A. Clobbers A, Y, $00-$02, $5D-$61; keeps X.
+82:A0D4 head By the value of the setting.
+82:A0DA head Marks the first value: $00 = 0. A case of Menu_Switch. Needs 8-bit A. Clobbers $00; keeps A, X, Y.
+82:A0DD head Marks the second value: $01 = 0. A case of Menu_Switch. Needs 8-bit A. Clobbers $01; keeps A, X, Y.
+82:A0E0 head Marks the third value: $02 = 0. A case of Menu_Switch. Needs 8-bit A. Clobbers $02; keeps A, X, Y.
+82:A0E3 head Draws the page of the capsule monster with its picture and values and fades in. Called with jsr. Needs 8-bit
+82:A0E3 head A and 16-bit index. Clobbers A, X, Y, DB, $54-$57, $5F, $73 and in what it calls more of the direct page.
+82:A1D8 head Draws the page for the food of the capsule monster and fades in. Called with jsr. Needs 8-bit A and 16-bit
+82:A1D8 head index. Clobbers A, X, Y, DB, $5F and in what it calls more of the direct page.
+82:A233 head Its windows and cursors, the heart and the picture of the food. Called with jsr. Needs 8-bit A and 16-bit
+82:A233 head index. Clobbers A, X, Y, DB, $08-$0A, $5F and in what it calls more of the direct page.
+82:A2E3 head Opens the cursor on the forms of the kind, from the highest down, on the form that the monster has. Called
+82:A2E3 head with jsr. Needs 16-bit index. Clobbers A, X, Y, $74 and in what it calls more of the direct page.
+82:A318 head Draws the texts and values of a page. In: A = 0 main page, 1 the heroes only, 2 page of the state, 3 of the
+82:A318 head equipment, 4 values of all heroes. Called with jsr. Needs 8-bit A and 16-bit index. Clobbers A, X, Y, DB,
+82:A318 head $5D-$61 and in what it calls more of the direct page.
+82:A322 head The five cases of Menu_DrawTexts.
+82:A32C head The texts of the main page, then the heroes. A case of Menu_Switch. Needs 8-bit A and 16-bit index. Clobbers
+82:A32C head A, X, Y, DB, $22-$23, $2A-$2B, $5F, $74 and in what it calls more of the direct page.
+82:A345 head Name and state of every hero of the party. A case of Menu_Switch. Needs 16-bit index. Clobbers A, X, Y, DB,
+82:A345 head $22-$23, $2A-$2B, $74 and in what it calls more of the direct page.
+82:A36B head Place in the map for each hero of the party, words.
+82:A373 head The hero of menuHero with all values, exp and IP in percent. A case of Menu_Switch. Needs 8-bit A and 16-bit
+82:A373 head index. Clobbers A, X, Y, DB, $00, $4E-$4F, $51-$52, $5F, $74, $E7-$E8 and in what it calls more of the
+82:A373 head direct page.
+82:A3D6 head The hero of menuHero with values and what they wear. A case of Menu_Switch. Needs 8-bit A and 16-bit index.
+82:A3D6 head Clobbers A, X, Y, DB, $5F, $E7-$E8 and in what it calls more of the direct page.
+82:A403 head Level, HP and MP of every hero of the party side by side. A case of Menu_Switch. Needs 8-bit A and 16-bit
+82:A403 head index. Clobbers A, X, Y, $2A-$2B, $74 and in what it calls more of the direct page.
+82:A425 head Place in the map for each hero of the party, words.
+82:A42D head The map of the text is sent.
+82:A432 head The main page until B is pressed. A opens the page at the cursor, Select shows or hides what the capsule
+82:A432 head monster wants, X with L held is for the developers (Debug_MenuKeys). Called with jsr. Needs 8-bit A and
+82:A432 head 16-bit index. Clobbers A, X, Y, DB and in what it calls more of the direct page.
+82:A441 head Waits for the next button of the main page.
+82:A4BE head In: A = the choice of the main page. Called with jsr. Needs 8-bit A and 16-bit index. Clobbers A, X, Y, DB,
+82:A4BE head $5D-$61 and in what it calls more of the direct page.
+82:A4C1 head The eight pages: items, state, spells, order of the party, capsule monster, settings, equipment, key items.
+82:A4D1 head Shows or hides the line with what the capsule monster wants to eat (wishState), if there is a monster; goes
+82:A4D1 head back to Menu_Loop. Reached by a jump. Needs 8-bit A and 16-bit index. Clobbers A, X, Y, DB, $74 and in what
+82:A4D1 head it calls more of the direct page.
+82:A4F0 head Only when debugMode is not 0 and L is held: on items the five things of Debug_Things, on spells all spells
+82:A4F0 head for the heroes, on the equipment full shops, on the capsule monster its forms, on the state 10000 gold. Goes
+82:A4F0 head back to Menu_Loop. Reached by a jump. Needs 8-bit A and 16-bit index. Clobbers A, X, Y, DB, $08-$0A and in
+82:A4F0 head what it calls more of the direct page.
+82:A54D head Five items, words.
+82:A557 head All spells of Debug_Spells for the heroes 0, 4, 1, 3 and 6.
+82:A582 head In: A = the hero, $08-$0A a list of spells, $FF at its end. Called with jsr. Needs 8-bit A and 16-bit index.
+82:A582 head Clobbers A, X, Y, $0B, $22-$23, $2A-$2B.
+82:A59C head Takes a capsule monster into the party or out of it, and gives all kinds a level through Capsule_SetAll: 1,
+82:A59C head with Select 4, with Start 12. Reached by a jump. Needs 8-bit A and 16-bit index. Clobbers A, X, Y, DB and in
+82:A59C head what it calls more of the direct page.
+82:A5D7 head Everything ever sold can be bought: fills soldThings with $FF. Reached by a jump. Needs 8-bit A and 16-bit
+82:A5D7 head index. Clobbers A, X, Y, DB and in what it calls more of the direct page.
+82:A5EF head 10000 gold more. Reached by a jump. Needs 8-bit A and 16-bit index. Clobbers A, X, Y, DB and in what it
+82:A5EF head calls more of the direct page.
+82:A604 head All spells, $FF at the end.
+82:A62D head A new name for a hero: opened by the key items while L and Select are held. Called with jsr. Needs 8-bit A
+82:A62D head and 16-bit index. Clobbers A, X, Y, DB, $22, $30 and in what it calls more of the direct page.
+82:A658 head The page of the items; the spells use it too. Above are the choices, below the list. Down goes from them
+82:A658 head into the list, B back to the main page. Called with jsr. Needs 8-bit A and 16-bit index. Clobbers A, X, Y,
+82:A658 head DB, $74 and in what it calls more of the direct page.
+82:A711 head The list of items or spells until B is pressed. The first A marks a place, the second one decides
+82:A711 head (ItemList_Decide); X shows what the thing does; L and R turn pages. Called with jsr. Needs 8-bit A and
+82:A711 head 16-bit index. Clobbers A, X, Y, DB, $74 and in what it calls more of the direct page.
+82:A88E head The page of the key items until B is pressed. X shows what one is for. A case of Menu_Switch. Needs 8-bit A
+82:A88E head and 16-bit index. Clobbers A, X, Y, DB, $74 and in what it calls more of the direct page.
+82:A918 head Draws the list after a jump by a page, and moves the cursor on the marked place with it; it is hidden while
+82:A918 head its row is not in the window. Called with jsr. Needs 8-bit A and 16-bit index. Clobbers A, X, Y, DB, $00-$03
+82:A918 head and in what it calls more of the direct page.
+82:A9B5 head Puts the bag in order. First every thing goes into one of twelve lists at 7E:93E0 by the flags of its record
+82:A9B5 head (Bag_SortFlags), what can be worn then by its places (Bag_SortSlots); then the lists go back into the bag
+82:A9B5 head one after the other, each in the order in which its things came. Called with jsr. Needs 8-bit A and 16-bit
+82:A9B5 head index. Clobbers A, X, Y, DB, $00-$01, $04-$05, $08-$0A and in what it calls more of the direct page.
+82:AAFF head The second A in a list. The same place twice: the thing or spell is used, on the page of the food eaten;
+82:AAFF head another place: the two change places; with the choice above the list that throws away, the same place twice
+82:AAFF head throws the thing away. In: menuPage, markedPlace, secondPlace. Called with jsr. Needs 8-bit A and 16-bit
+82:AAFF head index. Clobbers A, X, Y, DB and in what it calls more of the direct page.
+82:AB46 head Takes the mark away: hides the second cursor. Called with jsr. Needs 8-bit A and 16-bit index. Clobbers A,
+82:AB46 head X, Y, $5D-$5F.
+82:AB5B head The same, with the sound for what is not possible. Reached by a jump. Needs 8-bit A and 16-bit index.
+82:AB5B head Clobbers A, X, Y and in what it calls more of the direct page.
+82:AB62 head Changes two places of the bag.
+82:AB67 head Throws a thing away.
+82:AB6E head Uses the thing at the marked place. Reached by a jump. Needs 8-bit A and 16-bit index. Clobbers A, X, Y, DB
+82:AB6E head and in what it calls more of the direct page.
+82:AB75 head Changes two spells of a hero.
+82:AB7A head Casts the spell at the marked place. Reached by a jump. Needs 8-bit A and 16-bit index. Clobbers A, X, Y, DB
+82:AB7A head and in what it calls more of the direct page.
+82:AB81 head Gives the thing at the marked place to the capsule monster. Reached by a jump. Needs 8-bit A and 16-bit
+82:AB81 head index. Clobbers A, X, Y, DB and in what it calls more of the direct page.
+82:AB89 head Changes two places of the bag and draws the list. Called with jsr. Needs 8-bit A and 16-bit index. Clobbers
+82:AB89 head A, X, Y, DB and in what it calls more of the direct page.
+82:AB9A head Throws away what is at the marked place. Out: carry set if the place is empty or the thing has to be kept.
+82:AB9A head Called with jsr. Needs 16-bit index. Clobbers A, X, Y, DB and in what it calls more of the direct page.
+82:ABB1 head Uses the item at the marked place, as often as wanted, on heroes that are asked for; one without a target
+82:ABB1 head (byte cursor of its record is 0) goes to Item_UseOnMap. Out: carry set if it cannot be used here. Called
+82:ABB1 head with jsr. Needs 16-bit index. Clobbers A, X, Y, DB and in what it calls more of the direct page.
+82:AC84 head Draws the six rows of the list of the page from listTop on. Called with jsr. Needs 16-bit index. Clobbers A,
+82:AC84 head X, Y, DB, $00-$01, $11-$12, $15-$16 and in what it calls more of the direct page.
+82:ACDB head Draws one row below the window, which glides in when the list is scrolled. In: $00 its first place. Called
+82:ACDB head with jsr. Needs 8-bit A and 16-bit index. Clobbers A, X, Y, DB, $11-$12, $15-$16 and in what it calls more
+82:ACDB head of the direct page.
+82:AD20 head The list goes back by one row and glides down in three frames; nothing at its start. Called with jsr. Needs
+82:AD20 head 8-bit A and 16-bit index. Clobbers A, X, Y, DB, $00-$01 and in what it calls more of the direct page.
+82:ADA3 head The cursor on the marked place goes 3 points down with the list. Called with jsr. Needs 8-bit A. Clobbers A;
+82:ADA3 head keeps X, Y.
+82:ADB4 head The list goes on by one row and glides up in three frames; nothing at its end. Called with jsr. Needs 8-bit
+82:ADB4 head A and 16-bit index. Clobbers A, X, Y, DB, $00-$01 and in what it calls more of the direct page.
+82:AE53 head The cursor on the marked place goes 3 points up with the list. Called with jsr. Needs 8-bit A. Clobbers A;
+82:AE53 head keeps X, Y.
+82:AE64 head In: X = a hero's place in the party. Out: that bit in menuTargets is set. Called with jsr. Needs 8-bit A and
+82:AE64 head 16-bit index. Clobbers A; keeps X, Y.
+82:AE6F head Items that act on the map and not on heroes, by actionMessage: 1 a warp to a chosen place and 2 the way out
+82:AE6F head of a dungeon, if the map allows it (textStyle): menuResult says so to the map, and the whole menu ends, for
+82:AE6F head which five return addresses are taken from the stack; $26 a sound for each treasure left. Out: carry set if
+82:AE6F head it cannot be used here. Called with jsr. Needs 8-bit A and 16-bit index. Clobbers A, X, Y, DB, $04 and in
+82:AE6F head what it calls more of the direct page.
+82:AEF3 head A sound, and one of the item is gone. Called with jsr. Needs 8-bit A. Clobbers A; keeps X, Y.
+82:AEFE head Out: carry set: not possible. Reached by a jump. Any widths. Keeps A, X, Y.
+82:AF00 head The same for spells: 1 a warp, 2 the way out, $24 the room begins anew. Ends the whole menu as Item_UseOnMap
+82:AF00 head does. Out: carry set if it cannot be cast here. Called with jsr. Needs 8-bit A and 16-bit index. Clobbers A,
+82:AF00 head X, Y, DB and in what it calls more of the direct page.
+82:AF78 head A sound, and the caster pays the MP. Called with jsr. Needs 8-bit A. Clobbers A, $00-$01; keeps X, Y.
+82:AF8C head Out: carry set: not possible. Reached by a jump. Any widths. Keeps A, X, Y.
+82:AF8E head Lets a place for the warp be chosen. Out: carry clear and warpPlace, warpTarget, menuResult = 1; carry set
+82:AF8E head if there is no place or B was pressed. Called with jsr. Needs 8-bit A and 16-bit index. Clobbers A, X, Y,
+82:AF8E head DB, $74 and in what it calls more of the direct page.
+82:B03F head The list of the page is again where it was. Called with jsr. Any widths. Clobbers A; keeps X, Y.
+82:B052 head Draws the six rows from listTop on. Called with jsr. Needs 16-bit index. Clobbers A, X, Y, DB, $00-$01,
+82:B052 head $11-$12, $15-$16 and in what it calls more of the direct page.
+82:B072 head Draws one row below the window. In: $00 its first place. Called with jsr. Needs 8-bit A and 16-bit index.
+82:B072 head Clobbers A, X, Y, DB, $11-$12, $15-$16 and in what it calls more of the direct page.
+82:B080 head As List_ScrollUp. Called with jsr. Needs 8-bit A and 16-bit index. Clobbers A, X, Y, DB, $00-$01 and in what
+82:B080 head it calls more of the direct page.
+82:B0BE head As List_ScrollDown. Called with jsr. Needs 8-bit A and 16-bit index. Clobbers A, X, Y, DB, $00-$01 and in
+82:B0BE head what it calls more of the direct page.
+82:B104 head The page that opens when something is found and the bag is full: take it, use it at once, and for the bag
+82:B104 head use, order and throw away. It ends with B only if nothing is left to be taken, or the thing need not be kept
+82:B104 head and the caller lets it be left. A case of Menu_Switch. Needs 8-bit A and 16-bit index. Clobbers A, X, Y, DB
+82:B104 head and in what it calls more of the direct page.
+82:B183 head The cursor on the found thing: A uses it, X shows what it does, B goes back. A case of Menu_Switch. Needs
+82:B183 head 8-bit A and 16-bit index. Clobbers A, X, Y, DB and in what it calls more of the direct page.
+82:B1CE head Puts the found thing into the bag and ends the page; refuses if the bag is full. A case of Menu_Switch.
+82:B1CE head Needs 8-bit A and 16-bit index. Clobbers A, X, Y and in what it calls more of the direct page.
+82:B1FE head Uses the found thing at once on a hero that is asked for; then it is gone. Called with jsr. Needs 8-bit A
+82:B1FE head and 16-bit index. Clobbers A, X, Y, DB, $00-$01, $5F, $74 and in what it calls more of the direct page.
+82:B2C5 head A thing with the effect $25 frees a hero from all cursed things worn. In: actionMessage, cursorPlace = the
+82:B2C5 head hero. Out: carry set if this is no such thing or nothing cursed is worn. Keeps itemNumber. Called with jsr.
+82:B2C5 head Needs 8-bit A and 16-bit index. Clobbers A, X, Y, $22, $2A-$2B, $C1-$C2.
+82:B2FE head The state of the heroes until B is pressed; L, R and the two choices go to the next hero. A case of
+82:B2FE head Menu_Switch. Needs 8-bit A and 16-bit index. Clobbers A, X, Y, DB, $74 and in what it calls more of the
+82:B2FE head direct page.
+82:B370 head Asks for the hero who casts, then the page of the spells. A dead hero is refused. A case of Menu_Switch.
+82:B370 head Needs 8-bit A and 16-bit index. Clobbers A, X, Y, DB and in what it calls more of the direct page.
+82:B3AD head Puts the spells of the hero in order: those that can be cast in the menu (flag $40) first. In: $2A the
+82:B3AD head spells in the record of the hero. Called with jsr. Needs 8-bit A and 16-bit index. Clobbers A, X, Y, DB,
+82:B3AD head $00-$03 and in what it calls more of the direct page.
+82:B42D head Changes two spells of the hero and draws the list. In: $2A the spells in the record of the hero,
+82:B42D head markedPlace, secondPlace. Called with jsr. Needs 8-bit A and 16-bit index. Clobbers A, X, Y, DB, $54 and in
+82:B42D head what it calls more of the direct page.
+82:B45B head Casts the spell at the marked place, as often as wanted. X marks several heroes, L or R all, A casts, B
+82:B45B head takes marks away or ends. A spell without a target goes to Spell_UseOnMap. Out: carry set if it cannot be
+82:B45B head cast here. Called with jsr. Needs 16-bit index. Clobbers A, X, Y, DB, $74-$75 and in what it calls more of
+82:B45B head the direct page.
+82:B564 head Out: menuTargets from the marks on the heroes (sprites 12 to 15 that are shown); A = how many. Called with
+82:B564 head jsr. Needs 8-bit A and 16-bit index. Clobbers A, X; keeps Y.
+82:B58A head In: A = 1 to show the marks on all heroes of the party, 0 to hide them. Called with jsr. Needs 8-bit A.
+82:B58A head Clobbers X; keeps A, Y.
+82:B59A head Places the marks on the heroes, hidden. Called with jsr. Needs 8-bit A and 16-bit index. Clobbers A, X, Y,
+82:B59A head $00-$01, $5D-$5F.
+82:B5CF head Loads the record of the spell at the marked place. Out: carry set if the place is empty. Called with jsr.
+82:B5CF head Needs 16-bit index. Clobbers A, Y; keeps X.
+82:B5ED head In: casterPlace. Out: $2A = the spells in the record of the hero, casterMp. Called with jsr. Needs 16-bit
+82:B5ED head index. Clobbers A, Y, $22-$23, $2A-$2B; keeps X.
+82:B60A head On the page of the spells: the previous (A = 9, Select) or next hero (else) who lives casts. Does nothing on
+82:B60A head other pages or with one hero. Called with jsr. Needs 8-bit A and 16-bit index. Clobbers A, X, Y, DB, $00 and
+82:B60A head in what it calls more of the direct page.
+82:B67C head Changes the places of two heroes who are chosen one after the other, until B is pressed. A case of
+82:B67C head Menu_Switch. Needs 8-bit A and 16-bit index. Clobbers A, X, Y, DB and in what it calls more of the direct
+82:B67C head page.
+82:B6EF head Changes two heroes in partyRecords and partyHeroes, with their sprites. In: markedPlace and markedPlace+1,
+82:B6EF head places in the party. Called with jsr. Needs 8-bit A. Clobbers A, X, Y, $00-$01.
+82:B7B2 head Asks for the hero, then the page of the equipment. A case of Menu_Switch. Needs 8-bit A and 16-bit index.
+82:B7B2 head Clobbers A, X, Y, DB and in what it calls more of the direct page.
+82:B7E5 head What can be done: 0 put on, 1 the best for all places, 2 take off, 3 take all off, 4 throw away. B ends, L
+82:B7E5 head and R go to the next hero. Called with jsr. Needs 8-bit A and 16-bit index. Clobbers A, X, Y, DB, $5D-$61,
+82:B7E5 head $74 and in what it calls more of the direct page.
+82:B863 head The cursor on the six places: shows the things that fit there; A puts on, takes off or throws away, X shows
+82:B863 head what the thing does. Things that are cursed stay. Called with jsr. Needs 8-bit A and 16-bit index. Clobbers
+82:B863 head A, X, Y, DB and in what it calls more of the direct page.
+82:B907 head The list of things for the place: shows what each would change. A puts it on, X shows what it does, B goes
+82:B907 head back. Called with jsr. Needs 8-bit A and 16-bit index. Clobbers A, X, Y, DB, $5F, $74, $E7-$E8 and in what
+82:B907 head it calls more of the direct page.
+82:BA0C head The cursor goes from the list to the places; the values are drawn anew. Called with jsr. Needs 8-bit A and
+82:BA0C head 16-bit index. Clobbers A, X, Y, DB and in what it calls more of the direct page.
+82:BA1D head The list goes back by one, then the values for the thing at the cursor. Goes on in EquipPage_RunList.
+82:BA1D head Reached by a jump. Needs 8-bit A and 16-bit index. Clobbers A, X, Y, DB, $5F, $74, $E7-$E8 and in what it
+82:BA1D head calls more of the direct page.
+82:BA23 head The list goes on by one, then as EquipPage_ListUp. Reached by a jump. Needs 8-bit A and 16-bit index.
+82:BA23 head Clobbers A, X, Y, DB, $5F, $74, $E7-$E8 and in what it calls more of the direct page.
+82:BA2C head Tells what the thing at the cursor does. Goes on in EquipPage_RunList. Reached by a jump. Needs 8-bit A and
+82:BA2C head 16-bit index. Clobbers A, X, Y, DB, $5F, $74, $E7-$E8 and in what it calls more of the direct page.
+82:BA4C head The next or previous hero with the list open. In: A = 6 or 7, the button. Goes on in EquipPage_RunList.
+82:BA4C head Reached by a jump. Needs 8-bit A and 16-bit index. Clobbers A, X, Y, DB, $5F, $74, $E7-$E8 and in what it
+82:BA4C head calls more of the direct page.
+82:BA65 head Puts on the best weapon, armor, shield and helmet of the bag, each only if it is better than the worn one by
+82:BA65 head the score of Equip_GetScore. Things worn that are cursed stay. Called with jsr. Needs 8-bit A and 16-bit
+82:BA65 head index. Clobbers A, X, Y, DB, $08-$09, $0E-$0F, $1F-$20, $74 and in what it calls more of the direct page.
+82:BB6E head The score of a thing: attack + strength, and defence + strength / 4 + agility / 4. In: the values of its
+82:BB6E head record. Out: itemAttack, itemDefence. Called with jsr. Needs 16-bit A. Clobbers A; keeps X, Y.
+82:BB91 head Takes the thing off at the place of the cursor. Out: carry set if it is not possible. Called with jsr. Needs
+82:BB91 head 16-bit index. Clobbers A, X, Y, DB and in what it calls more of the direct page.
+82:BBE8 head Takes off all that can be taken off. Called with jsr. Needs 8-bit A and 16-bit index. Clobbers A, X, Y, DB,
+82:BBE8 head $74 and in what it calls more of the direct page.
+82:BC46 head Throws away the worn thing at the place of the cursor. In: itemNumber = that thing. Out: carry set if it
+82:BC46 head has to be kept. Called with jsr. Needs 8-bit A and 16-bit index. Clobbers A, X, Y, DB, $74 and in what it
+82:BC46 head calls more of the direct page.
+82:BC96 head Draws the five rows of the list of things from listTop on. Called with jsr. Needs 16-bit index. Clobbers A,
+82:BC96 head X, Y, DB, $00-$01, $11-$12, $15-$16 and in what it calls more of the direct page.
+82:BCB6 head Draws one row below the window. In: $00 its first place. Called with jsr. Needs 8-bit A and 16-bit index.
+82:BCB6 head Clobbers A, X, Y, DB, $11-$12, $15-$16 and in what it calls more of the direct page.
+82:BCC4 head As List_ScrollUp. Called with jsr. Needs 8-bit A and 16-bit index. Clobbers A, X, Y, DB, $00-$01 and in what
+82:BCC4 head it calls more of the direct page.
+82:BD02 head As List_ScrollDown. Called with jsr. Needs 8-bit A and 16-bit index. Clobbers A, X, Y, DB, $00-$01 and in
+82:BD02 head what it calls more of the direct page.
+82:BD48 head Six lists at Bag_SortLists+6 of the places in the bag with things to wear, one for each place of the
+82:BD48 head equipment, $FFFF at the end. Out: thingCount = things in the bag. Called with jsr. Any widths. Clobbers A,
+82:BD48 head X, Y, $00-$01, $08-$09.
+82:BD9B head Puts one thing into the list of its place. In: itemNumber with its record, $08 its place in the bag. Called
+82:BD9B head with jsr. Needs 16-bit A and index. Clobbers A, X, Y, $00-$01.
+82:BDDB head Puts $FFFF behind each of the six lists. Called with jsr. Needs 16-bit index. Clobbers A, X, Y.
+82:BE04 head The list of the things for a place. In: A = the place, menuHero. Out: $FC-$FE the list, wearableColours: $20
+82:BE04 head if the hero can wear it, else $24; listCount, listTopMax, and the scroll bar. Called with jsr. Any widths.
+82:BE04 head Clobbers A, X, Y, $00-$01, $04-$05, $FC-$FE and in what it calls more of the direct page.
+82:BE71 head Loads the record of a worn thing and copies its values to the places attackChange to magicResistChange of
+82:BE71 head the hero. In: Y = place of the thing in the record ($2A). All are 0 for an empty place. Called with jsr. Any
+82:BE71 head widths. Clobbers A, X, Y.
+82:BED9 head The thing at the cursor. Out: carry clear and A = 0: it can be worn; carry set and A = 1: not by this hero,
+82:BED9 head 2: no thing there. X = its place in the bag, Y = the place of the equipment in the record (both not for 2).
+82:BED9 head Called with jsr. Needs 16-bit index. Clobbers A, X, Y.
+82:BF13 head The page of the settings until B is pressed. Left and right change the setting at the cursor. Left on the
+82:BF13 head last one is a fault of the original: the table for left has three cases only, and the fourth word is code,
+82:BF13 head the number of SpellList_Sort. A case of Menu_Switch. Needs 8-bit A and 16-bit index. Clobbers A, X, Y, DB,
+82:BF13 head $5D-$61 and in what it calls more of the direct page.
+82:BFC5 head The page of the capsule monster until B is pressed: food, form, name. A case of Menu_Switch. Needs 8-bit A
+82:BFC5 head and 16-bit index. Clobbers A, X, Y, DB and in what it calls more of the direct page.
+82:C044 head In: A = the choice. Called with jsr. Needs 8-bit A and 16-bit index. Clobbers A, X, Y, DB, $5D-$61 and in
+82:C044 head what it calls more of the direct page.
+82:C070 head Only when debugMode is not 0: R and L change the level of the capsule monster and with it exp and values.
+82:C070 head In: A = 6 or 7, the button. Goes back into CapsulePage_Run. Reached by a jump. Needs 8-bit A and 16-bit
+82:C070 head index. Clobbers A, X, Y, DB, $00, $74 and in what it calls more of the direct page.
+82:C0AC head The page of the food until B is pressed: 0 the list, 1 puts the bag in order, 2 ends. For the developers X
+82:C0AC head gives the monster what it wants. Called with jsr. Needs 8-bit A and 16-bit index. Clobbers A, X, Y, DB,
+82:C0AC head $5D-$61 and in what it calls more of the direct page.
+82:C170 head Chooses kind and form of the capsule monster: left and right the kinds that are in hand, up and down the
+82:C170 head forms reached so far. The highest form counts as reached only with bit 3 of capsuleReached. Called with jsr.
+82:C170 head Needs 8-bit A and 16-bit index. Clobbers A, X, Y, DB, $00, $74 and in what it calls more of the direct page.
+82:C261 head Fills the fighter's record of the capsule monster from kind, form and level: exp, values, name, picture and
+82:C261 head scripts from Capsule_Records. Does nothing without a monster in the party. Called with jsl. Needs 8-bit A
+82:C261 head and 16-bit index. Clobbers A, X, Y, DB and in what it calls more of the direct page.
+82:C2AE head Clears all that is kept of the capsule monsters: every kind has level 1, no exp and its first name; none is
+82:C2AE head in the party. Called with jsr. Needs 8-bit A and 16-bit index. Clobbers A, X; keeps Y.
+82:C2FD head For the Ancient Cave: every kind that is in hand goes back to its first form and level 1 without exp, wishes
+82:C2FD head and skills. Does nothing without a monster in the party. Called with jsl. Needs 8-bit A and 16-bit index.
+82:C2FD head Clobbers A, X, Y, DB and in what it calls more of the direct page.
+82:C352 head All seven kinds have reached the same form; the first one is taken. In: A = the form, bit 3: the highest
+82:C352 head too. Called with jsl. Needs 8-bit A and 16-bit index. Clobbers A, X, Y, DB and in what it calls more of the
+82:C352 head direct page.
+82:C37B head No wishes, growth and learned skills. It clears 20 bytes from capsuleGrowth on, two too few: the skills of
+82:C37B head the last kind stay. Called with jsr. Needs 8-bit A and 16-bit index. Clobbers X; keeps A, Y.
+82:C38B head Out: X = capsuleRecordPtr = the address of the record for kind and form (bank $97). Called with jsr. Needs
+82:C38B head 8-bit A and 16-bit index. Clobbers A, X; keeps Y.
+82:C3B1 head In: A = the number of a skill. Out: X = the address of its name (bank $A5). Called with jsr. Needs 16-bit
+82:C3B1 head index. Clobbers A, X; keeps Y.
+82:C3C4 head Out: A = kind * 5 + form - 1. Called with jsr. Needs 8-bit A. Clobbers A; keeps X, Y.
+82:C3D3 head Out: capsuleKind1, capsuleKind3, capsuleKind5 = the kind times 1, 3 and 5, the offsets in the kept levels,
+82:C3D3 head exp and names. Called with jsr. Any widths. Clobbers A; keeps X, Y.
+82:C3F8 head Level, exp and name of the kind go into the fighter's record. Called with jsr. Needs 8-bit A and 16-bit
+82:C3F8 head index. Clobbers A, X; keeps Y.
+82:C443 head Level, exp and name go from the fighter's record to those kept for the kind. Called with jsr. Needs 8-bit A
+82:C443 head and 16-bit index. Clobbers A, X; keeps Y.
+82:C482 head Out: X = the address in capsuleReached for the kind. Called with jsr. Needs 16-bit index. Clobbers A, X;
+82:C482 head keeps Y.
+82:C492 head Out: X = the address in capsuleGrowth for the kind. Called with jsr. Needs 16-bit index. Clobbers A, X;
+82:C492 head keeps Y.
+82:C4A2 head Out: X = the address in capsuleSkills for the kind. Called with jsr. Needs 16-bit index. Clobbers A, X;
+82:C4A2 head keeps Y.
+82:C4B3 head One of the three skills of the form: the second one of the pair once it has been learned. In: A = 0 to 2.
+82:C4B3 head Out: A = the number of the skill. Called with jsr. Needs 8-bit A and 16-bit index. Clobbers A, X, Y,
+82:C4B3 head $11-$12, $19-$1B.
+82:C4E4 head Out: A = the bit of the kind. Called with jsr. Needs 16-bit index. Clobbers A, X; keeps Y.
+82:C4F4 head Out: X = the address in wishLevels for the kind. Keeps the widths. Called with jsr. Any widths. Clobbers A,
+82:C4F4 head X; keeps Y.
+82:C504 head Out: X = the address in wishes for the kind. Keeps the widths. Called with jsr. Any widths. Clobbers A, X;
+82:C504 head keeps Y.
+82:C515 head The level of the wishes of every kind by the form that it has reached. Does nothing without a monster in the
+82:C515 head party. Called with jsl. Needs 8-bit A and 16-bit index. Clobbers A, X, Y.
+82:C53A head The same for the present kind. Called with jsr. Needs 16-bit index. Clobbers A, X, Y.
+82:C554 head Draws a thing at random from the list for a level. In: A = the level, 0 to 15. Out: A (16 bits) = the item.
+82:C554 head Called with jsr. Needs 16-bit A and index. Clobbers A, X, $54-$55; keeps Y.
+82:C577 head The capsule monster gets a new wish if it has none. Out: carry set if it does not eat in this form. Called
+82:C577 head with jsr. Needs 8-bit A and 16-bit index. Clobbers A, X, $54-$55; keeps Y.
+82:C5A2 head The wish on the page of the food. Called with jsr. Needs 8-bit A and 16-bit index. Clobbers A, X, Y,
+82:C5A2 head $54-$55.
+82:C5AF head The line with name and wish of the capsule monster on the main page, if it is asked for (wishState). Called
+82:C5AF head with jsr. Needs 8-bit A and 16-bit index. Clobbers A, X, Y, DB, $08-$0A, $5F and in what it calls more of
+82:C5AF head the direct page.
+82:C5F3 head Chooses a wish if needed and prepares the line: wishItem, wishLevelShown, wishBlinks if the thing is in the
+82:C5F3 head bag. Called with jsr. Needs 8-bit A and 16-bit index. Clobbers A, X, Y, $54-$55.
+82:C627 head Each frame: changes the colour of the wish every 32 frames, the first time after 16. Called with jsr. Needs
+82:C627 head 8-bit A. Clobbers A; keeps X, Y.
+82:C647 head In: itemNumber. Out: carry clear if it is the fruit of the kind (A = 0) or item $35 (A = 1). Called with
+82:C647 head jsr. Needs 16-bit index. Clobbers A, X; keeps Y.
+82:C672 head Draws what the monster says to the food, by foodMessage. Called with jsr. Needs 8-bit A and 16-bit index.
+82:C672 head Clobbers A, X, Y, DB, $5F and in what it calls more of the direct page.
+82:C683 head Gives the thing at the marked place to the capsule monster. Things that cost 200 or more count by their
+82:C683 head class (Food_Prices) if it is not below the level of the wishes; that level then becomes the class. All
+82:C683 head others lower the level by one, unless the form would grow by nothing there. A thing that was eaten can be
+82:C683 head bought in the shops. With the growth full (32) the form changes. Things that change the form are asked first
+82:C683 head if the monster does not eat any more. In: carry set: itemNumber, for the developers. Out: carry set if the
+82:C683 head thing has to be kept. Called with jsr. Needs 16-bit index. Clobbers A, X, Y, DB, $00-$01, $74 and in what it
+82:C683 head calls more of the direct page.
+82:C784 head Changes the bit in wishBits that says that the kind has a wish. Called with jsr. Needs 8-bit A and 16-bit
+82:C784 head index. Clobbers A, X; keeps Y.
+82:C78E head The next form: song, a circle of stars, the change of the picture; then growth 0 and the level of the wishes
+82:C78E head for the new form. Called with jsr. Needs 8-bit A and 16-bit index. Clobbers A, X, Y, $74 and in what it
+82:C78E head calls more of the direct page.
+82:C818 head The old picture dissolves into the new one. Called with jsr. Needs 8-bit A and 16-bit index. Clobbers A, X,
+82:C818 head Y and in what it calls more of the direct page.
+82:C85A head Puts the light behind the picture into the map of the text and loads its colours, dark. Called with jsr.
+82:C85A head Needs 16-bit index. Clobbers A, X, Y, $02-$05, $73-$74.
+82:C8B7 head Takes the light away. Called with jsr. Needs 16-bit index. Clobbers A, Y, $02-$05, $74; keeps X.
+82:C8ED head The old picture and its colours go to sprite 1; sprite 0 is hidden for the new one. Called with jsr. Needs
+82:C8ED head 16-bit index. Clobbers A, X, Y, $5D-$5F, $73.
+82:C929 head Keeps the tiles of the new picture at 7E:4000. Called with jsr. Needs 16-bit index. Clobbers A, X, Y.
+82:C93C head Clears the tiles that are shown of the new picture. Called with jsr. Needs 16-bit index. Clobbers A, X;
+82:C93C head keeps Y.
+82:C958 head The light goes on, 64 steps take points from the old picture and add those of the new one, the light goes
+82:C958 head off. Called with jsr. Needs 8-bit A and 16-bit index. Clobbers A, X, Y, $02-$09, $0B-$0C, $13-$16, $19-$1A,
+82:C958 head $1C-$1D and in what it calls more of the direct page.
+82:C9D0 head Place of each of the 36 blocks of 2x2 tiles in the tiles of a picture, words.
+82:CA18 head One tile by the mask of points: they go in the old picture and come in the new one, in all four planes. In:
+82:CA18 head $06 place of the tile, $02 place in the row of masks, $08 the masks, $0B, $1C, $19 the old, the kept and the
+82:CA18 head shown tiles. Called with jsr. Needs 16-bit A and index. Clobbers A, Y, $00-$03, $06-$07, $11-$12, $17-$18;
+82:CA18 head keeps X.
+82:CA62 head Makes the 64 steps of masks at 7E:9D20 by chance: each has one more point in each of 6 rows of 8 bytes than
+82:CA62 head the one before. Called with jsr. Needs 8-bit A and 16-bit index. Clobbers A, X, Y, $00, $04, $08-$0D,
+82:CA62 head $19-$1E.
+82:CAB1 head Adds a point that is not there yet to 8 bytes. Called with jsr. Needs 8-bit A and 16-bit index. Clobbers A,
+82:CAB1 head X, Y, $00, $04, $08-$09, $0B-$0C.
+82:CB00 head Adds the points of a step to those of all steps. Called with jsr. Needs 8-bit A and 16-bit index. Clobbers
+82:CB00 head A, Y; keeps X.
+82:CB10 head Hearts rise from the monster and the growth goes up. In: feedGrowth, the amount; the hearts are 4 * amount +
+82:CB10 head 4, at most 32. Called with jsr. Needs 8-bit A and 16-bit index. Clobbers A, X, Y, $04 and in what it calls
+82:CB10 head more of the direct page.
+82:CB55 head A heart at a place by chance over the monster. In: X = its sprite. Called with jsr. Needs 8-bit A and 16-bit
+82:CB55 head index. Clobbers A, $00, $5D-$5F; keeps X, Y.
+82:CB8C head Four frames: all hearts rise by a point in each, those that are done are hidden. Called with jsr. Needs
+82:CB8C head 8-bit A and 16-bit index. Clobbers A, X, $02 and in what it calls more of the direct page; keeps Y.
+82:CBAF head With every second heart one more point of growth, until feedGrowth is used up. Called with jsr. Needs 8-bit
+82:CBAF head A and 16-bit index. Clobbers A, X, Y, $58-$59, $74.
+82:CBD2 head How much the food gives: 1 for the fruit of the kind, which also sets the level of the wishes back, 8 for
+82:CBD2 head item $35, else by form and class of the thing (Capsule_GrowthByClass), three times as much for what was
+82:CBD2 head wished. Shows message and hearts. Called with jsr. Needs 8-bit A and 16-bit index. Clobbers A, X, Y, DB,
+82:CBD2 head $54-$55, $74 and in what it calls more of the direct page.
+82:CC3C head Out: carry clear if the monster has the highest form that it has reached, and this is not yet the fourth.
+82:CC3C head Called with jsr. Needs 8-bit A and 16-bit index. Clobbers A, X; keeps Y.
+82:CC58 head A thing that leads into the fifth form or back. In: itemNumber. It works only for the kind and form in the
+82:CC58 head tables Capsule_MasterItems, Capsule_MasterForms and Capsule_Fruits; else it is refused. Called with jsr.
+82:CC58 head Needs 16-bit index. Clobbers A, X, Y, $00-$03 and in what it calls more of the direct page.
+82:CCFE head In: A = 0 to 2, one of the skills of the form. Out: $11 = its bit in capsuleSkills, three for each form.
+82:CCFE head Called with jsr. Needs 16-bit index. Clobbers A, X, $11-$12; keeps Y.
+82:CD1F head After a victory: with a chance of 1/8 one of the three skills of the form, by chance, is learned. Out: carry
+82:CD1F head clear if so, and A = the number of the skill. Called with jsl. Needs 8-bit A and 16-bit index. Clobbers A,
+82:CD1F head X, Y and in what it calls more of the direct page.
+82:CD41 head In: A = 0 to 2. Out: carry set if there is no second skill or it is known already. Called with jsr. Needs
+82:CD41 head 8-bit A and 16-bit index. Clobbers A, X, Y, $11-$14, $19-$1B.
+82:CD83 head One level up if exp is enough. Out: carry clear if so, and levelGains; carry set if not, and level and exp
+82:CD83 head are kept for the kind. Called with jsl. Needs 8-bit A and 16-bit index. Clobbers A, X, Y, $DF-$E8, $EA-$EB
+82:CD83 head and in what it calls more of the direct page.
+82:CE23 head Exp and nextExp that belong to the level of the capsule monster. Called with jsr. Needs 8-bit A and 16-bit
+82:CE23 head index. Clobbers A, X and in what it calls more of the direct page; keeps Y.
+82:CE52 head The exp of the next level: the sum of steps, the first is 20 and each grows by Capsule_StepExp; less 10.
+82:CE52 head From level 98 on 9999999. In: the level in the record. Out: nextExp in the record. Called with jsr. Needs
+82:CE52 head 8-bit A and 16-bit index. Clobbers A, X and in what it calls more of the direct page; keeps Y.
+82:CEAB head Adds a step to nextExp, then step = step + step * (f + 1) / 256, f of Capsule_ExpFactors for 8 levels. In:
+82:CEAB head level; expStep, 24 bits and a fraction of 8. Called with jsr. Needs 8-bit A and 16-bit index. Clobbers A, X,
+82:CEAB head $11-$18; keeps Y.
+82:CF72 head Colours of a picture. In: $02 the picture, $00 the palette of the sprites. Sends nothing. Called with jsr.
+82:CF72 head Needs 16-bit index. Clobbers A, X, Y.
+82:CF9D head Unpacks the picture of the present kind and form (packed block 404 + number) to 7E:6000, two rows of tiles
+82:CF9D head beside each other as the sprites want them, and loads its colours. In: A = the palette of the sprites.
+82:CF9D head Called with jsr. Needs 8-bit A and 16-bit index. Clobbers A, X, Y, $00, $02, $54-$55, $5A-$5B, $60-$62 and
+82:CF9D head in what it calls more of the direct page.
+82:CFD4 head 7E:6000 goes to VRAM $3000 with the next NMI, and the colours. Called with jsr. Needs 8-bit A and 16-bit
+82:CFD4 head index. Clobbers A, X, $73, $75, $79-$7A; keeps Y.
+82:CFFD head 7E:7000 goes to VRAM $3400 with the next NMI, and the colours. Called with jsr. Needs 8-bit A and 16-bit
+82:CFFD head index. Clobbers A, X, $73, $76, $7B-$7C; keeps Y.
+82:D026 head Rows of tiles, one after the other, become blocks as the sprites want them. Called with jsr. Needs 16-bit A
+82:D026 head and index. Clobbers A, X, Y, $58-$5B, $5D-$5E, $60-$61.
+82:D07B head Name, kind, form and the three skills of the capsule monster. Called with jsr. Needs 16-bit index. Clobbers
+82:D07B head A, X, Y, DB, $00-$01, $08-$0A, $15, $5F and in what it calls more of the direct page.
+82:D121 head Level, exp and values of the capsule monster. Called with jsr. Needs 8-bit A and 16-bit index. Clobbers A,
+82:D121 head X, Y, DB, $2A-$2B, $5F and in what it calls more of the direct page.
+82:D13A head The bar of the growth, if the monster eats in this form. Called with jsr. Needs 16-bit index. Clobbers A, X,
+82:D13A head Y, $54-$59.
+82:D150 head The bar of the growth: 32 points in 16 tiles. Called with jsr. Needs 16-bit index. Clobbers A, X, Y,
+82:D150 head $58-$59.
+82:D1A4 head The table of the seven kinds with the forms reached. Called with jsr. Needs 16-bit index. Clobbers A, X, Y,
+82:D1A4 head $00-$05, $56-$59.
+82:D230 head First tile of the lower half of a column, by the form reached, words.
+82:D23C head First tile of the upper half of a column, by the form reached, words.
+82:D248 head Places sprite 1, the mark of the kind. Called with jsr. Needs 16-bit index. Clobbers A, X, Y.
+82:D270 head All values of the capsule monster new. Called with jsr. Needs 16-bit index. Clobbers A, X, Y, $2A-$2B and in
+82:D270 head what it calls more of the direct page.
+82:D283 head Attack and defence of the form, and for the six others the value at the start + Capsule_SumGrowth; then
+82:D283 head Fighter_UpdateStats. Called with jsr. Needs 8-bit A and 16-bit index. Clobbers A, X, Y and in what it calls
+82:D283 head more of the direct page.
+82:D31C head In: A = the row of Capsule_Growth. Out: $11 = the sum over the levels before the present one, / 16. A number
+82:D31C head of the row is for 16 levels; it counts whole while that sixteenth is below the form, half if it is equal, a
+82:D31C head quarter above. Called with jsr. Needs 16-bit A and index. Clobbers A, X, $11-$18, $1C-$1D; keeps Y.
+82:D378 head Every sixth frame the colours of the light change places, three in each of two palettes. Called with jsr.
+82:D378 head Needs 8-bit A and 16-bit index. Clobbers A, X, $73; keeps Y.
+82:D397 head In: X = three colours in the copy of the palettes. The last becomes the first. Called with jsr. Needs 16-bit
+82:D397 head A and index. Clobbers A; keeps X, Y.
+82:D3AC head A step from dark to the full colours. Out: carry clear when done. Called with jsr. Needs 8-bit A and 16-bit
+82:D3AC head index. Clobbers A, X, Y, $54-$59, $73.
+82:D443 head A step to dark. Out: carry clear when done. Called with jsr. Needs 8-bit A and 16-bit index. Clobbers A, X,
+82:D443 head Y, $54-$59, $73.
+82:D4A8 head HDMA channel 5 for the main screen by lines (Hdma_CapsuleScreens), so that the light lies behind the picture
+82:D4A8 head only. Called with jsr. Needs 8-bit A and 16-bit index. Clobbers A, X, $F2-$FB; keeps Y.
+82:D4D0 head Ends it, and the page of the food has its text rows again. Called with jsr. Needs 8-bit A and 16-bit index.
+82:D4D0 head Clobbers A, X, $F2 and in what it calls more of the direct page; keeps Y.
+82:D4EE head Four sprites with their pictures and colours for Stars_Run. Called with jsr. Needs 8-bit A. Clobbers A, X,
+82:D4EE head Y, $54-$55, $58-$59, $5D-$62, $73 and in what it calls more of the direct page.
+82:D577 head Four stars go round the monster in rising circles, one starts after the other, while the bar of the growth
+82:D577 head runs empty. Called with jsr. Needs 8-bit A and 16-bit index. Clobbers A, X, Y, $04-$07, $74 and in what it
+82:D577 head calls more of the direct page.
+82:D5E9 head In: Y = the star * 4. Out: $00 = its angle, 2 further, 0 to 179. Called with jsr. Needs 16-bit index.
+82:D5E9 head Clobbers A, $00; keeps X, Y.
+82:D5FC head In: Y = the star * 4, X = its sprite. Out: $01 = its distance; after 240 frames it gets another picture and
+82:D5FC head comes in, at 0 it is hidden. Called with jsr. Needs 16-bit index. Clobbers A, $01, $5D-$5F; keeps X, Y.
+82:D62F head Places a star on its circle. In: X = its sprite, $00 the angle, $01 the distance. Called with jsr. Needs
+82:D62F head 16-bit index. Clobbers A; keeps X, Y.
+82:D68C head In: productSign, bit 0 set for a negative product. Out: product+1 with its sign. Called with jsr. Needs
+82:D68C head 16-bit A. Clobbers A; keeps X, Y.
+82:D69C head A shop from start to end; called by the event script with the number of the shop in serviceNumber. Numbers
+82:D69C head from $F0 on are the games of the casino (84:A689). In: serviceNumber. Called with jsl. Any widths. Clobbers
+82:D69C head A, X, Y, DB, $5D-$5F, $71, $73 and in what it calls more of the direct page.
+82:D702 head Layout, scroll bar, keeper's picture and background of the shop. Called with jsr. Needs 8-bit A and 16-bit
+82:D702 head index. Clobbers A, X, Y and in what it calls more of the direct page.
+82:D721 head The windows for the coins (only in a shop that takes them), for the gold and for the list. Called with jsr.
+82:D721 head Needs 16-bit index. Clobbers A, X, Y and in what it calls more of the direct page.
+82:D749 head Texts, values of the heroes and the cursor on the choices of the shop. Called with jsr. Needs 8-bit A and
+82:D749 head 16-bit index. Clobbers A, X, Y, DB, $5F, $74 and in what it calls more of the direct page.
+82:D79D head The cursor goes from the choices into the list. Called with jsr. Needs 8-bit A and 16-bit index. Clobbers A,
+82:D79D head X, Y, $54-$57 and in what it calls more of the direct page.
+82:D7BC head The window for the number of things to buy. In: markedPlace. Out: foundItem, thingCount = 96 with a full
+82:D7BC head bag, owned and worn numbers, buyMax: 99 less those that the party has, at most what the shop has of a thing
+82:D7BC head that was sold to it. Called with jsr. Needs 16-bit index. Clobbers A, X, Y, DB, $04-$05, $54-$57, $5F, $74
+82:D7BC head and in what it calls more of the direct page.
+82:D8A5 head Asks which hero puts the bought thing on. Called with jsr. Needs 8-bit A and 16-bit index. Clobbers A, X, Y,
+82:D8A5 head DB, $54-$57, $5F, $74 and in what it calls more of the direct page.
+82:D8D4 head The window for the heroes who learn a spell. In: markedPlace. Called with jsr. Needs 16-bit index. Clobbers
+82:D8D4 head A, X, Y, DB and in what it calls more of the direct page.
+82:D905 head Texts, price and the cursors for the heroes. Called with jsr. Needs 8-bit A and 16-bit index. Clobbers A, X,
+82:D905 head Y, DB, $5F, $74 and in what it calls more of the direct page.
+82:D970 head The window for the number of things to sell. In: markedPlace. Out: foundItem, buyMax = how many there are.
+82:D970 head Called with jsr. Needs 16-bit index. Clobbers A, X, Y, DB, $04-$05, $54-$57, $5F, $74 and in what it calls
+82:D970 head more of the direct page.
+82:DA13 head In: foundItem. Out: shopPrice, and $05 = how many heroes of the party wear the thing. Called with jsr. Needs
+82:DA13 head 16-bit A and index. Clobbers A, X, Y, $04-$05, $22-$23, $2A-$2B, $54-$55.
+82:DA5C head The picture beside the choices and the background by the kind of the shop: spells, only goods (shopLists =
+82:DA5C head 4), or the others. Called with jsr. Needs 8-bit A and 16-bit index. Clobbers A, X, Y, $56-$59.
+82:DA8F head The choices of the shop until B is pressed. Called with jsr. Needs 8-bit A and 16-bit index. Clobbers A, X,
+82:DA8F head Y, DB and in what it calls more of the direct page.
+82:DAD8 head Another choice: currency, kept cursor places, list and scroll bar. Called with jsr. Needs 8-bit A and 16-bit
+82:DAD8 head index. Clobbers A, X, Y, DB and in what it calls more of the direct page.
+82:DB15 head The list of the choice until B is pressed; A buys, sells or teaches, X shows what the thing does. Called
+82:DB15 head with jsr. Needs 8-bit A and 16-bit index. Clobbers A, X, Y, DB, $74 and in what it calls more of the direct
+82:DB15 head page.
+82:DBC9 head In: A = shopMode. Out: carry set if nothing was opened. Called with jsr. Needs 8-bit A and 16-bit index.
+82:DBC9 head Clobbers A, X, Y, DB, $5D-$61 and in what it calls more of the direct page.
+82:DBCC head By shopMode: sell, buy, learn, buy back.
+82:DBD4 head L or R: a page further. Goes on in ShopList_Run. In: A = 6 or 7, the button. Reached by a jump. Needs 8-bit
+82:DBD4 head A and 16-bit index. Clobbers A, X, Y, DB, $74 and in what it calls more of the direct page.
+82:DBE4 head The list goes back by one. Goes on in ShopList_Run. Reached by a jump. Needs 8-bit A and 16-bit index.
+82:DBE4 head Clobbers A, X, Y, DB, $74 and in what it calls more of the direct page.
+82:DBEA head The list goes on by one. Reached by a jump. Needs 8-bit A and 16-bit index. Clobbers A, X, Y, DB, $74 and in
+82:DBEA head what it calls more of the direct page.
+82:DBED head Scroll bar and markedPlace after a move; back to ShopList_Run.
+82:DC10 head What the thing at the cursor would change for the heroes, by shopMode. Called with jsr. Needs 8-bit A and
+82:DC10 head 16-bit index. Clobbers A, X, Y, $5D-$61 and in what it calls more of the direct page.
+82:DC16 head By shopMode.
+82:DC1E head The values of all heroes with the thing on. A case of Menu_Switch. Needs 16-bit index. Clobbers A, X, Y and
+82:DC1E head in what it calls more of the direct page.
+82:DC27 head Things to sell show nothing. A case of Menu_Switch. Any widths. Keeps A, X, Y.
+82:DC28 head Who can learn the spell or knows it. A case of Menu_Switch. Needs 16-bit index. Clobbers A, X, Y and in what
+82:DC28 head it calls more of the direct page.
+82:DC30 head The window that tells what the thing does. Goes on in ShopList_Run. Reached by a jump. Needs 8-bit A and
+82:DC30 head 16-bit index. Clobbers A, X, Y, DB, $74 and in what it calls more of the direct page.
+82:DC49 head In: A = shopMode. Out: carry clear, A (16 bits) = the item at the cursor, or the spell + $200; carry set at
+82:DC49 head an empty place. Called with jsr. Needs 16-bit index; returns with 16-bit A. Clobbers A, Y, $5D-$61; keeps X.
+82:DC4C head By shopMode.
+82:DC54 head The thing at markedPlace in the bag. A case of Menu_Switch. Needs 16-bit index; returns with 16-bit A.
+82:DC54 head Clobbers A, Y; keeps X.
+82:DC5A head The thing at markedPlace in the list of the shop. A case of Menu_Switch. Needs 16-bit index; returns with
+82:DC5A head 16-bit A. Clobbers A, Y; keeps X.
+82:DC60 head The spell at markedPlace, + $200. A case of Menu_Switch. Needs 16-bit index; returns with 16-bit A. Clobbers
+82:DC60 head A, Y; keeps X.
+82:DC69 head Headline and list anew. Called with jsr. Needs 16-bit index. Clobbers A, X, Y, DB, $5F and in what it calls
+82:DC69 head more of the direct page.
+82:DC8A head Draws the five rows of the list from listTop on. Called with jsr. Needs 16-bit index. Clobbers A, X, Y, DB,
+82:DC8A head $00-$01 and in what it calls more of the direct page.
+82:DCA3 head In: A = shopMode. Called with jsr. Needs 8-bit A and 16-bit index. Clobbers A, X, Y, DB, $5D-$61 and in what
+82:DCA3 head it calls more of the direct page.
+82:DCA6 head By shopMode.
+82:DCAE head Five rows of the bag. A case of Menu_Switch. Needs 8-bit A and 16-bit index. Clobbers A, X, Y, DB, $11-$12,
+82:DCAE head $15-$16 and in what it calls more of the direct page.
+82:DCC1 head Five rows of goods. A case of Menu_Switch. Needs 8-bit A and 16-bit index. Clobbers A, X, Y, DB, $11-$12,
+82:DCC1 head $15-$16 and in what it calls more of the direct page.
+82:DCCF head Five rows of spells. A case of Menu_Switch. Needs 8-bit A and 16-bit index. Clobbers A, X, Y, DB, $11-$12,
+82:DCCF head $15-$16 and in what it calls more of the direct page.
+82:DCDD head One row of the bag below the window. In: $00 its place. Called with jsr. Needs 16-bit index. Clobbers A, X,
+82:DCDD head Y, DB, $11-$12, $15-$16 and in what it calls more of the direct page.
+82:DCF4 head One row of goods below the window. In: $00 its place. Called with jsr. Needs 16-bit index. Clobbers A, X, Y,
+82:DCF4 head DB, $11-$12, $15-$16 and in what it calls more of the direct page.
+82:DD06 head One row of spells below the window. In: $00 its place. Called with jsr. Needs 16-bit index. Clobbers A, X,
+82:DD06 head Y, DB, $11-$12, $15-$16 and in what it calls more of the direct page.
+82:DD18 head As List_ScrollUp; the three parts of ShopList_ShowThing are done in the three frames. Called with jsr. Needs
+82:DD18 head 16-bit index. Clobbers A, X, Y, DB, $5D-$61 and in what it calls more of the direct page.
+82:DDAE head As List_ScrollDown. Called with jsr. Needs 16-bit index. Clobbers A, X, Y, DB, $5D-$61 and in what it calls
+82:DDAE head more of the direct page.
+82:DE53 head A message of the keeper. In: Y = its number, and in the upper byte the frames to wait (bit 7: the text is
+82:DE53 head sent now). Called with jsr. Needs 8-bit A and 16-bit index. Clobbers A, X, Y, DB, $00-$01, $5F, $74 and in
+82:DE53 head what it calls more of the direct page.
+82:DE75 head Sounds and thanks after a trade; a thing that was bought back leaves soldThings. Called with jsr. Needs
+82:DE75 head 8-bit A and 16-bit index. Clobbers A, X, Y, DB and in what it calls more of the direct page.
+82:DEA4 head Sells the thing at markedPlace: number, price, gold; what was sold can be bought back. Out: carry set if
+82:DEA4 head there is nothing or it has to be kept. A case of Menu_Switch. Needs 16-bit index. Clobbers A, X, Y, DB and
+82:DEA4 head in what it calls more of the direct page.
+82:DF45 head Buys the thing at markedPlace: number, then the payment by shopCurrency. A case of Menu_Switch. Needs 8-bit
+82:DF45 head A and 16-bit index. Clobbers A, X, Y, DB and in what it calls more of the direct page.
+82:DFA5 head In: A = shopCurrency. Out: carry clear if it is done, else Y = the message that says why not. Called with
+82:DFA5 head jsr. Needs 8-bit A and 16-bit index. Clobbers A, X, Y, DB, $5D-$61 and in what it calls more of the direct
+82:DFA5 head page.
+82:DFA8 head By shopCurrency: gold, coins, coins for gold.
+82:DFAE head Another number of things. Goes on in Shop_Buy. Reached by a jump. Needs 8-bit A and 16-bit index. Clobbers
+82:DFAE head A, X, Y, DB and in what it calls more of the direct page.
+82:DFC4 head A hero puts the bought thing on. Out: carry set if the thing shall go into the bag; carry clear if it is
+82:DFC4 head done or was given up. Called with jsr. Needs 8-bit A and 16-bit index. Clobbers A, X, Y, DB, $22 and in what
+82:DFC4 head it calls more of the direct page.
+82:E012 head Out: shopCurrency by shopLists and the choice: in a shop with coins the first choice sells coins, the others
+82:E012 head take them. Called with jsr. Needs 8-bit A. Clobbers A; keeps X, Y.
+82:E02C head Pays with gold or coins. A single thing that can be worn may be put on at once, else it goes into the bag.
+82:E02C head Out: carry clear if done, else Y = the message: too little gold or coins, bag full. A case of Menu_Switch.
+82:E02C head Needs 8-bit A and 16-bit index. Clobbers A, X, Y, DB, $74 and in what it calls more of the direct page.
+82:E0A9 head Coins for gold: the number times Shop_CoinPacks. Out: carry clear if done, else Y = the message. A case of
+82:E0A9 head Menu_Switch. Needs 16-bit index. Clobbers A, X, Y, DB and in what it calls more of the direct page.
+82:E0E2 head In: foundItem, $18A to $18D. Out: A = how many coins it stands for. Called with jsr. Needs 16-bit A and
+82:E0E2 head index. Clobbers A, X; keeps Y.
+82:E0F0 head Coins of the four items, words.
+82:E0F8 head The hero of $2A puts the thing on, pays, and the values are drawn anew. Called with jsr. Needs 16-bit index.
+82:E0F8 head Clobbers A, X, Y, DB and in what it calls more of the direct page.
+82:E140 head In: foundItem, tradeCount. Adds to the same thing or takes a free place. Called with jsr. Needs 16-bit
+82:E140 head index. Clobbers A, X, Y, $54-$57.
+82:E167 head Heroes learn the spell at markedPlace, until B is pressed, one has learned it, or the gold is too little.
+82:E167 head Those who know it or cannot learn it are refused. A case of Menu_Switch. Needs 8-bit A and 16-bit index.
+82:E167 head Clobbers A, X, Y, DB, $22-$23 and in what it calls more of the direct page.
+82:E1DE head In: $2A the hero, foundItem the spell, menuHero. Puts it into the first free place of the 36. Out: $2A = the
+82:E1DE head spells of the hero. Called with jsr. Needs 16-bit index. Clobbers A, X, Y, $2A-$2B, $5D-$5F.
+82:E20C head Out: price = shopPrice * tradeCount. Called with jsr. Needs 8-bit A and 16-bit index. Clobbers A, X; keeps
+82:E20C head Y.
+82:E22C head Up and down 10, right and left 1 more or less, from 1 to buyMax; draws number and price. Called with jsr.
+82:E22C head Needs 8-bit A and 16-bit index. Clobbers A, X, Y, DB, $5F, $74 and in what it calls more of the direct page.
+82:E290 head In: A = shopCurrency, 0 or 1; price or coinPrice. Called with jsr. Any widths. Clobbers A, Y, $5D-$61; keeps
+82:E290 head X.
+82:E293 head Gold, coins.
+82:E297 head Reads the record of the shop: which lists it has, their addresses and lengths. Out: shopLists, shopChoices,
+82:E297 head shopListPtrs, shopListLengths. Called with jsr. Needs 8-bit A and 16-bit index. Clobbers A, X, Y, $00-$01,
+82:E297 head $08-$0A.
+82:E319 head In: X = the list * 2. Out: its address in shopListPtrs, one more choice. Called with jsr. Needs 8-bit A and
+82:E319 head 16-bit index. Clobbers A; keeps X, Y.
+82:E327 head The list of the choice at the cursor. Out: shopMode, $FC-$FE the list, listCount, listTopMax, for things
+82:E327 head ownedCounts; the scroll bar. Called with jsr. Needs 16-bit index. Clobbers A, X, Y, $08-$0A, $FC-$FE and in
+82:E327 head what it calls more of the direct page.
+82:E433 head Lists what was sold and can be bought back at 7E:97E0, from soldThings. Called with jsr. Needs 8-bit A and
+82:E433 head 16-bit index. Clobbers A, X, Y, $00-$01.
+82:E46B head In: $08-$0A a list of words with 0 at its end, X = the list * 2. Out: its length in shopListLengths, $08
+82:E46B head behind it. Called with jsr. Needs 16-bit index. Clobbers A, Y, $08-$09; keeps X.
+82:E484 head The same for a list of bytes with $FF at its end. Called with jsr. Needs 16-bit index. Clobbers A, Y,
+82:E484 head $08-$09; keeps X.
+82:E49E head The window with the choices; its height depends on how many there are. Called with jsr. Needs 8-bit A and
+82:E49E head 16-bit index. Clobbers A, X, Y, DB, $5F and in what it calls more of the direct page.
+82:E4D0 head Height of the window for 1 to 5 choices.
+82:E4D5 head The seven values of every hero of the party. Called with jsr. Needs 16-bit index. Clobbers A, X, Y, $26-$27,
+82:E4D5 head $2A-$2B and in what it calls more of the direct page.
+82:E504 head In: $2A = the first value, X = place in the map. Called with jsr. Needs 16-bit A and index. Clobbers A, X, Y
+82:E504 head and in what it calls more of the direct page.
+82:E51A head Place in the map for each hero of the party, words.
+82:E522 head Part 1 of the preview: who can wear the thing at the cursor, and its values. Out: shopSlotOffset, foundItem.
+82:E522 head Called with jsr. Needs 16-bit index. Clobbers A, X, Y, $26-$27, $2A-$2B, $54-$55.
+82:E569 head In: $2A the hero, Y = place in the party, shopSlotOffset, the record of the thing. Out: the word at $48 of
+82:E569 head the record: shopSlotOffset, and 1 in the upper byte if the hero can wear it; the preview as
+82:E569 head Preview_SetWithItem. Called with jsr. Needs 16-bit index. Clobbers A, X, Y.
+82:E586 head Part 2: the values of all heroes with the thing on. Called with jsr. Needs 16-bit index. Clobbers A, X, Y,
+82:E586 head $26-$27, $2A-$2B, $C1-$C2.
+82:E5AC head Takes the values of the thing off that is worn there now; 2 in the upper byte if it is the same thing.
+82:E5AC head Called with jsr. Needs 16-bit A and index. Clobbers A, X, Y.
+82:E5E1 head Part 3: the new values beside the old ones, and the pose of the heroes. Called with jsr. Needs 16-bit index.
+82:E5E1 head Clobbers A, X, Y, $26-$27, $2A-$2B, $E7-$E8, $EA-$EB, $ED-$EE and in what it calls more of the direct page.
+82:E624 head Values that get better or worse, in two colours; equal ones are left out, and all if the hero cannot wear
+82:E624 head it. Called with jsr. Needs 16-bit A and index. Clobbers A, X, Y and in what it calls more of the direct
+82:E624 head page.
+82:E664 head Picture of the hero: 0 nothing, 2 cannot wear it, 3 wears it already. Called with jsr. Needs 16-bit A and
+82:E664 head index. Clobbers A, $5D-$5F; keeps X, Y.
+82:E689 head Place in the map for each hero of the party, words.
+82:E691 head The pose of every hero for the spell at the cursor. Called with jsr. Needs 16-bit A and index. Clobbers A,
+82:E691 head X, Y, $22-$23 and in what it calls more of the direct page.
+82:E6BE head In: X = the number of spells in the record, Y = their place in it, menuHero. Picture 2: cannot learn it, 3
+82:E6BE head knows it, 0 can learn it. Called with jsr. Needs 8-bit A and 16-bit index. Clobbers A, X, Y, $00-$01,
+82:E6BE head $2A-$2B, $5D-$5F.
+82:E6FC head In: markedPlace. Out: foundItem = the spell; carry clear. Called with jsr. Needs 16-bit A and index.
+82:E6FC head Clobbers A, Y; keeps X.
+82:E709 head In: markedPlace. Out: foundItem = the item; carry clear. Called with jsr. Needs 16-bit A and index. Clobbers
+82:E709 head A, Y; keeps X.
+82:E718 head In: markedPlace. Out: A = the item; carry set if the place is empty. Called with jsr. Needs 16-bit A and
+82:E718 head index. Clobbers A, Y; keeps X.
+82:E729 head In: serviceNumber. Out: $08-$0A = the record of the shop. Called with jsr. Needs 8-bit A and 16-bit index.
+82:E729 head Clobbers A, X, Y, $08-$0A.
+82:E746 head The pages that are called from outside with a number, from the start of the game and from event scripts. In:
+82:E746 head serviceNumber: 0 the files of the title, 1 a name for a hero, 2 the priest, 3 a capsule monster joins, 4
+82:E746 head something was found and the bag is full, 5 save, 6 clear the save RAM, 7 the report, 8 only the values of
+82:E746 head the party new. Called with jsl. Needs 8-bit A and 16-bit index. Clobbers A, X, Y, DB, $5D-$61 and in what it
+82:E746 head calls more of the direct page.
+82:E74B head By serviceNumber.
+82:E75D head The page of the files, from the title. A case of Menu_Switch. Needs 8-bit A and 16-bit index. Clobbers A, X,
+82:E75D head Y, DB and in what it calls more of the direct page.
+82:E77C head A new name for the hero of $2A. The caller has the screen of the menus. A case of Menu_Switch. Needs 8-bit A
+82:E77C head and 16-bit index. Clobbers A, X, Y, DB, $68-$6A, $71 and in what it calls more of the direct page.
+82:E78D head The priest. A case of Menu_Switch. Needs 8-bit A and 16-bit index. Clobbers A, X, Y, DB and in what it calls
+82:E78D head more of the direct page.
+82:E7AA head A capsule monster joins: its name is asked for, its level comes from Capsule_StartLevels. The first one is
+82:E7AA head taken at once. In: serviceArgument = the kind. A case of Menu_Switch. Needs 8-bit A and 16-bit index.
+82:E7AA head Clobbers A, X, Y, DB, $2A-$2B and in what it calls more of the direct page.
+82:E80C head Puts a found thing into the bag, or opens the page for it if there is no room for a single one (with more
+82:E80C head nothing happens). In: foundItem, thingCount, serviceArgument: the thing must not be left if it is not 0.
+82:E80C head Out: bit 7 of foundItem+1 if the page was open. A case of Menu_Switch. Needs 16-bit index. Clobbers A, X, Y,
+82:E80C head DB, $73 and in what it calls more of the direct page.
+82:E861 head The page to save. A case of Menu_Switch. Needs 8-bit A and 16-bit index. Clobbers A, X, Y, DB and in what it
+82:E861 head calls more of the direct page.
+82:E87B head Clears the save RAM or shows the report. A case of Menu_Switch. Needs 8-bit A and 16-bit index. Clobbers A,
+82:E87B head X, Y, DB and in what it calls more of the direct page.
+82:E893 head The values of all heroes of the party. A case of Menu_Switch. Needs 16-bit index. Clobbers A, X, Y, $22-$23,
+82:E893 head $2A-$2B, $C1-$C2.
+82:E8B2 head Keeps the present game, lets the page run and makes the screen dark. Called with jsr. Needs 8-bit A and
+82:E8B2 head 16-bit index. Clobbers A, X, Y, DB and in what it calls more of the direct page.
+82:E8CB head In: A = the number of the service. Called with jsr. Needs 8-bit A and 16-bit index. Clobbers A, X, Y, DB,
+82:E8CB head $5D-$61 and in what it calls more of the direct page.
+82:E8CE head By the number of the service.
+82:E8DE head The screen of the menus as new: letters, pictures, colours, no cursor. Sets servicePageOpen. Called with
+82:E8DE head jsr. Needs 8-bit A and 16-bit index. Clobbers A, X, Y, $71, $73 and in what it calls more of the direct
+82:E8DE head page.
+82:E917 head Pictures and colours of the heroes: A = 0 all seven for the files, else those of the party, who are placed
+82:E917 head too. Called with jsr. Needs 8-bit A and 16-bit index. Clobbers A, X, Y, $5D-$5F, $73 and in what it calls
+82:E917 head more of the direct page.
+82:E941 head Song and page of the files, from the title. A case of Menu_Switch. Needs 8-bit A and 16-bit index. Clobbers
+82:E941 head A, X, Y, DB and in what it calls more of the direct page.
+82:E95D head The priest until B is pressed: cure, take a curse away, save. A case of Menu_Switch. Needs 8-bit A and
+82:E95D head 16-bit index. Clobbers A, X, Y, DB and in what it calls more of the direct page.
+82:E998 head Where the cursor starts: on the last file if it is good, else on the new game. Reads the first byte of the
+82:E998 head save RAM: bits 0-1 the last file, 2-3 how many ways to begin a new game there are besides the first. Out:
+82:E998 head newGameKinds, fileCursor, fileRow, fileColumn. Called with jsr. Needs 8-bit A and 16-bit index. Clobbers A,
+82:E998 head X; keeps Y.
+82:E9D5 head The cursor on the new game: chooses its kind, which goes to rewardFlags; down goes to the files. Called with
+82:E9D5 head jsr. Needs 8-bit A and 16-bit index. Clobbers A, X, Y, DB, $22 and in what it calls more of the direct page.
+82:EA3B head The cursor on the four files: loads one after a question, or begins a new game in an empty one. Out: carry
+82:EA3B head set if the cursor has gone up to the new game. Called with jsr. Needs 8-bit A and 16-bit index. Clobbers A,
+82:EA3B head X, Y, DB, $22 and in what it calls more of the direct page.
+82:EAF4 head The files to save: asks before one is written over. Called with jsr. Needs 8-bit A and 16-bit index.
+82:EAF4 head Clobbers A, X, Y, DB, $74 and in what it calls more of the direct page.
+82:EB9A head The question about one file. Out: carry clear for yes; carry set for no, and the kept game is brought back.
+82:EB9A head Called with jsr. Needs 8-bit A and 16-bit index. Clobbers A, X, Y, DB and in what it calls more of the
+82:EB9A head direct page.
+82:EBF2 head The page for a name: A takes a letter, B takes the last one away, X or Start ends. In: $2A the record with
+82:EBF2 head the name. A case of Menu_Switch. Needs 8-bit A and 16-bit index. Clobbers A, X, Y, DB, $74 and in what it
+82:EBF2 head calls more of the direct page.
+82:ECAF head Out: carry set if the name is empty or only blanks. Called with jsr. Needs 8-bit A and 16-bit index.
+82:ECAF head Clobbers A, Y; keeps X.
+82:ECC7 head Out: carry set with B; else A = serviceArgument = $FF to save, 0 cure, 1 take a curse away. Called with jsr.
+82:ECC7 head Needs 8-bit A and 16-bit index. Clobbers A, X, Y, DB, $31 and in what it calls more of the direct page.
+82:ECF3 head Asks for the hero until B is pressed. Heroes who need nothing are refused. Called with jsr. Needs 8-bit A
+82:ECF3 head and 16-bit index. Clobbers A, X, Y, DB, $22-$23, $54-$57 and in what it calls more of the direct page.
+82:ED50 head Says the price, and with yes and enough gold helps the hero. Called with jsr. Needs 8-bit A and 16-bit
+82:ED50 head index. Clobbers A, X, Y, DB and in what it calls more of the direct page.
+82:EDDF head Cures poison and death with full HP, or takes the curse from all that is worn, by serviceArgument. Called
+82:EDDF head with jsr. Needs 8-bit A and 16-bit index. Clobbers A, X, Y, DB, $22-$23, $5F and in what it calls more of
+82:EDDF head the direct page.
+82:EE28 head Clears the whole save RAM after two questions, and says so. A case of Menu_Switch. Needs 16-bit index.
+82:EE28 head Clobbers A, X, Y, DB and in what it calls more of the direct page.
+82:EEC2 head In: markedPlace: 0 the first question, 1 the second, 2 that it is done. Called with jsr. Needs 16-bit index.
+82:EEC2 head Clobbers A, X, Y, DB, $5F, $74 and in what it calls more of the direct page.
+82:EEF2 head The report of the game. A case of Menu_Switch. Needs 8-bit A and 16-bit index. Clobbers A, X, Y, DB and in
+82:EEF2 head what it calls more of the direct page.
+82:EEF7 head The cursors on the new game and on the files, and the pictures of the heroes. Called with jsr. Needs 8-bit A
+82:EEF7 head and 16-bit index. Clobbers A, X, Y and in what it calls more of the direct page.
+82:EF25 head Draws the page of the files. In: X = the sprite of the cursor that starts. Called with jsr. Needs 8-bit A
+82:EF25 head and 16-bit index. Clobbers A, X, Y, DB, $5F and in what it calls more of the direct page.
+82:EFAF head Size of the upper window by the number of ways to begin, words: width * 256 + height.
+82:EFB5 head The cursor goes from the new game to the files. Called with jsr. Needs 8-bit A and 16-bit index. Clobbers A,
+82:EFB5 head X, $5D-$5F; keeps Y.
+82:EFC5 head A window with a text at one of two places. In: carry set: the upper one. Called with jsr. Needs 16-bit
+82:EFC5 head index. Clobbers A, X, Y, DB, $5F and in what it calls more of the direct page.
+82:EFF6 head Reads a file for a look: place, heroes, play time, gold and the question. In: cursorPlace, the file. If
+82:EFF6 head fromNewGame is not 0 the kept game is brought back afterwards. Called with jsr. Needs 8-bit A and 16-bit
+82:EFF6 head index. Clobbers A, X, Y, DB, $5F and in what it calls more of the direct page.
+82:F0A2 head Windows and cursor of the page for a name. Out: listCount = 0 (letters), nameMapPlace. Called with jsr.
+82:F0A2 head Needs 16-bit index. Clobbers A, X, Y and in what it calls more of the direct page.
+82:F0F6 head Draws the name as it is. Called with jsr. Needs 16-bit index. Clobbers A, X, Y, DB, $5F and in what it calls
+82:F0F6 head more of the direct page.
+82:F117 head Draws the letters. Called with jsr. Needs 16-bit index. Clobbers A, X, Y, DB, $5F, $74 and in what it calls
+82:F117 head more of the direct page.
+82:F139 head Windows, texts and cursor of the priest. Called with jsr. Needs 16-bit index. Clobbers A, X, Y, DB, $5F, $74
+82:F139 head and in what it calls more of the direct page.
+82:F190 head The heroes, gold and the window for what the priest says. Called with jsr. Needs 8-bit A and 16-bit index.
+82:F190 head Clobbers A, X, Y, DB, $54-$57, $5F, $74 and in what it calls more of the direct page.
+82:F20A head Reads what the page shows of the four files into fileSummaries. Called with jsr. Needs 8-bit A and 16-bit
+82:F20A head index. Clobbers A, X, Y and in what it calls more of the direct page.
+82:F22B head In: A = the file, Y = the address of its summary. A bad or empty file gets 0 for the number of heroes.
+82:F22B head Called with jsr. Needs 8-bit A and 16-bit index. Clobbers A, X, Y, $00, $1C-$1E, $54, $60-$62.
+82:F2C0 head Where the level of each hero lies in an unpacked file, words.
+82:F2CE head Draws the four files. Called with jsr. Needs 8-bit A and 16-bit index. Clobbers A, X, Y, DB, $1B, $1E and in
+82:F2CE head what it calls more of the direct page.
+82:F2FE head Name, play time, heroes and levels of a file. In: X = the file * 2, Y = its summary. Called with jsr. Needs
+82:F2FE head 16-bit index. Clobbers A, X, Y, DB, $11, $13-$15, $19-$1A, $1C-$1D, $5F and in what it calls more of the
+82:F2FE head direct page.
+82:F36B head First sprite of the heroes of each file, words. The eight bytes in front of it are read by nothing.
+82:F373 head Place of the heroes of each file, words: y * 256 + x.
+82:F37B head Place in the map for each file, words.
+82:F383 head In: A = the number of heroes, X = the first sprite. Called with jsr. Needs 8-bit A. Clobbers A, X, Y, $04.
+82:F395 head In: A = the number of heroes, X = the first sprite, Y = the place, $1C-$1E the summary. Called with jsr.
+82:F395 head Needs 8-bit A and 16-bit index. Clobbers A, X, Y, $02-$05, $5D-$5F.
+82:F3DD head The heroes of all files stand still: pictures from 7 on lose 7. Called with jsr. Needs 8-bit A and 16-bit
+82:F3DD head index. Clobbers A, X, $5D-$5F; keeps Y.
+82:F3FC head The heroes of the file at the cursor walk: their pictures get 7 more. Called with jsr. Needs 16-bit index.
+82:F3FC head Clobbers A, X, Y, $5D-$5F.
+82:F427 head The levels below the heroes. In: A = the number of heroes, X = the first sprite. Called with jsr. Needs
+82:F427 head 8-bit A and 16-bit index. Clobbers A, X, Y, DB, $00-$01, $04, $11, $5F and in what it calls more of the
+82:F427 head direct page.
+82:F46C head Keeps the place of a cursor. In: X = its sprite. Nothing calls it. Called with jsr. Needs 8-bit A and 16-bit
+82:F46C head index. Clobbers A, X; keeps Y.
+82:F481 head Gives the cursor the kept place. Called with jsr. Needs 8-bit A and 16-bit index. Clobbers A, X; keeps Y.
+82:F496 head The name of the map where the game was saved, in the letters of the dialogues. Called with jsr. Needs 16-bit
+82:F496 head index. Clobbers A, X, Y, $00-$01, $08-$0B and in what it calls more of the direct page.
+82:F4D7 head A number from 0 to 2 goes on (carry clear) or back. Nothing calls it. Called with jsr. Needs 8-bit A.
+82:F4D7 head Clobbers A; keeps X, Y.
+82:F4F4 head Out: $08-$0A, $0B-$0D: the upper and lower place in the map for the next letter. Called with jsr. Any
+82:F4F4 head widths. Clobbers A, $08-$0D; keeps X, Y.
+82:F50A head Draws up to five letters. In: $2A the record. Called with jsr. Needs 8-bit A and 16-bit index. Clobbers A,
+82:F50A head X, Y, $08-$0D.
+82:F523 head The letter at the cursor goes behind the name, five at most. The columns on the right have another half of
+82:F523 head Name_Letters. Called with jsr. Needs 8-bit A and 16-bit index. Clobbers A, X, Y, $08-$0D, $74.
+82:F556 head In: A = a letter; from $CD on it has a second tile above it. Called with jsr. Needs 16-bit index. Clobbers
+82:F556 head A, X, Y.
+82:F585 head Takes the last letter away. Out: carry set if there is none. Called with jsr. Needs 8-bit A and 16-bit
+82:F585 head index. Clobbers A, Y, $08-$0D; keeps X.
+82:F5AF head Takes all letters away. Called with jsr. Needs 8-bit A and 16-bit index. Clobbers A, Y, $08-$0D; keeps X.
+82:F5B5 head The price for the hero of $2A. Cure: level * 2 if poisoned, + level * 10 if dead. Curse: the prices of all
+82:F5B5 head cursed things worn, each / 16. In: serviceArgument. Out: price. Called with jsr. Needs 8-bit A and 16-bit
+82:F5B5 head index. Clobbers A, X, Y.
+82:F637 head In: Y = the number of the text, and in the upper byte the frames to wait. Called with jsr. Needs 16-bit
+82:F637 head index. Clobbers A, X, Y, DB, $00-$01, $5F, $74 and in what it calls more of the direct page.
+82:F660 head Keeps the present game: RAM from $0100 on, $10D8 bytes, and 7F:F080 on, $15B bytes. Called with jsr. Needs
+82:F660 head 8-bit A and 16-bit index. Clobbers A, X; keeps Y.
+82:F682 head Brings back what Game_Keep has kept. Called with jsr. Needs 8-bit A and 16-bit index. Clobbers A, X; keeps
+82:F682 head Y.
+82:F6A4 head In: $2A the hero. Clears the sums of the equipment, wornAttack to wornMagicResist. Called with jsr. Needs
+82:F6A4 head 16-bit A and index. Clobbers X; keeps A, Y.
+82:F6BC head In: $2A the hero. Clears attackChange to magicResistChange, which the menus use for the preview. Nothing
+82:F6BC head calls it. Called with jsr. Needs 16-bit A and index. Clobbers X; keeps A, Y.
+82:F6D4 head In: $2A the hero. Clears what was added for good, extraMaxHp to extraMagicResist. Called with jsr. Needs
+82:F6D4 head 16-bit A and index. Clobbers X; keeps A, Y.
+82:F6F2 head In: the record of a thing (itemSlots). Out: A = the place of the equipment, 0 to 5: the lowest bit. Called
+82:F6F2 head with jsr. Needs 16-bit A. Clobbers A, $54-$55; keeps X, Y.
+82:F703 head In: A = a place of the equipment, 0 to 5. Out: Y = shopSlotOffset = its offset in the record of a hero.
+82:F703 head Called with jsr. Needs 16-bit A and index. Clobbers A, Y; keeps X.
+82:F710 head In: $2A the hero, Y = the offset of the place. Out: the record of the thing; carry set if the place is
+82:F710 head empty. Called with jsr. Needs 16-bit A and index. Clobbers A, X, Y.
+82:F722 head In: $2A the hero. Adds the values of the unpacked thing to the sums of the equipment. Called with jsr. Needs
+82:F722 head 16-bit A and index. Clobbers A, X; keeps Y.
+82:F76B head In: $2A the hero. Preview = sums of the equipment + the values of the unpacked thing. Called with jsr. Needs
+82:F76B head 16-bit A and index. Clobbers A, X; keeps Y.
+82:F7B4 head In: $2A the hero. Adds the values of the unpacked thing to the preview. Nothing calls it. Called with jsr.
+82:F7B4 head Needs 16-bit A and index. Clobbers A, X; keeps Y.
+82:F7FD head In: $2A the hero. Takes the values of the unpacked thing from the preview. Called with jsr. Needs 16-bit A
+82:F7FD head and index. Clobbers A, X; keeps Y.
+82:F846 head In: $2A the hero. The sums of all that the hero wears. Called with jsr. Any widths. Clobbers A, X, Y.
+82:F864 head The preview with a thing in place of the one that is worn there. In: $2A the hero, A = the place,
+82:F864 head itemNumber. Called with jsr. Any widths. Clobbers A, X, Y.
+82:F87D head In: $2A the hero. Out: A = how many cursed things the hero wears. Called with jsr. Needs 16-bit A and index.
+82:F87D head Clobbers A, X, Y.
+82:F893 head In: $2A the hero, A = a place of the equipment. Out: carry set if the thing there is cursed (flag $08 of its
+82:F893 head record), itemNumber, Y = its offset. Called with jsr. Needs 16-bit A and index. Clobbers A, X, Y.
+82:F8AF head Takes all cursed things off into the bag. Nothing calls it. Called with jsr. Needs 16-bit A and index.
+82:F8AF head Clobbers A, X, Y, $11-$12, $54-$55.
+82:F8C6 head In: $2A the hero. Every cursed thing worn becomes the next item, its pure form. Called with jsr. Needs
+82:F8C6 head 16-bit A and index. Clobbers A, X, Y.
+82:F8DC head Puts a worn thing into the bag. In: $2A the hero, A = the place, thingCount, carry set: not if it is cursed.
+82:F8DC head Out: carry set if it is not possible: empty, cursed, or no room. Called with jsr. Needs 16-bit A and index.
+82:F8DC head Clobbers A, X, Y, $11-$12, $54-$55.
+82:F925 head Puts on a thing of the bag; what was worn goes into the bag. In: $2A the hero, X = the place in the bag, Y =
+82:F925 head the offset in the record, thingCount. Out: carry set if there is no room. Called with jsr. Needs 16-bit A
+82:F925 head and index. Clobbers A, X, $11-$14, $54-$57; keeps Y.
+82:F97D head The same for foundItem, which is not in the bag. Called with jsr. Needs 16-bit A and index. Clobbers A, X,
+82:F97D head $54-$57; keeps Y.
+82:F9B6 head Changes a worn thing with the only one of its kind in a full bag. In: X = the place in the bag, Y = the
+82:F9B6 head offset in the record. Called with jsr. Needs 16-bit A and index. Clobbers A; keeps X, Y.
+82:F9C9 head Out: wornColours, for each place of the equipment 5 if the thing is cursed, else 7. Called with jsr. Needs
+82:F9C9 head 16-bit index. Clobbers A, X, Y.
+82:F9E8 head In: X = the place in the bag, A = how many, Y = the item. Called with jsr. Needs 16-bit A and index.
+82:F9E8 head Clobbers A, $54-$55; keeps X, Y.
+82:F9F2 head Puts foundItem into the bag, thingCount of it, or a key item into keyItems. Out: carry clear and foundItem =
+82:F9F2 head 0; carry set if there is no room. Called with jsr. Needs 16-bit A and index. Clobbers A, X, Y, $54-$57.
+82:FA2E head In: foundItem. Out: carry clear if it is a key item that was not there; carry set and A = 1 there already, 2
+82:FA2E head no key item. Called with jsr. Needs 16-bit A and index. Clobbers A, X, Y, $54-$55.
+82:FA57 head Takes foundItem away, thingCount of it, for the event scripts. Out: carry set if the bag has none; a key
+82:FA57 head item that is missing counts as done. Called with jsl. Needs 16-bit A and index. Clobbers A, X, Y, $54-$57.
+82:FA77 head In: foundItem. Out: carry clear if it was taken away; carry set and A = 1 not there, 2 no key item. Called
+82:FA77 head with jsr. Needs 16-bit A and index. Clobbers A, X, Y, $54-$55.
+82:FAA0 head In: X = the place in the bag, A = how many more; 99 at most. Called with jsr. Needs 16-bit A and index.
+82:FAA0 head Clobbers A, $54-$57; keeps X, Y.
+82:FAD0 head In: X = the place in the bag, A = how many fewer. At 0 the place is empty. Called with jsr. Needs 16-bit A
+82:FAD0 head and index. Clobbers A, $54-$57; keeps X, Y.
+82:FAF4 head In: X = the place in the bag. Out: A = how many, carry set if 99. Called with jsr. Needs 16-bit A and index.
+82:FAF4 head Clobbers A; keeps X, Y.
+82:FB04 head Out: A = how many of the 96 places are taken; carry clear if all. Called with jsr. Needs 16-bit A and index.
+82:FB04 head Clobbers A, X, Y.
+82:FB1F head Looks for a thing in keyItems and in the bag. In: A = the item. Out: carry clear if it is there: A = how
+82:FB1F head many, X = its place in the bag; for a key item A = 1 and no place. Called with jsl. Needs 16-bit A and
+82:FB1F head index. Clobbers A, X, $54-$55; keeps Y.
+82:FB51 head In: A = the item. Out: Y = the word in keyItems, X = its bit * 2; carry clear if it is there, else A = 1 for
+82:FB51 head a key item, 2 for another. Called with jsr. Needs 16-bit A and index. Clobbers A, X, Y, $54-$55.
+82:FB94 head Out: X = the first empty place; carry set if there is none. Called with jsr. Needs 16-bit A and index.
+82:FB94 head Clobbers A, X; keeps Y.
+82:FBA7 head Copies the bag to 7E:8000. Called with jsr. Any widths. Clobbers A, X; keeps Y.
+82:FBC6 head Copies it back. Nothing calls it. Called with jsr. Any widths. Clobbers A, X; keeps Y.
+82:FBE5 head Out: A = the place at the cursor in the whole list, times 2. Called with jsr. Needs 16-bit A. Clobbers A;
+82:FBE5 head keeps X, Y.
+82:FBEE head In: markedPlace. Out: itemNumber with its record; carry set if the place is empty. Called with jsr. Needs
+82:FBEE head 16-bit A and index. Clobbers A, X; keeps Y.
+82:FC08 head Changes markedPlace and secondPlace. Called with jsr. Needs 16-bit A and index. Clobbers A, X, Y, $54-$55.
+82:FC1F head Throws away all of the thing at markedPlace; it can be bought in the shops then. Out: carry set if the place
+82:FC1F head is empty or the thing has to be kept. Called with jsr. Needs 16-bit A and index. Clobbers A, X, $54-$57;
+82:FC1F head keeps Y.
+82:FC3F head In: X = n, from 0. Out: A = the item that is the n-th of those in hand; carry set if there are fewer. Called
+82:FC3F head with jsr. Needs 16-bit A and index. Clobbers A, X, Y, $54-$59.
+82:FC7D head In: X = the item. Out: A = how many of it can be bought back; 0 for the number 0. Called with jsr. Needs
+82:FC7D head 16-bit A and index. Clobbers A, X; keeps Y.
+82:FC97 head In: X = the item, A = how many. 15 at most. Called with jsr. Needs 16-bit A and index. Clobbers A, X,
+82:FC97 head $54-$57; keeps Y.
+82:FCC7 head In: X = the item, A = how many. Called with jsr. Needs 16-bit A and index. Clobbers A, X, $54-$57; keeps Y.
+82:FCED head In: X = the item, A = how many. Out: X = its byte in soldThings, carry set for the upper half, $56 the lower
+82:FCED head and $57 the upper half, $54 the number, 15 at most. Called with jsr. Needs 16-bit A and index. Clobbers A,
+82:FCED head X, $54-$57; keeps Y.
+82:FD15 head All that a hero wears goes to the shops, for the event scripts. In: A = the hero. Called with jsl. Needs
+82:FD15 head 16-bit A and index. Clobbers A, X, Y, $2A-$2B, $54-$57.
+82:FD3D head In: A = the hero, spellNumber. Out: carry clear if the hero has learned it; set if they cannot, know it or
+82:FD3D head have no place left. Called with jsl. Needs 16-bit index. Clobbers A, X, Y, $22-$23, $2A-$2B.
+82:FD81 head The window that tells what a thing does. A or an arrow goes on to its IP skill and back, B or X close it.
+82:FD81 head In: infoThing: an item, or a spell + $200; X = the place of the window (Info_Cases), Y = the layouts of the
+82:FD81 head text rows (Menu_SetTextRows): with the window in the lower byte, afterwards in the upper. Called with jsr.
+82:FD81 head Needs 8-bit A and 16-bit index. Clobbers A, X, Y, DB, $74 and in what it calls more of the direct page.
+82:FDEC head Draws window and text by infoPlace. Called with jsr. Needs 8-bit A and 16-bit index. Clobbers A, X, Y, DB,
+82:FDEC head $5D-$61 and in what it calls more of the direct page.
+82:FDF2 head 0 in the shops and the page of the equipment, 1 over a list.
+82:FDF6 head With a window of its own. A case of Menu_Switch. Needs 16-bit index. Clobbers A, X, Y, DB, $00-$01, $5F and
+82:FDF6 head in what it calls more of the direct page.
+82:FE44 head In the window of the list. A case of Menu_Switch. Needs 16-bit index. Clobbers A, X, Y, DB, $00-$01, $5F and
+82:FE44 head in what it calls more of the direct page.
+82:FE89 head Layout of the text rows and the maps, then a frame. Reached by a jump. Needs 8-bit A and 16-bit index.
+82:FE89 head Clobbers A, X, $74 and in what it calls more of the direct page; keeps Y.
+82:FE98 head HDMA channel 5 sets the window of the sprites (WOBJSEL) in the lines of the text, so that none lies over it
+82:FE98 head (Hdma_InfoSprites). Called with jsr. Needs 8-bit A and 16-bit index. Clobbers A, X, $F2-$FB; keeps Y.
+82:FEC0 head Ends that. Called with jsr. Needs 8-bit A. Clobbers A, $F2; keeps X, Y.
+82:FEC8 head Unpacks the thing of infoThing. Out: $0B-$0D its name, infoPage = 0 for an item, 1 for a spell, infoSkill =
+82:FEC8 head the IP skill of an item. Called with jsr. Needs 8-bit A and 16-bit index. Clobbers A, X, Y, $0B-$0D.
+82:FEFE head The IP skill of the item with its text. Out: carry set if there is none or it was shown already; $0B-$0D its
+82:FEFE head name, infoPage = 2. Called with jsr. Needs 8-bit A and 16-bit index. Clobbers A, X, $0B-$0D; keeps Y.
+82:FF3A head The name of the thing in the letters of the dialogues, in the middle of the line. In: $0B-$0D the name.
+82:FF3A head Called with jsr. Needs 8-bit A and 16-bit index. Clobbers A, X, Y, $00-$01, $08-$0C and in what it calls
+82:FF3A head more of the direct page.
+82:FF99 head A hint if the item has an IP skill to be shown. In: X = place in the map. Called with jsr. Needs 8-bit A and
+82:FF99 head 16-bit index. Clobbers A, X, Y, DB, $5F and in what it calls more of the direct page.
+86:8B1C head From dark to full brightness, while the sprites move. Any widths. Called with jsl. Any widths. Clobbers A
+86:8B1C head and in what it calls more of the direct page; keeps X, Y.
+86:8B32 head To dark, while the sprites move. Any widths. Called with jsl. Any widths. Clobbers A and in what it calls
+86:8B32 head more of the direct page; keeps X, Y.
+86:8B48 head Waits for the next NMI. Any widths. Called with jsr. Any widths. Keeps A, X, Y.
+86:8B55 head One frame: moves the pictures of the sprites, builds the table of the sprites and waits for the NMI. Any
+86:8B55 head widths. Called with jsl. Any widths. Clobbers A, $72 and in what it calls more of the direct page; keeps X,
+86:8B55 head Y.
+86:8B73 head The next picture of every sprite that is shown and whose time is over. Called with jsl. Needs 8-bit A.
+86:8B73 head Clobbers A, X, Y, $5D-$62.
+86:8B87 head In: X = the sprite. A picture with the time $FF starts the animation again, $FE keeps the one before it.
+86:8B87 head Called with jsr. Needs 8-bit A and index. Clobbers A, Y, $5D-$62; keeps X.
+86:8BCF head Puts all 128 sprites of the hardware out of the screen. Called with jsl. Needs 16-bit index. Clobbers A, X,
+86:8BCF head Y.
+86:8BF5 head Sprites 12 to 47, then 0 to 11, so that the cursors and the heroes lie behind the others. Called with jsl.
+86:8BF5 head Needs 8-bit A and 16-bit index. Clobbers A, X, Y, $54-$55, $5A-$5B and in what it calls more of the direct
+86:8BF5 head page.
+86:8C1F head The pieces of one sprite. In: X = the sprite, $54 and $5A the place in the table. Called with jsr. Needs
+86:8C1F head 16-bit index. Clobbers A, Y, $54-$5B, $5D-$5F, $63-$66; keeps X.
+86:8CDA head In: X = the sprite, Y = its set of animations in Sprite_Kinds, times 2. Called with jsl. Needs 8-bit A and
+86:8CDA head index. Clobbers A; keeps X, Y.
+86:8CF5 head Starts an animation of the sprite's set. In: X = the sprite, A = the number of the animation; spriteStep =
+86:8CF5 head its first step. Called with jsl. Needs 8-bit A and 16-bit index. Clobbers A, $5D-$5F; keeps X, Y.
+86:8D47 head In: X = a record of List_Layouts, times 8. Out: listRows and the seven cells behind it. Called with jsl.
+86:8D47 head Needs 8-bit A and 16-bit index. Clobbers A; keeps X, Y.
+86:8D93 head Five records of 8 bytes for lists that glide: rows, first line and line of the first row, scroll of the last
+86:8D93 head row, places in the HDMA table of the first row and of the end, first row in the map, columns.
+86:8DBB head No HDMA, no hook in the NMI, nothing left to be sent. Called with jsl. Needs 8-bit A. Clobbers $6A, $71-$74,
+86:8DBB head $F2; keeps A, X, Y.
+86:8DD7 head Registers for the menus: windows on layer 1, background on 2, text on 3; empty maps, no sprites. Called with
+86:8DD7 head jsl. Needs 8-bit A and 16-bit index. Clobbers A, X, Y, $72, $74.
+86:8E6B head Clears the cells of the menus, 7E:11D8 to 7E:15BF. Called with jsl. Needs 8-bit A and 16-bit index. Clobbers
+86:8E6B head X, Y; keeps A.
+86:8E79 head Menu_Nmi as the hook of the NMI, the play time stops, first values of the lists, repeat of held buttons.
+86:8E79 head Called with jsl. Needs 8-bit A and 16-bit index. Clobbers A, X, $68-$6A; keeps Y.
+86:8EB0 head Pictures of the cursors and other sprites (9F:8500 and packed block 649). Called with jsl. Needs 8-bit A and
+86:8EB0 head 16-bit index. Clobbers A, X, Y, $54-$55, $58-$59, $5D-$62 and in what it calls more of the direct page.
+86:8EF1 head Pictures of the page for a found thing (packed block 650). Called with jsl. Needs 8-bit A and 16-bit index.
+86:8EF1 head Clobbers A, X, Y, $54-$55, $58-$59, $5D-$62 and in what it calls more of the direct page.
+86:8F1B head Tiles of windows and background (packed block 642). Called with jsl. Needs 8-bit A and 16-bit index.
+86:8F1B head Clobbers A, X, Y, $54-$55, $58-$59, $5D-$62 and in what it calls more of the direct page.
+86:8F45 head Tiles of the text (packed block 641). Called with jsl. Needs 8-bit A and 16-bit index. Clobbers A, X, Y,
+86:8F45 head $54-$55, $58-$59, $5D-$62 and in what it calls more of the direct page.
+86:8F6F head The pictures of the heroes of the party, from Hero_Pictures. Called with jsl. Needs 8-bit A and 16-bit
+86:8F6F head index. Clobbers A, X, Y, $04-$05, $08-$09, $0B-$0C, $19-$1D, $58-$59, $5D-$61, $75, $79-$7A.
+86:8FF6 head Two times 256 bytes. In: $08 with bank $1B the source, $0B the place in bank $7E. Called with jsr. Needs
+86:8FF6 head 16-bit index. Clobbers A, X, Y, $09, $0C.
+86:9009 head 256 bytes with an mvn that is built at $057D. In: as for Tiles_CopyHeroRow. Called with jsr. Needs 8-bit A
+86:9009 head and 16-bit index. Clobbers A, X, Y.
+86:9022 head The small pictures of all seven heroes, from Hero_SmallPictures. Called with jsl. Needs 16-bit index.
+86:9022 head Clobbers A, X, Y, $08-$0C and in what it calls more of the direct page.
+86:906A head 128 bytes with an mvn that is built at $057D. In: $08-$0A the source, $0B the place in bank $7E. Out: $08
+86:906A head behind them, $0B a row of tiles further. Called with jsr. Needs 16-bit index. Clobbers A, X, Y, $08-$09,
+86:906A head $0B-$0C.
+86:9093 head Sends them to VRAM $3000. Called with jsr. Needs 8-bit A and 16-bit index. Clobbers A, X, $58-$59, $5D-$61,
+86:9093 head $75, $79-$7A; keeps Y.
+86:90AB head The address of the pictures of each hero, three bytes.
+86:90C0 head Two palettes for windows and text. Called with jsl. Needs 16-bit index. Clobbers A, X, Y.
+86:90D3 head A palette of the page for a found thing. Called with jsl. Needs 16-bit index. Clobbers A, X, Y.
+86:90E6 head Six palettes for windows and background. Called with jsl. Needs 16-bit index. Clobbers A, X, Y.
+86:90F9 head Four palettes for the sprites. Called with jsl. Needs 16-bit index. Clobbers A, X, Y.
+86:910C head A palette of the page of the capsule monster. Called with jsl. Needs 16-bit index. Clobbers A, X, Y.
+86:911F head A palette for each hero of the party. Called with jsl. Needs 16-bit index. Clobbers A, X, Y, $02-$05,
+86:911F head $15-$16.
+86:9165 head For each hero the palette behind 97:CCF8.
+86:916C head Two palettes for the small pictures. Called with jsl. Needs 16-bit index. Clobbers A, X, Y, $02-$03.
+8E:CB9F head The letters of the page for a name, 35 for the left and 35 for the right field, five in a row; 0 at the end.
+8E:D8BB head The bits 0 to 7, bytes.
+8E:D8C3 head The bits 0 to 15, words.
+8E:D8E3 head Place of each hero on the main page and the page of the priest, x and y; the marks for the targets of a
+8E:D8E3 head spell stand there too.
+8E:D8EB head Place of each hero in a shop, x and y.
+8E:D8F3 head Place of each hero on the page for a found thing, x and y.
+8E:D8FB head Distance of each hero from the place of the file, x and y.
+8E:D903 head Place of each hero on the first page of the report, x and y.
+8E:D911 head Eight records (TitleLight) for the lights of the title.
+8E:D9A9 head Nine sets of animations: addresses of lists of addresses of animations; an animation is a list of addresses
+8E:D9A9 head of pictures. A picture: its time, the size of its pieces, for each piece two bytes for the place and a word
+8E:D9A9 head for the hardware, $FF. In place of the time: $FF from the start again, $FE stay.
+8E:E28B head Layout 0, the main page. Each table: for a number of lines the scroll of the text layer, a word; 0 at the
+8E:E28B head end.
+8E:E2AA head Layout 1, pages without a list: status, settings, files, letters.
+8E:E2B1 head Layout 2, the equipment.
+8E:E2CD head Layout 3, lists of the bag, the spells and the key items.
+8E:E2F5 head Layout 4, the capsule monster.
+8E:E314 head Layout 5, which no page uses.
+8E:E323 head Layout 6, the food.
+8E:E354 head Layouts 7 and 8, the page for one file and the priest.
+8E:E376 head Layout 9, the priest with the heroes.
+8E:E395 head Layout 10, a shop.
+8E:E3B4 head Layout 11, number and price of a trade.
+8E:E3CA head Layout 12, Info_Show over a list.
+8E:E3DA head Layout 13, Info_Show over the food.
+8E:E3F3 head Layout 14, Info_Show on the page for a found thing.
+8E:E40C head Layout 15, Info_Show with its own window.
+8E:E416 head Layout 16, the page for a found thing.
+8E:E447 head Lines and two bytes for WOBJSEL.
+8E:E44E head Lines and two bytes for TM while a capsule monster changes.
+8E:E458 head Place of the mark for each kind on the page of the capsule monster, x and y.
+8E:E466 head The highest price of a thing of class 0 to 15, words.
+8E:E486 head Level of the wishes at the start of form 1 to 4.
+8E:E48A head Growth by food: four rows for the forms 1 to 4, in each four numbers for the classes 0-3, 4-7, 8-11, 12-15.
+8E:E49A head For each kind the item that leads to the fifth form, words.
+8E:E4A8 head For each kind the item that it always likes; it leads back from the fifth form too. Words.
+8E:E4B6 head For each kind the form from which the way to the fifth leads, words.
+8E:E4C4 head For each kind the level with which it joins.
+8E:E4D8 head How the numbers jump: points up or down for each frame, $AA at the end. A digit starts further behind.
+8E:E52E head Address of each of the twelve lists in bank $7E: 0 to 4 by the flags of the item (Bag_SortFlags); list 4 is
+8E:E52E head then divided into 5 to 11 by the place where a thing is worn (Bag_SortSlots).
+8E:E538 head Within Bag_SortLists the address of lists 5 to 11, the things that can be worn, by place.
+8E:E546 head Address of the length of each list in bank $7E.
+8E:E550 head Within Bag_SortLengths the address of the lengths of lists 5 to 11.
+8E:E55E head Flags of an item that lead into list 0 to 3, words; 0 at the end: all others into list 4.
+8E:E568 head Bits of the places of the equipment that lead into list 5 to 10, words; 0 at the end: all others into list
+8E:E568 head 11.
+8E:E576 head Place in the map of the background behind each hero, words.
+8E:E57E head For each layout of the text rows the vertical scroll of the windows, words.
+8E:E5A0 head Address of the HDMA table of each layout, 0 to 16: lines and the vertical scroll of the text layer, 0 at the
+8E:E5A0 head end.
+8E:E5C2 head Address of the pictures of each hero, three bytes.
+8E:E5D7 head Address in bank $7F where the cursors of each page are kept.
+8E:E5EF head The report of the game, three pages: how often each hero fell; time, nights, battles, escapes, chests,
+8E:E5EF head resets, eggs; the Ancient Cave. A goes on, and after the last to the first. In: serviceArgument, a mask of
+8E:E5EF head the buttons in padHigh that end it. Called with jsl. Needs 8-bit A and 16-bit index. Clobbers A, X, Y, DB,
+8E:E5EF head $73, $DF and in what it calls more of the direct page.
+8E:E642 head Draws page $DF of the report and fades in. Called with jsr. Needs 16-bit index. Clobbers A, X, Y, DB,
+8E:E642 head $00-$07, $11-$16, $5F, $74, $E1-$E2 and in what it calls more of the direct page.
+8E:E688 head Clears the maps of windows and text. Called with jsr. Needs 16-bit index. Clobbers A, X; keeps Y.
+8E:E6A7 head The seven heroes with their small pictures. Called with jsr. Needs 8-bit A and 16-bit index. Clobbers A, X,
+8E:E6A7 head Y, $5D-$5F.
+8E:E6EA head Forgets the cursor places of the menu, slots 0 to 7. Called with jsl. Needs 8-bit A and 16-bit index.
+8E:E6EA head Clobbers A, X; keeps Y.
+8E:E700 head Forgets the cursor places of a shop, slots 8 to 11. Called with jsl. Needs 8-bit A and 16-bit index.
+8E:E700 head Clobbers A, X; keeps Y.
+8E:E710 head Keeps rows and columns of the cursors, the list and the marked place. In: Y = the first cursor, keptPage =
+8E:E710 head the slot. Called with jsl. Needs 8-bit A and 16-bit index. Clobbers A, X, Y, $5D-$5F.
+8E:E751 head Brings them back, or sets them to 0 if the setting says so (keepMenuPlaces). Does nothing if they are
+8E:E751 head already those of the slot. In: as for CursorPlaces_Keep. Called with jsl. Needs 8-bit A and 16-bit index.
+8E:E751 head Clobbers A, X, Y, $5D-$5F.

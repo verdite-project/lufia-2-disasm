@@ -1,20 +1,9 @@
 # Operand expressions derived by tools/dis/reloc.py (toolkit/snesdis/model/ptrs.py) -- do not edit.
 # A hand-written operands.txt line for the same address always wins. After `#`: the evidence.
-82:A55D ^data_82A604  # ptr24 bank byte of the pointer at 82:A561
-82:A561 .loword(data_82A604)  # ptr24 low word to 82:A561, used by [$0008]
-82:C88E .loword(data_9F8366)  # mvn source of 82:C897
-82:C897 data_9F8366,$000000  # mvn bank of 82:C897
-82:CF8E .loword(data_97D258)  # mvn source of 82:CF96
-82:CF96 data_97D258,$000000  # mvn bank of 82:CF96
-82:D53A .loword(data_9F8380)  # mvn source of 82:D543
-82:D543 data_9F8380,$000000  # mvn bank of 82:D543
-82:D6E2 ^data_8ED8EB  # ptr24 bank byte of the pointer at 82:D6E6
-82:D6E6 .loword(data_8ED8EB)  # ptr24 low word to 82:D6E6, used by [$005D]
-82:E729 .loword(Shop_Records)  # ptr24 low word to 82:E729, used by [$0008]
-82:E72E ^Shop_Records  # ptr24 bank byte of the pointer at 82:E729
-82:E73E .loword(Shop_Records)  # ptr24 table base added to an offset, stored to [$0008] (bank $97)
 84:82ED .loword(data_9FBA80)  # ptr24 low word to 84:82ED, used by [$4302]
 84:82F3 ^data_9FBA80  # ptr24 bank byte of the pointer at 84:82ED
+84:873C .loword(Text_AncientFloor+18)  # ptrarg Y of the call at 84:8743
+84:873F ^(Text_AncientFloor+18)  # ptrarg bank (DMA source bank register) of the call at 84:8743
 84:A4B2 .loword(data_9F8500)  # ptr24 low word to 84:A4B2, used by [$4302]
 84:A4B8 ^data_9F8500  # ptr24 bank byte of the pointer at 84:A4B2
 84:A52F .loword(data_A6EC20)  # mvn source of 84:A538
@@ -51,6 +40,8 @@
 84:C839 data_A6EE20,$000000  # mvn bank of 84:C839
 84:C83C .loword(data_A6EE20)  # mvn source of 84:C845
 84:C845 data_A6EE20,$000000  # mvn bank of 84:C845
+84:C888 ^(Text_Casino+35)  # ptrarg bank (DMA source bank register) of the call at 84:C892
+84:C88F .loword(Text_Casino+35)  # ptrarg Y of the call at 84:C892
 84:CCD6 ^data_84DA69  # ptr24 bank byte of the pointer at 84:CCDA
 84:CCDA .loword(data_84DA69)  # ptr24 low word to 84:CCDA, used by [$0008]
 84:CEE7 ^data_84DA31  # ptr24 bank byte of the pointer at 84:CEEB
@@ -74,36 +65,32 @@
 84:DABB data_A6F020,$000000  # mvn bank of 84:DABB
 84:DABE .loword(data_A6EF20)  # mvn source of 84:DAC7
 84:DAC7 data_A6EF20,$000000  # mvn bank of 84:DAC7
-84:DADB .loword(sub_868000)  # ptr16 stored to $0000, used as ($0000) at a known data bank
+84:DB3E ^(Text_Casino+35)  # ptrarg bank (DMA source bank register) of the call at 84:DB48
+84:DB45 .loword(Text_Casino+35)  # ptrarg Y of the call at 84:DB48
+84:DC06 ^(Text_Casino+35)  # ptrarg bank (DMA source bank register) of the call at 84:DC12
+84:DC0F .loword(Text_Casino+35)  # ptrarg Y of the call at 84:DC12
+84:E2FB ^(Text_Casino+35)  # ptrarg bank (DMA source bank register) of the call at 84:E307
+84:E304 .loword(Text_Casino+35)  # ptrarg Y of the call at 84:E307
+84:E398 ^(Text_Casino+35)  # ptrarg bank (DMA source bank register) of the call at 84:E3A4
+84:E3A1 .loword(Text_Casino+35)  # ptrarg Y of the call at 84:E3A4
 84:EE58 .loword(data_A6F120)  # mvn source of 84:EE61
 84:EE61 data_A6F120,$000000  # mvn bank of 84:EE61
 84:EEF8 .loword(data_A6F020)  # mvn source of 84:EF01
 84:EF01 data_A6F020,$000000  # mvn bank of 84:EF01
+84:EF28 ^(Text_Casino+35)  # ptrarg bank (DMA source bank register) of the call at 84:EF33
+84:EF30 .loword(Text_Casino+35)  # ptrarg Y of the call at 84:EF33
 84:F178 ^data_84F19D  # ptr24 bank byte of the pointer at 84:F17C
 84:F17C .loword(data_84F19D)  # ptr24 low word to 84:F17C, used by [$0008]
 84:F3A1 .loword(data_A6F320)  # mvn source of 84:F3AA
 84:F3AA data_A6F320,$000000  # mvn bank of 84:F3AA
 84:F3AD .loword(data_A6F220)  # mvn source of 84:F3B6
 84:F3B6 data_A6F220,$000000  # mvn bank of 84:F3B6
-84:F3CA .loword(sub_868000)  # ptr16 stored to $0000, used as ($0000) at a known data bank
-86:815A .loword(data_A6B000)  # mvn source of 86:8163
-86:8163 data_A6B000,$000000  # mvn bank of 86:8163
-86:8166 .loword(data_A6B100)  # mvn source of 86:816F
-86:816F data_A6B100,$000000  # mvn bank of 86:816F
-86:90C3 .loword(data_9F8200)  # mvn source of 86:90CC
-86:90CC data_9F8200,$000000  # mvn bank of 86:90CC
-86:90D6 .loword(data_9F8420)  # mvn source of 86:90DF
-86:90DF data_9F8420,$000000  # mvn bank of 86:90DF
-86:90E9 .loword(data_9F8040)  # mvn source of 86:90F2
-86:90F2 data_9F8040,$000000  # mvn bank of 86:90F2
-86:90FC .loword(data_9F8100)  # mvn source of 86:9105
-86:9105 data_9F8100,$000000  # mvn bank of 86:9105
-86:910F .loword(data_9F8140)  # mvn source of 86:9118
-86:9118 data_9F8140,$000000  # mvn bank of 86:9118
-86:9147 .loword(data_97CCF8)  # mvn source of 86:9150
-86:9150 data_97CCF8,$000000  # mvn bank of 86:9150
-86:917F .loword(SpritePalettes)  # mvn source of 86:9188
-86:9188 SpritePalettes,$000000  # mvn bank of 86:9188
+84:F430 ^(Text_Casino+35)  # ptrarg bank (DMA source bank register) of the call at 84:F43A
+84:F437 .loword(Text_Casino+35)  # ptrarg Y of the call at 84:F43A
+84:F567 ^(Text_Casino+35)  # ptrarg bank (DMA source bank register) of the call at 84:F571
+84:F56E .loword(Text_Casino+35)  # ptrarg Y of the call at 84:F571
+84:F77B ^(Text_Casino+35)  # ptrarg bank (DMA source bank register) of the call at 84:F787
+84:F784 .loword(Text_Casino+35)  # ptrarg Y of the call at 84:F787
 8E:B741 .loword(Text_Locked)  # ptrimm, trace.txt:4
 8E:B747 ^Text_Locked  # ptrimm bank, trace.txt:4
 8E:B764 .loword(Text_Used)  # ptrimm, trace.txt:5

@@ -2,3 +2,6 @@
 8E:BCD9 ChestLists+1
 8E:C346 ChestLists+1
 8E:C378 ChestLists+2
+# Sizes, not addresses
+84:DADB $8000
+84:F3CA $8000

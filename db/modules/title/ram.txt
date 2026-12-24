@@ -1,0 +1,19 @@
+# Cells of the title. The bands and layers: 13 bands, of which the first ones belong to layer 1, the last to layer 3
+7E:0000 2 spriteCount          in=86:88BE-86:8996
+7E:0006 2 spriteAt             in=86:88BE-86:8996
+7E:14B5 2 colorTime            scope=title note=frames until the colours turn
+7E:1587 16 bandFraction        scope=title note=scroll of each band in 1/256
+7E:1597 16 bandScroll          scope=title
+7E:15A7 16 bandScrollHigh      scope=title
+7E:15B7 1 wideColumn           scope=title note=column of layer 3 that is at the edge
+7E:15B8 1 wideMapColumn        scope=title note=column of the wide map that comes next
+7E:15B9 1 colorPhase           scope=title note=0 to 7, for the colours of new points of a trail
+7E:15BA 2 lightPtr             scope=title note=record of the light that is moved
+7E:15BC 2 lightSpritePtr       scope=title
+7E:15BE 2 trailPtr             scope=title
+7E:93C0 $1000 mapUnpacked1     scope=title note=packed block 646
+7E:A3C0 $1000 mapUnpacked2     scope=title note=packed block 647
+7E:B3C0 $1000 mapUnpacked3     scope=title note=packed block 648
+7E:C3C0 60 newColumn           scope=title
+7E:C400 72 lights              scope=title of=TitleLight
+7E:C448 975 lightSprites       scope=title of=LightSprite note=three lights, then three trails of 24 points
