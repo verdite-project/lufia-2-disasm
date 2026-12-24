@@ -3,11 +3,11 @@
 80:816F .loword(data_808211)  # ptr24 low word to 80:816F, used by [$4302]
 80:818E .loword(data_808211)  # ptr24 low word to 80:818E, used by [$4312]
 80:81AA .loword(data_808211)  # ptr24 low word to 80:81AA, used by [$4322]
-80:9E70 .loword(data_8EEA00)  # ptrimm, seeds.txt:270
+80:9E70 .loword(data_8EEA00)  # ptrimm, seeds.txt:269
 80:BAFE .loword(data_80BB5F)  # ptr24 low word to 80:BAFE, used by [$4342]
 80:BB04 ^data_80BB5F  # ptr24 bank byte of the pointer at 80:BAFE
 80:BB24 .loword(data_80BB67)  # ptr24 low word to 80:BB24, used by [$4352]
 80:BB2A ^data_80BB67  # ptr24 bank byte of the pointer at 80:BB24
 80:BCCA .loword(data_A6BFE0)  # mvn source of 80:BCD3
 80:BCD3 data_A6BFE0,$000000  # mvn bank of 80:BCD3
-80:D620 .loword(data_858743)  # ptrimm, seeds.txt:622
+80:D620 .loword(data_858743)  # ptrimm, seeds.txt:640

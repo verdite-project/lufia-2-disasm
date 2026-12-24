@@ -1,0 +1,3 @@
+# <address> <expression>: the meaning of an operand
+# X begins at $12A5, where the copy goes to
+86:E632 .loword(data_86EB5B)-$12A5

@@ -254,7 +254,6 @@ notcode 85:FAEF-85:FE24
 
 # ---------------------------------------------------------------- addresses in data
 # The archive of packed blocks (80:8E9D): 3 bytes for each block, the distance from A7:8000 in the file. 680 blocks, one behind
-# the other up to CF:E2FE; # The archive of packed blocks (80:8E9D): 3 bytes for each block, the distance from A7:8000 in the file. 680 blocks, one behind
 # the other up to CF:E2FE; the last value is that end
 unit A7:8000-CF:E2FE
 # Rooms: 3-byte distances from 87:8000 (the bank of the sum is taken, 83:B5B0, 80:BEAF), names from the same base (80:C9C0), and
@@ -352,13 +351,8 @@ unit 98:8000-98:80AB
 unit A6:BF00-A6:C000      # palettes of 32 bytes
 unit A6:F420-A6:F60D
 unit CF:F6B5-CF:F72E      # one byte for each room or picture
-unit CF:F72E-CF:F81E
-unit CF:F81E-CF:F90E
-unit CF:F90E-CF:F9FE
-unit CF:F9FE-CF:FA08
-unit CF:FA08-CF:FAFA
-unit CF:FAFA-CF:FB40
-unit CF:FBA6-CF:FC98
+# Tables with a byte or a word for each room. Three of them have 240 entries, so the rooms $F0 and $F1 read the table behind
+unit CF:F72E-CF:FC98
 unit CF:FCBC-CF:FF92
 unit 9F:8100-9F:8200      # palettes of 32 bytes
 # Texts of the menus: a text runs on over the places others jump to
@@ -617,6 +611,30 @@ ptrimm 81:D138 bank=85
 ptrimm 81:D144 bank=85
 ptrimm 81:D14C bank=85
 # Texts of the battle: 81:DDE7 takes Y in bank 85
+ptrimm 81:DA8E bank=85
+ptrimm 81:DA97 bank=85
+ptrimm 81:DAB2 bank=85
+ptrimm 81:DABD bank=85
+ptrimm 81:DB4D bank=85
+ptrimm 81:DB5B bank=85
+ptrimm 81:DB69 bank=85
+ptrimm 81:DB77 bank=85
+ptrimm 81:DB85 bank=85
+ptrimm 81:DB93 bank=85
+ptrimm 81:DBA1 bank=85
+ptrimm 81:DBAF bank=85
+ptrimm 81:DBE3 bank=85
+ptrimm 81:DC5F bank=85
+ptrimm 81:DC6D bank=85
+ptrimm 81:DC7B bank=85
+ptrimm 81:DC89 bank=85
+ptrimm 81:DC97 bank=85
+ptrimm 81:DCA5 bank=85
+ptrimm 81:DCB3 bank=85
+ptrimm 81:DCCC bank=85
+ptrimm 81:DD08 bank=85
+ptrimm 81:DD54 bank=85
+ptrimm 81:DD5A bank=85
 # Texts
 ptrimm 85:8080 bank=85
 ptrimm 80:D620 bank=85
@@ -625,6 +643,36 @@ ptrimm 8E:B764 bank=85
 # Text
 ptrimm 8E:E678 bank=8E
 # Lists for HDMA at $1AF1, 5 bytes each: address, bank, ...
+ptrimm 85:A715 bank=85
+ptrimm 85:A86C bank=85
+ptrimm 85:A886 bank=85
+ptrimm 85:A8B1 bank=85
+ptrimm 85:A8C6 bank=85
+ptrimm 85:A9DD bank=85
+ptrimm 85:A9F6 bank=85
+ptrimm 85:AA0B bank=85
+ptrimm 85:AA1F bank=85
+ptrimm 85:AA89 bank=85
+ptrimm 85:AAFF bank=85
+ptrimm 85:AB64 bank=85
+ptrimm 85:AB82 bank=85
+ptrimm 85:ABAE bank=85
+ptrimm 85:ABC9 bank=85
+ptrimm 85:AC00 bank=85
+ptrimm 85:AC3A bank=85
+ptrimm 85:AC55 bank=85
+ptrimm 85:AD03 bank=85
+ptrimm 85:AD1E bank=85
+ptrimm 85:ADBF bank=85
+ptrimm 85:AE46 bank=85
+ptrimm 85:AEC9 bank=85
+ptrimm 85:AF3C bank=85
+ptrimm 85:AFBE bank=85
+ptrimm 85:B036 bank=85
+ptrimm 85:B0A1 bank=85
+ptrimm 85:B119 bank=85
+ptrimm 85:B182 bank=85
+ptrimm 85:B1E6 bank=85
 # Tables for HDMA: $F4 with the bank in $F6
 ptrimm 82:D4A8 bank=8E
 ptrimm 82:FE98 bank=8E
@@ -638,7 +686,43 @@ ptrimm 84:D123 bank=84
 ptrimm 86:9FFC bank=A6
 ptrimm 86:A15B bank=A6
 # Scenes of bank 86: 86:9470 takes a list of steps in X and start values in Y
+ptrimm 86:9301 bank=86
+ptrimm 86:AF3D bank=86
+ptrimm 86:AF8B bank=86
+ptrimm 86:AF93 bank=86
+ptrimm 86:AF9B bank=86
+ptrimm 86:AFA3 bank=86
+ptrimm 86:AFAB bank=86
+ptrimm 86:AFB5 bank=86
+ptrimm 86:AFE6 bank=86
+ptrimm 86:B165 bank=86
+ptrimm 86:B5A1 bank=86
+ptrimm 86:B646 bank=86
+ptrimm 86:B6C4 bank=86
+ptrimm 86:BB65 bank=86
+ptrimm 86:BE36 bank=86
+ptrimm 86:BF77 bank=86
+ptrimm 86:BFFC bank=86
+ptrimm 86:C009 bank=86
+ptrimm 86:C016 bank=86
+ptrimm 86:C048 bank=86
+ptrimm 86:C054 bank=86
 # ... the record of the scene in X (86:C1D2), pushed for later in some places
+ptrimm 86:AF66 bank=86
+ptrimm 86:AFD6 bank=86
+ptrimm 86:B019 bank=86
+ptrimm 86:B193 bank=86
+ptrimm 86:B5CB bank=86
+ptrimm 86:B692 bank=86
+ptrimm 86:B72B bank=86
+ptrimm 86:BB85 bank=86
+ptrimm 86:BE6B bank=86
+ptrimm 86:BF70 bank=86
+ptrimm 86:BFF5 bank=86
+ptrimm 86:C002 bank=86
+ptrimm 86:C00F bank=86
+ptrimm 86:C041 bank=86
+ptrimm 86:C085 bank=86
 # ... the routine of the next frame, called through $122E
 ptrimm 86:AEEA bank=86
 ptrimm 86:B971 bank=86
@@ -647,6 +731,39 @@ ptrimm 86:B9D6 bank=86
 ptrimm 86:B9FC bank=86
 ptrimm 86:BA26 bank=86
 # ... records of sprites in Y
+ptrimm 86:B0BA bank=86
+ptrimm 86:B0C8 bank=86
+ptrimm 86:B0CF bank=86
+ptrimm 86:B0D6 bank=86
+ptrimm 86:B0DD bank=86
+ptrimm 86:B0E4 bank=86
+ptrimm 86:B264 bank=86
+ptrimm 86:B272 bank=86
+ptrimm 86:B277 bank=86
+ptrimm 86:B27C bank=86
+ptrimm 86:B292 bank=86
+ptrimm 86:B297 bank=86
+ptrimm 86:B29C bank=86
+ptrimm 86:B2B1 bank=86
+ptrimm 86:B2B6 bank=86
+ptrimm 86:B2BD bank=86
+ptrimm 86:B2C3 bank=86
+ptrimm 86:B2C9 bank=86
+ptrimm 86:B2CF bank=86
+ptrimm 86:B2D5 bank=86
+ptrimm 86:B2DB bank=86
+ptrimm 86:B2FA bank=86
+ptrimm 86:B66A bank=86
+ptrimm 86:B7DF bank=86
+ptrimm 86:B7F7 bank=86
+ptrimm 86:B7FE bank=86
+ptrimm 86:BAEC bank=86
+ptrimm 86:BAFA bank=86
+ptrimm 86:BB01 bank=86
+ptrimm 86:BB08 bank=86
+ptrimm 86:BB0F bank=86
+ptrimm 86:BC97 bank=86
+ptrimm 86:BF34 bank=86
 # Lists for 86:9470: the addresses of five lists of steps
 ptrfield 86:DC59 ptr16 count=5
 ptrfield 86:DC6D ptr16 count=5
@@ -734,7 +851,6 @@ ptrfield 86:F065 ptr16 stride=5 count=3
 ptrfield 86:F077 ptr16 stride=5 count=3
 ptrfield 86:F089 ptr24 stride=6 count=53
 # ... pictures that are rows of a sheet other code reads as a whole
-unit 9D:C800-9D:CE00
 unit 9C:8000-9C:B400
 unit A0:BC00-A0:C800
 unit A1:A0F2-A1:A8F2
@@ -805,3 +921,63 @@ unit 97:BE93-97:C493
 unit 97:C493-97:C53D
 unit 97:CA64-97:CCF8
 unit 97:FD40-97:FDA0
+# Found by playing in many rooms
+# Borders of boxes: $09F4, read by 81:E503
+ptrimm 81:CC5D bank=81
+ptrimm 81:CD17 bank=81
+ptrimm 81:CDF2 bank=81
+ptrimm 81:CECC bank=81
+ptrimm 81:CFA2 bank=81
+ptrimm 81:D065 bank=81
+ptrimm 81:D0BB bank=81
+ptrimm 81:D10E bank=81
+ptrimm 81:DF7F bank=81
+ptrimm 81:E3A3 bank=81
+ptrimm 81:E3C2 bank=81
+ptrimm 81:E3E1 bank=81
+# A table for HDMA with one address in ROM, the others name work RAM
+ptrfield 85:A099 ptr16 bank=85
+# Tables in the bank of the program, read where the data bank is not known
+ptrimm 83:C477 bank=83
+ptrimm 83:C47D bank=83
+ptrimm 83:C613 bank=83
+ptrimm 83:C621 bank=83
+ptrimm 83:C628 bank=83
+ptrimm 86:E0C2 bank=86
+# Palettes of the places behind a fight: a byte for each room (CF:FA08), the addresses, and a copy of 208 or 224 bytes from there
+# whatever their length (80:F2D2, 80:F338)
+ptrfield CF:FAFA ptr16 bank=9B count=86
+unit 9B:BC08-9B:FF48
+# The sine table: the cosine begins $40 bytes later
+unit 80:84ED-80:862D
+# The people of the party: four sheets each, and the number of a picture counts through all of them (83:AB04)
+unit 9C:E800-9D:0000
+unit 9D:8000-9D:9800
+unit 9D:9800-9D:B000
+unit 9D:B000-9D:C800
+unit 9D:C800-9D:E000
+# Records of 37 bytes for 85:94E7, which overlap
+unit 85:F1DB-85:F2F1
+# Tables of bank 84 read through $08
+ptrimm 84:B24A bank=84
+ptrimm 84:B25F bank=84
+# The table 86:DBB9 where the data bank is not known
+ptrimm 86:CB72 bank=86
+ptrimm 86:CBB1 bank=86
+ptrimm 8E:C1EF bank=85     # a text
+unit 8E:E52E-8E:E55E       # twelve addresses in work RAM, read from the seventh and the eleventh on as well
+unit 83:C633-83:C63F       # entries of two bytes, read as two bytes
+unit 9F:A900-9F:DA80       # sheets of small figures (records 120-128, and number 10 at 83:F388): a picture may lie in a later sheet
+# The scripts of the battle animations (81:895E, commands 81:8C5C), with a table of their addresses in front: they jump to and start
+# each other by addresses inside the commands, which are not typed. So they stay where they are
+align 95:8000-95:F1EF $8000
+# The table 1/n; the index passes 86:D8B6
+unit 86:D3B7-86:DBB9
+# One byte for each of up to 128 numbers (81:931A), with other labels inside
+unit 97:FE26-97:FEA6
+# Lines of the battle: 37 bytes are copied from each start, whatever its length (85:954D)
+unit 85:F3EB-85:FAB9
+# Scenes with a fight: 256 bytes of palette are sent from each of these (86:CD91)
+unit A6:B200-A6:B300
+unit A6:B400-A6:B500
+unit A6:EB20-A6:EC20
