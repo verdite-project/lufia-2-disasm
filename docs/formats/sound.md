@@ -46,7 +46,7 @@ and 3; results are in ports 0 and 1. The main CPU then writes 0, 0 and waits for
 | `$03` STOP_SONG, `$05` STOP_EFFECTS | | |
 | `$04` PLAY_EFFECT, `$19` STOP_EFFECT | effect | an effect takes its voices from the song and ends other effects on them |
 | `$06` FADE_OUT | | the song gets softer and stops |
-| `$08` READ_POSITION | gets | patterns that track 0 has begun; the voices that sound |
+| `$08` READ_POSITION | gets | patterns that track 0 has begun, less one; the voices that sound |
 | `$09` MASTER_VOLUME, `$0B` SONG_VOLUME, `$0C` EFFECT_VOLUME | 0-127 | |
 | `$0A` FADE_TIME | 1/64 s | of a whole fade; with 1 it never ends |
 | `$0D` MONO, `$18` READ_MONO | 0, 1 | |

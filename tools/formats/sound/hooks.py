@@ -12,8 +12,10 @@ import packing                      # noqa: E402
 import soundbuild as B              # noqa: E402
 import soundlayout as L             # noqa: E402
 import soundmanifest as M           # noqa: E402
+import soundsong as song            # noqa: E402
 from snesdis import profile         # noqa: E402
 from snesdis.c816 import canon      # noqa: E402
+from soundevents import SoundError  # noqa: E402
 
 whole = True
 
@@ -65,5 +67,14 @@ def edited_fields(address, data, _tree):
 
 
 def packed_blocks(top):
-    """Blocks of the archive of packed blocks that come from files of this codec: {number: unpacked bytes}."""
-    return dict(enumerate(B.read_songs(os.path.join(top, "sound"))))
+    """Blocks of the archive of packed blocks that come from files of this codec: {number: unpacked bytes}. top: the asset
+    tree; without songs in it, those of the ROM. For a codec that builds the whole archive; the song lines of
+    db/assets/sound.txt then go."""
+    folder = os.path.join(top, "sound")
+    try:
+        if os.path.isdir(os.path.join(folder, "songs")):
+            return dict(enumerate(B.read_songs(folder)))
+        archive = packing.Archive(profile.current().read_rom())
+        return {i: song.encode(song.decode(archive.block(i))) for i in range(L.SONGS)}
+    except SoundError as e:
+        raise packing.PackError("sound: %s" % e) from None

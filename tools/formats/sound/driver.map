@@ -550,7 +550,7 @@ cmt 0406 $03
 cmt 040C $0A: port 0 = time of a fade in 1/64 seconds. With 1 the step is 0 and a fade never ends.
 cmt 0419 $06: the song gets softer and stops at the end.
 cmt 0420 $07: like $02, from silence to full level.
-cmt 042C $08: patterns that track 0 has begun, and the held voices, in ports 0 and 1.
+cmt 042C $08: patterns that track 0 has begun, less one, and the held voices, in ports 0 and 1.
 cmt 0435 $09: port 0 = 0-127, for the sound chip.
 cmt 0440 $0B: port 0 = volume of the song, for notes from now on.
 cmt 0448 $0C: the same for effects.

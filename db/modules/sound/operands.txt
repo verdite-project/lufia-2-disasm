@@ -52,3 +52,9 @@
 80:99CE SND_ECHO_FILTER
 80:99DC SND_ECHO_FEEDBACK
 80:99EA SND_ECHO_VOLUME
+# addresses in two halves
+80:98D3 ^Sound_SampleTable
+80:9432 .loword(songLength)
+80:9437 ^songLength
+80:9506 .loword(songLength)
+80:950B ^songLength
