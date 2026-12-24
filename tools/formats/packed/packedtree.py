@@ -1,7 +1,8 @@
 """The archive of packed blocks as files, and the archive from the files.
 
 A block is a file in assets/packed/: NNN.png if it is a picture (pictures.py), else NNN.bin with its unpacked bytes. A picture
-may also be given as NNN.bin, for example with another number of tiles; then its PNG must go. Layout packs all of them and lays the archive out again. Its place in the ROM is
+may also be given as NNN.bin, for example with another number of tiles; then its PNG must go. Blocks that another codec
+has as files of its own (hook packed_blocks: the songs) have no file here. Layout packs all of them and lays the archive out again. Its place in the ROM is
 fixed: it begins behind the directory and ends where the original ends, over all bank edges between.
 db/assets/packed.txt cuts this place into windows, one for each block of the original and two where a bank ends inside
 the block. A window is only a part of the place: when an edit makes a block longer, the blocks behind it begin somewhere
@@ -125,6 +126,17 @@ def path_of(top, i, kind=None):
     return os.path.join(top, "%03d.%s" % (i, kind or ("png" if pictures.kind(i) else "bin")))
 
 
+def given(top):
+    """{number: block} of the blocks that other codecs have as files of their own (hook packed_blocks)."""
+    import plugin                   # it loads this file while it starts
+    out = {}
+    for codec in plugin.CODEC_NAMES:
+        blocks = plugin.hook(codec, "packed_blocks")
+        if blocks:
+            out.update(blocks(os.path.dirname(os.path.abspath(top))))
+    return out
+
+
 def _extract_some(job):
     top, numbers = job
     a = P.Archive(profile.current().read_rom())
@@ -161,18 +173,24 @@ def _read_some(job):
     return blocks
 
 
-def _deal(function, top):
+def _deal(function, top, others):
+    numbers = [i for i in range(P.BLOCKS) if i not in others]
     with ProcessPoolExecutor(JOBS) as pool:
-        return list(pool.map(function, [(top, range(k, P.BLOCKS, JOBS)) for k in range(JOBS)]))
+        return list(pool.map(function, [(top, numbers[k::JOBS]) for k in range(JOBS)]))
 
 
 def extract(top):
     os.makedirs(top, exist_ok=True)
-    _deal(_extract_some, top)
+    _deal(_extract_some, top, given(top))
 
 
 def read(top):
-    blocks = {i: b for part in _deal(_read_some, top) for i, b in part.items()}
+    blocks = given(top)
+    for i in blocks:
+        for kind in ("png", "bin"):
+            if os.path.exists(path_of(top, i, kind)):
+                raise TreeError("%s: this block comes from the files of another codec; remove it" % path_of(top, i, kind))
+    blocks.update((i, b) for part in _deal(_read_some, top, blocks) for i, b in part.items())
     return [blocks[i] for i in range(P.BLOCKS)]
 
 

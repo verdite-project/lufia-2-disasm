@@ -1,3 +1,22 @@
 # Labels that nothing refers to although all is well
 # <address> <kind: code / typed / table / codec / raw> <label name (for the reader; the address counts)>
 81:F1AB   code   ItemRecord_LoadWord7
+# module sound: routines nothing calls, and columns of the drum table that only the driver's copy of it uses
+80:9554 code  Sound_QueueEffect
+80:956A code  Sound_PlayAnyEffect
+80:95DF code  Sound_ReadKeyedVoices
+80:9601 code  Sound_SetSongVolume
+80:9612 code  Sound_SetEffectVolume
+80:9644 code  Sound_SetMasterVolume
+80:9655 code  Sound_SetTrackVolume
+80:966F code  Sound_SetEffectTrackVolume
+80:9685 code  Sound_ToggleDoubleSpeed
+80:96B9 code  Sound_WaitForFade
+80:96DD code  Sound_SilenceTracks
+80:9786 code  Sound_StepStream
+80:99CA code  Sound_SetEchoFilter
+80:99D8 code  Sound_SetEchoFeedback
+80:99E6 code  Sound_SetEchoVolume
+80:9A3E raw   Sound_DrumPitchLow
+80:9A47 raw   Sound_DrumPitchHigh
+80:9A50 raw   Sound_DrumPan

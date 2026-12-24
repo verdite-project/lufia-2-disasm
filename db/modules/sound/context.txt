@@ -1,0 +1,11 @@
+# Routines nothing calls: like the others of this module they use the cells of the direct page 0.
+80:9554-80:95D2 D=$0000
+80:95DF-80:95F0 D=$0000
+80:9601-80:9623 D=$0000
+80:9644-80:9692 D=$0000
+80:96B9-80:96CC D=$0000
+80:96DD-80:96F2 D=$0000
+80:9747-80:97DA D=$0000
+80:97E5-80:9886 D=$0000
+80:9886-80:9911 D=$0000
+80:99CA-80:99FD D=$0000
