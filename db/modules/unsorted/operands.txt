@@ -1,9 +1,11 @@
 # <address> <expression>: the meaning of an operand
-# X begins at $12A5, where the copy goes to
-86:E632 .loword(data_86EB5B)-$12A5
-# The records of the maps count from the start of the scripts
-83:B5BF .loword(Script_Maps)
-83:B5CC ^Script_Maps
 # Texts at the start of bank $85; the first address of a bank
 8E:B607 ^Text_Found << 16
 8E:B7DE $8000
+# Second and third byte of a row of the chests
+8E:BCD9 ChestLists+1
+8E:C346 ChestLists+1
+8E:C378 ChestLists+2
+# Sizes, not addresses
+84:DADB $8000
+84:F3CA $8000

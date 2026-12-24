@@ -1,0 +1,28 @@
+# A light of the title: it goes round a centre. The first 19 bytes come from Title_Lights.
+struct TitleLight size=$18
+  $00 2 centreX
+  $02 2 centreY
+  $04 2 angle              note=in 1/256 of 2 degrees; $B400 is a whole turn
+  $06 2 depthAngle         note=its sine is the distance, by which the size changes
+  $08 2 framesLeft
+  $0A 2 radiusX            note=in 1/256
+  $0C 2 radiusY
+  $0E 2 radiusXStep        note=added each frame
+  $10 2 radiusYStep
+  $12 1 flags              note=bit 0 the angle, 1 the depth angle runs backwards, 7 in use
+  $13 2 angleStep          note=by the size
+  $15 2 depthStep
+  $17 1 size               note=0 the nearest, 10 the farthest
+end
+
+# A light or a point of a trail as it is drawn
+struct LightSprite size=$0D
+  $01 1 shown
+  $02 1 size
+  $03 2 picture            note=in bank $86
+  $05 2 xPos
+  $07 2 yPos
+  $09 1 framesLeft
+  $0A 1 clock              note=frames until it gets smaller
+  $0B 2 tiles              note=added to the word for the hardware; the upper byte holds the colours
+end

@@ -1,0 +1,130 @@
+# The ship and the place on the world map: part of what is saved
+7E:09DF 1 shipPower          note=0 sails, 1 dives too, 2 flies too
+7E:09E0 1 shipState          note=0 on the water, 1 under it, 2 in the air, 3 to 6 on the way to a state; bit 7: there is no ship
+7E:09E1 1 aboardShip
+7E:09E2 1 shipFacing         note=0 up, 1 left, 2 down, 3 right
+7E:09E3 1 shipX              note=in squares of 16 pixels
+7E:09E4 1 shipY
+7E:09E6 1 returnX            note=where the party has entered a map; y = 0: x is the number of a place
+7E:09E7 1 returnY
+7E:09E8 2 worldStack
+7E:09EA 1 worldNumber        note=0 the world map, 1 the bottom of the sea, 2 the world map in scenes
+7E:09EB 2 worldRecord        note=offset of its row in World_Records
+7E:09ED 1 lastExit           note=number of the exit on which the party stands; $FF: none
+7E:09EE 1 shipPlace          note=place that the ship goes to when the map is loaded; 0: none
+7E:09C9 1 travelKind         note=1: go to the exit travelPlace, 2: go to returnX, returnY
+7E:09CB 1 travelPlace
+7E:09CC 1 travelShipPlace
+# The picture of the world map
+7E:11D8 1 worldHdmaOn        in=86:919E-86:F3A4
+7E:11D9 1 worldFrameReady    in=86:919E-86:F3A4 note=not 0: the NMI may take over the registers
+7E:11DA 1 matrixPending      in=86:919E-86:F3A4 note=bit 7: the tables of the matrix are not made yet
+7E:11DB 1 windowBuffer1      in=86:919E-86:F3A4 note=bit 0: which of its two tables is shown
+7E:11DC 1 windowBuffer2      in=86:919E-86:F3A4
+7E:11DD 1 isScene            in=86:919E-86:F3A4 note=the place is in the middle of the picture, and there is no fog
+7E:11DE 1 viewMode           in=86:919E-86:F3A4 note=0 flat, 1 tilted and always to the north, $FF tilted and turned
+7E:11DF 1 lineFadeOn         in=86:919E-86:F3A4
+7E:11E0 1 openingSkipped     in=86:919E-86:F3A4
+7E:11E1 1 windowLightOn      in=86:919E-86:F3A4
+7E:11E2 1 keepTiles          in=86:919E-86:F3A4 note=not 0: the tiles are in VRAM already
+7E:11E3 1 squaresGone        in=86:919E-86:F3A4 note=since the last fight
+7E:11E4 1 squaresTested      in=86:919E-86:F3A4 note=$FF: a fight must come
+7E:11E5 1 partySprite        in=86:919E-86:F3A4 note=numbers of sprites
+7E:11E6 1 partyAnimation     in=86:919E-86:F3A4
+7E:11E7 1 controlledSprite   in=86:919E-86:F3A4
+7E:11E8 2 worldX             in=86:919E-86:F3A4 note=in pixels, 0 to 4095
+7E:11EA 2 worldY             in=86:919E-86:F3A4
+7E:11EC 3 stepX              in=86:919E-86:F3A4 note=1/256 first; what is left after a frame, then the way in pixels
+7E:11EF 3 stepY              in=86:919E-86:F3A4
+7E:11F2 2 worldSquareX       in=86:919E-86:F3A4
+7E:11F4 2 worldSquareY       in=86:919E-86:F3A4
+7E:11F6 1 drawnX             in=86:919E-86:F3A4 note=square for which VRAM has the tiles
+7E:11F7 1 drawnY             in=86:919E-86:F3A4
+7E:11F8 2 matrixX            in=86:919E-86:F3A4
+7E:11FA 2 matrixY            in=86:919E-86:F3A4
+7E:11FC 2 viewHeight         in=86:919E-86:F3A4 note=$0100 is the usual one
+7E:11FE 2 viewTilt           in=86:919E-86:F3A4 note=the upper byte counts, $40: straight down
+7E:1200 2 viewAngle          in=86:919E-86:F3A4 note=the upper byte counts
+7E:1202 2 heading            in=86:919E-86:F3A4 note=$0000 up, $4000 left, $8000 down, $C000 right
+7E:1204 2 speed              in=86:919E-86:F3A4 note=1/256 pixels in a frame
+7E:1206 10 trackPlace        in=86:919E-86:F3A4 note=for direction, speed, height, tilt and angle
+7E:1210 10 trackValue        in=86:919E-86:F3A4
+7E:121A 10 trackTime         in=86:919E-86:F3A4
+7E:1224 2 sceneRecord        in=86:919E-86:F3A4
+7E:1226 2 sceneFrame         in=86:919E-86:F3A4
+7E:1228 6 sceneWork          in=86:919E-86:F3A4 note=every scene uses them in its own way
+7E:122E 2 sceneRoutine       in=86:919E-86:F3A4
+7E:1230 1 sceneParts         in=86:919E-86:F3A4 note=bit 0 move, 1 new tiles, 2 matrix, 3 animations, 4 sprites
+7E:1231 3 orbitX             in=86:919E-86:F3A4
+7E:1234 3 orbitY             in=86:919E-86:F3A4
+7E:1237 1 orbitAngle         in=86:919E-86:F3A4
+7E:1238 2 orbitRadius        in=86:919E-86:F3A4
+7E:123A 2 orbitAway          in=86:919E-86:F3A4
+7E:123C 2 orbitTime          in=86:919E-86:F3A4
+7E:123E 2 islandHeight       in=86:AEB1-86:C582
+7E:123F 1 boarding           in=86:919E-86:AEB1 note=the step that was started leads into the ship
+7E:1240 1 nextAnimation      in=86:919E-86:F3A4
+7E:1241 1 laterAnimation     in=86:919E-86:F3A4
+7E:1242 1 levelChoice        in=86:919E-86:F3A4
+7E:1243 1 heightStep         in=86:919E-86:F3A4
+7E:1244 2 unusedStep         in=86:919E-86:F3A4
+7E:1247 2 polarAngle         in=86:919E-86:F3A4 note=the upper byte counts
+7E:1249 2 polarLength        in=86:919E-86:F3A4
+7E:124B 2 listedSprites      in=86:919E-86:F3A4
+7E:124D 2 listEnd            in=86:919E-86:F3A4
+7E:124F 44 listedY           in=86:919E-86:F3A4
+7E:127B 42 listedCells       in=86:919E-86:F3A4
+7E:12A5 64 spriteFrames      in=86:919E-86:F3A4 note=frames whose tiles are in VRAM: 8 of 32 x 32, 16 of 16 x 16, 8 of 16 x 32
+7E:12E5 64 spriteFrameUses   in=86:919E-86:F3A4
+7E:1325 64 spriteFrameTiles  in=86:919E-86:F3A4
+7E:1365 2 newFrames          in=86:919E-86:F3A4 note=how many frames the NMI has to send
+7E:1367 64 newFrame          in=86:919E-86:F3A4
+7E:13A7 64 newFrameTarget    in=86:919E-86:F3A4 note=first how many sprites show it, then the address in VRAM
+7E:13E7 64 newFrameFirst     in=86:919E-86:F3A4 note=first and last of the sprites that show it, linked by sameFrame
+7E:1427 64 newFrameLast      in=86:919E-86:F3A4
+7E:1467 2 oamCount           in=86:919E-86:F3A4
+7E:1469 $27E worldSprites    in=86:919E-86:F3A4 of=WorldSprite
+7E:16E7 1 cycleCount         in=86:919E-86:F3A4
+7E:16E8 20 cycles            in=86:919E-86:F3A4 of=ColorCycle
+7E:16FE 1 fadeStep           in=86:919E-86:F3A4
+7E:16FF 2 fadeColor          in=86:919E-86:F3A4
+7E:1701 1 colorsFirst        in=86:919E-86:F3A4 note=colours for the NMI: first one, bytes, place
+7E:1702 2 colorsSize         in=86:919E-86:F3A4
+7E:1704 3 colorsSource       in=86:919E-86:F3A4
+7E:1707 2 matrixA            in=86:919E-86:F3A4 note=the matrix of the flat picture
+7E:1709 2 matrixB            in=86:919E-86:F3A4
+7E:170B 2 matrixC            in=86:919E-86:F3A4
+7E:170D 2 matrixD            in=86:919E-86:F3A4
+7E:170F 1 fogMath            in=86:919E-86:F3A4 note=for CGADSUB
+7E:1710 1 rowReady           in=86:919E-86:F3A4
+7E:1711 1 columnReady        in=86:919E-86:F3A4
+7E:1712 2 rowSource          in=86:919E-86:F3A4
+7E:1714 2 columnTarget       in=86:919E-86:F3A4
+7E:1716 2 fogTable           in=86:919E-86:F3A4 note=start of the HDMA table, which is built from its end
+7E:1718 $383 matrixTableAB   in=86:919E-86:F3A4 note=HDMA for M7A and M7B
+7E:1A9B $383 matrixTableCD   in=86:919E-86:F3A4
+7E:1E2F 33 fogLines          in=86:919E-86:F3A4
+# In the same cells: circles and rings of light, sparks, the letters of the opening
+7E:1E50 24 circles           in=86:AEB1-86:CC3C of=Circle
+7E:1E68 90 rings             in=86:AEB1-86:CC3C of=Ring
+7E:1EC2 96 sparks            in=86:E71E-86:E8CE of=Spark
+7E:1E50 2 titleX             in=86:E8CE-86:EA43
+7E:1E52 2 titleY             in=86:E8CE-86:EA43
+7E:1E54 2 titleSpeedX        in=86:E8CE-86:EA43
+7E:1E56 2 titleSpeedY        in=86:E8CE-86:EA43
+7E:1E58 88 titleLetters      in=86:E8CE-86:EA43 note=four bytes for each: place now, place at rest
+7F:0000 $4000 worldTileMap   in=86:919E-86:F3A4 note=128 x 128 tiles, the copy of the tile map in VRAM
+7F:4040 $8000 worldBlocks    in=86:919E-86:F3A4 note=128 x 128 words: blocks of 2 x 2 squares
+7F:D400 $800 windowTables    in=86:919E-86:F3A4 note=four HDMA tables, two for each window
+7F:DC00 $200 dimmedColors    in=86:919E-86:F3A4 note=colours for the CGRAM that were made darker or lighter
+7F:DE00 $100 lineColors1     in=86:9537-86:95CA
+7F:DF00 $100 columnTiles     in=86:ACFE-86:AD82,86:CEF6-86:D1A1
+7F:E000 $1000 worldParts     in=86:919E-86:F3A4 note=number of World_Groups for each part of 4 x 4 squares
+7F:DDAE $80 circleWidths     in=86:C358-86:C4E0
+7E:0058 2 squareX            in=86:9766-86:9DC7,86:9E4F-86:9F10,86:A3E8-86:A410,86:AC6C-86:AEB1
+7E:005A 2 squareY            in=86:9766-86:9DC7,86:9E4F-86:9F10,86:A3E8-86:A410,86:AC6C-86:AEB1
+7E:00DF 3 blockSquares       in=86:919E-86:F3A4 note=four words for each block: its squares; blocks from $1000 on in the next bank
+7E:00E3 3 blockSquares2      in=86:919E-86:F3A4
+7E:00E7 3 squareTiles        in=86:919E-86:F3A4 note=five bytes for each square: upper left, lower left, upper right, lower right, ground
+7E:00EA 3 squareTilesRight   in=86:919E-86:F3A4
+7E:00ED 3 squareTilesLast    in=86:919E-86:F3A4

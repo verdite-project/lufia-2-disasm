@@ -56,7 +56,7 @@ A script calls each command by its name, followed by its values: `walk $03, tia`
 | 16 | `go_story map, story, place` | map:map story:x place:place | ends | Leave for another map, where script `story` of the table `story` runs; the party stands at `place` |
 | 17 | `inn price` | price:n | waits | Night at an inn: song 4, the picture goes dark, the party is healed, `price` gold is taken |
 | 18 | `shop shop` | shop:x | waits | Open shop `shop` (82:D69C); the script goes on when it is closed |
-| 19 | `save_menu` |  | waits | The page to save the game |
+| 19 | `priest` |  | waits | The page of the priest: save, cure, take a curse away |
 | 1A | `set flag` | flag:flag | next | Set the flag |
 | 1B | `clear flag` | flag:flag | next | Clear the flag |
 | 1C | `goto to` | to:to | jumps | Jump |
@@ -218,7 +218,7 @@ A script calls each command by its name, followed by its values: `walk $03, tia`
 | B8 | `stay_open` |  | next | The text that follows needs no button: the script ends at once and the window closes by itself after $F0 frames. If such a window is still open, this command ends the script instead |
 | B9 | `fill_ip hero` | hero:hero | next | The IP of a hero who is not dead are full |
 | BA | `take_off hero` | hero:hero | next | The hero takes off everything |
-| BB | `count_stats` |  | next | Make the values of the party's heroes anew from what they wear |
+| BB | `show_report` |  | next | Show the page with the report of the game |
 | BC | `mode7_off` |  | ends | 83:8C8A, then the script ends |
 | BD | `new_object who, n` | who:who n:x | next | Make an object, person $48 and up, that carries value n |
 | BE | `stop_be who` | who:who | next | The same as `stop` |

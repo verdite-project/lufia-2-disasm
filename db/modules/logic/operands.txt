@@ -1,0 +1,35 @@
+# The numbers of the variables begin at $A0
+80:CF5C logicVariables-$A0
+80:CFE3 logicVariables-$A0
+80:CFEF logicVariables-$A0
+80:D8D5 logicVariables-$A0
+80:D8D9 logicVariables-$A0
+80:D8E7 logicVariables-$A0
+80:D8EB logicVariables-$A0
+80:D8FA logicVariables-$A0
+80:D8FF logicVariables-$A0
+80:D90E logicVariables-$A0
+80:D913 logicVariables-$A0
+80:D91D logicVariables-$A0
+80:D934 logicVariables-$A0
+80:D93E logicVariables-$A0
+80:D94D logicVariables-$A0
+80:D95C logicVariables-$A0
+80:D96C logicVariables-$A0
+80:D979 logicVariables-$A0
+80:D985 logicVariables-$A0
+80:D994 logicVariables-$A0
+80:D9A3 logicVariables-$A0
+80:D9B2 logicVariables-$A0
+80:D9C2 logicVariables-$A0
+80:D9D2 logicVariables-$A0
+80:D9E1 logicVariables-$A0
+80:E096 logicVariables-$A0
+80:EA03 logicVariables-$A0
+# The programs of the maps count from the start of the file: word below $8000 and bank, to which these are added
+80:E883 .loword(LogicMaps)
+80:E891 ^LogicMaps
+# The first address of a bank, not a place in this one
+80:E8CC $8000
+80:E8DE $FFFF
+80:E902 $8000

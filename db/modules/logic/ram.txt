@@ -1,0 +1,26 @@
+# The map logic: eight threads, 160 flags, 32 variables, 27 areas (docs/map-logic.md)
+7F:D100 20 logicFlags       note=flags $00 to $9F; the first 32 stay from map to map, until the party is on the world map
+7F:D114 32 logicVariables   note=variables $A0 to $BF; LogicCmd_Kind, LogicCmd_SlideUp and others leave their answer in $BF
+7F:D134 24 threadPlace      note=place of the next command, three bytes for each thread
+7F:D14C 8 threadAnswer      note=bit 7 the last answer, bit 0 it was another one than the time before
+7F:D154 8 threadTable       note=offset of the table from which the program came; $7F: started by another thread
+7F:D15C 8 threadTested      note=number of the place or area that was asked for last; at the start the number of the entry
+7F:D164 24 threadArguments  note=arguments 1, 2, 3, eight bytes for each
+7F:D17C 8 threadX           note=`here`: the place of the event, or of the thing that was found
+7F:D184 8 threadY
+7F:D18C 8 threadState       note=bit 7 there is a thread, bits 0-6 frames to wait
+7F:D194 2 logicBase         note=address of the programs of the map
+7F:D196 1 logicBank         note=$FF: the map has none
+7F:D197 3 logicPlace        note=place of the command that runs, or of an entry that was found
+7F:D19A 1 logicResult       note=bit 7: yes
+7F:D19B 1 logicTested
+7F:D19C 4 callerArguments
+7F:D1A0 2 chestList         note=place of the map's list of treasure chests, from ChestLists
+7F:D1A3 64 areaLeft         note=areas $E0 to $FA; right and bottom are the first column and row that do not belong to it
+7F:D1E3 64 areaTop
+7F:D223 64 areaRight
+7F:D263 64 areaBottom
+7F:D2A3 1 savedThread
+7F:D466 $80 logicCalls      note=ten bytes for each call: depth * 16 + thread, 0: free; place behind it (3), four arguments, tested, answer
+7F:D4E6 8 callDepth
+7E:00AE 1 testBits           in=80:E177-80:E4A1 note=bits of attributeMap that count

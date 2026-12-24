@@ -1,0 +1,35 @@
+# Code map written by tools/dis/trace.py -- do not edit by hand.
+# Change the seeds (db/seeds.txt, trace.txt in this directory) and re-run the tracer.
+# code <range> <A width> <index width> <tier>   tier 1 = reached from a vector or a
+#   hand-verified seed, tier 2/3 = heuristic (see docs/database.md)
+# jumptable <range> ...  16-bit code pointers read by the dispatch at site= (minus1: the byte before,
+#   as RTS takes it)
+# immptr <site> <target>  the immediate at <site> is the low word of the code address <target>
+#   (minus1: of the byte before it)
+code 80:CBAE-80:D2A5 m8 x16 t1
+code 80:D2A5-80:D54F m16 x16 t1
+code 80:D54F-80:D55B m16 x16 t1
+code 80:D55B-80:D5A5 m16 x16 t1
+code 80:D5A5-80:D660 m8 x16 t1
+code 80:D660-80:D707 m8 x16 t1
+code 80:D707-80:D815 m16 x16 t1
+code 80:D815-80:D835 m16 x16 t1
+code 80:D835-80:D849 m8 x16 t2
+code 80:D849-80:DA4B m8 x16 t1
+jumptable 80:DA53-80:DA5D site=80:DA43 bank=80 m8 x16 call
+code 80:DA5D-80:DB2E m8 x16 t1
+code 80:DB2E-80:DB40 m16 x16 t1
+code 80:DB40-80:DB74 m16 x16 t1
+code 80:DB74-80:DB85 m16 x16 t1
+code 80:DB85-80:DBBE m16 x16 t1
+code 80:DBBE-80:DBDD m8 x8 t1
+code 80:DBDD-80:E59E m8 x16 t1
+jumptable 80:E59E-80:E5A4 site=80:E58B bank=80 m8 x16 call
+jumptable 80:E5A4-80:E722 site=80:CC3F bank=80 m8 x16
+code 80:E722-80:E7AB m8 x16 t1
+code 80:E7AB-80:E7CF m16 x16 t1
+code 80:E7CF-80:E882 m16 x16 t1
+code 80:E882-80:E8B9 m16 x16 t1
+code 80:E8B9-80:E8E2 m8 x16 t1
+code 80:E8E2-80:E912 m16 x16 t1
+code 80:E912-80:EA5B m8 x16 t1

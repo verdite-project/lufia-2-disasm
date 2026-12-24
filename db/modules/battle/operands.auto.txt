@@ -32,7 +32,7 @@
 81:B1B9 .loword(data_85EF20)  # ptrimm, seeds.txt:604
 81:B1EA .loword(data_85EF20)  # ptrimm, seeds.txt:605
 81:B213 .loword(data_85EF24)  # ptrimm, seeds.txt:606
-81:BA39 .loword(data_97CD58)  # ptrimm, seeds.txt:597
+81:BA39 .loword(Background_Palettes)  # ptrimm, seeds.txt:597
 81:C625 .loword(Text_Battle+747)  # xptr X holds the address, used as the index of 85:94FE
 81:C77F .loword(data_97FE46)  # ptrimm, seeds.txt:598
 81:CB7E .loword(data_97FDE6)  # ptrimm, seeds.txt:599

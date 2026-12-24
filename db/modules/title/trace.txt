@@ -1,0 +1,3 @@
+# Pictures of the lights by their size
+ptrfield 86:8A87 ptr16 bank=86 stride=2 count=11
+ptrfield 86:8AC0 ptr16 bank=86 stride=2 count=13

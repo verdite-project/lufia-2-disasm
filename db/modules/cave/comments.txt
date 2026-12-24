@@ -1,0 +1,75 @@
+83:9013 head Makes a floor of the Ancient Cave: the contents of the chests, the rooms, the ways between them, the place of
+83:9013 head arrival, the stairs, enemies and chests, and last the cells of the map from the patterns of the tileset. In:
+83:9013 head caveFloor, floorPatterns, floorMetatiles, the record of the tileset in mapRecord. Out: the map in work RAM, the
+83:9013 head lists floorEnemyX to chestContents, nextX, nextY. Keeps DB. Called with jsr. Any widths. Clobbers A, X, Y,
+83:9013 head $11-$18, $22-$2A, $2D-$2E, $54-$5B, $5D-$5E, $60-$63, $8F-$92.
+83:99C8 head In: B = x, A = y. Out: tileX, tileY, Y = offset of the cell in the made map; A is 16 bits wide. Called with jsr.
+83:99C8 head Needs 8-bit A and 16-bit index. Clobbers A, Y, $54-$55, $8F, $91.
+83:99D3 head In: tileX, tileY. Out: carry set if it is one of the squares round the place of arrival or an enemy stands
+83:99D3 head there. (For the shapes 16x32 and 32x32 it also compares tileX with one more than the shape, not with one more
+83:99D3 head than the enemy's x.) Keeps X. Called with jsr. Needs 8-bit A and 16-bit index. Clobbers A.
+83:9A1C head Puts an enemy at tileX, tileY, 20 at most. Its kind is one of the six that CaveEnemySteps has for the floor, its
+83:9A1C head look comes from EnemyLooks. Keeps X. Called with jsr. Needs 8-bit A and 16-bit index. Clobbers A, Y, $54.
+83:9A6B head In: tileX, tileY. Out: carry set if a chest is there, one square to the left or above, or two squares to the
+83:9A6B head right or below (meant: one). Called with jsr. Needs 8-bit A and 16-bit index. Clobbers A, X, $54-$55.
+83:9A9F head In: $54 = x, $55 = y. Out: carry set if a chest is there. Called with jsr. Needs 8-bit A and 16-bit index.
+83:9A9F head Clobbers A, X.
+83:9ABC head Puts a chest somewhere into a block of 2 * 2 cells, 8 at most. In: A = its upper left cell. Out: carry set if it
+83:9ABC head does not fit: too many, taken, the stairs, or near another chest (Floor_HasChestNear). Called with jsr. Needs
+83:9ABC head 8-bit A and 16-bit index. Clobbers A, X, Y, $54-$55, $8F, $91.
+83:9B18 head Clears bits 6 and 7 of all cells of roomGrid. Called with jsr. Needs 8-bit A and 16-bit index. Clobbers A, X.
+83:9B27 head Out: roomCellCount = cells that belong to a room. Called with jsr. Needs 8-bit A and 16-bit index. Clobbers A,
+83:9B27 head X.
+83:9B3C head In: B = x, A = y of a corner. Out: B two more, A three more. Called with jsr. Needs 8-bit A and 16-bit index.
+83:9B3C head Clobbers A.
+83:9B44 head Room_GetCorner for a jsl. Called with jsl. Needs 8-bit A and 16-bit index. Clobbers A, $54-$55.
+83:9B48 head In: A = number of a cell of roomGrid (row in the upper half, column in the lower). Out: B = 6 * column, A = 6 *
+83:9B48 head (row - 1), the upper left square on the map. Called with jsr. Needs 8-bit A and 16-bit index. Clobbers A,
+83:9B48 head $54-$55.
+83:9B62 head Goes through all rooms from the cell in arrivalX and marks each cell that it reaches with bit 7. Within a room
+83:9B62 head it goes everywhere, into another room only up and down. Out: passageCells = the upper cell of each border that
+83:9B62 head it met, $2D = how many. Called with jsr. Needs 8-bit A and 16-bit index. Clobbers A, X, Y, $2A, $2D-$2E, $54.
+83:9BDD head In: $2A = number of a room. Keeps the part of the room that hangs together with its last cell; the other cells
+83:9BDD head of this number go to the room left or above. A room of a single cell goes to a neighbour. Called with jsr. Needs
+83:9BDD head 8-bit A and 16-bit index. Clobbers A, X, Y, $2D, $54, $56.
+83:9CA0 head In: $26, $27 = column and row, $24, $25 = width and height, $54 = number of the room. Fills the free cells of
+83:9CA0 head the rectangle. Called with jsr. Needs 8-bit A and 16-bit index. Clobbers A, X, $58-$59, $8F, $91.
+83:9CCB head In: tileX, tileY = column and row. Out: X = the cell. Called with jsr. Needs 8-bit A and 16-bit index. Clobbers
+83:9CCB head A, X.
+83:9CD6 head In: tileX, tileY. Out: X = offset of the cell in a map 48 cells wide, as the patterns are. Called with jsr.
+83:9CD6 head Needs 8-bit A and 16-bit index. Clobbers A, X, $54-$55.
+83:9CF3 head In: tileX, tileY. Out: Y = offset of the cell in a map 96 cells wide, as the floor is. Called with jsr. Needs
+83:9CF3 head 8-bit A and 16-bit index. Clobbers A, Y, $54-$55.
+83:9D11 head Draws a cell of a room that has no mark. In: roomCellCount. Out: carry set, A and X = the cell; carry clear if
+83:9D11 head two rounds found none. Called with jsr. Needs 8-bit A and 16-bit index. Clobbers A, X, $54.
+83:9D23 head In: $54 = how many cells without a mark to go on, counted from the end. Out: carry set and X, A = the cell;
+83:9D23 head carry clear if there are fewer. Called with jsr. Needs 8-bit A and 16-bit index. Clobbers A, X, $54.
+83:9D39 head In: A = a cell, $2D = length of the list. Puts it into passageCells. Keeps Y. Called with jsr. Needs 8-bit A and
+83:9D39 head 16-bit index. Clobbers $2A, $2D.
+83:9D46 head In: A = metatile (16 bits), Y = offset of the cell. Puts it into the upper layer of the floor; the walls stay. A
+83:9D46 head is 16 bits wide. Called with jsr. Needs 16-bit A and index. Clobbers A, $54-$55.
+83:9D57 head The same for the lower layer; nothing calls it. Needs 16-bit A and index. Clobbers A.
+83:9D68 head The same as Floor_CellAt. Called with jsr. Needs 16-bit index. Clobbers A, Y, $54-$55.
+83:9D88 head Copies a pattern into both layers of the floor; cells that are 0 are left out. In: $22 = number of the pattern,
+83:9D88 head Y = offset of the target. Called with jsr. Needs 8-bit A and 16-bit index. Clobbers A, X, Y, $56-$5B, $5D-$5E,
+83:9D88 head $60-$61.
+83:9DE4 head In: A = n. Out: A = the mean of two numbers below n, so that the middle comes more often. Called with jsr. Needs
+83:9DE4 head 8-bit A and 16-bit index. Clobbers A, $54.
+83:9E11 head In: A = n. Out: A = a number below n, X = 2 * it. Called with jsr. Needs 8-bit A and 16-bit index. Clobbers A,
+83:9E11 head X.
+83:9E1B head In: A = n, up to $7F. Out: A = a number from 0 to n - 1; takes one number from 80:82C7. Called with jsr. Needs
+83:9E1B head 8-bit A and 16-bit index. Clobbers A.
+83:9E31 head The next floor of the cave: keeps the deepest one in caveDeepest, throws 1 to 32 random numbers away (by
+83:9E31 head frameCount), chooses tileset, colours and song by the floor and makes it. Floor 99 is a map of its own, $F1. In:
+83:9E31 head caveFloor. Out: caveFloor one higher, the floor or nextMap.
+83:9F3F head The first words of a made map: layers, width and height.
+83:9F45 head The same for the second layer.
+83:9F49 head Number of the metatiles in the archive, by tileset, words.
+83:9F4F head Tileset by the tens of the floor.
+83:9F59 head Number of the block with the patterns, by tileset, words.
+83:9F5F head Number of the tiles, words.
+83:9F65 head Song, words.
+83:9F6B head Number of the palette animation, words; the last one belongs to no tileset.
+83:9F73 head Record of the map with the ways and the patterns, far addresses; the last is that of map $F1.
+83:9F7F head Offset of the four palettes of the tileset, words. Behind them the palettes, far addresses: one for two floors
+83:9F7F head each, by bits 1 and 2 of the floor.

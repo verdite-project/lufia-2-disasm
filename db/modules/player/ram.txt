@@ -1,0 +1,18 @@
+# The party on the map
+7E:0022 1 padDirection       in=83:BA06-83:C7F8 note=0 up, 1 down, 2 left, 3 right
+7E:0023 1 padFacing          in=83:BA06-83:C7F8 note=the same as in personFacing
+7E:0A06 2 toolItem           in=83:C24F-83:C7F8 note=for Bag_Count and ItemRecord_Unpack
+7E:11D8 1 toolRingState      in=83:C24F-83:C7F8 note=bit 0 begins, 1 the player chooses, 2 a tool was taken, 3 it goes
+7E:1216 2 thingAhead         note=number of the thing in front of the party
+7E:124E 2 talkerSlot         note=slot of the person that speaks
+7E:1272 1 lastBump           note=direction in which the party walked against something; the second time it may jump
+7E:128A 1 floorHere          note=height of the square of the party
+7E:128B 1 floorAhead
+7E:128C 1 kindHere           note=kind of the metatile under the party
+7E:171B 1 toolCount
+7E:171C 2 ringCursor         note=slots of the effects that show the cursor, the tools and the spell
+7E:171E 2 ringFirstTool
+7E:1721 2 ringSpell          note=negative: nobody knows it
+7F:D09D 1 bumpDirection      note=for the doors that open when the party walks against them
+7F:D0AE 1 actionAsked        note=B or Y pressed while the party still walks
+7F:D4F6 1 padMotion

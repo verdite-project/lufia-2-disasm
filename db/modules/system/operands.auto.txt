@@ -3,4 +3,3 @@
 80:816F .loword(data_808211)  # ptr24 low word to 80:816F, used by [$4302]
 80:818E .loword(data_808211)  # ptr24 low word to 80:818E, used by [$4312]
 80:81AA .loword(data_808211)  # ptr24 low word to 80:81AA, used by [$4322]
-80:D620 .loword(Text_Debug+544)  # ptrimm, seeds.txt:638

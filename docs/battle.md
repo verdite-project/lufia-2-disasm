@@ -313,7 +313,9 @@ defence and magic resistance, healing by items, MP, the life that is left, IP, p
 `fightlog.py mod` does so for a changed enemy and item.
 
 Read from the code only, and not compared with a fight: what the scripts `struck` make of elements and of a blow that misses, the changes of the other values in percent, the table for several targets but for six (seen: no damage),
-draining, the chance of a drop, and the growth of capsule monsters.
+draining and the chance of a drop.
+
+`python tools/game/menuplay.py capsules` does the same for capsule monsters: the values and the next exp for each kind and form at 16 levels, victories with the skills learned, and meals that change the form.
 
 `inputs/fights.jsonl` holds six fights for moved ROMs:
 

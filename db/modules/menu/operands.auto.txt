@@ -1,0 +1,180 @@
+# Operand expressions derived by tools/dis/reloc.py (toolkit/snesdis/model/ptrs.py) -- do not edit.
+# A hand-written operands.txt line for the same address always wins. After `#`: the evidence.
+82:850E .loword(Text_Menu+1588)  # ptrimm, seeds.txt:536
+82:8519 .loword(Text_Menu+1594)  # ptrimm, seeds.txt:541
+82:8562 .loword(Text_Menu+1679)  # ptrimm, seeds.txt:544
+82:856B .loword(Text_Menu+1719)  # ptrimm, seeds.txt:547
+82:85BA .loword(Text_Menu+1588)  # ptrimm, seeds.txt:537
+82:85C5 .loword(Text_Menu+1594)  # ptrimm, seeds.txt:542
+82:85D7 ^(Text_Menu+1588)  # ptrarg bank (DMA source bank register) of the call at 82:85FA
+82:85F5 .loword(Text_Menu+1588)  # ptrimm, seeds.txt:538
+82:8614 .loword(Text_Menu+1605)  # ptrimm, seeds.txt:543
+82:863B ^(Text_Menu+1679)  # ptrarg bank (DMA source bank register) of the call at 82:8652
+82:864D .loword(Text_Menu+1679)  # ptrimm, seeds.txt:545
+82:865F .loword(Text_Menu+1685)  # ptrimm, seeds.txt:546
+82:8685 ^(Text_MenuShop+1148)  # ptrarg bank (DMA source bank register) of the call at 82:86A7
+82:86A2 .loword(Text_MenuShop+1148)  # ptrimm, seeds.txt:569
+82:86F8 .loword(Text_Menu+1588)  # ptrimm, seeds.txt:539
+82:931D ^(Text_MenuMain+757)  # ptrarg bank (DMA source bank register) of the call at 82:9327
+82:9321 .loword(Text_MenuMain+757)  # ptrimm, seeds.txt:582
+82:9502 ^(Text_MenuMain+592)  # ptrarg bank (DMA source bank register) of the call at 82:9509
+82:9506 .loword(Text_MenuMain+592)  # ptrimm, seeds.txt:581
+82:9AE4 .loword(HeroPlaces_Main)  # ptrimm, seeds.txt:78
+82:9BBE ^(Text_MenuMain+84)  # ptrarg bank (DMA source bank register) of the call at 82:9BC5
+82:9BC2 .loword(Text_MenuMain+84)  # ptrimm, seeds.txt:571
+82:9C8F ^Text_MenuSave  # ptrarg bank (DMA source bank register) of the call at 82:9C96
+82:9C93 .loword(Text_MenuSave)  # ptrimm, seeds.txt:587
+82:9CE2 ^(Text_MenuShop+1119)  # ptrarg bank (DMA source bank register) of the call at 82:9CE9
+82:9CE6 .loword(Text_MenuShop+1119)  # ptrimm, seeds.txt:568
+82:9D66 .loword(HeroPlaces_Found)  # ptrimm, seeds.txt:79
+82:9E5B ^(Text_MenuMain+309)  # ptrarg bank (DMA source bank register) of the call at 82:9E62
+82:9E5F .loword(Text_MenuMain+309)  # ptrimm, seeds.txt:577
+82:9F8A ^(Text_MenuMain+197)  # ptrarg bank (DMA source bank register) of the call at 82:9F91
+82:9F8E .loword(Text_MenuMain+197)  # ptrimm, seeds.txt:573
+82:A04E ^(Text_MenuMain+297)  # ptrarg bank (DMA source bank register) of the call at 82:A055
+82:A052 .loword(Text_MenuMain+297)  # ptrimm, seeds.txt:576
+82:A059 .loword(Text_Menu+1405)  # ptrimm, seeds.txt:530
+82:A088 ^(Text_Menu+1471)  # ptrarg bank (DMA source bank register) of the call at 82:A08F
+82:A08C .loword(Text_Menu+1471)  # ptrimm, seeds.txt:531
+82:A099 ^(Text_Menu+1504)  # ptrarg bank (DMA source bank register) of the call at 82:A0A0
+82:A09D .loword(Text_Menu+1504)  # ptrimm, seeds.txt:532
+82:A0AA ^(Text_Menu+1551)  # ptrarg bank (DMA source bank register) of the call at 82:A0B1
+82:A0AE .loword(Text_Menu+1551)  # ptrimm, seeds.txt:534
+82:A0BB ^(Text_Menu+1528)  # ptrarg bank (DMA source bank register) of the call at 82:A0C2
+82:A0BF .loword(Text_Menu+1528)  # ptrimm, seeds.txt:533
+82:A15F ^(Text_MenuMain+245)  # ptrarg bank (DMA source bank register) of the call at 82:A166
+82:A163 .loword(Text_MenuMain+245)  # ptrimm, seeds.txt:574
+82:A1F0 ^(Text_MenuMain+271)  # ptrarg bank (DMA source bank register) of the call at 82:A1F7
+82:A1F4 .loword(Text_MenuMain+271)  # ptrimm, seeds.txt:575
+82:A2D4 ^(Text_Menu+1394)  # ptrarg bank (DMA source bank register) of the call at 82:A2DE
+82:A2D8 .loword(Text_Menu+1394)  # ptrimm, seeds.txt:529
+82:A32C ^Text_MenuMain  # ptrarg bank (DMA source bank register) of the call at 82:A333
+82:A330 .loword(Text_MenuMain)  # ptrimm, seeds.txt:570
+82:A337 ^(Text_MenuMain+757)  # ptrarg bank (DMA source bank register) of the call at 82:A341
+82:A33B .loword(Text_MenuMain+757)  # ptrimm, seeds.txt:583
+82:A3B0 ^Text_Menu  # ptrarg bank (DMA source bank register) of the call at 82:A3B7
+82:A3B4 .loword(Text_Menu)  # ptrimm, seeds.txt:516
+82:A3BB .loword(Text_Menu+335)  # ptrimm, seeds.txt:519
+82:A3C2 .loword(Text_MenuMain+169)  # ptrimm, seeds.txt:572
+82:A3C9 ^(Text_MenuSave+21)  # ptrarg bank (DMA source bank register) of the call at 82:A3D0
+82:A3CD .loword(Text_MenuSave+21)  # ptrimm, seeds.txt:588
+82:A3EC ^Text_Menu  # ptrarg bank (DMA source bank register) of the call at 82:A3F3
+82:A3F0 .loword(Text_Menu)  # ptrimm, seeds.txt:517
+82:A3F7 ^(Text_MenuSave+21)  # ptrarg bank (DMA source bank register) of the call at 82:A3FE
+82:A3FB .loword(Text_MenuSave+21)  # ptrimm, seeds.txt:589
+82:A55D ^Debug_Spells  # ptr24 bank byte of the pointer at 82:A561
+82:A561 .loword(Debug_Spells)  # ptr24 low word to 82:A561, used by [$0008]
+82:B29A ^(Text_Menu+1575)  # ptrarg bank (DMA source bank register) of the call at 82:B2A4
+82:B29E .loword(Text_Menu+1575)  # ptrimm, seeds.txt:535
+82:B2A8 .loword(Text_Menu+1588)  # ptrimm, seeds.txt:540
+82:B978 ^(Text_Menu+399)  # ptrarg bank (DMA source bank register) of the call at 82:B97F
+82:B97C .loword(Text_Menu+399)  # ptrimm, seeds.txt:520
+82:B98A ^(Text_Menu+79)  # ptrarg bank (DMA source bank register) of the call at 82:B991
+82:B98E .loword(Text_Menu+79)  # ptrimm, seeds.txt:518
+82:C3A7 .loword(Capsule_Records)  # ptrimm, seeds.txt:299
+82:C3BD .loword(Text_CapsuleAttacks)  # ptrimm, seeds.txt:304
+82:C5E1 ^(Text_Menu+1374)  # ptrarg bank (DMA source bank register) of the call at 82:C5EB
+82:C5E5 .loword(Text_Menu+1374)  # ptrimm, seeds.txt:525
+82:C677 ^(Text_Menu+1058)  # ptrarg bank (DMA source bank register) of the call at 82:C67E
+82:C67B .loword(Text_Menu+1058)  # ptrimm, seeds.txt:523
+82:C88E .loword(data_9F8366)  # mvn source of 82:C897
+82:C897 data_9F8366,$000000  # mvn bank of 82:C897
+82:CF8E .loword(data_97D258)  # mvn source of 82:CF96
+82:CF96 data_97D258,$000000  # mvn bank of 82:CF96
+82:D08D ^(Text_Menu+848)  # ptrarg bank (DMA source bank register) of the call at 82:D094
+82:D091 .loword(Text_Menu+848)  # ptrimm, seeds.txt:521
+82:D0A4 ^(Text_Menu+1374)  # ptrarg bank (DMA source bank register) of the call at 82:D0AE
+82:D0A8 .loword(Text_Menu+1374)  # ptrimm, seeds.txt:526
+82:D0CB ^(Text_Menu+1249)  # ptrarg bank (DMA source bank register) of the call at 82:D0D2
+82:D0CF .loword(Text_Menu+1249)  # ptrimm, seeds.txt:524
+82:D0D6 ^(Text_Menu+1374)  # ptrarg bank (DMA source bank register) of the call at 82:D0E0
+82:D0DA .loword(Text_Menu+1374)  # ptrimm, seeds.txt:527
+82:D110 ^(Text_Menu+1374)  # ptrarg bank (DMA source bank register) of the call at 82:D118
+82:D114 .loword(Text_Menu+1374)  # ptrimm, seeds.txt:528
+82:D12E ^(Text_Menu+908)  # ptrarg bank (DMA source bank register) of the call at 82:D135
+82:D132 .loword(Text_Menu+908)  # ptrimm, seeds.txt:522
+82:D4A8 .loword(Hdma_CapsuleScreens)  # ptrimm, seeds.txt:675
+82:D53A .loword(data_9F8380)  # mvn source of 82:D543
+82:D543 data_9F8380,$000000  # mvn bank of 82:D543
+82:D6E2 ^HeroPlaces_Shop  # ptr24 bank byte of the pointer at 82:D6E6
+82:D6E6 .loword(HeroPlaces_Shop)  # ptr24 low word to 82:D6E6, used by [$005D]
+82:D755 ^(Text_MenuShop+279)  # ptrarg bank (DMA source bank register) of the call at 82:D75C
+82:D759 .loword(Text_MenuShop+279)  # ptrimm, seeds.txt:558
+82:D765 ^(Text_MenuShop+321)  # ptrarg bank (DMA source bank register) of the call at 82:D76C
+82:D769 .loword(Text_MenuShop+321)  # ptrimm, seeds.txt:560
+82:D863 ^(Text_MenuShop+347)  # ptrarg bank (DMA source bank register) of the call at 82:D86A
+82:D867 .loword(Text_MenuShop+347)  # ptrimm, seeds.txt:561
+82:D87A ^(Text_MenuShop+452)  # ptrarg bank (DMA source bank register) of the call at 82:D881
+82:D87E .loword(Text_MenuShop+452)  # ptrimm, seeds.txt:563
+82:D8AB ^(Text_MenuSave+47)  # ptrarg bank (DMA source bank register) of the call at 82:D8B2
+82:D8AF .loword(Text_MenuSave+47)  # ptrimm, seeds.txt:590
+82:D927 ^(Text_MenuShop+485)  # ptrarg bank (DMA source bank register) of the call at 82:D92E
+82:D92B .loword(Text_MenuShop+485)  # ptrimm, seeds.txt:566
+82:D9D4 ^(Text_MenuShop+347)  # ptrarg bank (DMA source bank register) of the call at 82:D9DB
+82:D9D8 .loword(Text_MenuShop+347)  # ptrimm, seeds.txt:562
+82:D9E8 ^(Text_MenuShop+452)  # ptrarg bank (DMA source bank register) of the call at 82:D9EF
+82:D9EC .loword(Text_MenuShop+452)  # ptrimm, seeds.txt:564
+82:DC7B ^(Text_MenuShop+279)  # ptrarg bank (DMA source bank register) of the call at 82:DC82
+82:DC7F .loword(Text_MenuShop+279)  # ptrimm, seeds.txt:559
+82:DE5A ^(Text_MenuShop+545)  # ptrarg bank (DMA source bank register) of the call at 82:DE61
+82:DE5E .loword(Text_MenuShop+545)  # ptrimm, seeds.txt:567
+82:E280 ^(Text_MenuShop+452)  # ptrarg bank (DMA source bank register) of the call at 82:E287
+82:E284 .loword(Text_MenuShop+452)  # ptrimm, seeds.txt:565
+82:E4A3 ^(Text_MenuMain+381)  # ptrarg bank (DMA source bank register) of the call at 82:E4AD
+82:E4A7 .loword(Text_MenuMain+381)  # ptrimm, seeds.txt:578
+82:E729 .loword(Shop_Records)  # ptr24 low word to 82:E729, used by [$0008]
+82:E72E ^Shop_Records  # ptr24 bank byte of the pointer at 82:E729
+82:E73E .loword(Shop_Records)  # ptr24 table base added to an offset, stored to [$0008] (bank $97)
+82:E931 .loword(HeroPlaces_Main)  # ptrimm, seeds.txt:80
+82:EE19 ^(Text_MenuMain+757)  # ptrarg bank (DMA source bank register) of the call at 82:EE23
+82:EE1D .loword(Text_MenuMain+757)  # ptrimm, seeds.txt:584
+82:EED4 ^(Text_MenuSave+78)  # ptrarg bank (DMA source bank register) of the call at 82:EEDB
+82:EED8 .loword(Text_MenuSave+78)  # ptrimm, seeds.txt:591
+82:EEDF ^(Text_Menu+1730)  # ptrarg bank (DMA source bank register) of the call at 82:EEE9
+82:EEE3 .loword(Text_Menu+1730)  # ptrimm, seeds.txt:548
+82:EF89 ^(Text_MenuMain+512)  # ptrarg bank (DMA source bank register) of the call at 82:EF90
+82:EF8D .loword(Text_MenuMain+512)  # ptrimm, seeds.txt:579
+82:EFEA ^(Text_Menu+1892)  # ptrarg bank (DMA source bank register) of the call at 82:EFF1
+82:EFEE .loword(Text_Menu+1892)  # ptrimm, seeds.txt:554
+82:F067 ^(Text_Menu+1821)  # ptrarg bank (DMA source bank register) of the call at 82:F06E
+82:F06B .loword(Text_Menu+1821)  # ptrimm, seeds.txt:553
+82:F072 ^(Text_Menu+1730)  # ptrarg bank (DMA source bank register) of the call at 82:F07C
+82:F076 .loword(Text_Menu+1730)  # ptrimm, seeds.txt:549
+82:F080 ^(Text_MenuMain+757)  # ptrarg bank (DMA source bank register) of the call at 82:F08A
+82:F084 .loword(Text_MenuMain+757)  # ptrimm, seeds.txt:585
+82:F108 ^(Text_Menu+1906)  # ptrarg bank (DMA source bank register) of the call at 82:F10F
+82:F10C .loword(Text_Menu+1906)  # ptrimm, seeds.txt:555
+82:F129 ^(Text_Menu+1924)  # ptrarg bank (DMA source bank register) of the call at 82:F130
+82:F12D .loword(Text_Menu+1924)  # ptrimm, seeds.txt:556
+82:F162 ^(Text_MenuMain+570)  # ptrarg bank (DMA source bank register) of the call at 82:F169
+82:F166 .loword(Text_MenuMain+570)  # ptrimm, seeds.txt:580
+82:F1DE ^(Text_Menu+1730)  # ptrarg bank (DMA source bank register) of the call at 82:F1E8
+82:F1E2 .loword(Text_Menu+1730)  # ptrimm, seeds.txt:550
+82:F1EC ^(Text_MenuMain+757)  # ptrarg bank (DMA source bank register) of the call at 82:F1F6
+82:F1F0 .loword(Text_MenuMain+757)  # ptrimm, seeds.txt:586
+82:F33A ^(Text_Menu+1738)  # ptrarg bank (DMA source bank register) of the call at 82:F342
+82:F33E .loword(Text_Menu+1738)  # ptrimm, seeds.txt:551
+82:F458 ^(Text_Menu+1813)  # ptrarg bank (DMA source bank register) of the call at 82:F45F
+82:F45C .loword(Text_Menu+1813)  # ptrimm, seeds.txt:552
+82:F64B ^Text_MenuShop  # ptrarg bank (DMA source bank register) of the call at 82:F652
+82:F64F .loword(Text_MenuShop)  # ptrimm, seeds.txt:557
+82:FE98 .loword(Hdma_InfoSprites)  # ptrimm, seeds.txt:676
+82:FFAB ^(Text_MenuSave+152)  # ptrarg bank (DMA source bank register) of the call at 82:FFB2
+82:FFAF .loword(Text_MenuSave+152)  # ptrimm, seeds.txt:592
+86:8EB0 .loword(data_9F8500)  # ptrimm, seeds.txt:323
+86:90C3 .loword(data_9F8200)  # mvn source of 86:90CC
+86:90CC data_9F8200,$000000  # mvn bank of 86:90CC
+86:90D6 .loword(data_9F8420)  # mvn source of 86:90DF
+86:90DF data_9F8420,$000000  # mvn bank of 86:90DF
+86:90E9 .loword(data_9F8040)  # mvn source of 86:90F2
+86:90F2 data_9F8040,$000000  # mvn bank of 86:90F2
+86:90FC .loword(data_9F8100)  # mvn source of 86:9105
+86:9105 data_9F8100,$000000  # mvn bank of 86:9105
+86:910F .loword(data_9F8140)  # mvn source of 86:9118
+86:9118 data_9F8140,$000000  # mvn bank of 86:9118
+86:9147 .loword(data_97CCF8)  # mvn source of 86:9150
+86:9150 data_97CCF8,$000000  # mvn bank of 86:9150
+86:917F .loword(SpritePalettes)  # mvn source of 86:9188
+86:9188 SpritePalettes,$000000  # mvn bank of 86:9188
+8E:E674 ^(Text_MenuSave+167)  # ptrarg bank (DMA source bank register) of the call at 8E:E67B
+8E:E678 .loword(Text_MenuSave+167)  # ptrimm, seeds.txt:642

@@ -1,0 +1,6 @@
+# db/assets/backdrops.txt -- the backgrounds of the fights, rebuilt by tools/formats/backdrops/cli.py from assets/backdrops/ (docs/formats/backdrops.md).
+# Written by `python tools/formats/backdrops/cli.py manifest`. The packed blocks go through the hook packed_blocks.
+!build {python} tools/formats/backdrops/cli.py build --build-dir {build}
+
+97:CD58  +$500  {build}/assets/backdrops/Background_Palettes.bin  label=Background_Palettes
+97:FD40  +$60  {build}/assets/backdrops/Background_Records.bin  label=Background_Records
