@@ -136,6 +136,10 @@ class Events:
         return out
 
 
+# scripts that the tables name and that are none: they begin in the last bytes of their map's record, before the record of the next map
+NO_SCRIPT = {(0x5C, 1, 3), (0xBC, 1, 3), (0xD2, 1, 3)}
+
+
 def main(argv):
     ev = Events()
     what = argv[0] if argv else "check"
@@ -147,6 +151,8 @@ def main(argv):
             try:
                 cs = ev.walk(a, ev.base(m))
             except ValueError as e:
+                if (m, t, n) in NO_SCRIPT:
+                    continue
                 bad += 1
                 print("map %02X table %d number %02X at %06X: %s" % (m, t, n, a, e))
                 continue

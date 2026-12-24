@@ -1,0 +1,271 @@
+# From power-on: the shop, people in the town, the church, out to the world map and into the first cave (map 05), with the pad only.
+include start.inp
+wait 49
+hold A 4
+wait 44
+hold A 4
+wait 44
+hold A 4
+wait 44
+hold A 4
+wait 20
+hold Down 1
+wait 7
+hold Down 1
+wait 7
+hold Down 1
+wait 7
+hold Down 1
+wait 104
+hold Down 1
+wait 7
+hold Down 1
+wait 7
+hold Down 1
+wait 7
+hold Down 1
+wait 7
+hold Down 1
+wait 7
+hold Down 2
+wait 14
+hold A 4
+wait 68
+hold A 4
+wait 44
+hold A 4
+wait 44
+hold A 4
+wait 44
+hold A 4
+wait 20
+hold Up 1
+wait 7
+hold Up 1
+wait 7
+hold Up 1
+wait 7
+hold Up 1
+wait 7
+hold Down 1
+wait 7
+hold Left 1
+wait 7
+hold Left 1
+wait 7
+hold Left 1
+wait 7
+hold Left 1
+wait 7
+hold Up 1
+wait 7
+hold Left 1
+wait 7
+hold Left 1
+wait 7
+hold Left 1
+wait 7
+hold Left 1
+wait 7
+hold Left 1
+wait 8
+hold Left 1
+wait 7
+hold Left 1
+wait 7
+hold Up 1
+wait 7
+hold Up 1
+wait 7
+hold Up 1
+wait 7
+hold Up 1
+wait 7
+hold Up 1
+wait 7
+hold Left 1
+wait 7
+hold Up 1
+wait 7
+hold Up 1
+wait 7
+hold Up 1
+wait 7
+hold Up 1
+wait 7
+hold Up 1
+wait 7
+hold Up 1
+wait 7
+hold Up 1
+wait 7
+hold Up 1
+wait 7
+hold Right 1
+wait 7
+hold Up 1
+wait 104
+hold Up 1
+wait 7
+hold Up 1
+wait 7
+hold Up 1
+wait 7
+hold Up 1
+wait 7
+hold Right 1
+wait 7
+hold Right 1
+wait 7
+hold Right 2
+wait 14
+hold A 4
+wait 68
+hold A 4
+wait 44
+hold A 4
+wait 20
+hold A 3
+wait 9
+hold A 3
+wait 9
+hold A 3
+wait 9
+hold A 3
+wait 9
+hold A 3
+wait 9
+hold A 3
+wait 9
+hold A 3
+wait 9
+hold A 3
+wait 9
+hold A 3
+wait 9
+hold A 3
+wait 9
+hold A 3
+wait 9
+hold A 3
+wait 9
+hold A 3
+wait 9
+hold A 3
+wait 9
+hold A 3
+wait 9
+hold A 3
+wait 9
+hold Left 1
+wait 7
+hold Left 1
+wait 7
+hold Down 1
+wait 7
+hold Down 1
+wait 7
+hold Down 1
+wait 7
+hold Down 1
+wait 7
+hold Left 1
+wait 7
+hold Down 1
+wait 336
+hold A 4
+wait 44
+hold A 4
+wait 44
+hold A 4
+wait 204
+hold Down 1
+wait 7
+hold Down 1
+wait 7
+hold Down 1
+wait 7
+hold Down 1
+wait 7
+hold Down 1
+wait 7
+hold Down 1
+wait 7
+hold Down 1
+wait 7
+hold Down 1
+wait 7
+hold Down 1
+wait 7
+hold Down 1
+wait 7
+hold Down 1
+wait 7
+hold Down 1
+wait 7
+hold Down 1
+wait 7
+hold Down 1
+wait 7
+hold Down 1
+wait 7
+hold Down 1
+wait 7
+hold Down 1
+wait 7
+hold Down 1
+wait 7
+hold Down 1
+wait 7
+hold Down 1
+wait 7
+hold Down 1
+wait 128
+hold A 4
+wait 128
+hold A 4
+wait 128
+hold A 4
+wait 128
+hold B 4
+wait 128
+hold A 4
+wait 128
+hold B 4
+wait 84
+hold B 4
+wait 84
+hold B 4
+wait 40
+hold Down 1
+wait 244
+hold Down 4
+wait 40
+hold Down 4
+wait 40
+hold Down 4
+wait 40
+hold Down 4
+wait 40
+hold Right 4
+wait 40
+hold Right 4
+wait 40
+hold Right 4
+wait 40
+hold Down 4
+wait 40
+hold Down 4
+wait 40
+hold Right 4
+wait 40
+hold Down 4
+wait 40
+hold Down 4
+wait 244
+hold Up 4
+wait 40
+hold Up 4
+wait 40
+hold Up 4
+wait 40

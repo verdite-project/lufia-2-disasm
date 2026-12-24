@@ -2,7 +2,7 @@
 
     python tools/game/saveslot.py show FILE.srm                       every slot with a right checksum
     python tools/game/saveslot.py set FILE.srm SLOT field=value ...   changes fields and both checksums; SLOT 1-4
-    python tools/game/saveslot.py example FILE.srm                    the game itself saves a party of four with many things (inputs/load.inp loads it)
+    python tools/game/saveslot.py example FILE.srm                    the game itself saves the party of four of emu.py with many things (inputs/load.inp loads it)
     python tools/game/saveslot.py prove [FILE.srm]                    the layout, on the running game
 
 fields for set: gold, bag=1A9:1,27:5 (thing:how many), members=0,1,2, flag=12 (sets it; -12 clears it), and for a figure N (0 Maxim ... 6 Lexis)
@@ -264,22 +264,17 @@ def boot(m, script):
     m.run(lambda m, f: m.set_input(inputs.mask_to_names(source.next(None)[0] or 0)), source.total_frames())
 
 
-EXAMPLE = {"heroes": {str(n): {"level": 40, "hp": 400, "mp": 150, "stat": 150, "spells": s, "wear": w} for n, s, w in (
-    (0, "18 1B 1F 21", ["18", "4C", "5F", "8C", "A6", "BB"]), (1, "00 03 06 09 0C 0F 12 15 18 1B 1E 21", ["17", "4B", "5E", "8D", "A7", "BC"]),
-    (2, "", ["2B", "4C", "61", "8C", "A6", "BB"]), (3, "01 04 07 0A 0D 10 13 16 19 1C 1F 22", ["3A", "4B", "5E", "8D", "A7", "BC"]))},
-    "party": [0, 1, 2, 3], "gold": 60000,
-    "bag": {**{"%X" % i: 9 for i in range(1, 0x18)}, **{"%X" % i: 1 for i in range(0x1A, 0x1C2, 12)}}}
-
-
 def example(path):
     """Own values for the figures and the bag, then the game's own page for saving (inputs/save.inp opens it with the pad)."""
     from snesdis.emu import mesen
     from snesdis.emu.game import GAME
+    sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+    from emu import PARTY_OF_FOUR
     m = mesen.Mesen(os.path.join(ROOT, "build", "saveslot", "home"))
     m.load(os.path.join(ROOT, "baserom.sfc"))
     boot(m, "inputs/start.inp")
     GAME.new_run({})
-    GAME.start(m, GAME.compile_action(EXAMPLE))
+    GAME.start(m, GAME.compile_action(PARTY_OF_FOUR))
     done = m.run(lambda m, f: GAME.settled(m.wram()), 1200)
     boot(m, "inputs/to_save.inp")
     data = bytes(m.mem(mesen.MEM_SRAM))

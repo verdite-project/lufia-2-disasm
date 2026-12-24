@@ -1,0 +1,2 @@
+{"id": "input_load", "inputs": "inputs/load.inp", "sram": "build/example.srm", "frames": 1250, "set": "legit", "require": [{"map": "04"}, {"exec": "80:914B"}, {"moved": 1}]}
+{"id": "input_menus", "inputs": "inputs/menus.inp", "sram": "build/example.srm", "frames": 6400, "set": "legit", "require": [{"exec": "80:914B"}, {"map": "04"}, {"control": true}]}

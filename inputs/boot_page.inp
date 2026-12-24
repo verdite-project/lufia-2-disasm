@@ -1,0 +1,9 @@
+# Start and Select held from power-on: the game opens page 6 of the menus instead of the title (80:80C9).
+hold Start+Select 560
+wait 60
+press Down 4 20
+press A 4 40
+press Right 4 20
+press A 4 40
+press B 4 60
+random 900 seed=5 profile=buttons
