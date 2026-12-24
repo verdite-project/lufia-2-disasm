@@ -26,9 +26,9 @@ python tools/emu/audit.py --inputs inputs/power_on.inp --moved build/x-lab
 | `power_on.inp`, `menus_first_day.inp`, `save.inp`, `explore.inp`, `boot_page.inp` | 4,084, 6,436, 3,900, 6,991, 1,720 | all four | picture, commands to the sound CPU and its memory equal |
 | `load.inp`, `tour.inp` (walks and fights with random keys) | 1,222, 13,174 | all four | the same |
 | `menus.inp` | 6,258 | all four | picture equal up to frame 5,903; then Left is pressed on the line MUSIC, see below. On `rot` the game can **hang** there |
-| all lists in `tools/emu/joblists` but `saved.jsonl`: 1,958 jobs | 1,767,100 | `lab` | 1,021 identical in every channel; in 891 more the picture is equal in every frame; 46 differ in the picture, by names of maps (29), the page CONFIG (2), jobs that cannot run as they are (12) and timing (3) |
-| about every 12th job of each list, 191 jobs | 259,300 together | `rot`, `shuf`, `r256` | 79, 79 and 173 identical in every channel; the picture differs in 15, 15 and 12, all of the same kinds |
-| `rooms.py`, 242 rooms | 1,772 each | `lab` | 122 `same`, 103 `timing`, 17 `DIFFERS`, all below |
+| about every tenth job of each list, 175 jobs, and all of `capsules.jsonl` | 240,000 together | `rot`, `shuf`, `lab` | the picture is equal in all but 4 on each: names of maps (2), the page CONFIG (1), a job that cannot run as written (1). Half are identical in every channel, the others differ in timing |
+| all lists but `saved.jsonl`: 1,958 jobs, with the packed blocks left in place (944,000 bytes moved) | 1,767,100 | `lab` | 1,021 identical in every channel; in 891 more the picture is equal in every frame; 46 differ in the picture, by names of maps (29), the page CONFIG (2), jobs that could not run as they were (12, the capsule monsters among them, which have a level now) and timing (3) |
+| `rooms.py`, 242 rooms | 1,772 each | `lab` | 126 `same`, 99 `timing`, 17 `DIFFERS`, all below |
 
 `lab` is the strictest layout: it cuts at every label, not only where a routine or a typed table begins.
 
@@ -41,7 +41,6 @@ python tools/emu/audit.py --inputs inputs/power_on.inp --moved build/x-lab
 | the names of the maps `$D2-$D7`, `$D9`, `$EF` | they are packed wrongly in the ROM ([script.md](script.md)). One of the letters that come out is `$F2`; the font ends at `$88`, so 80:C7F8 takes its picture from behind the end of the bank, in work RAM. Where the font has moved it lies elsewhere |
 | room `$F0`, channel `ppu` only | the last 8 bytes of its palette (9B:FF38, 208 bytes) lie behind the end of the bank, in work RAM (80:F338); no picture shows them |
 | the sound CPU, one byte | samples are sent in pairs of bytes (80:9971). One of odd length takes the byte behind it along, and that is another one when another block lies there. The next sample is written over it (`command_31`, `command_54`) |
-| jobs `capsule_*` | they own capsule monsters without a level (7E:10ED, 7F:F1A3). With level 0 the loop at 82:D33D goes round 65,536 times and reads far behind the table A6:F420. With a level in both cells picture and commands are equal |
 | jobs `command_0B`, `command_0Eb` | they begin with a command that cannot stand first: `choose` without its `choice`, and a sign of a text, behind which the letters are taken for commands |
 | rooms `$00`, `$26`, `$9E`, `$A7`, `$B6`, `$D9`, `$E8` in `rooms.py` | the place in the saved game is outside of the map. In the original too the pass over the tiles at 80:FB44 then runs on into the table of the figures (7F:E52F becomes `$B1` from `$91`), and the game takes scripts from bank `$B1` |
 | `timing`; the start of `group_084`, `monster_023`, `monster_093` | the main processor takes some clocks more or less for the same instructions, as an indexed read over a page costs one more. A loop that waits then goes round once more or less, and the memory of the sound CPU is looked at another moment. A fight can begin a frame earlier: its first 19-27 pictures are then those of the next frame |

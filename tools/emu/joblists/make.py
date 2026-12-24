@@ -281,7 +281,8 @@ def casino_jobs(rom):
 
 
 GAMES = (0xA705, 0xC826, 0xDA9B, 0xF38A, 0xB827, 0xF38A, 0xF38A, 0xDA9B)
-CAPSULES = {"7E11BB": "01" * 7, "7E11A3": "0301", "7E0A7F": "07"}               # all seven are there, one of them is with the party
+CAPSULES = {"7E11BB": "01" * 7, "7E11A3": "0301", "7E0A7F": "07",               # all seven are there, one of them is with the party,
+            "7E10ED": "05", "7FF1A3": "05" * 7}                                   # and each has a level: with level 0 the game counts its growth round 65,536 times
 CAPSULE_PAGE = "- X - - Down Down A " + "- " * 45
 
 
