@@ -339,7 +339,8 @@
 80:BAED head `scene reset`: jumps to the start of the game's program.
 80:BAF1 head `scene light`: reads a byte. Not 0: colours and window lines by HDMA on channels 4 and 5; 0: off, and the picture
 80:BAF1 head dark. 8-bit A, 16-bit index; clobbers A, X, advances Y.
-80:BB5F head HDMA table for COLDATA: lines, value; up to 0
+80:BB5F head Indirect HDMA table for COLDATA: lines, address of the value: whiteLevel for 40 lines, then 0, which is the
+80:BB5F head end of the table as well.
 80:BB67 head HDMA table for TM (register $2C); up to 0
 80:BB70 head `scene white`: reads a byte. Not 0: the picture turns white, one of 32 steps for each frame that is due; 0: it comes
 80:BB70 head back. 8-bit A; clobbers A, advances Y.

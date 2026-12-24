@@ -25,6 +25,7 @@ def parts(build):
     yield "kit", [py, "tools/kit.py", "verify"]
     yield "trace", [py, "tools/dis/trace.py", "--check"]
     yield "pages", [py, "tools/game/maps.py", "--check"]
+    yield "coverage", [py, "tools/game/coverage.py", "--banks", "--max", "0"]                    # every byte is explained
     yield "lint", [py, "tools/lint.py"]
     yield "shiftcheck", [py, "tools/dis/shiftcheck.py", "selftest"]
     yield "packing", [py, "tools/formats/packing.py", "verify"]

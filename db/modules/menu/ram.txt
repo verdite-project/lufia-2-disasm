@@ -16,7 +16,7 @@
 7E:04C0 32 spriteColors2       scope=title
 7E:04E0 32 spriteColors3       scope=title
 7E:0500 32 spriteColors4       scope=title
-7E:057D 4 copyCode             scope=menu note=an mvn with its banks, and rtl
+7E:057D 4 copyCode             scope=menu note=an mvn with its banks, and rts
 7E:0594 16 scrollValues        scope=menu,title note=words for the registers BG1HOFS to BG4VOFS
 7E:091E 8 keyItems             scope=menu note=a bit for each word of Item_KeyItems
 7E:097B 8 placesVisited        scope=menu
@@ -89,7 +89,7 @@
 7E:1478 48 spriteTime          scope=menu note=frames that are left
 
 7E:14A9 2 cursorSprite         scope=menu note=sprite of the cursor that moves
-7E:14AB 1 padLow               scope=menu,title note=buttons for this frame, as in padPressedLow
+7E:14AB 1 padLow               scope=menu,title note=buttons for this frame, as in padFreshLow
 7E:14AC 1 padHigh              scope=menu,title
 7E:14AD 2 nameMapPlace         scope=menu
 7E:14AF 2 markedPlace          scope=menu note=place that A has marked; in a shop the choice above the list

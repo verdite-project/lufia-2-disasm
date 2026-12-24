@@ -39,3 +39,5 @@
 # Texts at the start of bank $85; the first address of a bank
 8E:B607 ^Text_Found << 16
 8E:B7DE $8000
+# The form of the enemy's figure; the text for a fight covers this place too
+83:B9BD personForm

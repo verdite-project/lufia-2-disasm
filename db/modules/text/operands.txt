@@ -6,3 +6,5 @@
 80:C4DF WindowTailTiles+3
 80:C4E9 WindowTailTiles+4
 80:C4F3 WindowTailTiles+5
+# Y is one behind the digit that was looked at
+80:C860 printDigits-1

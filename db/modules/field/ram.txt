@@ -19,7 +19,7 @@
 7E:05C0 1 escapeMap          note=where the way out of a dungeon leads; $FF: nowhere
 7E:05C1 1 escapePlace
 7E:0594 16 bgScroll          note=x and y for BG1 to BG4, for the NMI
-7E:0736 40 personState       note=bit 5: beaten
+7E:0736 40 personState       note=bit 2: hit by a shot, 4: the party has just escaped from it, 5: beaten
 7E:093B 32 openChests        note=one bit for each treasure chest of the game
 7E:097B 32 mapsSeen          note=one bit for each map
 7E:09A8 1 effectsWaited      note=bit 3: an effect for which everything waits is there
@@ -148,8 +148,8 @@
 # Cells of the whole game: the pad, the NMI and the screen
 7E:0046 1 padHeldLow         note=A $80, X $40, L $20, R $10
 7E:0047 1 padHeldHigh        note=B $80, Y $40, Select $20, Start $10, up 8, down 4, left 2, right 1
-7E:004A 1 padPressedLow      note=pressed or repeated since it was read last
-7E:004B 1 padPressedHigh
+7E:004A 1 padFreshLow      note=buttons that count as new when they are held, and those to be repeated; who takes one clears it
+7E:004B 1 padFreshHigh
 7E:0068 2 nmiHook            note=routine that the NMI calls; none if the bank is 0
 7E:006A 1 nmiHookBank
 7E:0072 1 spritesAsked       note=bit 7: the NMI sends the table of the sprites

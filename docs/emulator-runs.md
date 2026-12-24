@@ -12,7 +12,7 @@ Addresses are in bank 7E unless they say 7F. "Word" is 16 bits.
 | `$05AC` | number of the map, 00-F1 (00, 01 world maps; F0 Ancient Cave, F1 its end) | command $16 and the exits write the next one to `$05AE`, the loader copies it; 242 records at 87:8010 |
 | `$05B0`-`$05B3`, `$05B5` | next place x, y (squares of 16 pixels), how the party comes in; bits 7 and 3 of the last: change now | 83:B747, 83:B76E; the action `warp` writes them |
 | `$05B4` | map one came from | 83:B254: the Ancient Cave is laid out anew when it is not 00 |
-| `$06BA`, `$06E2`, `$0692` + n | x, y and direction (0 up, 2 right, 4 down, 6 left) of entity n; entity 0 is the party, 40 in all | 83:BB08; the profile `walk` steers by them |
+| `$06BA`, `$06E2`, `$0692` + n | x, y and direction (0 down, 2 left, 4 up, 6 right) of entity n; entity 0 is the party, 40 in all | 83:BB08; the profile `walk` steers by them |
 | `$05D2`, `$05FA`, `$0622` + n | sprite, number and flags of entity n | 83:BB08 |
 | 7E:4000 on | one byte for each square: bit 0 somebody stands there, $10 closed on top, $20 closed on the left | 83:FBC6; ways found with it are walked in the jobs |
 | `$099B` | bit 7: an event script runs; `$09B7` (3 bytes) its next command, `$099E` (3 bytes) the scripts of the map | interpreter 80:9D00 |

@@ -249,6 +249,7 @@
 80:BAED routine Scene_Restart
 80:BAF1 routine Scene_Light
 80:BB5F data LightColourLines
+80:BB66 data LightColourLines_End
 80:BB67 data LightLayerLines
 80:BB70 routine Scene_White
 80:BB94 routine Scene_Special
