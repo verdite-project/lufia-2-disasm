@@ -1,0 +1,18 @@
+# Seeds of module sound. Nothing in the ROM calls these: no jsl, jml or jsr goes to them. Each is a whole routine of the
+# same form as its neighbours (the widths on entry are those of the neighbours) and ends with rtl or rts.
+seed 80:9554 m8 x16 t2
+seed 80:956A m8 x16 t2
+seed 80:95DF m8 x16 t2
+seed 80:9601 m8 x16 t2
+seed 80:9612 m8 x16 t2
+seed 80:9644 m8 x16 t2
+seed 80:9655 m8 x8 t2
+seed 80:966F m8 x8 t2
+seed 80:9685 m8 x16 t2
+seed 80:96B9 m8 x16 t2
+seed 80:96DD m8 x16 t2
+seed 80:9786 m8 x16 t2
+seed 80:99CA m8 x16 t2
+seed 80:99D8 m8 x16 t2
+seed 80:99E6 m8 x16 t2
+notcode 80:9A34-80:9C0F      # tables

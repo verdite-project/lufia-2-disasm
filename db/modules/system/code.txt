@@ -44,19 +44,6 @@ code 80:929F-80:92B6 m8 x8 t1
 code 80:92B6-80:92B7 m8 x8 t1
 jumptable 80:92B7-80:92CB site=80:92B1 bank=80 m8 x16 call
 code 80:92CB-80:9378 m8 x16 t1
-code 80:9383-80:93D5 m8 x8 t1
-code 80:93D5-80:9554 m8 x8 t1
-code 80:95D2-80:95DF m8 x16 t1
-code 80:95F0-80:9601 m8 x16 t1
-code 80:9623-80:9644 m8 x16 t1
-code 80:9692-80:96B9 m8 x16 t1
-code 80:96CC-80:96DD m8 x16 t1
-code 80:96F2-80:9747 m8 x16 t1
-code 80:97DA-80:97E5 m8 x16 t1
-code 80:9886-80:99B2 m8 x16 t1
-code 80:99B2-80:99CA m8 x8 t1
-code 80:99FD-80:9A34 m8 x16 t1
-code 80:9C0F-80:9C72 m8 x16 t1
 code 80:9C72-80:A06E m8 x8 t1
 code 80:A06E-80:A38B m8 x16 t1
 code 80:A392-80:A399 m8 x16 t1
