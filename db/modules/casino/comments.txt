@@ -1,0 +1,560 @@
+# <address> head|pre|eol <text>
+84:9F1A head Takes a button that was pressed (or repeated) and is still held, and eats it. Out: high byte the direction:
+84:9F1A head 1 up, 2 down, 4 right, 8 left; low byte the button: 1 A, 2 B, 3 Y, 4 X, 5 L, 6 R, 7 Select, 8 Start; 0 for
+84:9F1A head none. If more are pressed the first of each list counts. A is meant for a caller with 16-bit A; one with
+84:9F1A head 8-bit A gets the button and finds the direction with xba. Called with jsr. Any widths. Clobbers A, $4A-$4B;
+84:9F1A head keeps X, Y.
+84:A000 head Copies a record PickTemplate with its sprites. In: $08-$0A its far address. Out: pickTemplate. Called with
+84:A000 head jsr. Any widths. Clobbers A, X, Y.
+84:A02A head Opens a choice from pickTemplate: a record in pickRecords, its place in the arrays pickColumn to pickStep,
+84:A02A head and its sprites from nextSprite on. Waits a frame. Called with jsr. Any widths. Clobbers A, X, Y, $00-$03,
+84:A02A head $72.
+84:A0DA head Takes the sprites of the choice that was opened last away and forgets it. Waits a frame. A fault without
+84:A0DA head effect: pickRecords is addressed with ten bytes for a record. Called with jsr. Any widths. Clobbers A, X, Y,
+84:A0DA head $00-$01, $72.
+84:A112 head Lets the player choose: the pad moves the pointer, which goes round at the ends, with a sound. In: A =
+84:A112 head number of the choice; the records are addressed with twelve bytes here and with ten in Pick_Open, so only 0
+84:A112 head works. Out: A = 0 for button A, 1 for button B; the place stands in pickColumn and pickRow. Called with jsr.
+84:A112 head Any widths. Clobbers A, X, Y, $00-$0A, $4A-$4B, $72.
+84:A2B3 head Opens a window in the map of layer 1 and keeps what it covers. In: nextWindowLeft, nextWindowTop,
+84:A2B3 head nextWindowWidth, nextWindowHeight. Up to five windows may lie on each other. The cells behind it in the text
+84:A2B3 head map are cleared. The maps are not sent. Called with jsr. Any widths. Clobbers A; keeps X, Y.
+84:A36A head One row of a window: the left corner, the same tile between, the right corner. In: A = tile of the left
+84:A36A head corner; windowWork = place in the map, windowWork+4 the width. Out: A as before, the place one row further.
+84:A36A head Called with jsr. Needs 16-bit A and index. Clobbers A, X, Y.
+84:A39B head Closes the window that was opened last: puts the kept cells back and clears the text map there. The maps are
+84:A39B head not sent. Called with jsr. Any widths. Clobbers A, X, Y.
+84:A3FC head payUnit becomes a tenth of it. Called with jsr. Any widths. Clobbers A; keeps X, Y.
+84:A421 head Adds payUnit to the coins with a sound. The coins stop at 9,999,999: only the sums $980000 to $98FFFF are
+84:A421 head cut to $98967F, which is enough for the steps of at most 10,000. Called with jsr. Any widths. Clobbers A;
+84:A421 head keeps X, Y.
+84:A455 head Registers for the table: mode 1 with layer 3 in front, maps at VRAM $0000, $0400, $0800, $0C00, no scroll,
+84:A455 head no windows; sends the tiles of the letters (9F:8500) to VRAM $1000 and clears the maps and the sprites. The
+84:A455 head picture must be off. Called with jsr. Any widths. Clobbers A; keeps X, Y.
+84:A4DD head Clears the four maps in work RAM. Called with jsr. Any widths. Clobbers A, X; keeps Y.
+84:A4FD head Puts all 128 sprites out of the picture and clears their upper bits. Called with jsr. Any widths. Clobbers
+84:A4FD head A, X, Y.
+84:A529 head The colours and the tiles of the windows: A6:EC20 to backgrounds and sprites, block 661 to VRAM $3000.
+84:A529 head Called with jsr. Any widths. Clobbers A, $00-$03, $54-$55, $73 and in what it calls more of the direct page;
+84:A529 head keeps X, Y.
+84:A569 head Unpacks a block of the archive to casinoBuffer and sends it to VRAM. In: $54 = number of the block, $00 =
+84:A569 head bytes, $02 = address in VRAM. The picture must be off. Called with jsr. Any widths. Clobbers A, $60-$62 and
+84:A569 head in what it calls more of the direct page; keeps X, Y.
+84:A5A8 head Waits for the next NMI. Called with jsr. Any widths. Keeps A, X, Y.
+84:A5B5 head The picture comes, one step for each frame, and waits until it is there. Called with jsr. Any widths.
+84:A5B5 head Clobbers A; keeps X, Y.
+84:A5CA head The picture goes, and waits until it is dark. Called with jsr. Any widths. Clobbers A; keeps X, Y.
+84:A5DF head casinoFactor times casinoFactor2 with shifts. Out: casinoProduct, 32 bits; casinoFactor is used up. Called
+84:A5DF head with jsr. Any widths. Clobbers A; keeps X, Y.
+84:A607 head In: A = number of a sound. Called with jsr. Any widths. Keeps A, X, Y.
+84:A60C head In: A = number of a song. Called with jsr. Any widths. Clobbers more of the direct page in what it calls;
+84:A60C head keeps A, X, Y.
+84:A611 head Tiles of the large digits 0 to 9, 2 x 3 words each.
+84:A689 head Plays a game of the casino until the player leaves it. In: serviceNumber = $F0 blackjack, $F1 bingo, $F2 and
+84:A689 head $F7 the skill slot, $F3, $F5 and $F6 the slot machine for 1, 10 and 100 coins, $F4 poker. The slot machines
+84:A689 head get the coins in the same cell; the skill slot gets 1 from both numbers, so both play the same. At the end
+84:A689 head maps and sprites are empty; Shop_Open jumps here and the caller builds the map again. Reached by a jump. Any
+84:A689 head widths. Clobbers A, X, Y, DB, $30, $71-$72, $74 and in what it calls more of the direct page.
+84:A705 head Blackjack until the player ends it or has no coins. A round: three open cards, of which the player and both
+84:A705 head opponents take one each; the bet; a second card for all. If the dealer has 21 the round ends. Then the
+84:A705 head player draws with A and stands with B, the opponents and the dealer draw, and the hands are compared: rank
+84:A705 head (Blackjack_RankHand) first, then score; the dealer wins a tie. docs/casino.md has the rules and the payouts.
+84:A705 head Called with jsr. Needs 16-bit index. Clobbers A, X, Y, DB, $00-$0C, $11-$18, $22-$25, $28-$29, $72, $74-$75
+84:A705 head and in what it calls more of the direct page.
+84:AAB5 head Window with the score or the name of the rank of a hand. In: $02 = place of the window, x and y; $00 = the
+84:AAB5 head score; Y = place in Blackjack_RankWindows, from $08-$0A on. Called with jsr. Needs 16-bit A and index.
+84:AAB5 head Clobbers A, X, Y, DB, $02-$03 and in what it calls more of the direct page.
+84:AB01 head The sprites "win" or "lose" for the player and the opponents by playerState. Called with jsr. Needs 16-bit A
+84:AB01 head and index. Clobbers A, X, Y, $00-$03.
+84:AB23 head The pointer of a question with yes and no. In: questionPosition, questionStep. Out: $00 = 0 for yes, not 0
+84:AB23 head for no or button B; 16-bit A. Called with jsr. Needs 16-bit index. Clobbers A, X, Y, $00, $08-$0A and in
+84:AB23 head what it calls more of the direct page.
+84:AB61 head Rank of a hand. In: $02 = the player. Out: $00 = 6 for the ace and the jack of suit 0, 5 for three sevens, 4
+84:AB61 head for 21 of three cards of one suit whose two highest follow each other, 3 for three equal cards with another
+84:AB61 head sum, 2 for five cards, 1 for another 21 of two cards, 0 for the rest and for a hand over 21. handScores must
+84:AB61 head be there. sortedHand gets the cards in order. Called with jsr. Needs 16-bit A and index. Clobbers A, X, Y,
+84:AB61 head $00-$01, $04-$07.
+84:AC66 head The window for the bet, 1 to 99, never more than the coins. The coins are taken at once, by the difference
+84:AC66 head to paidBet, so the counter always shows what is left. Ends with button A; then the number flies to its
+84:AC66 head place. Out: casinoBet and the player's place in playerStakes. Called with jsr. Needs 16-bit A and index.
+84:AC66 head Clobbers A, X, Y, DB, $00-$03, $0B-$0C, $2D-$2E, $72, $74 and in what it calls more of the direct page.
+84:AD9D head Pays the bet doubled once and once more for each rank of the player: 2, 4, 8, 16, 32, 64 or 128 times the
+84:AD9D head bet. Called with jsr. Needs 16-bit A and index. Clobbers A, X, Y, DB, $00-$01 and in what it calls more of
+84:AD9D head the direct page.
+84:ADC0 head Draws the frame for the score of the player's hand into the map and sends it. Called with jsr. Needs 16-bit
+84:ADC0 head A and index. Clobbers A, X, Y, $00-$01, $74.
+84:ADF3 head Shows the score of a hand in the frame. In: $02 = the player. Called with jsr. Needs 16-bit A and index.
+84:ADF3 head Clobbers A, X, Y, $00-$01, $74.
+84:AE30 head Puts a digit, two tiles high, into the map of layer 1. In: A = tile, X = place in the map. Called with jsr.
+84:AE30 head Needs 16-bit A and index. Clobbers A, X, Y.
+84:AE43 head In: A. Out: A = a tenth of it, 16-bit A. Called with jsr. Needs 16-bit A. Clobbers A; keeps X, Y.
+84:AE5E head Score of a hand. In: $02 = the player. Out: $00 = the score, high byte 0. Jack, queen and king count 10. The
+84:AE5E head aces come last, as 11 while the sum before them is at most 10, else as 1; if an ace comes when the sum is 21
+84:AE5E head and the card before it was an ace, 10 are taken off. handValues gets the values in order. Called with jsr.
+84:AE5E head Needs 16-bit A and index. Clobbers A, X, Y, $00-$01.
+84:AEE1 head Shows the bets: for the two opponents numbers below 99 drawn anew each round, which mean nothing, and the
+84:AEE1 head player's own. Goes on in Casino_ShowCoins. Called with jsr. Needs 8-bit A and 16-bit index. Clobbers A, X,
+84:AEE1 head Y, DB, $00 and in what it calls more of the direct page.
+84:AF11 head Writes the coins into the text map of the card games. Called with jsr. Needs 16-bit index. Clobbers A, X, Y,
+84:AF11 head DB and in what it calls more of the direct page.
+84:AF1C head Puts the next card of the deck into a hand. In: dealtPlayer, deckPlace. Out: $22 = the card, handCounts one
+84:AF1C head more. The end of the deck was to be tested here, but the compare reads a cell of spriteTable ($0104) and not
+84:AF1C head the number 104; no game deals so many cards. Called with jsr. Needs 16-bit A and index. Clobbers A, X, Y,
+84:AF1C head $15-$16, $22-$23.
+84:AF4B head Start of a round: three cards come, are turned and chosen (Blackjack_ChooseOpenCards), then the dealer gets
+84:AF4B head its first card, open. Shows the frame and the score. Called with jsr. Needs 16-bit index. Clobbers A, X, Y,
+84:AF4B head $02-$03, $13-$16, $19-$1C, $22-$25, $28-$29 and in what it calls more of the direct page.
+84:AFB8 head Lets a covered card glide in. In: $19-$1B = table of the ways, $13 = place in it, $02 = sprites of which
+84:AFB8 head card. Both go one further. Called with jsr. Needs 16-bit A and index. Clobbers A, X, Y, $00-$02, $06,
+84:AFB8 head $11-$14, $24-$25, $28-$2C, $72.
+84:AFFC head Turns a covered card, takes the next card of the deck for it and shows it. In: $02 = sprites of which card,
+84:AFFC head $24 = its place in pixels. Both go to the next card. Called with jsr. Needs 16-bit A and index. Clobbers A,
+84:AFFC head X, Y, $02-$03, $15-$16, $22-$25, $28-$29, $72-$73 and in what it calls more of the direct page.
+84:B027 head The player takes one of the three open cards; the first opponent one of the other two by chance, the second
+84:B027 head opponent the last. Each card glides to its hand. Out: cardHands, handCounts. Called with jsr. Needs 16-bit
+84:B027 head index. Clobbers A, X, Y, $00-$05, $08-$0A, $22-$23 and in what it calls more of the direct page.
+84:B11E head Changes a card made of sprites into one in the map. In: $02 = sprites of which card, $22 = the card. Called
+84:B11E head with jsr. Needs 16-bit A and index. Clobbers A, X, Y, $28-$29, $72, $74 and in what it calls more of the
+84:B11E head direct page.
+84:B13D head Moves a card with the sprites of place 0, so that it lies before the others. In: $02 = sprites of which
+84:B13D head card, $00 = pixels for each frame, $04 = frames less 1. Called with jsr. Needs 16-bit A and index. Clobbers
+84:B13D head A, X, Y, $00-$04, $06-$07, $0B-$0C, $72.
+84:B16D head Exchanges the 24 sprites at the start of spriteTable with those at X. Called with jsr. Needs 16-bit A and
+84:B16D head index. Clobbers A, X, Y, $02-$03, $06-$07.
+84:B18E head Gives a card to a hand: it glides from the deck, is turned if it is the player's, and lies down. In:
+84:B18E head dealtPlayer. Called with jsr. Needs 16-bit index. Clobbers A, X, Y, $00-$05, $0B-$0C, $11-$12, $19-$1B,
+84:B18E head $24-$25, $28-$29, $72, $74 and in what it calls more of the direct page.
+84:B22B head A card made of sprites comes nearer in four frames and turns, with a sound. In: $02 = sprites of which card.
+84:B22B head 16-bit A at the end. Called with jsr. Needs 16-bit index. Clobbers A, X, Y, $00-$01, $04-$05, $08-$0A, $72.
+84:B274 head Takes the 24 sprites of a card out of the picture. In: $02 = sprites of which card. Called with jsr. Needs
+84:B274 head 16-bit A and index. Clobbers A, X, Y, $04-$05.
+84:B295 head Place in the map of a card made of sprites. In: $02 = sprites of which card. Out: $24. Called with jsr.
+84:B295 head Needs 16-bit A and index. Clobbers A, X, $04-$05, $24-$25; keeps Y.
+84:B2BC head Puts the 24 tiles of a card together. In: $28 = 1 for its face, else the back; $22 = rank, $23 = suit. Out:
+84:B2BC head cardTiles; $28 as before. Called with jsr. Needs 16-bit index. Clobbers A, X, Y, $00-$01, $28-$2C.
+84:B387 head Draws cardTiles into the map of layer 1. In: $24 = place in the map, $28 = 1 for a face in the colours of
+84:B387 head its suit ($23), else a back. The map is not sent. Called with jsr. Needs 16-bit A and index. Clobbers A, X,
+84:B387 head Y, $00-$01, $04-$05, $28-$29.
+84:B3C9 head Makes 24 sprites of cardTiles. In: $02 = sprites of which card, $24 = place, x and y in pixels; $28, $23 as
+84:B3C9 head for Cards_DrawInMap. Called with jsr. Any widths. Clobbers A, X, Y, $00-$01, $24-$25, $28-$29.
+84:B429 head One sprite of a card. In: A = its place, X = place in spriteTable, Y = place in cardTiles, $28 = colours.
+84:B429 head Out: X, Y one further. Called with jsr. Needs 16-bit A and index. Clobbers A, X, Y.
+84:B43B head Moves the 24 sprites of a card. In: $00 = pixels to the side, $01 = down; $02 = sprites of which card.
+84:B43B head Called with jsr. Any widths. Clobbers A, X, Y, $00-$01.
+84:B45B head Moves one sprite. In: X = its place in spriteTable, $00 and $01 = pixels. Out: X at the next. Called with
+84:B45B head jsr. Needs 16-bit A and index. Clobbers A, X; keeps Y.
+84:B472 head Gives the 24 sprites of a card new tiles. In: $08-$09 = table of 24 words in bank $84, $02 = sprites of
+84:B472 head which card. Called with jsr. Needs 16-bit index. Clobbers A, X, Y, $04-$05, $0A.
+84:B49B head One tile of these. In: X, Y; both go one further. Called with jsr. Needs 16-bit A and index. Clobbers A, X,
+84:B49B head Y.
+84:B4A7 head Puts the 52 cards in order into cardDeck and sets the bet to 1. Called with jsr. Needs 16-bit index.
+84:B4A7 head Clobbers A, X, Y, $00-$01.
+84:B4D9 head Exchanges two cards by chance 513 times and clears the hands. The deck is not put in order before: each game
+84:B4D9 head goes on with the order of the last. Called with jsr. Needs 16-bit A and index. Clobbers A, X, Y, $00-$03.
+84:B523 head Unpacks block 670, the picture of the table, into the map of layer 2. Called with jsr. Needs 16-bit index.
+84:B523 head Clobbers A, X, Y, $54-$55, $60-$62 and in what it calls more of the direct page.
+84:B54F head Draws a sign of two rows of six tiles into the map and sends it. Called with jsr. Needs 16-bit A and index.
+84:B54F head Clobbers A, X, Y, $74.
+84:B57F head Start of both card games: colours A6:ED20, the tiles of the cards (block 662, backgrounds and sprites) and
+84:B57F head of the table (663), its picture, a new deck; then the picture comes. Called with jsr. Needs 16-bit index.
+84:B57F head Clobbers A, X, Y, DB, $00-$03, $54-$55, $5F, $72-$74 and in what it calls more of the direct page.
+84:B603 head Tiles of the face of a card without rank and suit, 4 x 6 words.
+84:B633 head The back of a card, 4 x 6 words.
+84:B663 head Tiles of the sprites when a card is half turned, 4 x 6 words.
+84:B693 head Tiles of the sprites when a card shows its edge, 4 x 6 words.
+84:B6C3 head First of the four tiles of each suit, words.
+84:B6CB head First of the four tiles of each rank, words; the index starts at 1.
+84:B6E5 head Four words that nothing reads.
+84:B6ED head Ways of the three open cards. Five bytes each: x and y where it starts, pixels to the side and down for each
+84:B6ED head frame, frames.
+84:B6FC head Way of the dealer's first card, as in Blackjack_OpenCardWays.
+84:B701 head Ways of the dealt cards: for each card of a hand the four players, six bytes each: x and y where it starts,
+84:B701 head pixels to the side and down for each frame, frames as a word. Blackjack begins with the second card.
+84:B779 head Ways of a picked card to the player's hand, for each of the three places: pixels to the side and down for
+84:B779 head each frame, frames less 1.
+84:B785 head The same to the hand of the first opponent.
+84:B791 head The same to the hand of the second opponent.
+84:B79D head Place in the map of the first card of each hand, words; the index starts at 1.
+84:B7A3 head Four words that nothing reads.
+84:B7AB head Window for each rank of a hand: tiles that it goes to the left and grows by twice, height, address of the
+84:B7AB head text.
+84:B7D5 head Place of the window of each player, x and y in tiles.
+84:B7DD head Place of the sprites "win" and "lose" of each player, x and y in pixels.
+84:B7E5 head Pointer for the choice of an open card, a record PickTemplate with four sprites. Blackjack_Play shows it at
+84:B7E5 head the next card of the player too.
+84:B807 head Pointer of a question, a record PickTemplate with one sprite.
+84:B81D head Its tiles, words, 0 at the end.
+84:B827 head Five card stud until the player leaves the table or has not ten coins. A round: ten coins from everybody,
+84:B827 head two cards, a round of raises, the third card, raises, the fourth card, raises, the fifth card, and the best
+84:B827 head hand takes all. The first card of the others is covered. When nobody has a pair or better, or the two best
+84:B827 head are equal, the pot stays as a stock for the next round. If the player loses the stock is gone.
+84:B827 head docs/casino.md has the rules. Called with jsr. Needs 16-bit index. Clobbers A, X, Y, DB, $00-$01, $11-$12,
+84:B827 head $17-$18, $30-$31, $74 and in what it calls more of the direct page.
+84:BA1F head The sprites "win" and "lose" for all players who are out of the game or have won. Called with jsr. Needs
+84:BA1F head 16-bit A and index. Clobbers A, X, Y, $00-$03, $72.
+84:BA40 head Out: A and casinoBet = the sum of all stakes. Called with jsr. Needs 16-bit A. Clobbers A; keeps X, Y.
+84:BA53 head Who wins. Out: $00 = 0 for a draw, else 1 and playerState = 2 for the winner, 0 for the others; with windows
+84:BA53 head for the ranks if there were hands to compare. If three have folded the last one wins. Called with jsr. Needs
+84:BA53 head 16-bit A and index. Clobbers A, X, Y, DB, $00-$03, $11-$12, $24-$25, $74 and in what it calls more of the
+84:BA53 head direct page.
+84:BAF1 head Window with the name of the rank of a hand, if it has one. In: X = twice the player, $02 = place of the
+84:BAF1 head window. Keeps X. Called with jsr. Needs 16-bit A and index. Clobbers A, Y, DB, $06-$07 and in what it calls
+84:BAF1 head more of the direct page; keeps X.
+84:BB2F head Turns what Poker_ReadHand found into the number of the rank. In: $24 = the player. Out: handRanks = 1 a
+84:BB2F head pair, 2 two pairs, 3 three, 4 a straight, 5 a flush, 6 a full house, 7 four, 8 a straight flush, 9 with an
+84:BB2F head ace on top; plus $100 when the cards that are seen make the hand already, not only a chance of it.
+84:BB2F head handEquals = height of the window with the name. Called with jsr. Needs 16-bit A and index. Clobbers A, X,
+84:BB2F head $00-$03; keeps Y.
+84:BBDA head Out: X = place in the text map for the first letter of the window that was opened last. Called with jsr.
+84:BBDA head Needs 16-bit A and index. Clobbers A, X; keeps Y.
+84:BBF1 head Ranks all hands as the opponent in lookingPlayer sees them and sorts them. Out: handOrder, handRanks and
+84:BBF1 head handRankCards, the best hand first. Called with jsr. Needs 16-bit A and index. Clobbers A, X, Y, $00-$05,
+84:BBF1 head $24-$25 and in what it calls more of the direct page.
+84:BC78 head An opponent folds, calls or raises, shown in a window, and waits for a button. In: lookingPlayer. Out:
+84:BC78 head roundRaise, playerStakes, playerState, foldedPlayers. Called with jsr. Needs 16-bit A and index. Clobbers A,
+84:BC78 head X, Y, DB, $13-$14, $22-$23, $72, $74 and in what it calls more of the direct page.
+84:BD83 head The opponent in lookingPlayer meets the raise of this round. Called with jsr. Needs 16-bit A and index.
+84:BD83 head Clobbers A, X; keeps Y.
+84:BD96 head Shows $13 with large digits as sprites at digitPosition. Called with jsr. Needs 16-bit A and index. Clobbers
+84:BD96 head A, X, Y, $00-$07, $1C-$1D, $2D-$2E.
+84:BDC2 head What an opponent does. In: lookingPlayer, the nerve in opponentNerve. Out: $04 = 0 fold, 1 call, 2 raise by
+84:BDC2 head $00. It knows its own hand and the open cards of the others. With the best hand it raises; else it looks at
+84:BDC2 head a random number below its nerve, its nerve and its place in the order (docs/casino.md). Called with jsr.
+84:BDC2 head Needs 16-bit A and index. Clobbers A, X, Y, $00-$01, $04-$05 and in what it calls more of the direct page.
+84:BEE0 head Opens the window of an opponent. Called with jsr. Any widths. Clobbers A; keeps X, Y.
+84:BEE4 head Out: A and digitPosition = x and y in pixels, two tiles right of and below the corner of the window. Called
+84:BEE4 head with jsr. Needs 16-bit A. Clobbers A; keeps X, Y.
+84:BF0B head Every opponent in the game who has not met the last raise calls or folds (Poker_Answer). Called with jsr.
+84:BF0B head Needs 16-bit A and index. Clobbers A, X, Y, DB, $11-$12, $74 and in what it calls more of the direct page.
+84:BF67 head An opponent answers a raise. In: lookingPlayer, its nerve in opponentNerve. The one with the best hand
+84:BF67 head always calls; one without a pair calls if a number below 100 is under its nerve; the others weigh as in
+84:BF67 head Poker_Decide. Called with jsr. Needs 16-bit A and index. Clobbers A, X, Y, DB, $00-$01, $04-$05, $74 and in
+84:BF67 head what it calls more of the direct page.
+84:C028 head The player's turn: ten coins for each point of the raise so far are taken; whoever has not enough is out and
+84:C028 head loses them. Then a raise is chosen, up to 99 for the round, with the coins taken at once; A takes it, 0
+84:C028 head being a call, B folds. Called with jsr. Needs 16-bit A and index. Clobbers A, X, Y, DB, $00-$03, $0B-$0C,
+84:C028 head $0E-$0F, $2D-$2E, $72, $74 and in what it calls more of the direct page.
+84:C1E8 head Gives the coins back for a raise that got smaller, ten for each point between paidBet and $0B. Called with
+84:C1E8 head jsr. Needs 16-bit A. Clobbers A; keeps X, Y.
+84:C20A head Takes ten coins for each point between $0B and paidBet. Called with jsr. Needs 16-bit A. Clobbers A; keeps
+84:C20A head X, Y.
+84:C22C head Takes the first twelve sprites, the large digits, out of the picture. Called with jsr. Needs 16-bit A and
+84:C22C head index. Clobbers A, X, Y.
+84:C243 head The large digits glide to the corner of the table, 24 frames. Called with jsr. Needs 16-bit A and index.
+84:C243 head Clobbers A, X, Y, $00-$01, $72.
+84:C26F head Draws the player's stake, at most 99, with large digits into the map of layer 1. Called with jsr. Needs
+84:C26F head 16-bit A and index. Clobbers A, X, Y, $00-$05, $0E-$0F, $1C-$1D.
+84:C299 head Draws a large digit into the map. In: $00 = the digit, A = its colours, Y = place in the map. Called with
+84:C299 head jsr. Needs 16-bit A and index. Clobbers A, X, Y, $04-$05, $1C-$1D.
+84:C2CE head A large digit as six sprites. In: $00 = the digit, A = its colours, Y = x and y in pixels, $2D = place in
+84:C2CE head spriteTable. Out: $2D behind it. Called with jsr. Needs 16-bit A and index. Clobbers A, X, Y, $04-$07,
+84:C2CE head $1C-$1D, $2D-$2E.
+84:C31B head In: A = 0 to 255. Out: $00 = the tens, $02 = the tens times ten. Called with jsr. Needs 16-bit A. Clobbers
+84:C31B head A, $00-$03; keeps X, Y.
+84:C350 head Waits for a button that changes a number: right 1 more, left 1 less, up 10 more, down 10 less, L the
+84:C350 head greatest, R 0. In: $0B = the number, greatestBet. Out: $0B; A = 3 when it changed, 1 for button A, 2 for
+84:C350 head button B. Called with jsr. Needs 16-bit A and index. Clobbers A, X, $0B, $4A-$4B; keeps Y.
+84:C3B4 head Copies a hand to sortedHand, the highest card first; empty for a player who is out. In: $24 = the player,
+84:C3B4 head lookingPlayer. The first card is left out if another looks. Out: handSeen and $1F = how many cards count,
+84:C3B4 head $06 = twice the player. Called with jsr. Needs 16-bit A and index. Clobbers A, X, Y, $00-$03, $06-$07,
+84:C3B4 head $1F-$20.
+84:C42A head What the cards that are seen make, or may still make. In: $24 = the player, lookingPlayer. Out: handRanks =
+84:C42A head groups of equal cards (3 for a full house), or bit 2 for a straight and bit 3 for one suit; handRankCards =
+84:C42A head the rank, two ranks added, ace 14; handEquals. A fault: for a straight or a flush the card is always stored
+84:C42A head for player 0, so an opponent's straight has none, never becomes a royal one, and spoils that of the player.
+84:C42A head Keeps A. Called with jsr. Needs 16-bit A and index. Clobbers X, Y, $00-$07, $0B-$0C, $0E-$0F, $1F-$20; keeps
+84:C42A head A.
+84:C55B head How many of the first $04 cards of sortedHand are equal to $00 under the mask $0E. Out: $06. Keeps X, Y.
+84:C55B head Called with jsr. Needs 16-bit A and index. Clobbers A, $06-$07; keeps X, Y.
+84:C578 head Writes the stakes of all four into the text map. Called with jsr. Needs 16-bit A and index. Clobbers A, X,
+84:C578 head Y, DB, $00-$01 and in what it calls more of the direct page.
+84:C5AF head Gives a card to a player: it glides from the deck, is turned, and lies down; the first card of the opponents
+84:C5AF head stays covered ($30 = 0). In: dealtPlayer, $30. Called with jsr. Needs 16-bit index. Clobbers A, X, Y,
+84:C5AF head $00-$05, $0B-$0C, $11-$12, $19-$1B, $24-$25, $28-$29, $72, $74 and in what it calls more of the direct page.
+84:C64B head Shows the pointer and waits for any button. In: X = x and y in pixels. Called with jsr. Needs 16-bit A and
+84:C64B head index. Clobbers A, X, $4A-$4B, $72; keeps Y.
+84:C69C head An empty table: all are in the game with a stake of 1, three rounds of raises are left. Called with jsr.
+84:C69C head Needs 16-bit A and index. Clobbers A, X, Y, $15-$16, $74-$75.
+84:C6E8 head The sign "win" or "lose" of three sprites. In: A = 0 lost, 2 won, 1 nothing; X = twice the player, Y = place
+84:C6E8 head in spriteTable. Out: Y behind it. Called with jsr. Needs 16-bit A and index. Clobbers A, Y, $02-$03; keeps
+84:C6E8 head X.
+84:C73A head Turns the cards of the opponents over. Called with jsr. Needs 16-bit A and index. Clobbers A, X, Y, $00-$05,
+84:C73A head $11-$14, $22-$25, $28-$2C, $74.
+84:C794 head Waits for any button. Called with jsr. Needs 16-bit A. Clobbers A, $4A-$4B; keeps X, Y.
+84:C7A6 head Pays a win: window with the amount, a button, then in steps of 10,000, 1,000 and so on, each with a sound, a
+84:C7A6 head button. In: $00 = the amount, nextWindowLeft, nextWindowTop, nextWindowWidth. The amount is compared as a
+84:C7A6 head number with a sign: 42,768 and more pay nothing. Called with jsr. Needs 16-bit A and index. Clobbers A, X,
+84:C7A6 head Y, DB, $00-$01, $74 and in what it calls more of the direct page.
+84:C819 head Writes the stock into the text map. Called with jsr. Needs 16-bit A and index. Clobbers A, X, Y, DB, $00-$01
+84:C819 head and in what it calls more of the direct page.
+84:C826 head Bingo until the player ends it or has no coins. A round: the numbers 0 to 24 change places on the board
+84:C826 head until button A stops them, a bet from 1 to 99, 13 balls, then the full lines are counted. A ball that falls
+84:C826 head on one of the four blocks of cells lets the player turn the block while it jumps. With a full line and
+84:C826 head another that lacks one cell the player may try the ball of chance. docs/casino.md has the rules and the
+84:C826 head payouts. Called with jsr. Needs 16-bit index. Clobbers A, X, Y, DB, $00-$05, $4A, $54-$55, $5F, $72-$74 and
+84:C826 head in what it calls more of the direct page.
+84:CAF1 head A question with yes and no, while the balls go on. Out: $00 = 1 for yes, 0 for no or button B. Called with
+84:CAF1 head jsr. Needs 16-bit index. Clobbers A, X, $00, $02 and in what it calls more of the direct page; keeps Y.
+84:CB64 head The ball of chance: one more ball, ball 14 of ballOrder. Out: fullLines, 0 if there is no new full line.
+84:CB64 head Called with jsr. Needs 16-bit index. Clobbers A, X, Y, DB, $00-$01, $22-$23, $74-$75 and in what it calls
+84:CB64 head more of the direct page.
+84:CBCD head A frame of the balls, sends the map of layer 1 and the sprites and waits for it. Called with jsr. Needs
+84:CBCD head 16-bit index. Clobbers A, X, $22-$27, $72, $74; keeps Y.
+84:CBE2 head Adds the high bytes of the five cells of each row, column and diagonal. Out: lineSums; fullLines = sums from
+84:CBE2 head $64 on, five cells hit; nearLines = sums from $58 to $63, one cell open. Called with jsr. Needs 16-bit
+84:CBE2 head index. Clobbers A, X, Y, $00-$09.
+84:CCD3 head The next ball: its sprite at the place of its number, its cell marked as hit. A ball with one of the
+84:CCD3 head bonusNumbers gets another colour and counts more. Does nothing if no ball is left. In: ballsLeft. Out:
+84:CCD3 head ballNumber, ballInAir, $1F = the mark that the cell gets when the ball lies still. Called with jsr. Needs
+84:CCD3 head 16-bit index. Clobbers A, X, Y, $00-$01, $08-$0A, $1F-$20, $2A-$2B, $30-$31.
+84:CD5F head Draws the number of the balls that are left into the map. Called with jsr. Needs 16-bit index. Clobbers A,
+84:CD5F head X, Y.
+84:CD95 head Puts a digit, two tiles high, into the map of layer 1. In: A = tile, X = place in the map. Called with jsr.
+84:CD95 head Needs 16-bit A and index. Clobbers A, X, Y.
+84:CDA8 head A frame of the ball in the air: it comes in 14 frames, swings round flightPlace for at most 347 frames, each
+84:CDA8 head time lower, and goes in 17 steps; if flightStop is set it goes as soon as its angle is between $28 and $31.
+84:CDA8 head At the end the cell gets its mark and ballInAir is 0. Called with jsr. Needs 16-bit index. Clobbers A, X, Y,
+84:CDA8 head $22-$27, $30-$31.
+84:CEB3 head A sine times flightRadius. In: A = the sine, bit 7 its sign. Out: A = the product through 128, $22 = 1 if it
+84:CEB3 head is negative. Called with jsr. Needs 16-bit A and index. Clobbers A, Y, $22-$23, $26-$27; keeps X.
+84:CEE4 head Draws a frame round the block of the board that can be turned. In: turnedBlock. Called with jsr. Needs
+84:CEE4 head 16-bit index. Clobbers A, X, Y, $00-$0C and in what it calls more of the direct page.
+84:CF91 head Takes this frame away. In: turnedBlock. Called with jsr. Needs 16-bit index. Clobbers A, X, Y, $00-$0C and
+84:CF91 head in what it calls more of the direct page.
+84:D016 head Moves the six numbers of a block one place round it, in three steps of a frame. In: A = the direction from
+84:D016 head Casino_ReadPad: up or right one way round, down or left the other; turnedBlock. Called with jsr. Needs
+84:D016 head 16-bit index. Clobbers A, X, Y, $00-$0A, $22-$23 and in what it calls more of the direct page.
+84:D09B head Takes four tiles of a number out of the map. In: A = place in the map. Out: movedTiles. Called with jsr.
+84:D09B head Needs 16-bit A and index. Clobbers A, X; keeps Y.
+84:D0CB head Puts movedTiles into the map. In: A = place in the map. Called with jsr. Needs 16-bit A and index. Clobbers
+84:D0CB head A, X; keeps Y.
+84:D0EF head The same for bingoBoard and numberCells: each number goes one place on round the block. In: $22 = the
+84:D0EF head direction, turnedBlock. Called with jsr. Needs 16-bit index. Clobbers A, X, Y, $00-$0A.
+84:D17A head Draws the 25 numbers into the map of layer 1. Called with jsr. Needs 16-bit index. Clobbers A, X, Y,
+84:D17A head $19-$1B, $22-$29, $2D-$2E.
+84:D1EF head The window for the bet, 1 to 99, never more than the coins, which are taken at once as in blackjack. L sets
+84:D1EF head 99, R sets 1. Button A ends it and the number flies to its place. Out: casinoBet. Called with jsr. Needs
+84:D1EF head 16-bit index. Clobbers A, X, Y, DB, $00-$07, $0B-$0C, $1C-$1D, $2D-$2E, $74 and in what it calls more of the
+84:D1EF head direct page.
+84:D414 head A large digit as six sprites. In: X = its place in Casino_DigitTiles, A = colours, Y = x and y in pixels,
+84:D414 head $2D = place in spriteTable. Out: $2D behind it. Called with jsr. Needs 16-bit A and index. Clobbers A, X, Y,
+84:D414 head $04-$07, $1C-$1D, $2D-$2E.
+84:D456 head Pays the bet doubled once for each full line, times bingoFactor. For each line with one bonus ball in it the
+84:D456 head factor counts 2, with both 4. After a won ball of chance it is five times that, at least 5; else that, at
+84:D456 head least 1. The payment goes as in Casino_PayWin, with the same fault from 42,768 on. Called with jsr. Needs
+84:D456 head 16-bit index. Clobbers A, X, Y, DB, $00-$01, $74 and in what it calls more of the direct page.
+84:D538 head Makes numberCells from bingoBoard. Called with jsr. Needs 16-bit index. Clobbers A, X, Y, $06-$07.
+84:D558 head The 25 balls in the drum move by a frame: to the side, back at the walls, and down faster and faster; a ball
+84:D558 head that touches the ground gets a new speed and jump by chance. The order of the sprites goes on by a ball each
+84:D558 head frame, and the two coloured balls go through them. Called with jsr. Needs 16-bit index. Clobbers A, X, Y,
+84:D558 head $22-$27.
+84:D684 head 13 balls, no lines, no cell hit, no bet on the table, and on the first call the places of the two coloured
+84:D684 head balls. Called with jsr. Needs 16-bit index. Clobbers A, X, Y, DB, $00-$01, $04-$05, $30-$31 and in what it
+84:D684 head calls more of the direct page.
+84:D70A head Unpacks the maps of the screen: block 672 for layer 1, 671 for layer 2. Called with jsr. Needs 16-bit index.
+84:D70A head Clobbers A, X, Y, $54-$55, $60-$62 and in what it calls more of the direct page.
+84:D765 head Start values: places, speeds and jumps of the balls by chance, their sprites, the board and the order of the
+84:D765 head balls, cellBlocks, a bet of 1. The loop for the balls runs 50 times for 25 balls, so the tables lie over
+84:D765 head each other: many balls start with a random place of another as their speed. Called with jsr. Needs 16-bit
+84:D765 head index. Clobbers A, X, Y, $00-$05, $08-$0A, $22-$23.
+84:D860 head Exchanges two numbers on the board by chance, 25 times. Called with jsr. Needs 16-bit index. Clobbers A, X,
+84:D860 head Y, $22-$25.
+84:D892 head Before each round: mixes the board, exchanges two of the 25 balls 81 times, and draws the two bonusNumbers:
+84:D892 head even numbers up to 58 and up to 118; what is above 24 or no ball of this round has no effect. Called with
+84:D892 head jsr. Needs 16-bit index. Clobbers A, X, Y, $22-$25.
+84:D8ED head The six cells of a block of two rows in order round it, as steps from its first cell; the first two follow
+84:D8ED head again at the start of the next table.
+84:D8F9 head The same for a block of three rows, with the first two again.
+84:D909 head First cell of each of the four blocks, twice its number.
+84:D911 head How the tiles of a block of three columns go round, for each of three steps six pairs: place in the map from
+84:D911 head the corner of the block, way.
+84:D959 head The same the other way round.
+84:D9A1 head The same for a block of two columns.
+84:D9E9 head The same the other way round.
+84:DA31 head Place in the map of each block.
+84:DA39 head The six cells of each block, twice their number.
+84:DA69 head First tile of each of the 25 numbers.
+84:DA9B head The slot machine whose reels the player stops, until the player leaves it with B or has no coins. A game:
+84:DA9B head pay for one, three or five lines, the reels start, a button for each reel, the win. The machine aims
+84:DA9B head beforehand at a symbol (Slot_DrawAim) and lets each reel slip a few symbols on, towards it or away from it.
+84:DA9B head At the end the credits are paid out. docs/casino.md has the odds and the wins. Called with jsr. Any widths.
+84:DA9B head Clobbers A, X, Y, $00-$03, $0E-$0F, $54-$55, $5F, $68-$6A, $72-$74 and in what it calls more of the direct
+84:DA9B head page.
+84:DC55 head Draws a random number that nothing uses, runs a frame and reads the pad. In: A = the limit for the number.
+84:DC55 head Out: A as Casino_ReadPad. Called with jsr. Any widths. Clobbers A and in what it calls more of the direct
+84:DC55 head page; keeps X, Y.
+84:DC60 head Shows the games that the big bonus still has, when it is on. Called with jsr. Needs 16-bit A and index.
+84:DC60 head Clobbers A, X, Y and in what it calls more of the direct page.
+84:DC87 head A game in a bonus state. The big bonus counts its 30 games and, between two small bonuses, stops the reels
+84:DC87 head so that neither bonus symbol wins; when bonusClock runs out the next game opens a small bonus. In a small
+84:DC87 head bonus game each reel slips to the next bonus symbol; one time in twelve, drawn for each reel except in the
+84:DC87 head last game, it slips by one symbol only. Out: A = 1 when the reels have been stopped here, 0 if the usual
+84:DC87 head stops shall follow. Called with jsr. Needs 16-bit A and index. Clobbers A, X, Y, $00-$05, $0E-$0F, $1C-$1D,
+84:DC87 head $1F-$20, $2A-$2B, $2D-$2E, $30-$31 and in what it calls more of the direct page.
+84:DE6E head Runs frames until a button stops a reel that turns: Y the left one, X the middle one, A the right one, R the
+84:DE6E head first that still turns. Out: stoppedReel. Called with jsr. Needs 16-bit A and index. Clobbers A, X and in
+84:DE6E head what it calls more of the direct page; keeps Y.
+84:DEB9 head The usual stops: each reel stops where its slip routine says (Slot_SlipFirst, Slot_SlipSecond,
+84:DEB9 head Slot_SlipThird). Called with jsr. Needs 16-bit A and index. Clobbers A, X, Y and in what it calls more of
+84:DEB9 head the direct page.
+84:DEDC head Draws what this game aims at. Out: aimedSymbol, aimFlags, slotMood, slotBonus. An aim at a bonus stays until
+84:DEDC head it has come. After a bonus a new mood may be drawn; the mood is the row of Slot_BigOdds and Slot_SmallOdds.
+84:DEDC head The more lines, the better: a second number is drawn below 3, 2 or 1. If showsAim is set, ten times the mood
+84:DEDC head plus the symbol is shown in the counter. Called with jsr. Needs 16-bit A and index. Clobbers A, X, Y and in
+84:DEDC head what it calls more of the direct page.
+84:E194 head Up pays for one line, again for three, again for five; A starts, B leaves, Select shows the help pages. In a
+84:E194 head small bonus only one line can be paid. Out: paidSteps, 0 when the player leaves. Called with jsr. Needs
+84:E194 head 16-bit A and index. Clobbers A, X, Y, DB, $00-$07, $74 and in what it calls more of the direct page.
+84:E2A8 head Takes a credit, or ten coins if there is none. Out: A = 1 when it was paid, 0 when the coins do not reach.
+84:E2A8 head Called with jsr. Needs 16-bit A and index. Clobbers A, X, Y, DB, $5F and in what it calls more of the direct
+84:E2A8 head page.
+84:E30F head Lights the lamps of the three reels. Called with jsr. Needs 16-bit A and index. Clobbers A, X, Y, $00-$07.
+84:E334 head Reckons and pays a win, one unit after the other: a credit up to 50, then ten coins, each with a sound and
+84:E334 head the counter. Then the song for a bonus that starts or ends. Called with jsr. Needs 16-bit A and index.
+84:E334 head Clobbers A, X, Y, DB, $00-$03, $1F-$20, $5F, $74 and in what it calls more of the direct page.
+84:E3F6 head Marks each line with three equal symbols as won. Called with jsr. Needs 16-bit A and index. Clobbers A, X,
+84:E3F6 head Y.
+84:E416 head The win of a game. Out: $00 = its units. In a small bonus 15 if three bonus symbols stand in the middle row,
+84:E416 head else the game does not count; the last game always pays 15. A game that opens a bonus pays what it would pay
+84:E416 head else. Any other game goes to Slot_CountLines. Called with jsr. Needs 16-bit A and index. Clobbers A, X, Y,
+84:E416 head $00-$01, $0E-$0F, $1F-$20 and in what it calls more of the direct page.
+84:E489 head The win outside the small bonus. A cherry on the left reel: 2 units in the middle row, 4 in another. Then
+84:E489 head the first line that has something: two cherries 2 more, three equal symbols 8 more, three of symbol 1 the
+84:E489 head big bonus, three of symbol 2 the small one; the lines behind it are not looked at. A time of small wins gets
+84:E489 head one shorter. Out: $00 = the units. Called with jsr. Needs 16-bit A and index. Clobbers A, X, Y, $00-$01,
+84:E489 head $0E-$0F and in what it calls more of the direct page.
+84:E51A head End of Slot_CountLines and of the branches for the bonuses.~
+84:E51B head Three of symbol 1: 15 units, 30 games with three small bonuses, the first after 4 to 9 games; song and light
+84:E51B head for 420 frames.~
+84:E569 head Three of symbol 2: 15 units and a small bonus of six games.~
+84:E5B5 head Stops a reel with a sound: it turns on to the next whole symbol and then $02 symbols further, plus a random
+84:E5B5 head number below $04; redraws the lamps of the reels. In: stoppedReel, $02, $04. Out: reelResults, reelsStopped
+84:E5B5 head one more. Called with jsr. Needs 16-bit A and index. Clobbers A, X, Y, $00-$07 and in what it calls more of
+84:E5B5 head the direct page.
+84:E640 head Out: $08 = place of the strip of the reel in reelStrips, $00 = the place at which it would stop now, $02 =
+84:E640 head 0. In: stoppedReel. Called with jsr. Any widths. Clobbers A, X, $00-$03, $08-$09; keeps Y.
+84:E673 head Looks how far a reel must slip so that $06 + 1 reels show aimedSymbol on a line, at most 4 symbols, 9 for
+84:E673 head the bonus symbol. In: $06 = 1 with one other reel at rest, 2 with both. Out: $02 = symbols, $0B = 0 when it
+84:E673 head was found. Called with jsr. Needs 16-bit A and index. Clobbers A, X, Y, $00-$05, $08-$0C, $22-$23.
+84:E6C8 head Slip of the first reel that stops. Without an aim no cherry shall stand in the rows (Slot_SkipCherry); with
+84:E6C8 head an aim it goes to aimedSymbol if that comes within five symbols, ten in a small bonus. Out: $02, $04 for
+84:E6C8 head Slot_StopReel. Called with jsr. Needs 16-bit A and index. Clobbers A, X, Y, $00-$05, $08-$09.
+84:E74F head Slip of the second reel: with an aim until two reels show the symbol on a line. Out: $02, $04. Called with
+84:E74F head jsr. Needs 16-bit A and index. Clobbers A, X, Y, $02-$07 and in what it calls more of the direct page.
+84:E773 head Slip of the third reel: with an aim until three show the symbol on a line; if that fails with an aim at a
+84:E773 head bonus, or without an aim, until no line has three and no cherry stands in the rows. If an aim at a plain
+84:E773 head symbol would give three of symbol 1, the reel goes one further. Out: $02, $04. Called with jsr. Needs 16-bit
+84:E773 head A and index. Clobbers A, X, Y, $00-$07 and in what it calls more of the direct page.
+84:E7EF head If a cherry would come into the rows, adds as many symbols to the slip as it takes to pass it. In: $02. Out:
+84:E7EF head $02, $04 = 0. Called with jsr. Needs 16-bit A and index. Clobbers A, X, Y, $00-$05, $08-$09.
+84:E817 head Copies reelResults to testedPlaces. Called with jsr. Needs 16-bit A and index. Clobbers A, X, Y.
+84:E829 head What stands on the five lines: middle, upper and lower row, the two diagonals. In: testedPlaces, 0 for a
+84:E829 head reel that turns; symbolMask. Out: shownSymbols, lineMatches, lineSymbols. Called with jsr. Needs 16-bit
+84:E829 head index. Clobbers A, X, Y, $08-$0A, $22-$23.
+84:E906 head The three symbols of a reel. In: A = its place, $08-$0A = its strip, $22 = place in shownSymbols. Called
+84:E906 head with jsr. Needs 16-bit A and index. Clobbers A, X, Y, $22-$23.
+84:E91B head One of them: the number of the symbol plus 1 under symbolMask. In: Y = place in the strip in bytes. Out: $22
+84:E91B head one further. Called with jsr. Needs 16-bit A and index. Clobbers A, X, $22-$23; keeps Y.
+84:E92A head Starts the three reels one after the other: each gets faster by the steps of Slot_StartSteps, and at the end
+84:E92A head $0B00 for each frame. Called with jsr. Needs 16-bit A and index. Clobbers A, X, Y, $00-$03 and in what it
+84:E92A head calls more of the direct page.
+84:E9B1 head A frame of a slot machine: the reels, the light of the sign, the map of layer 1 and the sprites; R, held
+84:E9B1 head down, counts as pressed again after eleven frames. Called with jsr. Any widths. Clobbers A, $4A, $72, $74
+84:E9B1 head and in what it calls more of the direct page; keeps X, Y.
+84:E9E3 head Moves the reels by reelSpeeds. After $1C00, a symbol, reelPlaces goes back by one, from 5 to 25, and the
+84:E9E3 head sprites are made anew. Called with jsr. Any widths. Clobbers A, X, Y, $11-$18 and in what it calls more of
+84:E9E3 head the direct page.
+84:EA4B head Makes the sprites of the reels whose offset is 0. Called with jsr. Needs 16-bit index. Clobbers A, $08-$0A
+84:EA4B head and in what it calls more of the direct page; keeps X, Y.
+84:EAA5 head Makes 24 sprites for the six symbols of a reel. In: A = place of the first, x and y in pixels, X = place in
+84:EAA5 head spriteTable, Y = twice the place of the reel, $08-$0A = its strip. The last symbol of the left strip has a
+84:EAA5 head picture of its own. Called with jsr. Needs 16-bit A and index. Clobbers A, X, Y, $22-$29.
+84:EB36 head Puts a number into one of the three counters: the old digits become those that roll away, the new ones come
+84:EB36 head above them. In: counterValue, counterNumber. Out: counterChanged. Called with jsr. Needs 16-bit index.
+84:EB36 head Clobbers A, X, Y.
+84:EBC0 head In: A. Out: A = a tenth of it, 16-bit A. Called with jsr. Needs 16-bit A. Clobbers A; keeps X, Y.
+84:EBDB head Lets the counters of counterRolls roll by a digit, four frames. In: counterRolls, counterRollDigits. Called
+84:EBDB head with jsr. Needs 16-bit A and index. Clobbers A, X, Y and in what it calls more of the direct page.
+84:EC18 head A frame of one counter. In: A = which digits, X = its place in spriteTable. Keeps Y. Called with jsr. Needs
+84:EC18 head 16-bit A and index. Clobbers A; keeps X, Y.
+84:EC4F head Start values of both slot machines: the places of the reels by chance, strips and tiles, counters, no bonus.
+84:EC4F head In two games of five the skill slot begins with an aim at a bonus. Called with jsr. Needs 16-bit index.
+84:EC4F head Clobbers A, X, Y, $00-$03 and in what it calls more of the direct page.
+84:ED9E head Clears what the last game showed: matches, results. Runs a frame. Called with jsr. Needs 16-bit A and index.
+84:ED9E head Clobbers A, X, $1F-$20, $74 and in what it calls more of the direct page; keeps Y.
+84:EDCB head Switches off the lamps of the lines, in the skill slot those of the reels too. Called with jsr. Needs 16-bit
+84:EDCB head A and index. Clobbers A, X, Y, $00-$07.
+84:EDFA head Unpacks the screens of the skill slot: block 673 for layer 1 (it stays in screenBuffer), 674 for layer 2.
+84:EDFA head Called with jsr. Needs 16-bit index. Clobbers A, X, Y, $54-$55, $60-$62 and in what it calls more of the
+84:EDFA head direct page.
+84:EE4B head The two help pages (blocks 675 and 676 on layer 2, 677 on layer 1), A turns, B goes back. The buttons
+84:EE4B head pressed here can be a code (Slot_TestCode). Called with jsr. Needs 16-bit index. Clobbers A, X, Y, DB,
+84:EE4B head $5F-$60, $73-$74 and in what it calls more of the direct page.
+84:EF4E head Unpacks a block to screenBuffer. In: X = its number. 8-bit A at the end. Called with jsr. Needs 16-bit
+84:EF4E head index; returns with 8-bit A. Clobbers A, X, Y, $54-$55, $60-$62 and in what it calls more of the direct
+84:EF4E head page.
+84:EF60 head Copies screenBuffer to the map of layer 1. Called with jsr. Needs 16-bit index; returns with 16-bit A.
+84:EF60 head Clobbers A, X, Y.
+84:EF74 head Copies screenBuffer to the map of layer 2. Called with jsr. Needs 16-bit index; returns with 16-bit A.
+84:EF74 head Clobbers A, X, Y.
+84:EF88 head Notes a button of the help pages: the last 14 are kept, Start clears them. In: A = helpButton, as
+84:EF88 head Casino_ReadPad gives it. Called with jsr. Needs 16-bit index. Clobbers A, X, Y.
+84:EFC4 head Compares the buttons with Slot_Codes. A code sets the mood 1 to 4, the fifth switches showsAim on, with a
+84:EFC4 head sound. Only the buttons since the last Start count, and the last of each code is the B that closes the page.
+84:EFC4 head Called with jsr. Needs 16-bit index. Clobbers A, X, Y, $00-$01.
+84:F01A head Copies screenBuffer to the map of layer 1, which takes back what flashed. Called with jsr. Any widths.
+84:F01A head Clobbers A; keeps X, Y.
+84:F034 head Changes the colours of the sign every 20 frames, by signBonus. Only in the skill slot. Called with jsr.
+84:F034 head Needs 16-bit index. Clobbers A, X, Y, $13-$18.
+84:F09C head Lights the lamps of the won lines every 30 frames. Called with jsr. Needs 16-bit A and index. Clobbers A, X,
+84:F09C head Y, $00-$03, $06-$07.
+84:F0D4 head Lets the lamp that asks for a bet flash, every 30 frames. Called with jsr. Needs 16-bit A and index.
+84:F0D4 head Clobbers A, X, $00-$07; keeps Y.
+84:F105 head Another palette for a rectangle of the map of layer 1. In: $00 = width, $02 = place in the map, $04 =
+84:F105 head palette and flags of the cells, $06 = height. $02 and $06 are used up. Called with jsr. Needs 16-bit index.
+84:F105 head Clobbers A, $02-$03, $06-$07; keeps X, Y.
+84:F12F head What the NMI calls while a slot machine is open: starts or stops HDMA channel 4, which writes the lines of
+84:F12F head casinoBuffer to the fixed colour, by lineColourAsk. Ends with rtl. Called with jsl. Any widths. Keeps A, X,
+84:F12F head Y.
+84:F173 head Copies Slot_LineColours to casinoBuffer, up to a word 0. Called with jsr. Any widths. Clobbers A, X, Y,
+84:F173 head $08-$0A.
+84:F19D head HDMA table for the fixed colour: the shading that makes the reels round.
+84:F1F5 head How a reel starts: frames and speed, words, 0 at the end.
+84:F215 head The three strips of the skill slot, 29 bytes each: 0 the big bonus, 1 the small one, 2 to 5 plain, 6 cherry,
+84:F215 head $0A and $0B symbols 2 and 3 that count in the small bonus.
+84:F26C head Tiles of the ten symbols, four words each: 0 to 6, the two bonus symbols, and the last symbol of the left
+84:F26C head strip.
+84:F2BC head The lamps of the five lines and the three reels: width in tiles, place in the map.
+84:F2DC head Tiles of the digits of the counters, words.
+84:F2F0 head For each mood: one game in how many aims at the big bonus, words.
+84:F2FC head The same for the small bonus.
+84:F308 head The five codes of the help pages: buttons as Casino_ReadPad gives them, words, each with 0 at the end, then
+84:F308 head $FFFF.
+84:F37A head aimFlags and slotMood for each of the first four codes.
+84:F38A head The slot machine that stops by itself, until the player leaves it with B or has no coins. A game: pay for
+84:F38A head one to five lines, the reels start and stop at random times, the win. In: serviceNumber = coins for a line:
+84:F38A head 1, 10 or 100. Called with jsr. Any widths. Clobbers A, X, Y, $00-$03, $0E-$0F, $54-$55, $5F, $68-$6A,
+84:F38A head $72-$74 and in what it calls more of the direct page.
+84:F4C6 head Stops the reels from left to right: each gets slower in steps of $0100, 5 to 9 frames each, until it has the
+84:F4C6 head speed $0100, and stops at the next whole symbol. Called with jsr. Needs 16-bit A and index. Clobbers A, X,
+84:F4C6 head $00-$03 and in what it calls more of the direct page; keeps Y.
+84:F53C head Reckons and pays a win: coinValue for each unit, each with a sound and two frames. Called with jsr. Needs
+84:F53C head 16-bit A and index. Clobbers A, X, Y, DB, $00-$01, $5F, $74 and in what it calls more of the direct page.
+84:F589 head Marks the lines with three equal symbols as won. It looks at paidSteps lines. Called with jsr. Needs 16-bit
+84:F589 head A and index. Clobbers A, X, Y.
+84:F5A5 head The win on the lines that are paid for. 2 for each line that begins with a cherry on the left reel, two
+84:F5A5 head cherries on a line 2, three equal symbols: 1000 for symbol 1, 300 for symbol 2, 10, 20, 40, 80, 160 for 3 to
+84:F5A5 head 7. All of them add up. Out: $00 = the units. The register that finds the cherries is not set at the start:
+84:F5A5 head it holds 0 from the code before. Called with jsr. Needs 16-bit A and index. Clobbers A, X, Y, $00-$03,
+84:F5A5 head $1F-$20 and in what it calls more of the direct page.
+84:F648 head Up pays for one more line, up to five; A starts, B leaves. Out: paidSteps, 0 when the player leaves. Called
+84:F648 head with jsr. Needs 16-bit A and index. Clobbers A, X, Y, DB, $00-$07, $74 and in what it calls more of the
+84:F648 head direct page.
+84:F74E head Takes coinValue from the coins. Out: A = 1 when it was paid, 0 when they do not reach. Called with jsr.
+84:F74E head Needs 16-bit A and index. Clobbers A, X, Y, DB, $5F and in what it calls more of the direct page.
+84:F78F head Copies the strips and the tiles of the symbols: the first set for an odd coinValue (1), the second for an
+84:F78F head even one. 8-bit A at the end. Called with jsr. Needs 16-bit index. Clobbers A, X, Y, $00-$01.
+84:F7D3 head Unpacks the screens: block 679 for layer 1 (it stays in screenBuffer), 678 for layer 2. Called with jsr.
+84:F7D3 head Needs 16-bit index. Clobbers A, X, Y, $54-$55, $60-$62 and in what it calls more of the direct page.
+84:F824 head Two sets of three strips of 29 bytes, the first for 1 coin, the second for 10 and 100: symbols 0 to 6.
+84:F8D2 head Tiles of the ten symbols, four words each.

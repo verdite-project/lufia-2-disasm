@@ -428,3 +428,16 @@
 80:C1C3 head Out: carry clear, $A7 = first slot without a figure; carry set: none. Nothing calls it. 8-bit A, 16-bit index, D =
 80:C1C3 head 0; clobbers A, X, $54.
 80:CA14 head The handlers of the 205 commands, $00 to $CC (docs/script-commands.md)
+84:8000 head A frame of the effects of the scripts, by effectFlags: bit 2 shaking, 1 the picture comes, 0 it goes, 4 it
+84:8000 head comes back from white, 5 it turns white, 7 the fixed colour, and bit 0 of the second byte the ramp of the
+84:8000 head colours that the thunder uses with the same counter. A bit is cleared when its effect has come to its end.
+84:8000 head In: 8-bit A, 16-bit index. Called with jsl. Needs 8-bit A. Clobbers A, X, Y, $54-$55 and in what it calls
+84:8000 head more of the direct page.
+84:80C0 head One step of 32 back from white. Called with jsr. Needs 8-bit A. Clobbers A; keeps X, Y.
+84:80D3 head One step of 32 to white. Called with jsr. Needs 8-bit A. Clobbers A; keeps X, Y.
+84:80E6 head The picture gets brighter by fadeAmount every fadeFrames frames, until 15. Called with jsr. Needs 8-bit A.
+84:80E6 head Clobbers A; keeps X, Y.
+84:8115 head The picture gets darker by fadeAmount every fadeFrames frames; below 0 it is switched off and all of the
+84:8115 head first byte of effectFlags is cleared. Called with jsr. Needs 8-bit A. Clobbers A; keeps X, Y.
+84:8145 head With a chance of shakeY in 255 the picture jumps by a random way of up to half of shakeX, either to the side
+84:8145 head or up and down. Out: shakeNowX, shakeNowY. Called with jsr. Needs 8-bit A. Clobbers A, $54-$55; keeps X, Y.

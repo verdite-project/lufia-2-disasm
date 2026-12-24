@@ -45,7 +45,7 @@
 7E:0B4F 1 playSeconds          scope=menu
 7E:0B50 1 playFrames           scope=menu note=bit 7: the time stands still
 7E:0B54 1 monoSound            scope=menu
-7E:0B55 3 coins                scope=menu
+7E:0B55 3 coins                scope=menu,casino
 7E:0B76 1 keepMenuPlaces       scope=menu note=setting: the cursors stay where they were
 7E:0B77 13 thingName           scope=menu
 7E:0B80 1 spellFlags           scope=menu part

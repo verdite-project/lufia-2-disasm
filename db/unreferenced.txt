@@ -101,3 +101,6 @@ CF:FF92  raw    Unused_BankCF
 82:F8AF code  Hero_TakeOffCursed
 82:FBC6 code  Bag_CopyBack
 85:831F code  Unused_DebugSaves
+# module casino: words in front of or behind tables that nothing reads
+84:B6E5 raw   Cards_UnusedTiles
+84:B7A3 raw   Cards_UnusedPlaces

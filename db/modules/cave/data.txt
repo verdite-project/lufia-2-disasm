@@ -1,0 +1,2 @@
+84:8B20-84:8B57 struct of=MemoryRange
+84:8B59-84:8B9A struct of=MemoryRange

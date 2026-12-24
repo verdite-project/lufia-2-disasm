@@ -40,3 +40,12 @@
 7F:D0FF 1 textDelay
 7F:D0C0 1 voiceToggle
 7F:D0C1 1 windowTime     note=frames until the window closes by itself; $FF: none
+7E:1286 1 fixedColour      note=bits 5 to 7 the colours that take part, 0 to 4 where it starts
+7E:1287 1 fixedColourEnd
+7E:1288 1 fixedColourWay   note=steps so far, eighths; the ramp of the thunder counts here too
+7E:1289 1 fixedColourStep  note=eighths of a level for each frame
+7F:D08F 1 fadeFrames       note=frames for a step
+7F:D090 1 fadeAmount
+7F:D091 1 fadeLight        note=0 to 15
+7F:D092 1 fadeCount
+7F:D094 1 whiteCount       note=frames until the next step of whiteLevel

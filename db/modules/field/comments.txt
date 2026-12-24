@@ -439,3 +439,26 @@
 85:8743 head Message for a rectangle of a map with a number that is not there.
 85:875A head More error messages that nothing refers to.
 85:87D7 head The menu of the makers, and the day on which this program was made.
+84:82E7 head Asks the NMI for the tiles 9F:BA80, $1000 bytes to VRAM $1000, and waits for the frame. 8-bit A, 16-bit
+84:82E7 head index; the registers of DMA channel 0 are set here, DB must see them. Called with jsl. Needs 8-bit A and
+84:82E7 head 16-bit index. Clobbers A, $75, $79-$7A; keeps X, Y.
+84:8311 head Draws both layers of the map anew, sends the first in the next frame and asks for the second. Called with
+84:8311 head jsl. Needs 8-bit A and 16-bit index. Clobbers A, X, $74 and in what it calls more of the direct page; keeps
+84:8311 head Y.
+84:8328 head Clears the text map, takes the window from the screen (bit 0 of textState) and puts layer 3 to its place, 4
+84:8328 head lines down. The map is not sent. Keeps DB and the widths. Called with jsl. Needs 8-bit A. Clobbers A, X;
+84:8328 head keeps Y.
+84:8363 head Waits for the next NMI. Called with jsr. Needs 8-bit A. Clobbers A; keeps X, Y.
+84:8BC7 head The picture of the map waves and goes dark before a fight: 32 frames in which each column (offset for each
+84:8BC7 head tile, mode 2) and each line (HDMA) is moved by a sine that grows, with mosaic. In: 8-bit A, 16-bit index, D
+84:8BC7 head = 0. Keeps DB. Called with jsl. Needs 16-bit index. Clobbers A, X, Y, $00-$01, $04-$05, $74, $81 and in what
+84:8BC7 head it calls more of the direct page.
+84:8D4D head Waits for the next NMI. Called with jsr. Needs 8-bit A. Clobbers A; keeps X, Y.
+84:8D54 head A step of the dimming of the map's palette: paletteLight goes on by rampSteps until paletteLightAim, and the
+84:8D54 head colours of the map are its colours times paletteLight through 128. At 128 the palette is loaded as it was.
+84:8D54 head For the ring of tools. 8-bit A, 16-bit index. Called with jsl. Needs 16-bit index. Clobbers A, X, Y, $54,
+84:8D54 head $56-$59, $73.
+84:8E07 head A step of the ramp of the map's palette: rampRed, rampGreen and rampBlue grow by their steps, or shrink if
+84:8E07 head bit 7 of rampBits is set, and are added to each colour, or taken off it with bit 6, within 0 to 31. Bit 1 of
+84:8E07 head colorWork is cleared at the end of rampSteps. 8-bit A at the end. Called with jsl. Needs 8-bit A. Clobbers
+84:8E07 head A, X, Y, $54-$5B, $63-$64, $73.

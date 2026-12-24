@@ -1,0 +1,59 @@
+# Tables and texts of the casino given as an address; the bank is set apart from it
+ptrimm 84:AA41 bank=84
+ptrimm 84:AA80 bank=84
+ptrimm 84:AC79 bank=84
+ptrimm 84:ACFE bank=84
+ptrimm 84:AEEC bank=84
+ptrimm 84:AF0A bank=84
+ptrimm 84:AF14 bank=84
+ptrimm 84:B24A bank=84
+ptrimm 84:B25F bank=84
+ptrimm 84:B2C3 bank=84
+ptrimm 84:B2F6 bank=84
+ptrimm 84:B35A bank=84
+ptrimm 84:B94A bank=84
+ptrimm 84:B9B8 bank=84
+ptrimm 84:BA04 bank=84
+ptrimm 84:BB26 bank=84
+ptrimm 84:BCEA bank=84
+ptrimm 84:BCF4 bank=84
+ptrimm 84:BD50 bank=84
+ptrimm 84:BFF9 bank=84
+ptrimm 84:C075 bank=84
+ptrimm 84:C0BE bank=84
+ptrimm 84:C159 bank=84
+ptrimm 84:C580 bank=84
+ptrimm 84:C5A7 bank=84
+ptrimm 84:C7B2 bank=84
+ptrimm 84:C7BC bank=84
+ptrimm 84:C7F1 bank=84
+ptrimm 84:C7FB bank=84
+ptrimm 84:C81E bank=84
+ptrimm 84:C8F8 bank=84
+ptrimm 84:C96C bank=84
+ptrimm 84:CA13 bank=84
+ptrimm 84:CA40 bank=84
+ptrimm 84:CA77 bank=84
+ptrimm 84:CAA1 bank=84
+ptrimm 84:CACD bank=84
+ptrimm 84:CBB4 bank=84
+ptrimm 84:D11E bank=84
+ptrimm 84:D20B bank=84
+ptrimm 84:D29F bank=84
+ptrimm 84:D2E7 bank=84
+ptrimm 84:D3F3 bank=84
+ptrimm 84:D402 bank=84
+ptrimm 84:D4CE bank=84
+ptrimm 84:D4D8 bank=84
+ptrimm 84:D515 bank=84
+ptrimm 84:D51F bank=84
+ptrimm 84:D701 bank=84
+# Texts of the windows of blackjack, and the pictures of the pointer of a question
+ptrfield 84:B7AF ptr16 bank=84 stride=6 count=7
+ptrfield 84:B807 ptr24
+# Noise behind the texts, mostly $AA
+filler 84:FD41-85:0000
+# Slot_Open copies three tables one after the other with one index
+unit 84:F215-84:F2DC
+# The first ring goes on in the second
+unit 84:D8ED-84:D909

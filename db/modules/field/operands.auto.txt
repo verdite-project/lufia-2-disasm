@@ -8,3 +8,5 @@
 83:B077 SpritePalettes,$000000  # mvn bank of 83:B077
 83:B07A .loword(data_A6FB0D)  # mvn source of 83:B083
 83:B083 data_A6FB0D,$000000  # mvn bank of 83:B083
+84:82ED .loword(data_9FBA80)  # ptr24 low word to 84:82ED, used by [$4302]
+84:82F3 ^data_9FBA80  # ptr24 bank byte of the pointer at 84:82ED
