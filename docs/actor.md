@@ -7,7 +7,7 @@ glows or explodes is an **effect**, in 32 more. The files for all of it: [format
 ## One frame
 
 `Field_Main` (83:8000) does for each frame: go to another map or start the map over if that was asked; the event script; doors and chests; `Persons_Run` (83:BB93);
-`Effects_Run` (83:E03E); layers; `Field_RunEvents` (83:81C6), which has the map logic and what the place of the party brings; `Sprites_Build` (83:A21A). The NMI sends the
+`Effects_Run` (83:E03E); layers; `Sprites_Build` (83:A21A); `Field_RunEvents` (83:81C6), which has the map logic and what the place of the party brings. The NMI sends the
 table of the sprites and up to eight pictures (`Frames_Send` 83:A070).
 
 `Persons_Run` takes every slot in turn. A person has two programs, one above the other:
@@ -97,16 +97,16 @@ Kinds of metatiles that this code knows: 1 edge that one can jump down from, 2 a
 `Person_FindAt` and `Party_FindFaced` (83:BA06) look for a person to talk to: on the next square, on the same height, and over a counter one or two squares further.
 
 **Followers.** Each step of the hero goes into `partyTrail` (7E:09A1), five places, the newest first (83:DA28). The others have behaviour 10, one command: `follow`
-(83:D14D) takes the entry at their own place in the row and starts that motion with the speed of the hero. So they walk the same way one, two and three squares
+(83:D14D) takes the entry at their own place in the row and starts that motion with the speed of the hero. So they walk the same way one to four squares
 behind, and never look for a way. Bit 0 of `partyFlags` turns this off. In a dungeon only the hero is on the map. `Party_PlaceOnMap` (84:8204) puts all of them on one square: when a map is
 entered, and when somebody comes to the party or leaves it.
 
-**Down an edge.** The hero stands on an edge (kind 1) and walks against its closed side for the second time: a jump, if the floor two or three squares further is lower
-and free (`Party_JumpDown` 83:BDFC). Not upwards.
+**Down an edge.** The hero stands on an edge (kind 1) and walks against its closed side for the second time: a jump, if the place where it ends has another
+height than this one (and not 3) and no metatile of kind 8 or 9 (`Party_JumpDown` 83:BDFC). It ends three squares further down, or to a side one square aside and two down. Not upwards.
 
 ## Monsters
 
-In a dungeon time goes on only with the party. When the hero has made a step or a jump, held or pushed something, struck, lifted, put down or used a tool other than a bomb, `Persons_LetAct` (83:C7C7) sets bit 6 of
+In a dungeon time goes on only with the party. When the hero has made a step (one on the spot against a closed way too) or a jump, pushed something, struck, lifted, put down or used a tool other than a bomb, `Persons_LetAct` (83:C7C7) sets bit 6 of
 `personFlags` of everybody else. `Person_Behave` does nothing for a person without that bit, and takes it away. So
 
 - each monster makes one turn of its behaviour for each act of the party; waiting counts these acts too;
@@ -121,7 +121,7 @@ Effects with bit 3 of `effectMode`, as the bomb before it burns out, wait for th
 
 ## From a map into a fight
 
-`Field_RunEvents` calls `Enemies_CheckTouch` (83:B8BF) on maps where the enemies move by steps. It looks at every slot from 8 on: seen, no motion running, not just escaped from, on one of
+`Field_RunEvents` calls `Enemies_CheckTouch` (83:B8BF) on maps where the enemies move by steps. It looks at every slot from 8 on: seen, no motion running, not just escaped from, not hit by a shot, not the boat, on one of
 the four squares beside the party, no wall between. In a map with scripts the person's script starts if it has one. Else:
 
 1. `touchSide` (7F:F8A1) says who strikes first. A monster whose picture has no directions gives $FF. Else a number for how the monster looks (`TouchSideEnemy`: at the party $80,
@@ -194,6 +194,7 @@ smaller than all others (behind), bit 1 larger (in front). The first 16 sprites 
 ## Faults of the game, and what nobody uses
 
 - 83:DDAC calls `Signed_Extend` with a 16-bit A.
+- 83:F6E9 calls `Person_SetFrames` with Y = `$0520`, left by the copy of the colours, and not with 2 * slot: the size of the picture goes to 7E:18A1, and `personSendSize` keeps the old one.
 - Behaviour commands `21`, `23`, `24` and `4F` go on at a wrong byte; no program has them.
 - 83:AC04, 83:AC0C and 83:FD0B-FFFF are read by nobody.
 - 85:8045-8850 is a menu of the makers for flags, variables and saved games; it needs `debugMode` (7E:057C). The routine that would turn that on (8E:B0D4) is not called by anybody.

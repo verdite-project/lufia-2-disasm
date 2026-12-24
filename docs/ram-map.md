@@ -36,7 +36,7 @@ The cells and tables with a name, from `db/modules/*/ram.txt`. A place may have 
 | 7E:06BA | $28 | `personX` | script |  | in tiles |
 | 7E:06E2 | $28 | `personY` | script |  |  |
 | 7E:070A | $28 | `personBehaviour` | script |  |  |
-| 7E:0736 | $28 | `personState` | field |  | bit 5: beaten |
+| 7E:0736 | $28 | `personState` | field |  | bit 2: hit by a shot, 4: the party has just escaped from it, 5: beaten |
 | 7E:077E | $20 | `flags` | script |  | 256 flags of the story, bit n % 8 of byte n / 8 |
 | 7E:079E | $10 | `eventVariables` | script |  | 14 of them are used |
 | 7E:081E | $40 | `travellerNumber` | actor |  | persons that go from map to map; $FF: none. The last place of the four arrays is the waiting boat: y, map, x, look |
