@@ -82,3 +82,8 @@ ptrimm 85:B119 bank=85
 ptrimm 85:B182 bank=85
 ptrimm 85:B1E6 bank=85
 ptrimm 85:BDA7 bank=96
+# HDMA tables whose last line points at a value behind the table
+ptrfield 85:A099 ptr16 bank=85
+ptrfield 85:A0CB ptr16 bank=85
+# the names of actions (Message_SetSpecial)
+ptrfield 85:F2D7 ptr16 bank=85 stride=2 count=138
