@@ -122,9 +122,9 @@ The lists are written by `cli.py docs` from `tools/formats/moves/commands.txt`. 
 | 3E | `by_pad_mirrored` | 1 | ends the turn | a step against the pad |
 | 3F | `aim_behind n place` | 1 | goes on | aims at the square n steps behind the back of the party; goes to the place if the way there is not free |
 | 40 | `appear` | 4 | goes on | motion $60: is there at the square of the aim, and takes it |
-| 41 | `aim_near_party n n place` | 1 | goes on | aims at a square near the party, at most (first) and at least (second) steps along free ways; goes to the place if it lies outside of its area |
+| 41 | `aim_near_party n n place` | 1 | goes on | aims at a square near the party, less than (first) and at least (second) steps along free ways; goes to the place if it lies outside of its area |
 | 42 | `vanish` | 4 | goes on | motion $5F: is gone, its square is free |
-| 43 | `aim_near` | 2 | goes on | aims at a square 2 to 16 steps from its own place |
+| 43 | `aim_near` | 2 | goes on | aims at a square: 2 to 15 steps up or down from its own place, then as many across, each only as far as the way is free |
 | 44 | `find_monster n place` | 1 | goes on | looks for another monster n squares away or less; goes to the place if there is none |
 | 45 | `to_monster` | 1 | ends the turn | a step nearer to it |
 | 46 | `unless_free f place` | 44 | goes on | goes on if the next square in this direction is free and in its area, else to the place |
@@ -152,7 +152,7 @@ The lists are written by `cli.py docs` from `tools/formats/moves/commands.txt`. 
 | 1A | `frame_own n` | 104 | goes on | the frame, if the tiles are its own |
 | 1D | `is_hook` | 2 | goes on | is the hook |
 | 1E | `on_thread w` | 12 | goes on | its place on the thread, by effectMove in quarters; the word is not read |
-| 20 | `slower n` | 0 | goes on | keeps the kept speed less n |
+| 20 | `slower n` | 0 | goes on | flies back with the kept speed less n |
 | 21 | `if_catches place` | 2 | goes on | goes to the place if the hook holds in front; the party begins to fly |
 | 22 | `party_heading n` | 5 | goes on | the picture of the party, by its direction |
 | 23 | `free_party` | 11 | goes on | nothing holds the party any more |
@@ -184,7 +184,7 @@ The lists are written by `cli.py docs` from `tools/formats/moves/commands.txt`. 
 | 89 | `no_picture` | 1 | goes on | has none |
 | 8A | `new_shifted e s s s s` | 5 | goes on | as new, drawn beside its place |
 | 8B | `to_party_step place` | 6 | goes on | nearer to the party by its speed; goes to the place when it is there |
-| 8C | `order` | 13 | goes on | in front of or behind the persons by the height in front of it |
+| 8C | `order` | 13 | goes on | in front of or behind the persons by the height of its square, or of the one below when it flies up |
 | 8D | `hold_party n` | 4 | goes on | sets bits of partyHold |
 | 8E | `picture_given` | 1 | goes on | the picture that was given to it |
 | 8F | `frame_given` | 1 | goes on | and the frame, if the tiles are its own |
@@ -196,7 +196,7 @@ The lists are written by `cli.py docs` from `tools/formats/moves/commands.txt`. 
 | E3 | `fly` | 13 | ends the turn | moves by its speed |
 | EA | `is_bomb` | 1 | goes on | is a bomb |
 | EB | `turn_back` | 6 | goes on | flies back with the kept speed |
-| EC | `loop_rest n` | 1 | goes on | a loop with as many rounds as the last one still had, of n |
+| EC | `loop_rest n` | 1 | goes on | a loop with as many rounds as the last one of n rounds has done |
 | ED | `links_goto place` | 8 | goes on | the whole chain goes on there |
 | EE | `new_link e s s s s` | 6 | goes on | as new, with a speed; it belongs to the chain |
 | EF | `end_links` | 4 | goes on | the chain is gone |

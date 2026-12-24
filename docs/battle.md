@@ -163,7 +163,7 @@ a chance of 1/8 one of three skills of its stage (82:CD1F).
 
 ## Pictures
 
-**Enemies** are drawn as sprites, or in the map of layer 3 while an effect needs the sprites (`enemyMode`, 7E:15AB); one kind may be drawn as the background (`onBackground`).
+**Enemies** are drawn as sprites, or in the map of layer 2 while an effect needs the sprites (`enemyMode`, 7E:15AB); one kind may be drawn as the background (`onBackground`).
 
 **Animations** (`Animation_Play`, 81:895E): scripts of bank 95 in a byte code of its own. A script is a *track*; tracks start other tracks and *sprites*, each with a clock, a delay, four values, four loop
 counters, a place and an angle (`AnimThread`). `routine n` calls one of 18 effects of the table 81:8E5C: waves of layer 3 by HDMA. The commands are in [formats/animations.md](formats/animations.md).

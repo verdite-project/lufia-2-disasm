@@ -117,7 +117,7 @@
 7E:13DA $5A enemySprites       of=EnemySprite scope=battle
 7E:1434 $41 markSprites        of=HeroSprite scope=battle
 7E:1479 20 marks               scope=battle note=4 bytes for each of the party and the capsule monster: shown, statuses, clock, picture
-7E:15AB 1 enemyMode            scope=battle note=1 enemies in the map of layer 3, 2 as sprites
+7E:15AB 1 enemyMode            scope=battle note=1 enemies in the map of layer 2, 2 as sprites
 7E:12F3 1 spritesDirty         scope=battle
 7E:129A 1 enemiesMove          scope=battle note=bit 7
 
