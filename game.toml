@@ -20,8 +20,12 @@ size = 0x2000
 # example); the vector leads to Reset. STP is not used.
 trap = ["BRK", "STP"]
 
-[plugins]
-codecs = "tools/formats/plugin.py"
-
 [output]
 expand = 0x400000            # size of an output with room to grow (build.py --move)
+
+[plugins]
+codecs = "tools/formats/plugin.py"
+emulator = "tools/game/emu.py"
+
+[emulator]
+boot = ["inputs/start.inp"]

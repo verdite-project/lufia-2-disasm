@@ -1,0 +1,110 @@
+# From the end of start.inp: out of the shop, over the bridge into the church, to the priest, and a save into the first free slot.
+wait 1
+hold Down 1
+wait 7
+hold Down 1
+wait 7
+hold Down 1
+wait 7
+hold Down 1
+wait 40
+hold A 3
+wait 9
+hold A 3
+wait 9
+hold Down 1
+wait 7
+hold Down 1
+wait 7
+hold Down 1
+wait 7
+hold Left 1
+wait 7
+hold Left 1
+wait 7
+hold Left 1
+wait 7
+hold Left 1
+wait 7
+hold Up 1
+wait 7
+hold Left 1
+wait 7
+hold Left 1
+wait 7
+hold Left 1
+wait 7
+hold Left 1
+wait 7
+hold Left 1
+wait 8
+hold Left 1
+wait 7
+hold Left 1
+wait 7
+hold Up 1
+wait 7
+hold Up 1
+wait 7
+hold Up 1
+wait 7
+hold Up 1
+wait 7
+hold Up 1
+wait 7
+hold Up 1
+wait 7
+hold Up 1
+wait 7
+hold Up 1
+wait 7
+hold Up 1
+wait 7
+hold Up 1
+wait 7
+hold Up 1
+wait 7
+hold Up 1
+wait 7
+hold Up 1
+wait 7
+hold Up 1
+wait 40
+hold A 3
+wait 9
+hold A 3
+wait 9
+hold Up 1
+wait 7
+hold Up 1
+wait 7
+hold Up 1
+wait 7
+hold Up 1
+wait 7
+hold Up 1
+wait 7
+hold Up 1
+wait 7
+hold Up 1
+wait 7
+hold Up 2
+wait 14
+hold A 4
+wait 64
+hold A 4
+wait 128
+hold A 4
+wait 128
+hold A 4
+wait 128
+hold A 4
+wait 128
+hold B 4
+wait 40
+hold B 4
+wait 40
+hold B 4
+wait 40
+hold B 4
+wait 104
