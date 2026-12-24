@@ -90,7 +90,7 @@
 81:FBDB head In: $09FA = the monster. Out: $09FC = exp, $09FE = gold. Keeps X. Called with jsl. Needs 8-bit A and 16-bit
 81:FBDB head index. Clobbers A; keeps Y.
 81:FC0B head The record of an enemy from the table. In: $B2 = the record, $09F2 = the monster. The chance for the front row
-81:FC0B head becomes its level. Called with jsl. Needs 8-bit A and 16-bit index. Clobbers A, X, Y, $B2, $B4, $C1-$C2.
+81:FC0B head becomes its level. Called with jsl. Needs 8-bit A and 16-bit index. Clobbers A, X, Y, $B4, $C1-$C2.
 81:FCE2 head In: A (8 bits) = monster. Out: X = address of its record in bank $96. Keeps Y. Called with jsl. Needs 16-bit
 81:FCE2 head index; returns with 8-bit A. Clobbers A, X.
 81:FD00 head A call into the free end of the bank and its return, then what an erased chip holds. Nothing reads or calls it.
@@ -99,10 +99,10 @@
 85:C60E head is done if the check sum is wrong, except that the start values are there. Called with jsl. Any widths. Clobbers
 85:C60E head A, X, Y, $22, $26-$27, $2A-$2C, $30-$32 and in what it calls more of the direct page.
 85:C754 head In: X = the bytes, $30 = record of the hero. Out: X behind them. Called with jsr. Needs 8-bit A and 16-bit
-85:C754 head index. Clobbers A, X, Y, $22-$24, $30.
+85:C754 head index. Clobbers A, X, Y, $22-$24.
 85:C8CF head The seven capsule monsters: craving, hunger, stage reached and what they know are packed. In: $30 (24 bits) =
 85:C8CF head the record, X = the bytes. Out: X behind them. Called with jsr. Needs 8-bit A and 16-bit index. Clobbers A, X,
-85:C8CF head Y, $23, $2A-$2C, $30.
+85:C8CF head Y, $23, $2A-$2C.
 85:C932 head In: Y = record of a hero. Counts $22 up if exp is not below that of the next level, which no real saved game has
 85:C932 head (level 99 is not looked at); the party is then that of a new game. Called with jsr. Needs 8-bit A and 16-bit
 85:C932 head index. Clobbers A, $22; keeps X, Y.

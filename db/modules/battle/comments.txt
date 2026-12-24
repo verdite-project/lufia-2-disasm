@@ -83,7 +83,7 @@
 81:912C head Copies colors from bank $96 to the colors of the picture and to the saved ones. In: C3 = script, a word: the
 81:912C head number of 16 colors from 96:8000; $0B = where in the colors; X = bytes; the port of 7F:F1DB is set. Pulls Y,
 81:912C head which its callers have pushed. Reached by a jump. Needs 16-bit A and index; returns with 8-bit A. Clobbers A, X,
-81:912C head Y, $08-$0B, $73, $C3-$C4.
+81:912C head Y, $08-$0A, $73, $C3-$C4.
 81:915B head The track or sprite is over. Reached through a table. Needs 8-bit A and 16-bit index. Clobbers A, X, DB; keeps
 81:915B head Y.
 81:9169 head Waits as many frames as Anim_CmdSetDelay has said. Reached through a table. Needs 8-bit A and 16-bit index.
