@@ -31,8 +31,6 @@ code 80:8B09-80:8C11 m8 x16 t1
 jumptable 80:8C11-80:8C19 site=80:8C0E bank=80 m8 x16
 code 80:8C19-80:8E16 m8 x16 t1
 jumptable 80:8E7C-80:8E9C site=80:88C5 bank=80 m8 x16
-code 80:8E9D-80:8F93 m16 x16 t1
-code 80:8F93-80:9037 m8 x16 t1
 code 80:9037-80:905A m8 x8 t1
 code 80:905A-80:905F m8 x8 t1
 code 80:905F-80:9073 m8 x16 t1
