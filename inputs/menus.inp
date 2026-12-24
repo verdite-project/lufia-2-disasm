@@ -1,0 +1,217 @@
+# With --sram build/example.srm: loads the game of slot 1 and goes through every page of the menu, one after the other.
+include load.inp
+# item
+press X 4 70
+press A 4 16
+wait 16
+press A 4 16
+wait 16
+press A 4 16
+wait 16
+press A 4 16
+wait 16
+press B 4 16
+wait 16
+press Right 4 16
+press A 4 16
+wait 16
+press A 4 16
+wait 16
+press B 4 16
+wait 16
+press Right 4 16
+press A 4 16
+wait 16
+press B 4 16
+press B 4 16
+press B 4 16
+press B 4 40
+press B 4 40
+wait 60
+# spell
+press X 4 70
+press Down 4 16
+press A 4 16
+wait 16
+press A 4 16
+wait 16
+press A 4 16
+wait 16
+press A 4 16
+wait 16
+press B 4 16
+wait 16
+press Down 4 16
+press A 4 16
+wait 16
+press B 4 16
+wait 16
+press Right 4 16
+press A 4 16
+wait 16
+press B 4 16
+press B 4 16
+press B 4 16
+press B 4 40
+press B 4 40
+wait 60
+# capsule
+press X 4 70
+press Down 4 16
+press Down 4 16
+press A 4 16
+wait 16
+press A 4 16
+wait 16
+press A 4 16
+wait 16
+press B 4 16
+wait 16
+press B 4 16
+press B 4 16
+press B 4 16
+press B 4 40
+press B 4 40
+wait 60
+# equip
+press X 4 70
+press Down 4 16
+press Down 4 16
+press Down 4 16
+press A 4 16
+wait 16
+press A 4 16
+wait 16
+press A 4 16
+wait 16
+press Down 4 16
+press A 4 16
+wait 16
+press B 4 16
+wait 16
+press Down 4 16
+press A 4 16
+wait 16
+press A 4 16
+wait 16
+press R 4 16
+wait 16
+press A 4 16
+wait 16
+press B 4 16
+wait 16
+press B 4 16
+press B 4 16
+press B 4 16
+press B 4 40
+press B 4 40
+wait 60
+# status
+press X 4 70
+press Right 4 16
+press A 4 16
+wait 16
+press A 4 16
+wait 16
+press Right 4 16
+wait 16
+press R 4 16
+wait 16
+press Down 4 16
+wait 16
+press A 4 16
+wait 16
+press B 4 16
+wait 16
+press B 4 16
+press B 4 16
+press B 4 16
+press B 4 40
+press B 4 40
+wait 60
+# change
+press X 4 70
+press Right 4 16
+press Down 4 16
+press A 4 16
+wait 16
+press A 4 16
+wait 16
+press Right 4 16
+press A 4 16
+wait 16
+press A 4 16
+wait 16
+press Down 4 16
+press A 4 16
+wait 16
+press A 4 16
+wait 16
+press B 4 16
+press B 4 16
+press B 4 16
+press B 4 16
+press B 4 40
+press B 4 40
+wait 60
+# scenario
+press X 4 70
+press Right 4 16
+press Down 4 16
+press Down 4 16
+press Down 4 16
+press A 4 16
+wait 16
+press A 4 16
+wait 16
+press Down 4 16
+press A 4 16
+wait 16
+press Right 4 16
+wait 16
+press Down 4 16
+wait 16
+press A 4 16
+wait 16
+press B 4 16
+wait 16
+press B 4 16
+press B 4 16
+press B 4 16
+press B 4 40
+press B 4 40
+wait 60
+# config
+press X 4 70
+press Right 4 16
+press Down 4 16
+press Down 4 16
+press A 4 16
+wait 16
+press A 4 16
+wait 16
+press Right 4 16
+wait 16
+press Down 4 16
+press A 4 16
+wait 16
+press Right 4 16
+wait 16
+press Down 4 16
+press Right 4 16
+wait 16
+press Down 4 16
+press Left 4 16
+wait 16
+press Down 4 16
+press Right 4 16
+press A 4 16
+wait 16
+press B 4 16
+wait 16
+press B 4 16
+press B 4 16
+press B 4 16
+press B 4 40
+press B 4 40
+wait 60
