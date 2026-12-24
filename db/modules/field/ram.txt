@@ -19,7 +19,7 @@
 7E:05C0 1 escapeMap          note=where the way out of a dungeon leads; $FF: nowhere
 7E:05C1 1 escapePlace
 7E:0594 16 bgScroll          note=x and y for BG1 to BG4, for the NMI
-7E:0736 40 personState       note=bit 5: beaten
+7E:0736 40 personState       note=bit 2: hit by a shot, 4: the party has just escaped from it, 5: beaten
 7E:093B 32 openChests        note=one bit for each treasure chest of the game
 7E:097B 32 mapsSeen          note=one bit for each map
 7E:09A8 1 effectsWaited      note=bit 3: an effect for which everything waits is there

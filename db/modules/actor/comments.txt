@@ -1,8 +1,9 @@
 83:A21A head Makes the table of the sprites from all persons and effects that are to be seen. Those nearer to the lower edge
 83:A21A head come first and so lie in front; bit 0 of figureHeight puts one behind all, bit 1 in front of all. Sends the
 83:A21A head picture of a person when it has turned and there is room in the queue. The first 16 sprites are left free. Out:
-83:A21A head spritesUsed, spritesAsked. Keeps DB. Called with jsl. Needs 8-bit A. Clobbers A, X, Y, $54-$5B, $5D, $5F-$60,
-83:A21A head $63-$64, $72, $8F-$92, $94, $97, $9D, $9F-$A2, $A7-$AC and in what it calls more of the direct page.
+83:A21A head spritesUsed, spritesAsked. Keeps DB. Called with jsl. Needs 8-bit A; returns with 8-bit index. Clobbers A, X, Y,
+83:A21A head $54-$5B, $5D, $5F-$60, $63-$64, $72, $8F-$92, $94, $97, $9D, $9F-$A2, $A7-$AC and in what it calls more of the
+83:A21A head direct page.
 83:A48A head By the shape: 0 one sprite of 16 pixels, 1 two on top of each other, 2 two side by side, 3 four.
 83:A492 head In: X = slot. Sends the picture of an effect when bit 5 of its flags asks for it. Called with jsr. Needs 8-bit A
 83:A492 head and index. Clobbers A, X, Y.
@@ -25,7 +26,7 @@
 83:A6DF head In: slot. No motion, no wait, place 0, usual speed. Keeps X. Called with jsr. Needs 8-bit A and index. Clobbers
 83:A6DF head A.
 83:A71C head In: A, Y = x and y in pixels, 16 bits. Sets the place of the person in slot, in pixels and in squares. Called
-83:A71C head with jsl. Needs 16-bit index. Clobbers A, X, $54-$55.
+83:A71C head with jsl. Needs 16-bit index; returns with 8-bit A. Clobbers A, X, $54-$55.
 83:A746 head Puts the person in slot on its square. Called with jsl. Needs 8-bit A. Clobbers A, X.
 83:A76D head Video memory anew for all persons and effects, after a menu or a fight. Keeps the widths. Called with jsr. Any
 83:A76D head widths. Clobbers A, X, Y, $54-$59, $5D-$5F, $73-$74, $A7-$AD.
@@ -46,12 +47,13 @@
 83:AA50 head Takes video memory for the person in slot. Keeps the widths. Called with jsr. Any widths. Clobbers A, X, Y,
 83:AA50 head $54-$56.
 83:AA7D head Length of the picture and table of the frames for the person in slot; its picture is sent anew. In: Y = 2 * slot.
-83:AA7D head Keeps the widths. Called with jsl. Any widths. Clobbers A, X, Y.
+83:AA7D head Keeps the widths. Called with jsl. Any widths; with 16-bit index B must be 0. Clobbers A, X, Y.
 83:AAAF head Takes the person in slot away: hidden, no look, its video memory and its square are free. Called with jsl. Any
 83:AAAF head widths; returns with 8-bit A and 16-bit index. Clobbers A, X, Y, $54-$55.
 83:AAE1 head Person_SendPicture for a jsl. Called with jsl. Any widths; returns as that one. Clobbers A, X, Y, $54-$57.
 83:AAE5 head Queues the picture for the way the person looks. The frame comes from its table by personHeading + personPose.
-83:AAE5 head Out: 16-bit A and 8-bit index. Called with jsr. Any widths. Clobbers A, X, Y, $54-$57.
+83:AAE5 head Out: 16-bit A and 8-bit index. Called with jsr. Any widths; returns with 16-bit A and 8-bit index. Clobbers A,
+83:AAE5 head X, Y, $54-$57.
 83:AB4F head In: slot. Out: slot2 = 2 *, slot3 = 3 * the slot. Keeps X and Y. Called with jsl. Needs 8-bit A. Clobbers A,
 83:AB4F head $A8-$AD.
 83:AB61 head All video memory for sprites is free. Keeps the widths. Called with jsr. Any widths. Clobbers A, X and the upper
@@ -61,8 +63,8 @@
 83:AB7C head Y, $54-$56.
 83:ABCC head In: A = squares, $54 = first tile, $55 = its bit 8. Called with jsl. Needs 8-bit A and index. Clobbers A, X, Y,
 83:ABCC head $54.
-83:ABE9 head In: A = first tile, B = its bit 8. Out: A = address in video memory, 16 bits wide. Called with jsl. Needs 8-bit
-83:ABE9 head A. Clobbers A.
+83:ABE9 head In: A = first tile, B = its bit 8. Out: A = address in video memory, 16 bits wide. Called with jsl. Any widths;
+83:ABE9 head returns with 16-bit A. Clobbers A.
 83:ABF4 head Sprites by shape.
 83:ABF8 head Bytes from one frame of a sheet to the next by shape, in units of 128.
 83:ABFC head Bytes of a transfer by shape, words.
@@ -96,7 +98,7 @@
 83:C891 head up, 1 down, 2 left, 3 right.
 83:C8AF head Behaviour command $09 `wait_random n, n`, ends the turn: waits a number below the first plus the second; in a
 83:C8AF head dungeon it counts the moves of the party, else frames.
-83:C8C6 head Needs 8-bit A and 16-bit index. Clobbers A, X, Y.
+83:C8C6 head Needs 16-bit index; returns with 8-bit A. Clobbers A, X, Y.
 83:C8C7 head Behaviour command $0A `rest`, the end: does nothing any more. Keeps Y as the place of the behaviour and ends the
 83:C8C7 head turn.
 83:C8D4 head Behaviour command $0B `wait_long n, n`, ends the turn: waits 8 times: the first plus a number below the second.
@@ -112,7 +114,7 @@
 83:C99A head Out: tileX, tileY = where the person in slot stands. Called with jsr. Needs 8-bit A and 16-bit index. Clobbers
 83:C99A head A, X, $8F, $91.
 83:C9A7 head In: $54 = n, tileX, tileY. Out: $9F, $A0, $A1, $A2 = left, top, right and lower edge n squares away. Called with
-83:C9A7 head jsr. Needs 8-bit A and 16-bit index. Clobbers A, $55, $9F-$A2.
+83:C9A7 head jsr. Needs 8-bit A. Clobbers A, $55, $9F-$A2.
 83:C9C5 head Out: carry set, A = number of the direction in which the person in slot comes nearer to tileX, tileY; carry
 83:C9C5 head clear if it is there. When both ways are open it takes them in turn (personAimX). Called with jsr. Needs 8-bit A
 83:C9C5 head and 16-bit index. Clobbers A, X.
@@ -153,7 +155,7 @@
 83:CC85 head Behaviour command $36 `if_columns n, to`, goes on: goes to the place if the party is n columns away or less.
 83:CCA3 head Behaviour command $37 `if_rows n, to`, goes on: the same for the rows.
 83:CCC1 head In: A = a place, $55 = n, $56 = another. Out: carry clear if they are n apart or less. Called with jsr. Needs
-83:CCC1 head 8-bit A and 16-bit index. Clobbers A, $54.
+83:CCC1 head 8-bit A. Clobbers A, $54.
 83:CCD7 head Behaviour command $38 `from_party`, goes on: a step away from the party.
 83:CCF0 head Behaviour command $39 `from_party_x`, goes on: a step across away from the party, or any one across in the same
 83:CCF0 head column.
@@ -178,20 +180,22 @@
 83:CE3B head In: A = how many, $94 = facing. Moves tileX, tileY so many squares in this direction. Called with jsr. Needs
 83:CE3B head 8-bit A and 16-bit index. Clobbers A, X, $8F, $91.
 83:CE48 head By personFacing: down, left, up, right.
-83:CE50 head tileY + 1. Keeps A. Called through a table. Needs 8-bit A and 16-bit index. Clobbers $91.
-83:CE53 head tileX - 1. Keeps A. Called through a table. Needs 8-bit A and 16-bit index. Clobbers $8F.
-83:CE56 head tileY - 1. Keeps A. Called through a table. Needs 8-bit A and 16-bit index. Clobbers $91.
-83:CE59 head tileX + 1. Keeps A. Called through a table. Needs 8-bit A and 16-bit index. Clobbers $8F.
+83:CE50 head tileY + 1. Keeps A. Called through a table. Needs 8-bit A. Clobbers $91.
+83:CE53 head tileX - 1. Keeps A. Called through a table. Needs 8-bit A. Clobbers $8F.
+83:CE56 head tileY - 1. Keeps A. Called through a table. Needs 8-bit A. Clobbers $91.
+83:CE59 head tileX + 1. Keeps A. Called through a table. Needs 8-bit A. Clobbers $8F.
 83:CE5C head In: slot2, tileX, tileY. Keeps them as the place that a motion can put the person at. Called with jsr. Needs
 83:CE5C head 8-bit A and 16-bit index. Clobbers A, X.
 83:CE6B head By personFacing; the odd ones are not used.
 83:CE73 head Behaviour command $40 `appear`, goes on: motion $60: is there at the square of the aim, and takes it.
-83:CE7D head Behaviour command $43 `aim_near`, goes on: aims at a square 2 to 15 steps from its own place.
+83:CE7D head Behaviour command $43 `aim_near`, goes on: aims at a square 2 to 15 steps up or down from its own place, then as
+83:CE7D head many across, each only as far as the way is free.
 83:CEA8 head Moves the aim in $63, $64 along a free way, up or down (A = 0) or left or right (A = 2), at least $66 and less
-83:CEA8 head than $65 squares far. Called with jsr. Needs 8-bit A and 16-bit index. Clobbers A, X, $54, $63-$64, $8F-$92,
+83:CEA8 head than $65 squares far, no further than the way is free ($66 is 2 wherever it is used). Without a free way of $66
+83:CEA8 head squares the aim stays. Called with jsr. Needs 8-bit A and 16-bit index. Clobbers A, X, $54, $63-$64, $8F-$92,
 83:CEA8 head $94-$96, $99, $9D, $9F-$A2.
-83:CF11 head Out: tileX, tileY = $63, $64. Called with jsr. Needs 8-bit A and 16-bit index. Clobbers A, $8F, $91.
-83:CF1A head Behaviour command $41 `aim_near_party n, n, to`, goes on: aims at a square near the party, at most (first) and
+83:CF11 head Out: tileX, tileY = $63, $64. Called with jsr. Needs 8-bit A. Clobbers A, $8F, $91.
+83:CF1A head Behaviour command $41 `aim_near_party n, n, to`, goes on: aims at a square near the party, less than (first) and
 83:CF1A head at least (second) steps along free ways; goes to the place if it lies outside of its area.
 83:CF6E head Behaviour command $42 `vanish`, goes on: motion $5F: is gone, its square is free.
 83:CF8C head Behaviour command $12 `walk_to n, n`, stays until it is done: walks to x, y.
@@ -243,7 +247,7 @@
 83:D350 head Starts a motion for the person in slot. In: A = its number. A step (0 to 3) is only made if it stays in the
 83:D350 head person's area and leads to a metatile of kind 0, 1 or 7; persons that a script moves, and things, go anywhere.
 83:D350 head Called with jsl. Needs 8-bit A. Clobbers A, X, $54, $8F, $91.
-83:D3A1 head The same without a test. Called with jsl. Needs 8-bit A. Clobbers A, X.
+83:D3A1 head The same without a test. Called with jsl. Needs 8-bit A and 16-bit index. Clobbers A, X.
 83:D3AF head By direction: up, down, left, right.
 83:D3B7 head In: slot. Out: carry set if the square above is in the area of the person. The same for the other three. Called
 83:D3B7 head through a table. Needs 8-bit A and 16-bit index. Clobbers A, X.
@@ -275,18 +279,19 @@
 83:D5F8 head of the direct page.
 83:D5FD head Motion commands $00 `end` and $40 `end4` and $D3 `end_d3`, the end: the motion is over; of the party the map
 83:D5FD head gets to know that a step has ended.
-83:D605 head In: A = the place, 16 bits. Keeps it and ends the frame. Needs 16-bit A and index. Clobbers X.
+83:D605 head In: A = the place, 16 bits. Keeps it and ends the frame. Needs 16-bit A and index; returns with 8-bit A.
+83:D605 head Clobbers X.
 83:D60F head Motion command $FA `stop`, the end: the motion is over; nobody gets to know.
 83:D615 head Motion command $FB `goto to`, the end: goes on there.
 83:D626 head Motion command $FC `step_picture n`, goes on: the lowest bit of the heading.
 83:D638 head Motion command $FD `effect e`, goes on: starts an effect at its place.
 83:D63E head Motion command $D4 `effect_middle e`, goes on: starts an effect in the middle, which is 8 pixels to the left for
 83:D63E head a person of one square.
-83:D661 head Out: $8F, $91 = place of the person in pixels, $94 = its facing. Called with jsr. Needs 8-bit A and 16-bit
-83:D661 head index. Clobbers A, X, Y, $54, $8F-$92, $94, $A7-$AD.
+83:D661 head Out: $8F, $91 = place of the person in pixels, $94 = its facing. Called with jsr. Needs 16-bit index; returns
+83:D661 head with 8-bit A. Clobbers A, X, Y, $54, $8F-$92, $94, $A8-$AD.
 83:D67A head Starts the effect whose number follows the command at $8F, $91 with the facing in $94. Out: X behind the
 83:D67A head command, Y = 2 * slot of the effect. Called with jsr. Needs 8-bit A and 16-bit index. Clobbers A, X, Y, $54,
-83:D67A head $A7-$AD.
+83:D67A head $A8-$AD.
 83:D6AD head Motion command $D5 `thing_to_tile`, goes on: the thing personAimY lies on the square that ahead or here has
 83:D6AD head found.
 83:D6C7 head Motion command $D6 `to_person`, goes on: goes to the place of the person in slot personAimX.
@@ -331,7 +336,8 @@
 83:D969 head Motion command $E6 `shift_far w, w`, goes on: is drawn elsewhere, 16 bits.
 83:D992 head Motion command $B0 `shift s, s`, goes on: is drawn elsewhere.
 83:D99F head Adds the two signed bytes behind the command to the offset at which the person is drawn. Out: 16-bit A in the
-83:D99F head second half; the caller sets the width. Called with jsr. Needs 8-bit A and 16-bit index. Clobbers A, X, Y.
+83:D99F head second half; the caller sets the width. Called with jsr. Needs 8-bit A and 16-bit index; returns with 16-bit A.
+83:D99F head Clobbers A, X, Y.
 83:D9C6 head At the beginning of a step: frees the square, takes the next one, and puts the step into the trail of the party
 83:D9C6 head if the behaviour is the pad's. In: Y = slot. Called with jsr. Needs 8-bit A and 16-bit index. Clobbers A, X,
 83:D9C6 head $8F-$92, $9A.
@@ -361,10 +367,10 @@
 83:DC45 head is closed.
 83:DD18 head By personFacing: down, left, up, right.
 83:DD20 head In: A = pixels, 16 bits, slot2. Moves the person up by them. The same for the other three; all return with 8-bit
-83:DD20 head A. Called through a table. Needs 16-bit A and index. Clobbers A, X.
-83:DD24 head The same down. Called through a table. Needs 16-bit A and index. Clobbers A, X.
-83:DD32 head The same to the left. Called through a table. Needs 16-bit A and index. Clobbers A, X.
-83:DD36 head The same to the right. Called through a table. Needs 16-bit A and index. Clobbers A, X.
+83:DD20 head A. Called through a table. Needs 16-bit A and index; returns with 8-bit A. Clobbers A, X.
+83:DD24 head The same down. Called through a table. Needs 16-bit A and index; returns with 8-bit A. Clobbers A, X.
+83:DD32 head The same to the left. Called through a table. Needs 16-bit A and index; returns with 8-bit A. Clobbers A, X.
+83:DD36 head The same to the right. Called through a table. Needs 16-bit A and index; returns with 8-bit A. Clobbers A, X.
 83:DD44 head What a person that is carried goes up and down, by the pixels of the step.
 83:DD54 head Motion command $F1 `pose n`, goes on: another set of pictures: added to the heading.
 83:DD6E head Motion command $F2 `at_party s, s, s, s`, stays until it is done: stays at the party: place x, y, offset x, y.
@@ -380,9 +386,10 @@
 83:DE29 head the kept place.
 83:DE5D head Motion command $F8 `circle_depth n, n, n`, ends the frame: the difference of both parts goes down.
 83:DE76 head In: $2A at a command with an angle and two radii. Out: $54 = second radius * sine, $56 = first one * cosine, 16
-83:DE76 head bits; X = slot2, 16-bit A. Called with jsr. Needs 8-bit A and 16-bit index. Clobbers A, X, $54-$57.
-83:DE9F head In: A = radius, B = sine, signed. Out: A = their product, 16 bits. Called with jsr. Needs 8-bit A and 16-bit
-83:DE9F head index. Clobbers A.
+83:DE76 head bits; X = slot2, 16-bit A. Called with jsr. Needs 8-bit A and 16-bit index; returns with 16-bit A. Clobbers A,
+83:DE76 head X, $54-$57.
+83:DE9F head In: A = radius, B = sine, signed. Out: A = their product, 16 bits. Called with jsr. Needs 8-bit A; returns with
+83:DE9F head 16-bit A. Clobbers A.
 83:DEBD head Motion command $F9 `keep_place`, goes on: keeps the place for circle_ground.
 83:DEE9 head Motion command $90 `wait low`, stays until it is done: waits so many frames.
 83:DF17 head By the upper half of the byte.
@@ -394,29 +401,34 @@
 83:DF87 head A, X, $54, $A7-$AD.
 83:DFA5 head In: X = slot, $54 = number of the effect. Everything at its beginning; the effect looks the way the party does.
 83:DFA5 head Called with jsr. Needs 8-bit A and 16-bit index. Clobbers A, X, $A7-$AD.
-83:DFFD head In: B = 0, A = number, slot3. Sets where its program begins. Called with jsl. Needs 16-bit index. Clobbers A, X.
-83:E018 head Puts the effect on tileX, tileY; their upper bytes must be 0. Called with jsl. Needs 8-bit A and 16-bit index.
-83:E018 head Clobbers A, X.
+83:DFFD head In: B = 0, A = number, slot3. Sets where its program begins. Called with jsl. Needs 16-bit index; returns with
+83:DFFD head 8-bit A. Clobbers A, X.
+83:E018 head Puts the effect on tileX, tileY; their upper bytes must be 0. Called with jsl. Needs 16-bit index; returns with
+83:E018 head 8-bit A. Clobbers A, X.
 83:E033 head In: A = value for effectState of all effects: priority, order, hidden. Called with jsl. Needs 8-bit A and 16-bit
 83:E033 head index. Clobbers X.
 83:E03E head Every effect in turn: blinks, waits, goes on with its program. On maps where the enemies move by steps an effect
 83:E03E head with bit 3 of its flags only goes on when Persons_LetAct has set bit 6; until then its picture changes every 32
-83:E03E head frames. Out: effectsWaited, 8-bit A and index. Called with jsr. Needs 8-bit A. Clobbers A, X, Y, $54, $A7-$A8
-83:E03E head and in what it calls more of the direct page.
+83:E03E head frames. Out: effectsWaited, 8-bit A and index. Called with jsr. Needs 8-bit A; returns with 8-bit index.
+83:E03E head Clobbers A, X, Y, $54, $A7-$A8 and in what it calls more of the direct page.
 83:E0FC head In: slot, slot3. Runs the commands of the effect until one ends the frame. Called with jsr. Needs 8-bit A and
 83:E0FC head 16-bit index. Clobbers A, X, Y and in what it calls more of the direct page.
 83:E10F head In: Y = place of the next command. The handler gets Y, DB = the bank of the program, 8-bit A and 16-bit index.
 83:E11C head In: A = how many bytes, 16 bits. Goes on behind them; ends the frame if bit 4 of the flags wants a pause after
-83:E11C head each move. Needs 16-bit index. Clobbers A, X, Y, $54 and in what it calls more of the direct page.
+83:E11C head each move. Needs 16-bit index; returns with 8-bit A. Clobbers A, X, Y, $54 and in what it calls more of the
+83:E11C head direct page.
 83:E13D head Effect command $00 `end`, the end: the effect is gone.
-83:E143 head In: Y = place of the next command. Keeps it and ends the frame. Needs 8-bit A and 16-bit index. Clobbers A, X.
+83:E143 head In: Y = place of the next command. Keeps it and ends the frame. Needs 16-bit index; returns with 8-bit A.
+83:E143 head Clobbers A, X.
 83:E150 head Effect command $2F `to_party`, goes on: is at the place of the party.
 83:E168 head Effect command $F6 `shift4 xy`, goes on: is drawn beside.
 83:E176 head In: $54 = two signed numbers of four bits, x above y. Adds them to the offset at which the effect is drawn.
 83:E176 head Called with jsr. Needs 8-bit A and 16-bit index. Clobbers A, X.
 83:E191 head Effect command $F7 `shift s, s`, goes on: the same with whole bytes.
-83:E1AD head In: A = 16 bits, X = slot2. Returns with 8-bit A. Called with jsr. Needs 16-bit A and index. Clobbers A.
-83:E1B9 head In: A = 16 bits, X = slot2. Returns with 8-bit A. Called with jsr. Needs 16-bit A and index. Clobbers A.
+83:E1AD head In: A = 16 bits, X = slot2. Returns with 8-bit A. Called with jsr. Needs 16-bit A and index; returns with 8-bit
+83:E1AD head A. Clobbers A.
+83:E1B9 head In: A = 16 bits, X = slot2. Returns with 8-bit A. Called with jsr. Needs 16-bit A and index; returns with 8-bit
+83:E1B9 head A. Clobbers A.
 83:E1C5 head Effect command $30 `frame low`, goes on: the frame.
 83:E1D3 head Effect command $2C `add_frame s`, goes on: another frame.
 83:E1E6 head Effect command $25 `frame_value`, goes on: the frame in effectValue.
@@ -426,8 +438,8 @@
 83:E25E head Effect command $2D `event9`, goes on: event 9 of the map for the square of the party.
 83:E270 head Effect command $2E `state n`, goes on: effectState: bits 0, 1 order, 4, 5 priority, 7 hidden.
 83:E27D head Effect command $14 `ring`, goes on: one step of the ring to which it belongs.
-83:E42D head In: A = a byte whose upper half is a signed speed. Out: A = the speed. Called with jsr. Needs 8-bit A and 16-bit
-83:E42D head index. Clobbers A.
+83:E42D head In: A = a byte whose upper half is a signed speed. Out: A = the speed. Called with jsr. Needs 8-bit A. Clobbers
+83:E42D head A.
 83:E437 head Effect command $19 `picture_frame n, n`, goes on: picture and frame; shares the tiles with an effect that shows
 83:E437 head the same.
 83:E445 head Effect command $8E `picture_given`, goes on: the picture that was given to it.
@@ -444,26 +456,26 @@
 83:E651 head Effect command $8B `to_party_step to`, goes on: nearer to the party by its speed; goes to the place when it is
 83:E651 head there.
 83:E6AA head In: $5D = far place of the first value, A = address of the second one, $62 = its bank, $7F; $54 = step. Moves the
-83:E6AA head first one toward the second, no further than to it. Called with jsr. Needs 16-bit A and index. Clobbers A,
-83:E6AA head $60-$61.
+83:E6AA head first one toward the second, no further than to it. Called with jsr. Needs 16-bit A. Clobbers A, $60-$61; keeps
+83:E6AA head X, Y.
 83:E6D3 head Effect command $8C `order`, goes on: in front of or behind the persons by the height of its own square, or of the
 83:E6D3 head one below it when it flies up.
 83:E700 head Effect command $12 `none`, goes on: does nothing.
 83:E703 head Place of a spark of a ring on the screen: turns the point (ringPointX, ringPointY) by tilt and turn and sets its
 83:E703 head distance off. In: Y = slot, 8-bit A and index. Out: $54, $56 = x and y from the centre, 16 bits; $51 = distance.
-83:E703 head Called with jsr. Needs 8-bit A and index. Clobbers A, X, $51, $54-$5A.
+83:E703 head Called with jsr. Needs 8-bit A and index. Clobbers A, X, Y, $51, $54-$5A.
 83:E810 head Effect command $13 `centre`, goes on: its ring has its middle in the middle of the picture.
 83:E831 head Effect command $40 `wait low`, ends the frame: waits so many frames.
 83:E840 head Effect command $50 `by_facing to, to, to, to`, the end: goes on by its direction: down, left, up, right.
 83:E854 head Effect command $60 `new e, s, s`, goes on: starts another effect beside it.
 83:E860 head Effect command $85 `new_same e, s, s`, goes on: as new, with its own picture.
 83:E87C head Effect command $8A `new_shifted e, s, s, s, s`, goes on: as new, drawn beside its place.
-83:E8A6 head Starts another effect at the place of this one. In: Y at number, dx, dy. Out: $54 = its slot, X = its slot2; slot
-83:E8A6 head stays. The new one has the same offset, direction and value. Called with jsr. Needs 8-bit A and 16-bit index.
-83:E8A6 head Clobbers A, X, Y, $54-$55, $5A-$5B, $63-$64, $A7-$AD.
+83:E8A6 head Starts another effect at the place of this one. In: Y at number, dx, dy. Out: $54 = its slot, X = its slot2;
+83:E8A6 head slot stays. The new one has the same offset, direction and value. Called with jsr. Needs 8-bit A and 16-bit
+83:E8A6 head index. Clobbers A, X, Y, $54-$55, $5A-$5B, $63-$64, $A8-$AD.
 83:E937 head Effect command $EE `new_link e, s, s, s, s`, goes on: as new, with a speed; it belongs to the chain.
 83:E96B head Effect command $EF `end_links`, goes on: the chain is gone.
-83:E99A head Effect command $20 `slower n`, goes on: flies back, against the kept speed, slower by n; the kept speed stays.
+83:E99A head Effect command $20 `slower n`, goes on: flies back with the kept speed less n; the kept speed stays.
 83:E9D4 head Effect command $21 `if_catches to`, goes on: goes to the place if the hook holds in front; the party begins to
 83:E9D4 head fly.
 83:EA7D head Effect command $22 `party_heading n`, goes on: the picture of the party, by its direction.
@@ -479,14 +491,15 @@
 83:EB6D head Effect command $2A `if_strikes to`, goes on: strikes what lies in front or pushes it; goes to the place then,
 83:EB6D head and if it is stopped.
 83:EC4F head Starts the program of the map for the square in front of the effect (table effect_2a). Keeps Y. Called with jsr.
-83:EC4F head Needs 8-bit A and 16-bit index. Clobbers A, X, $54-$56, $5D, $8F-$92.
-83:EC5F head Out: tileX, tileY = the square in front of the effect. Called with jsr. Needs 8-bit A and 16-bit index. Clobbers
-83:EC5F head A, X, $8F-$92.
+83:EC4F head Needs 16-bit index; returns with 8-bit A. Clobbers A, X, $54-$57, $5D-$5E, $8F-$92; keeps Y.
+83:EC5F head Out: tileX, tileY = the square in front of the effect. Called with jsr. Needs 16-bit index; returns with 8-bit
+83:EC5F head A. Clobbers A, X, $8F-$92.
 83:EC6D head Effect command $2B `all_wait n`, goes on: $80 and more: everything waits for this effect, else not.
 83:EC8E head Effect command $A0 `picture p`, goes on: takes a picture.
 83:EC9C head In: B = 0, A = number of a picture (EffectPictures). Sets sheet, palette and shape and takes video memory. Keeps
 83:EC9C head Y. Called with jsr. Needs 8-bit A and 16-bit index. Clobbers A, X, $54-$56.
-83:ECDE head Takes video memory for the picture of the effect. Called with jsr. Any widths. Clobbers A, X, Y, $54-$56.
+83:ECDE head Takes video memory for the picture of the effect. Called with jsr. Any widths; returns with 8-bit A and 16-bit
+83:ECDE head index. Clobbers A, X, Y, $54-$56.
 83:ED11 head Effect command $C0 `pace low`, goes on: 0 moves only when the party does something, else always.
 83:ED32 head Effect command $D0 `goto to`, the end: goes on there.
 83:ED38 head In: Y one in front of a word. Out: Y = the place that it means. Called with jsr. Needs 16-bit index; returns with
@@ -517,11 +530,13 @@
 83:EE71 head Effect command $FC `move s, s`, goes on: the same with whole bytes.
 83:EE84 head In: $54, $55 = signed x and y. Adds them to the place. Called with jsr. Needs 8-bit A and 16-bit index. Clobbers
 83:EE84 head A, X.
-83:EE9D head In: A = 16 bits, X = slot2. Returns with 8-bit A. Called with jsr. Needs 16-bit A and index. Clobbers A.
-83:EEA9 head In: A = 16 bits, X = slot2. Returns with 8-bit A. Called with jsr. Needs 16-bit A and index. Clobbers A.
+83:EE9D head In: A = 16 bits, X = slot2. Returns with 8-bit A. Called with jsr. Needs 16-bit A and index; returns with 8-bit
+83:EE9D head A. Clobbers A.
+83:EEA9 head In: A = 16 bits, X = slot2. Returns with 8-bit A. Called with jsr. Needs 16-bit A and index; returns with 8-bit
+83:EEA9 head A. Clobbers A.
 83:EEB5 head Effect command $F2 `shift_random n, n`, goes on: is drawn somewhere near, x and y.
 83:EED8 head In: Y at a byte n. Out: A = a number from -n / 2 up, n of them, 16 bits. Called with jsr. Needs 8-bit A and
-83:EED8 head 16-bit index. Clobbers A, $54.
+83:EED8 head 16-bit index; returns with 16-bit A. Clobbers A, $54.
 83:EEEC head Effect command $F3 `if_wall f, to`, goes on: goes to the place if a wall closes the way in this direction and
 83:EEEC head nothing there can be blown up.
 83:EF22 head Effect command $F4 `explode`, goes on: the explosion: programs of the map, another bomb, what it breaks.
@@ -535,17 +550,18 @@
 83:F005 head higher floor, something that stops it.
 83:F09B head By personFacing: down, left, up, right.
 83:F0A3 head In: tileX, tileY. Out: carry set if the square is on the lower edge of the map. The same for the other three.
-83:F0A3 head Called through a table. Needs 8-bit A and 16-bit index. Clobbers A.
-83:F0AA head For the right edge. Called through a table. Needs 8-bit A and 16-bit index. Clobbers A.
-83:F0B1 head For the left edge. Called through a table. Needs 8-bit A and 16-bit index. Clobbers A.
-83:F0B5 head For the upper edge. Called through a table. Needs 8-bit A and 16-bit index. Clobbers A.
+83:F0A3 head Called through a table. Needs 8-bit A. Clobbers A.
+83:F0AA head For the right edge. Called through a table. Needs 8-bit A. Clobbers A.
+83:F0B1 head For the left edge. Called through a table. Needs 8-bit A. Clobbers A.
+83:F0B5 head For the upper edge. Called through a table. Needs 8-bit A. Clobbers A.
 83:F0BC head In: A = effectState for the effect and, if a hook flies, for its thread. Called with jsr. Needs 8-bit A and
 83:F0BC head 16-bit index. Clobbers A, X, $54.
 83:F0E8 head Effect command $E2 `speed s, s`, goes on: x and y in a frame.
 83:F0FA head Effect command $82 `keep_speed`, goes on: keeps the speed.
 83:F10B head Effect command $83 `take_speed`, goes on: takes it back.
 83:F11C head Effect command $EB `turn_back`, goes on: flies back with the kept speed.
-83:F137 head Effect command $EC `loop_rest n`, goes on: a loop with as many rounds as the last one still had, of n.
+83:F137 head Effect command $EC `loop_rest n`, goes on: a loop with as many rounds as the last one, of n rounds, has done, the
+83:F137 head one that is not yet over among them.
 83:F155 head Effect command $ED `links_goto to`, goes on: the whole chain goes on there.
 83:F192 head A command that no table has: sets the direction. Needs 8-bit A and 16-bit index. Clobbers A, X, Y and in what it
 83:F192 head calls more of the direct page.

@@ -1,18 +1,18 @@
-80:9383 head Starts the sound after power-on: sends the driver to the IPL ROM, waits for its greeting ($AB, $CD) and answers it
-80:9383 head ($67, $89), sets mono when Select and Start (and nothing else) are held on pad 1, else stereo, and loads the common
-80:9383 head samples. In: any widths; D = 0. Out: the widths and DB as before. Clobbers A, X, Y, 7E:0056-0057, 7E:005D-0062.
+80:9383 head Starts the sound after power-on: sends the driver to the IPL ROM, waits for its greeting ($AB, $CD) and answers
+80:9383 head it ($67, $89), sets mono when Select and Start (and nothing else) are held on pad 1, else stereo, and loads the
+80:9383 head common samples. In: any widths; D = 0. Out: the widths and DB as before. Clobbers A, X, Y, $56-$57, $5D-$62.
 80:9399 eol the driver has started
 80:93B6 pre Select and Start together: mono
 80:93D6 head Forgets a sample stream that is not finished and sends the common samples again. The driver must run. In: any
-80:93D6 head widths; D = 0. Keeps all registers, but with 8-bit A not its upper half. Clobbers 7E:0056-0057, 7E:005D-0062.
+80:93D6 head widths; D = 0. Keeps all registers, but with 8-bit A not its upper half. Clobbers $56-$57, $5D-$62.
 80:93FE head Stops all sound, loads a song with its samples and plays it. A number without a song only stops the sound. In: A
 80:93FE head = song (low byte), a number of a packed file, 0-99; any widths; D = 0. Keeps all registers, but with 8-bit A not
-80:93FE head its upper half. Clobbers 7E:0054-0066 and the buffer 7E:2000 on, into which the song is unpacked.
+80:93FE head its upper half. Clobbers $54-$5B, $5D-$66 and the buffer 7E:2000 on, into which the song is unpacked.
 80:941A head Loads a song: stops all sound, unpacks the file, sends the samples it names behind the common ones (or in their
 80:941A head place, when the song says so) and its tracks. Samples of the song get the slots from $20; behind them in the list
 80:941A head may be drum notes, whose samples are sent once more to their own slots. In: A = song, 8 bits; D = 0; any index
-80:941A head width. Out: carry clear: ready to play, set: no song; 8-bit A, 16-bit index, DB = $80. Clobbers A, X, Y,
-80:941A head 7E:0054-0066, 7E:2000 on.
+80:941A head width. Out: carry clear: ready to play, set: no song; 8-bit A, 16-bit index, DB = $80. Clobbers A, X, Y, DB,
+80:941A head $54-$5B, $5D-$66 and 7E:2000 on.
 80:9441 eol the file is a song
 80:9454 eol the song needs the room of the common samples
 80:9469 eol were they overwritten?
@@ -29,8 +29,8 @@
 80:956A head Not used: Sound_PlayEffect without the test of the number. In: A = effect (low byte); any widths; D = 0. Keeps
 80:956A head all registers, but with 8-bit A not its upper half.
 80:957D head Stops the effect and copies its list of samples to streamQueue. The first byte of the list is the slot for the
-80:957D head samples, which are put behind those of the song. In: A = effect 0-142; 8-bit A, 16-bit index; D = 0. Out: carry set:
-80:957D head the list is empty; A = effect; DB = $80. Clobbers X, Y.
+80:957D head samples, which are put behind those of the song. In: A = effect 0-142; 8-bit A, 16-bit index; D = 0. Out: carry
+80:957D head set: the list is empty; A = effect; DB = $80. Clobbers A, X, Y, DB.
 80:95A6 eol the slot
 80:95B1 eol behind the samples of the song
 80:95D2 head Stops all effects. In: any widths; D = 0. Out: A = 0. Keeps X, Y.
@@ -57,7 +57,7 @@
 80:9692 head Lets the song fade out; it stops at the end. The time is that of Sound_SetFadeTime. In: any widths; D = 0. Out: A =
 80:9692 head 0. Keeps X, Y.
 80:969F head As Sound_PlaySong, but the song starts silent and fades in, in the time of Sound_SetFadeTime. In: A = song (low
-80:969F head byte); any widths; D = 0. Keeps all registers, but with 8-bit A not its upper half. Clobbers 7E:0054-0066,
+80:969F head byte); any widths; D = 0. Keeps all registers, but with 8-bit A not its upper half. Clobbers $54-$5B, $5D-$66 and
 80:969F head 7E:2000 on.
 80:96B9 head Not used. Waits until a fade is over. In: any widths; D = 0. Keeps all registers, but with 8-bit A not its upper
 80:96B9 head half.
@@ -69,34 +69,34 @@
 80:96F2 head the song with it. Keeps X, Y.
 80:9703 head Sends the samples 0-31 to sound memory from SOUND_SAMPLES on, slot = number, and keeps the end in
 80:9703 head commonSampleEnd. In: any widths; D = 0; DB = $80. Keeps all registers, but with 8-bit A not its upper half.
-80:9703 head Clobbers 7E:0056-0057, 7E:005D-0062.
-80:9747 head Begins to send a sample behind the last one: declares it to the driver and sets stream address and length. In: A =
-80:9747 head sample; D = 0; DB = $80. Out: 8-bit A, 16-bit index; streamState = $FF. Clobbers A, X, Y, 7E:0054, 7E:0056-0057,
-80:9747 head 7E:005D-005F.
+80:9703 head Clobbers $56-$57, $5D-$62.
+80:9747 head Begins to send a sample behind the last one: declares it to the driver and sets stream address and length. In: A
+80:9747 head = sample; D = 0; DB = $80. Out: 8-bit A, 16-bit index; streamState = $FF. Clobbers A, X, Y, DB, $54, $56-$57,
+80:9747 head $5D-$5F.
 80:9786 head Not used. One step of sending the samples in streamQueue while the game runs, at most 256 bytes; to be called
-80:9786 head again and again. In: any widths; D = 0. Keeps all registers, but with 8-bit A not its upper half. Clobbers
-80:9786 head 7E:0054, 7E:0056-0057, 7E:005D-0062.
+80:9786 head again and again. In: any widths; D = 0. Keeps all registers, but with 8-bit A not its upper half. Clobbers $54,
+80:9786 head $56-$57, $5D-$62.
 80:97B8 eol $7F: the last bytes are out
 80:97DA head Goes on in the next bank: data behind xx:FFFF is at xx+1:8000. In: 8-bit A, 16-bit index; bank in soundSource + 2.
 80:97DA head Out: Y = $8000, A = DB = the new bank.
-80:97E5 head Sends the next 256 bytes of the stream, or the rest. In: 8-bit A, 16-bit index; D = 0; DB = a bank that shows work
-80:97E5 head RAM. Out: DB = bank of the data. Clobbers A, X, Y, 7E:005F-0062.
+80:97E5 head Sends the next 256 bytes of the stream, or the rest. In: 8-bit A, 16-bit index; D = 0; DB = a bank that shows
+80:97E5 head work RAM. Out: DB = bank of the data. Clobbers A, X, Y, DB, $5F-$62.
 80:97F0 pre The last part: bit 7 off, so the next step ends the stream or takes the next sample
-80:9886 head Sends a sample to the slot chosen last, behind the sample sent last. In: A = sample 0-56, 8 bits; 16-bit index; D =
-80:9886 head 0. Keeps X, Y, DB. Clobbers A, 7E:0056-0057, 7E:005D-0062.
-80:98A5 head Finds a sample in Sound_SampleTable and sends its head of 8 bytes: length, loop point, envelope, pitch. The entry of
-80:98A5 head the table counts bytes from 98:8000 on through banks of 32 KB. In: A = sample 0-56, 8 bits; D = 0; the driver waits
-80:98A5 head for a head (SND_LOAD_SAMPLE, SND_DECLARE_SAMPLE). Out: X = length of the blocks, Y = their address, bank in
-80:98A5 head soundSource + 2; 8-bit A, 16-bit index, DB = $80. Clobbers A, 7E:0056-0057, 7E:005D-005F.
+80:9886 head Sends a sample to the slot chosen last, behind the sample sent last. In: A = sample 0-56, 8 bits; 16-bit index;
+80:9886 head D = 0. Keeps X, Y, DB. Clobbers A, $56-$57, $5D-$62; keeps X, Y.
+80:98A5 head Finds a sample in Sound_SampleTable and sends its head of 8 bytes: length, loop point, envelope, pitch. The
+80:98A5 head entry of the table counts bytes from 98:8000 on through banks of 32 KB. In: A = sample 0-56, 8 bits; D = 0; the
+80:98A5 head driver waits for a head (SND_LOAD_SAMPLE, SND_DECLARE_SAMPLE). Out: X = length of the blocks, Y = their address,
+80:98A5 head bank in soundSource + 2; 8-bit A, 16-bit index, DB = $80. Clobbers A, X, Y, DB, $56-$57, $5D-$5F.
 80:98C0 pre An entry is bank * $8000 + address: bit 15 goes to the bank, and the address gets a 1 there
 80:98DC eol the head may cross the end of a bank
 80:98FD eol so may the blocks
 80:9911 head Sends a block, a length (word) and so many bytes, to any place in sound memory. In: soundSource = address and
 80:9911 head bank of the block, blockTarget = place in sound memory; any width of A, 16-bit index, D = 0; DB = a bank that
-80:9911 head shows the ports. Out: the widths and DB as before. Clobbers A, X, Y, 7E:005D-0062.
-80:9945 head Sends bytes, two at a time, in ports 0 and 1, with a counter in port 2 that the driver answers with bit 7 set; $FF
-80:9945 head in port 3 ends it. In: X = number of bytes, Y = address, DB = bank and the same in soundSource + 2; 8-bit A, 16-bit
-80:9945 head index; D = 0; the driver waits for data. Clobbers A, X, Y, DB, 7E:005F-0062.
+80:9911 head shows the ports. Out: the widths and DB as before. Clobbers A, X, Y, $5D-$62.
+80:9945 head Sends bytes, two at a time, in ports 0 and 1, with a counter in port 2 that the driver answers with bit 7 set;
+80:9945 head $FF in port 3 ends it. In: X = number of bytes, Y = address, DB = bank and the same in soundSource + 2; 8-bit A,
+80:9945 head 16-bit index; D = 0; the driver waits for data. Clobbers A, X, Y, DB, $5F-$62.
 80:9951 eol even numbers, 0-$7E
 80:99AA eol behind the last pair
 80:99B2 head In: any widths; DB = a bank that shows the ports. Out: carry clear: the IPL ROM waits for a program, as after

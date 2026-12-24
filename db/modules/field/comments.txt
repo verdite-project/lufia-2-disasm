@@ -29,11 +29,11 @@
 83:82A0 head Looks for a sprite of a ring. In: A = number of the ring. Out: carry set if there is one, X = its effect slot.
 83:82A0 head The last of the 32 slots is not looked at. Called with jsr. Needs 8-bit A and 16-bit index. Clobbers X.
 83:82B2 head Lets the colours of the map get brighter and fall back. In: rampRed, rampGreen, rampBlue = how far, 0 to 31.
-83:82B2 head Out: the ramp runs (bit 1 of colorWork). Called with jsr. Needs 8-bit A and 16-bit index. Clobbers A.
+83:82B2 head Out: the ramp runs (bit 1 of colorWork). Called with jsr. Needs 8-bit A. Clobbers A.
 83:831E head In: A = a value from 0 to 31 in the low byte. Out: A = the same as the green part of a colour. Called with jsr.
-83:831E head Needs 16-bit A and index. Clobbers A.
+83:831E head Needs 16-bit A. Clobbers A.
 83:8323 head In: A = a value from 0 to 31 in the low byte. Out: A = the same as the blue part of a colour. Called with jsr.
-83:8323 head Needs 16-bit A and index. Clobbers A.
+83:8323 head Needs 16-bit A. Clobbers A.
 83:8327 head Two rings of 8 sparks round the party, number 1 and 2, with other tilts and turns. Called with jsr. Needs 8-bit A
 83:8327 head and 16-bit index. Clobbers A, X, Y, $00-$01, $06-$0A, $0D, $54, $A7-$AD.
 83:834A head In: A = number of the ring; $08, $09 its tilt and turn, $0D the speed of the tilt. Called with jsr. Needs 8-bit
@@ -95,16 +95,16 @@
 83:8874 head In: patchPiece = kind of a door. Out: X = its row in the table of the kinds, patchLayers, carry set. A kind that
 83:8874 head is not there gives carry set too. Called with jsl. Needs 8-bit A and 16-bit index. Clobbers A, X, $54, $5A.
 83:888C head In: X = row of the kind, patchHasThings = the state. The half closed picture lies to the right of the closed
-83:888C head one. While the screen is dark the half one is left out. Called with jsr. Needs 16-bit index. Clobbers A, X, Y,
-83:888C head $00-$01, $54-$5B, $5D-$66, $8F-$92, $95-$97, $9F-$A2.
-83:88D9 head The same for the open picture; the half open one lies to its left. Called with jsr. Needs 16-bit index. Clobbers
-83:88D9 head A, X, Y, $00-$01, $54-$5B, $5D-$66, $8F-$92, $95-$97, $9F-$A2.
+83:888C head one. While the screen is dark the half one is left out. Called with jsr. Needs 16-bit index; returns with 8-bit
+83:888C head A. Clobbers A, X, Y, $00-$01, $54-$5B, $5D-$66, $8F-$92, $95-$97, $9F-$A2.
+83:88D9 head The same for the open picture; the half open one lies to its left. Called with jsr. Needs 16-bit index; returns
+83:88D9 head with 8-bit A. Clobbers A, X, Y, $00-$01, $54-$5B, $5D-$66, $8F-$92, $95-$97, $9F-$A2.
 83:8927 head Keeps target, source, size and layers of the patch in keptPatchTarget and the cells behind it. Called with jsr.
-83:8927 head Needs 16-bit index. Clobbers A.
-83:894C head Takes back what Patch_Keep kept. Called with jsr. Needs 16-bit index. Clobbers A.
+83:8927 head Any widths; returns with 8-bit A. Clobbers A.
+83:894C head Takes back what Patch_Keep kept. Called with jsr. Any widths; returns with 8-bit A. Clobbers A.
 83:8971 head Copies the patch into the map with the things that lie there taken up and put back, and queues it for the
-83:8971 head screen. Called with jsr. Needs 8-bit A and 16-bit index. Clobbers A, X, Y, $00-$01, $54-$5B, $5D-$66, $8F-$92,
-83:8971 head $95-$97, $9F-$A2.
+83:8971 head screen. Called with jsr. Needs 16-bit index; returns with 8-bit A. Clobbers A, X, Y, $00-$01, $54-$5B, $5D-$66,
+83:8971 head $8F-$92, $95-$97, $9F-$A2.
 83:898E head Closes the way at the lower edge of a door: sets bit 10 in the cells of the row below it, or in its last row when
 83:898E head it is 4 or higher. It goes on by one byte for each cell and not by two, so for the second square of a door it
 83:898E head sets bit 2 of the next cell. Called with jsr. Needs 8-bit A and 16-bit index. Clobbers A, X, Y.
@@ -124,15 +124,15 @@
 83:8AF7 head In: A = number of a door. Out: X = byte in doorsOpen, $54 = its bit. Called with jsr. Needs 8-bit A and 16-bit
 83:8AF7 head index. Clobbers A, X, $54-$55.
 83:8B0E head Puts a piece on the map with its lowest row at patchY, opens the wall under it and makes the attributes anew.
-83:8B0E head In: A = number of the piece, patchX, patchY. Called with jsr. Needs 16-bit index. Clobbers A, X, Y, $00-$01,
-83:8B0E head $54-$5B, $5D-$66, $8F-$92, $95-$97, $9F-$A2.
+83:8B0E head In: A = number of the piece, patchX, patchY. Called with jsr. Needs 16-bit index; returns with 8-bit A. Clobbers
+83:8B0E head A, X, Y, $00-$01, $54-$5B, $5D-$66, $8F-$92, $95-$97, $9F-$A2.
 83:8B40 head In: A = number of a piece. Out: X = its row; patchFromX, patchFromY, patchWidth, patchHeight, patchLayers. A
 83:8B40 head number that the table does not have gives the row where the search ended. Called with jsl. Needs 8-bit A and
 83:8B40 head 16-bit index. Clobbers A, X, $54, $5A.
 83:8B6A head Copies a rectangle of cells within the map. In: patchX, patchY, patchFromX, patchFromY, patchWidth, patchHeight;
 83:8B6A head patchLayers: bits 0 to 3 the metatiles of the layers, bits 4 to 7 their walls; with both also the height. The
 83:8B6A head bits of the rooms never change. Layers that move by themselves are left out. Called with jsl. Needs 16-bit
-83:8B6A head index. Clobbers A, X, Y, $54-$5B, $5D-$5E, $60-$61, $63-$66.
+83:8B6A head index; returns with 8-bit A. Clobbers A, X, Y, $54-$5B, $5D-$5E, $60-$61, $63-$66.
 83:8C82 head The bits of patchLayers for each layer, words.
 83:8C8A head Makes attributeMap anew for the patch: walls from the cells, bits 1, 3 and 7 from the kind of the metatile. Bits
 83:8C8A head 0, 2 and 6 stay. In: patchX, patchY, patchWidth, patchHeight. Keeps DB and the widths. Called with jsl. Any
@@ -141,22 +141,24 @@
 83:8D42 head layerX, layerY, layerTileX, layerTileY. Layers of mode 1 and 3 start at 0, those of mode 2 move slower than the
 83:8D42 head main one, those of mode 4 faster. Keeps DB and the widths. Called with jsl. Any widths. Clobbers A, X, Y,
 83:8D42 head $54-$55.
-83:8D9D head A branch over the next one that nothing reaches. Needs 8-bit A and 16-bit index. Clobbers A, X, Y, $54-$55.
+83:8D9D head A branch over the next one that nothing reaches. Needs 16-bit index. Clobbers A, X, Y, $54-$55.
 83:8D9F head Mode 4: the layer moves by a power of two faster.
 83:8DB6 head Works out layerTileX and layerTileY of a layer and goes on with the next one. In: X = 2 * layer; the stack of
 83:8DB6 head Layers_Place. Needs 16-bit index. Clobbers A, X, Y, $54-$55.
 83:8DDA head In: X = 2 * layer. Out: $54 = first column in view, A = bits 4 to 7 of the upper byte of layerMode. Called with
-83:8DDA head jsr. Needs 16-bit index. Clobbers A, $54-$55.
+83:8DDA head jsr. Needs 16-bit index; returns with 8-bit A. Clobbers A, $54-$55.
 83:8DF0 head In: A = the position without its centre, X = 2 * layer. Keeps it in layerX. Out: $54 = first row in view, A =
-83:8DF0 head bits 0 to 3 of the upper byte of layerMode. Called with jsr. Needs 16-bit A and index. Clobbers A, $54-$55.
+83:8DF0 head bits 0 to 3 of the upper byte of layerMode. Called with jsr. Needs 16-bit A and index; returns with 8-bit A.
+83:8DF0 head Clobbers A, $54-$55.
 83:8E09 head In: A = speed, $54 = a square. Out: A = 16 * $54, divided by 2 as often as the speed says; 16-bit A. Called with
-83:8E09 head jsr. Needs 8-bit A with its upper half 0 and 16-bit index. Clobbers A, Y.
-83:8E1A head The same, multiplied. Called with jsr. Needs 8-bit A with its upper half 0 and 16-bit index. Clobbers A, Y.
+83:8E09 head jsr. Needs 8-bit A with its upper half 0 and 16-bit index; returns with 16-bit A. Clobbers A, Y.
+83:8E1A head The same, multiplied. Called with jsr. Needs 8-bit A with its upper half 0 and 16-bit index; returns with 16-bit
+83:8E1A head A. Clobbers A, Y.
 83:8E2B head In: A = speed, $54 = a square. Out: A = 16 * $54 in 16 bits, Y = how often to shift, carry set if not at all.
-83:8E2B head Called with jsr. Needs 8-bit A and 16-bit index. Clobbers A, Y.
+83:8E2B head Called with jsr. Needs 8-bit A and 16-bit index; returns with 16-bit A. Clobbers A, Y.
 83:8E44 head How often a position is halved or doubled for each speed.
-83:8E4C head Draws all layers and lets the NMI send them in this frame. All registers are kept, but with 8-bit A not its upper
-83:8E4C head half. Called with jsl. Needs 16-bit index. Clobbers $74 and in what it calls more of the direct page.
+83:8E4C head Draws all layers and lets the NMI send them in this frame. All registers are kept, but with 8-bit A not its
+83:8E4C head upper half. Called with jsl. Any widths. Clobbers $74 and in what it calls more of the direct page.
 83:8E66 head Draws all four layers into their maps in work RAM. Keeps the widths. Called with jsl. Needs 8-bit A. Clobbers X
 83:8E66 head and in what it calls more of the direct page.
 83:8E76 head Draws the patch into the maps of the layers 0 and 1. Called with jsl. Needs 8-bit A and 16-bit index. Clobbers
@@ -167,24 +169,24 @@
 83:8FF0 head Where the map of each layer lies in bank $7E.
 83:8FF8 head Where it lies in video memory, in words.
 83:9000 head In: A = a position in pixels, 16 bits. Out: A = its square, rounded up; 0 for less than 0. Called with jsr.
-83:9000 head Needs 16-bit A and index. Clobbers A.
+83:9000 head Needs 16-bit A. Clobbers A.
 83:9004 head The same, rounded down.
 83:900C head Waits for the NMI. Called with jsr. Needs 8-bit A. Clobbers A.
 83:9FA9 head The part of the NMI for a map (nmiHook): colours, edges of the layers, patches, pictures of the persons, mosaic
 83:9FA9 head and the window. Keeps DB and the widths. Any widths. Clobbers A, X, Y, $33-$3A, $73.
 83:9FE1 head Lets the squares of the mosaic grow or shrink while mosaicRuns is set. mosaicSize: upper half the size, lower
-83:9FE1 head half the speed; mosaicClock: bit 7 it grows. Called with jsr. Needs 8-bit A and 16-bit index. Clobbers A.
+83:9FE1 head half the speed; mosaicClock: bit 7 it grows. Called with jsr. Needs 8-bit A. Clobbers A.
 83:A033 head Sends the colours of the background and those of the last palette of the sprites to the hardware when bits 0 or
-83:A033 head 1 of colorsAsked ask for it. Called with jsr. Needs 8-bit A and 16-bit index. Clobbers A, X, Y.
+83:A033 head 1 of colorsAsked ask for it. Called with jsr. Needs 8-bit A and 16-bit index. Clobbers A, X, Y, $73.
 83:A052 head In: A = first colour, X = address in bank 0, Y = bytes. Uses DMA channel 6. Called with jsr. Needs 8-bit A and
 83:A052 head 16-bit index. Clobbers A.
 83:A070 head Sends the pictures of persons and effects that were asked for since the last frame, up to eight: the upper row of
 83:A070 head tiles, then the lower one 16 tiles further. Called with jsr. Any widths; returns with 8-bit A and 16-bit index.
 83:A070 head Clobbers A, X, Y, $33-$38.
 83:A0E1 head Sends the new column and the new row of each layer that has moved. Returns with 8-bit A and index. Called with
-83:A0E1 head jsr. Any widths. Clobbers A, X, Y, $33-$36.
+83:A0E1 head jsr. Any widths; returns with 8-bit A and index. Clobbers A, X, Y, $33-$36.
 83:A1A2 head Sends the patches that Patch_Queue has queued, row by row, from the last to the first. Returns with 8-bit A and
-83:A1A2 head index. Called with jsr. Needs 8-bit A and index. Clobbers A, X, $33-$3A.
+83:A1A2 head index. Called with jsr. Needs 8-bit A and index. Clobbers A, X, Y, $33-$3A.
 83:ACB7 head After the reset: clears all, then the opening on map 2; with B held the title comes at once. Any widths.
 83:ACB7 head Clobbers A, X, Y and in what it calls more of the direct page.
 83:ACEF head The title and what the player chooses there. Goes on with a saved game (bit 7 of rewardFlags) at Game_Continue
@@ -192,12 +194,11 @@
 83:ACEF head widths. Clobbers A, X, Y, $30-$31, $6A, $74, $81, $F2 and in what it calls more of the direct page.
 83:AD23 head A loaded game: the map, the persons and the picture are made, and the loop of the map starts.
 83:AD7A head A new game: map 3, or map $68 with a capsule monster when bit 1 of rewardFlags is set.
-83:ADCA head Work RAM for a new game: heroes, ship, flags, persons. Keeps DB and the widths. Called with jsl. Needs 8-bit A
-83:ADCA head and 16-bit index. Clobbers A, X, Y, $5D-$5E, $68-$6A, $71-$74, $81, $A7-$AD and in what it calls more of the
-83:ADCA head direct page.
+83:ADCA head Work RAM for a new game: heroes, ship, flags, persons. Keeps DB and the widths. Called with jsl. Any widths.
+83:ADCA head Clobbers A, X, Y, $5D-$5E, $68-$6A, $71-$74, $81, $A7-$AD and in what it calls more of the direct page.
 83:ADDF head Clears flags, variables, chests and the list of the maps that were seen, puts the travelling persons where the
-83:ADDF head script file has them, and the ship where it starts. Called with jsr. Needs 8-bit A and 16-bit index; returns with
-83:ADDF head DB = $83. Clobbers A, X, Y, $5D-$5E, $68-$6A, $71-$74, $81.
+83:ADDF head script file has them, and the ship where it starts. Called with jsr. Needs 8-bit A and 16-bit index; returns
+83:ADDF head with DB = $83. Clobbers A, X, Y, DB, $5D-$5E, $68-$6A, $71-$74, $81.
 83:AEB5 head The colours in a frame: bit 1 of colorWork a ramp, bit 2 a dimming, bit 0 the palette animation and the animated
 83:AEB5 head tiles of the map. Keeps the widths. Called with jsr. Any widths. Clobbers A, X, Y, $54-$5B, $63-$64, $73, $76,
 83:AEB5 head $7B-$7C.
@@ -231,21 +232,21 @@
 83:B53B head the widths. Called with jsl. Needs 8-bit A. Clobbers A, X, Y and in what it calls more of the direct page.
 83:B581 head Clears the flags $20 up, the variables and the areas of the map logic. Called with jsr. Needs 8-bit A and 16-bit
 83:B581 head index. Clobbers A, X.
-83:B5AD head Out: eventBase, eventBank = the scripts of currentMap. Keeps the widths. Called with jsr. Needs 16-bit index.
-83:B5AD head Clobbers A, X.
-83:B5D3 head Copies the record of the map to mapRecord, or that of a made floor with its tables from 8E:B847, the flags of
-83:B5D3 head the pieces to kindTraits and kindTraits2, makes the programs of the logic ready and runs event $F. Keeps DB and
-83:B5D3 head the widths. Called with jsl. Needs 8-bit A and 16-bit index. Clobbers A, X, Y, $5D-$5F and in what it calls more
-83:B5D3 head of the direct page.
+83:B5AD head Out: eventBase, eventBank = the scripts of currentMap. Keeps the widths. Called with jsr. Any widths. Clobbers
+83:B5AD head A, X.
+83:B5D3 head Copies the record of the map to mapRecord, or that of a made floor with its tables from 8E:B847, the flags of the
+83:B5D3 head pieces to kindTraits and kindTraits2, makes the programs of the logic ready and runs event $F. Keeps DB and the
+83:B5D3 head widths. Called with jsl. Needs 8-bit A. Clobbers A, X, Y, $5D-$5F and in what it calls more of the direct page.
 83:B66E head The party stands in a passage, or in a door that is one: keeps which one and which end in currentDoor. When it
 83:B66E head came in at one end and stands at the other, the rooms are shown anew and the place to start over from changes.
-83:B66E head In: tileX, tileY. Needs DB = $7E. Called with jsr. Needs 8-bit A and 16-bit index. Clobbers A, X, Y, $54-$55.
-83:B711 head Starts the script of the zone in which tileX, tileY lies. Needs DB = $7E. Called with jsr. Needs 8-bit A and
-83:B711 head 16-bit index. Clobbers A, X, Y, $54-$57.
+83:B66E head In: tileX, tileY. Needs DB = $7E. Called with jsr. Needs 16-bit index; returns with 8-bit A. Clobbers A, X, Y,
+83:B66E head $54-$55.
+83:B711 head Starts the script of the zone in which tileX, tileY lies. Needs DB = $7E. Called with jsr. Needs 16-bit index;
+83:B711 head returns with 8-bit A. Clobbers A, X, Y, $54-$57.
 83:B727 head In: A = number, X = 2 * table of the scripts of the map (8: zones). The party and all persons stand until the
 83:B727 head script ends. Called with jsl. Needs 8-bit A and 16-bit index. Clobbers A, X, Y, $54, $56-$57.
 83:B747 head Takes the exit in which tileX, tileY lies; one of kind 2 only when the party looks up. Needs DB = $7E. Called
-83:B747 head with jsr. Needs 8-bit A. Clobbers A, X, Y, $54-$55, $8F, $91, $97, $A7-$AD.
+83:B747 head with jsr. Any widths; returns with 8-bit A and 16-bit index. Clobbers A, X, Y, $54-$55, $8F, $91, $97, $A7-$AD.
 83:B76E head In: X = row of the exit in mapRecord. Out: nextMap, nextX, nextY, arrival, enterFlags; bit 7 of mapEvents asks
 83:B76E head the loop to go. The kind (lower half of the first byte behind the area) says how the party leaves: 0 with a
 83:B76E head sound, 1 it falls, 7 it goes together first. Keeps DB. Called with jsl. Needs 8-bit A and 16-bit index. Clobbers
@@ -253,30 +254,29 @@
 83:B82F head The figures behind the hero walk to him, when bit 3 of mapEvents says that they are apart. Called with jsl.
 83:B82F head Needs 8-bit A and 16-bit index. Clobbers A, X, Y, $8F, $91, $97, $A7-$AD.
 83:B851 head Looks for a place in a table of the map's record. In: X = offset of the table in the head, Y = bytes of a row,
-83:B851 head tileX, tileY. Out: carry set if it is there, X = its row. Called with jsl. Needs 16-bit index. Clobbers A, X,
-83:B851 head $54-$55.
+83:B851 head tileX, tileY. Out: carry set if it is there, X = its row. Called with jsl. Needs 16-bit index; returns with
+83:B851 head 8-bit A. Clobbers A, X, $54-$55.
 83:B882 head The same for a table with areas. The right and the lower edge do not belong to an area. Out: carry set if there
-83:B882 head is one, X = its row. Called with jsr. Needs 16-bit index. Clobbers A, X, $54-$55.
+83:B882 head is one, X = its row. Called with jsr. Needs 16-bit index; returns with 8-bit A. Clobbers A, X, $54-$55.
 83:B8BF head Looks for an enemy beside the party that no wall parts from it, and starts the fight, or its script when it has
 83:B8BF head one. Persons from slot 8 on that are to be seen, stand, were not just escaped from and not hit by a shot (bits 4
 83:B8BF head and 2 of personState) count, but not the boat (number $FD). Who strikes first comes from the ways both look. With
 83:B8BF head debugMode and B held nothing happens. Out: carry set if a fight or a script started. Called with jsr. Needs 8-bit
-83:B8BF head A and 16-bit index. Clobbers A, X, Y, $54-$56, $65-$66, $8F, $91 and in what it calls more of the direct page.
+83:B8BF head A. Clobbers A, X, Y, $54-$56, $65-$66, $8F, $91 and in what it calls more of the direct page.
 83:B9F6 head What the way the party looks adds, words by the angle between it and the enemy.
 83:B9FE head The same for the enemy.
 83:F410 head In: tileX, tileY. Out: carry clear, Y = the thing there, A = pieceShape of its piece; carry set if there is
 83:F410 head none. Called with jsr. Needs 8-bit A and 16-bit index. Clobbers A, X, Y.
-83:F422 head Puts the patch so that its lowest row is at tileX, tileY. Called with jsl. Needs 8-bit A and 16-bit index.
-83:F422 head Clobbers A.
-83:F435 head patchX, patchY = tileX, tileY. Called with jsr. Needs 8-bit A and 16-bit index. Clobbers A.
+83:F422 head Puts the patch so that its lowest row is at tileX, tileY. Called with jsl. Needs 8-bit A. Clobbers A.
+83:F435 head patchX, patchY = tileX, tileY. Called with jsr. Needs 8-bit A. Clobbers A.
 83:F442 head Takes bits 3 and 6 off attributeMap where the thing of the patch stood. Called with jsl. Needs 8-bit A and
 83:F442 head 16-bit index. Clobbers A, X.
-83:F49A head Keeps tileX, tileY; there is one place for it. Called with jsr. Needs 8-bit A and 16-bit index. Clobbers A.
-83:F4A7 head Takes back what Tile_Keep kept. Called with jsr. Needs 8-bit A and 16-bit index. Clobbers A, $8F, $91.
+83:F49A head Keeps tileX, tileY; there is one place for it. Called with jsr. Needs 8-bit A. Clobbers A.
+83:F4A7 head Takes back what Tile_Keep kept. Called with jsr. Needs 8-bit A. Clobbers A, $8F, $91.
 83:F4B4 head Something happens to a thing or a piece of the map at tileX, tileY: its effect starts, and it becomes what its
 83:F4B4 head record says. In: A = value for the effect (0 cut, 1 burnt, 2 blown up, 3 struck), X = its kind + $10. A thing
 83:F4B4 head whose next piece has no kind is gone. Needs patchX, patchY. Called with jsr. Needs 8-bit A and 16-bit index.
-83:F4B4 head Clobbers A, X, Y, $00-$01, $54-$5B, $5D-$66, $8F-$92, $94-$97, $9F-$A2, $A7-$AD.
+83:F4B4 head Clobbers A, X, Y, $94 and in what it calls more of the direct page.
 83:F559 head Lets a door or a chest begin to open or close. In: B = number, bit 7 set for a chest; A bit 6 set to close.
 83:F559 head While the picture is dark it is done at once. Does nothing if it already moves. Called with jsl. Needs 8-bit A
 83:F559 head and 16-bit index. Clobbers A, X, Y, $54-$5B, $5D-$5E, $60-$61, $63-$66.
@@ -289,14 +289,15 @@
 83:F620 head The figure in slot takes the thing at tileX, tileY off the map. Out: heldKind, personAimX = kind, personAimY =
 83:F620 head number of the thing; the cells that it hid are back. Called with jsl. Needs 8-bit A and 16-bit index. Clobbers
 83:F620 head A, X, Y, $54-$5B, $5D-$66, $73-$74, $8F-$92, $95-$97, $9F-$A2.
-83:F6B0 head In: slot2, $58 = offset in y. The figure is drawn there. Called with jsr. Needs 16-bit index. Clobbers A, X.
+83:F6B0 head In: slot2, $58 = offset in y. The figure is drawn there. Called with jsr. Needs 16-bit index; returns with 8-bit
+83:F6B0 head A. Clobbers A, X.
 83:F6C6 head Person_SetPiece for a jsl. Called with jsl. Needs 8-bit A and 16-bit index. Clobbers A, X, Y, $54, $73-$74.
 83:F6CA head The person in slot looks like the piece personAimX: its tiles, its shape and its colours, in palette 15. Called
 83:F6CA head with jsr. Needs 8-bit A and 16-bit index. Clobbers A, X, Y, $54, $73-$74.
 83:F731 head In: pieceColors = address in bank 0. Copies 16 colours for the sprites. Returns with 16-bit A. Called with jsr.
 83:F731 head Needs 16-bit A and index. Clobbers A, X, Y, $73-$74.
 83:F747 head Puts the cells that the lifted thing hid back into the map. In: slot, tileX, tileY. Called with jsl. Needs
-83:F747 head 16-bit index. Clobbers A, X, Y, $54-$55.
+83:F747 head 16-bit index; returns with 8-bit A. Clobbers A, X, Y, $54-$55.
 83:F750 head In: B = 0, A = number of the thing.
 83:F784 head In: A = a cell, X = offset in the map, DB = $7F, 16-bit A. Puts its metatile there; the walls stay. Called with
 83:F784 head jsr. Needs 16-bit A and index. Clobbers A, $54-$55.
@@ -313,7 +314,7 @@
 83:F80D head high. Out: A = what was there, carry set and $58 = -16 if it is two high, tileY = the upper row. Called with
 83:F80D head jsr. Needs 8-bit A and 16-bit index. Clobbers A, X, $54-$55, $58-$5A, $90-$92.
 83:F85A head In: X, Y = numbers of two things. Out: their offsets in thingCells, the second words if $58 is not 0; 16-bit A.
-83:F85A head Called with jsr. Needs 16-bit index. Clobbers A, X, Y.
+83:F85A head Called with jsr. Needs 16-bit index; returns with 16-bit A. Clobbers A, X, Y.
 83:F86B head In: A = number of a thing, tileX, tileY, the patch of its piece. Puts it on the map and keeps the cells below it;
 83:F86B head a thing that stands there stays under it. Keeps DB and the widths. Called with jsl. Needs 8-bit A and 16-bit
 83:F86B head index. Clobbers A, X, Y, $54-$5B, $63-$65, $90-$92.
@@ -343,22 +344,24 @@
 83:FA3F head The person in slot takes its square, and the one beside if it is wide; a boat takes one. Called with jsl. Needs
 83:FA3F head 8-bit A and 16-bit index. Clobbers A, X, $9E.
 83:FA81 head In: $2A at a command with two signed bytes. Moves the person in slot by them, its square follows. Out: A = place
-83:FA81 head behind the command, 16 bits. Called with jsr. Needs 8-bit A and 16-bit index. Clobbers A, X, Y, $54.
+83:FA81 head behind the command, 16 bits. Called with jsr. Needs 8-bit A and 16-bit index; returns with 16-bit A. Clobbers A,
+83:FA81 head X, Y, $54.
 83:FACB head In: Y at a command with two signed bytes. Adds them to the offset at which the person is drawn. Out: A = place
-83:FACB head behind the command, 16 bits. Called with jsr. Needs 8-bit A and 16-bit index. Clobbers A, X.
-83:FAF4 head In: X in front of a byte. Out: A = the byte as a signed number of 16 bits. Called with jsr. Needs 16-bit index.
-83:FAF4 head Clobbers A.
-83:FAFA head In: B = 0, A = a signed byte. Out: A = the same with 16 bits. Called with jsr. Needs 8-bit A and 16-bit index.
-83:FAFA head Clobbers A.
-83:FB05 head In: B = 0, A = a signed number of four bits. Out: A = the same with 16 bits. Called with jsr. Needs 8-bit A and
-83:FB05 head 16-bit index. Clobbers A.
+83:FACB head behind the command, 16 bits. Called with jsr. Needs 8-bit A and 16-bit index; returns with 16-bit A. Clobbers A,
+83:FACB head X.
+83:FAF4 head In: X in front of a byte. Out: A = the byte as a signed number of 16 bits. Called with jsr. Needs 16-bit index;
+83:FAF4 head returns with 16-bit A. Clobbers A.
+83:FAFA head In: B = 0, A = a signed byte. Out: A = the same with 16 bits. Called with jsr. Needs 8-bit A; returns with
+83:FAFA head 16-bit A. Clobbers A.
+83:FB05 head In: B = 0, A = a signed number of four bits. Out: A = the same with 16 bits. Called with jsr. Needs 8-bit A;
+83:FB05 head returns with 16-bit A. Clobbers A.
 83:FB12 head In: A = facing (0 down, 2 left, 4 up, 6 right). Moves tileX, tileY by one square. Called with jsl. Needs 8-bit A
 83:FB12 head and 16-bit index. Clobbers A, X, $8F, $91.
 83:FB1A head By personFacing: down, left, up, right.
-83:FB22 head tileY + 1. Out: 8-bit A. Called through a table. Needs 8-bit A and 16-bit index. Clobbers $91.
-83:FB25 head tileX - 1. Called through a table. Needs 8-bit A and 16-bit index. Clobbers $8F.
-83:FB28 head tileY - 1. Called through a table. Needs 8-bit A and 16-bit index. Clobbers $91.
-83:FB2B head tileX + 1. Called through a table. Needs 8-bit A and 16-bit index. Clobbers $8F.
+83:FB22 head tileY + 1. Out: 8-bit A. Called through a table. Needs 8-bit A. Clobbers $91.
+83:FB25 head tileX - 1. Called through a table. Needs 8-bit A. Clobbers $8F.
+83:FB28 head tileY - 1. Called through a table. Needs 8-bit A. Clobbers $91.
+83:FB2B head tileX + 1. Called through a table. Needs 8-bit A. Clobbers $8F.
 83:FB2E head In: tileX, tileY. Out: A = kindTraits, B = kindTraits2 of the metatile there or of the thing on it; 0 if there
 83:FB2E head is neither. Called with jsl. Needs 8-bit A and 16-bit index. Clobbers A, X.
 83:FB51 head In: tileX, tileY. Out: A = kindTraits of the metatile, 0 for kinds below $10. Called with jsl. Needs 8-bit A and
@@ -389,12 +392,12 @@
 83:FC3C head Out: carry clear, X = a slot that is empty; carry set if there is none. Called with jsr. Needs 8-bit A and
 83:FC3C head 16-bit index. Clobbers A, X.
 83:FC56 head Out: carry set if debugMode is on, B is held and slot is the party: then it walks through everything. Called
-83:FC56 head with jsr. Needs 8-bit A and 16-bit index. Clobbers A.
+83:FC56 head with jsr. Needs 8-bit A. Clobbers A.
 83:FC69 head With debugMode and B held the party walks twice as fast. Called with jsr. Needs 8-bit A. Clobbers A.
-83:FC8B head In: slot2. Out: tileX, tileY = the square of the effect, rounded. Called with jsr. Needs 8-bit A and 16-bit
-83:FC8B head index. Clobbers A, X, $8F-$92.
-83:FCB4 head In: X = slot2. Its place was given in squares; makes pixels of it. Called with jsr. Needs 16-bit index. Clobbers
-83:FCB4 head A.
+83:FC8B head In: slot2. Out: tileX, tileY = the square of the effect, rounded. Called with jsr. Needs 16-bit index; returns
+83:FC8B head with 8-bit A. Clobbers A, X, $8F-$92.
+83:FCB4 head In: X = slot2. Its place was given in squares; makes pixels of it. Called with jsr. Needs 16-bit index; returns
+83:FCB4 head with 8-bit A. Clobbers A.
 83:FCD1 head Queues the picture of the effect in slot, whose own slot number is $28 higher here (the arrays of persons and
 83:FCD1 head effects follow each other). Called with jsr. Needs 8-bit A. Clobbers A, X, Y.
 83:FD0B head Rest of a program that was here once; its jumps lead to places that hold something else now. Nothing reads it.
@@ -408,8 +411,8 @@
 85:821C head and 16-bit index. Clobbers A, X, Y, $22, $54.
 85:8267 head Takes the cursor of the menu away. Called with jsr. Needs 8-bit A and 16-bit index. Clobbers A, X.
 85:8274 head Puts it into the chosen row and column. Called with jsr. Needs 8-bit A and 16-bit index. Clobbers A, X.
-85:8281 head Out: X = place of the cursor in the map of the text, 16-bit A. Called with jsr. Needs 8-bit A and 16-bit index.
-85:8281 head Clobbers A, X.
+85:8281 head Out: X = place of the cursor in the map of the text, 16-bit A. Called with jsr. Needs 8-bit A and 16-bit index;
+85:8281 head returns with 16-bit A. Clobbers A, X.
 85:829D head Writes the 16 rows of the page: a flag and a variable each. Called with jsr. Needs 8-bit A and 16-bit index.
 85:829D head Clobbers A, X, Y, $22-$24, $26, $2D-$2E, $5F, $74 and what Print_Text uses.
 85:830A head The bits 0 to 7.
@@ -418,9 +421,9 @@
 85:831F head Clears the page and falls into Debug_Saves; nothing comes here. Needs 8-bit A and 16-bit index. Clobbers A, X, Y
 85:831F head and in what it calls more of the direct page.
 85:8322 head The page of the four saves: up and down choose one, left and right whether to save or to load, A does it, B and
-85:8322 head Start go back. A loaded game starts at once. Out: carry set if the player went back, clear if a game was saved
-85:8322 head or could not be loaded. Called with jsr. Any widths. Clobbers A, X, Y, $02-$03, $06, $5F, $74 and in what it
-85:8322 head calls more of the direct page.
+85:8322 head Start go back. A loaded game starts at once. Out: carry set if the player went back, clear if a game was saved or
+85:8322 head could not be loaded. Called with jsr. Any widths; returns with 8-bit A and 16-bit index. Clobbers A, X, Y,
+85:8322 head $02-$03, $06, $5F, $74 and in what it calls more of the direct page.
 85:8415 head Shows a text of the makers in a dark picture until B is pressed; Start opens Debug_Menu. In: X = address of the
 85:8415 head text in bank $85. All registers are kept, but with 8-bit A not its upper half. Called with jsl. Any widths.
 85:8415 head Clobbers $4B, $5F, $74 and in what it calls more of the direct page.
@@ -428,8 +431,8 @@
 85:84C6 head Fills the screen with 64 sprites, one for each square of video memory. All registers are kept, but with 8-bit A
 85:84C6 head not its upper half. Called with jsl. Any widths. Clobbers $54, $56, $72.
 85:850E head In: A = mask for padHeldHigh. Out: Z clear if such a button was pressed since it was last taken. Called with
-85:850E head jsr. Needs 8-bit A and 16-bit index. Clobbers A, $4B.
-85:8515 head The same for padHeldLow. Called with jsr. Needs 8-bit A and 16-bit index. Clobbers A, $4A.
+85:850E head jsr. Needs 8-bit A. Clobbers A, $4B.
+85:8515 head The same for padHeldLow. Called with jsr. Needs 8-bit A. Clobbers A, $4A.
 85:851C head Waits for the NMI. Called with jsr. Needs 8-bit A. Clobbers A.
 85:85B0 head Texts for 80:8878, which prints numbers and places by the codes in them. Head of the page with the event flags
 85:85B0 head and variables.
@@ -464,7 +467,7 @@
 8E:B150 head chests of the party, enemies, chests, ways between rooms. Called with jsr. Needs 8-bit A. Clobbers A, X, Y,
 8E:B150 head $54-$55, $74.
 8E:B23F head Writes a sign and a byte in hexadecimal into the map of the text windows. In: A = tile of the sign, B = the
-8E:B23F head byte, X = place. Called with jsr. Needs 8-bit A. Clobbers A, $55.
+8E:B23F head byte, X = place. Called with jsr. Needs 8-bit A and 16-bit index. Clobbers A, $55.
 8E:B275 head In: A. Out: RDDIVL = A / 6. Called with jsr. Needs 8-bit A. Clobbers A.
 8E:B287 head Only an rts, for the time that a division takes.
 8E:B288 head Waits for the next NMI. Called by nothing. Clobbers A.
@@ -493,7 +496,8 @@
 8E:BA81 head Nothing moves on the map: doors, threads of the logic, shaking, script, text, rings; the camera is at the party,
 8E:BA81 head the persons on layer 1. Keeps the widths. Called with jsl. Any widths, DB with work RAM. Clobbers A, X.
 8E:BAE7 head The party has fled from this enemy: it waits for two moves and until it has moved the party can go through it
-8E:BAE7 head (bit 4 of personState). In: X = its slot. Called with jsl. Needs 8-bit A, DB with work RAM. Clobbers A.
+8E:BAE7 head (bit 4 of personState). In: X = its slot. Called with jsl. Needs 8-bit A and 16-bit index, DB with work RAM.
+8E:BAE7 head Clobbers A.
 8E:BAF6 head Shows a person again (bit 2 of personFlags). One that was beaten is no longer so, and as an enemy of the map it
 8E:BAF6 head gets a new group. In: slot. Out: X = slot. Called with jsl. Needs 8-bit A and 16-bit index, D = 0, DB with work
 8E:BAF6 head RAM. Clobbers A, X, $00-$01, $05, $11-$18, $22-$29.
@@ -527,21 +531,22 @@
 8E:BE6E head and $56 are the old place x and y, $58 and $5A the new one, $5D the layer.
 8E:BE78 head Mode 0: goes with the camera, at once or with cameraSpeed until it is there, then cameraSpeed is 0. With bit 6
 8E:BE78 head of effectFlags it goes to layerAimX, layerAimY with layerSpeedX, layerSpeedY instead. Out: $58, $5A. Clobbers A,
-8E:BE78 head X.
+8E:BE78 head X, $58-$5B; keeps Y.
 8E:BF24 head Mode 1: does not move.
 8E:BF25 head Mode 2: goes with the camera, but only an eighth, a quarter or half as far; upper byte of layerMode: x in the
 8E:BF25 head upper half, y in the lower, as numbers of LayerSpeedShifts. x with the shift 0 does not move, y then stays at
-8E:BF25 head $80. Out: $58, $5A. Clobbers A, X, Y, $4E-$4F.
+8E:BF25 head $80. Out: $58, $5A. Clobbers A, X, Y, $4E-$4F, $58-$5B.
 8E:BF70 head In: A, $4E = shift. Out: carry clear, A shifted to the right with its sign, 0 for shift 0; carry set and A as it
-8E:BF70 head is for $80. Called with jsr. Needs 16-bit A and 8-bit index. Clobbers Y.
+8E:BF70 head is for $80. Called with jsr. Needs 16-bit A and 8-bit index. Clobbers A, Y; keeps X.
 8E:BF88 head In: A = number in LayerSpeedShifts. Out: $4E and A = the shift. Called with jsr. Needs 16-bit A and 8-bit index.
-8E:BF88 head Clobbers X.
+8E:BF88 head Clobbers A, X, $4E-$4F; keeps Y.
 8E:BF93 head Shifts by number: 3, 2, 1, 0, 1, 2, 3 and $80, which leaves the place as it is.
 8E:BF9B head Mode 4: goes with the camera, but two, four or eight times as far; the numbers as in mode 2. Out: $58, $5A.
-8E:BF9B head Clobbers A, X, Y, $4E-$4F.
-8E:BFDE head In: A, $4E = shift. Out: A shifted to the left. Called with jsr. Needs 16-bit A and 8-bit index. Clobbers Y.
+8E:BF9B head Clobbers A, X, Y, $4E-$4F, $58-$5B.
+8E:BFDE head In: A, $4E = shift. Out: A shifted to the left. Called with jsr. Needs 16-bit A and 8-bit index. Clobbers A, Y;
+8E:BFDE head keeps X.
 8E:BFEE head Mode 3: moves by itself in each frame; upper byte of layerMode: number of LayerSteps for x in the upper half,
-8E:BFEE head for y in the lower. Begins anew at the end of the layer. Out: $58, $5A. Clobbers A, X.
+8E:BFEE head for y in the lower. Begins anew at the end of the layer. Out: $58, $5A. Clobbers A, X, $58-$5B; keeps Y.
 8E:C04D head Pixels for a frame, words: 0 to 4, then -1 to -4.
 8E:C05F head Opens the treasure chest at the square in front of the party. On a map with a list the bit in openChests says
 8E:C05F head whether it is open; one of the eight in eggChests has a dragon egg, the others what ChestLists says. In the
@@ -558,11 +563,12 @@
 8E:C1DE head (bit 15: a spell). Out: foundItem: what is left, 0 if all is well; then the chest stays open, else it closes.
 8E:C1DE head Called with jsl. Needs 8-bit A and 16-bit index, D = 0, DB with work RAM. Clobbers A, X, Y, DB, $30-$31, $42,
 8E:C1DE head $60-$61 and what the routines it calls use.
-8E:C338 head In: X = row in ChestLists. Out: chestBit, chestBitHigh. Called with jsl. Needs 8-bit A. Clobbers A.
+8E:C338 head In: X = row in ChestLists. Out: chestBit, chestBitHigh. Called with jsl. Needs 8-bit A and 16-bit index.
+8E:C338 head Clobbers A.
 8E:C34F head In: chestBit, chestBitHigh. Out: X = byte of openChests, A = mask. Called with jsl. Needs 8-bit A and 16-bit
-8E:C34F head index, D = 0. Clobbers $54-$55.
-8E:C36D head In: X = row in ChestLists. Out: A = the thing, lower byte; B = its bit 8. Called with jsr. Needs 8-bit A.
-8E:C36D head Clobbers nothing else.
+8E:C34F head index, D = 0. Clobbers A, X, $54-$55; keeps Y.
+8E:C36D head In: X = row in ChestLists. Out: A = the thing, lower byte; B = its bit 8. Called with jsr. Needs 8-bit A and
+8E:C36D head 16-bit index. Clobbers nothing else.
 A6:FB2D head Bytes that nothing reads. They look like the packed form of docs/formats/packing.md, but no block begins here:
 A6:FB2D head the end of a block of an earlier state of the archive.
 84:82E7 head Asks the NMI for the tiles 9F:BA80, $1000 bytes to VRAM $1000, and waits for the frame. 8-bit A, 16-bit
@@ -575,16 +581,16 @@ A6:FB2D head the end of a block of an earlier state of the archive.
 84:8328 head lines down. The map is not sent. Keeps DB and the widths. Called with jsl. Needs 8-bit A. Clobbers A, X;
 84:8328 head keeps Y.
 84:8363 head Waits for the next NMI. Called with jsr. Needs 8-bit A. Clobbers A; keeps X, Y.
-84:8BC7 head The picture of the map waves and goes dark before a fight: 32 frames in which each column (offset for each
-84:8BC7 head tile, mode 2) and each line (HDMA) is moved by a sine that grows, with mosaic. In: 8-bit A, 16-bit index, D
-84:8BC7 head = 0. Keeps DB. Called with jsl. Needs 16-bit index. Clobbers A, X, Y, $00-$01, $04-$05, $74, $81 and in what
-84:8BC7 head it calls more of the direct page.
+84:8BC7 head The picture of the map waves and goes dark before a fight: 32 frames in which each column (offset for each tile,
+84:8BC7 head mode 2) and each line (HDMA) is moved by a sine that grows, with mosaic. In: 8-bit A, 16-bit index, D = 0. Keeps
+84:8BC7 head DB. Called with jsl. Needs 16-bit index; returns with 8-bit A. Clobbers A, X, Y, $00-$01, $04-$05, $74, $81 and
+84:8BC7 head in what it calls more of the direct page.
 84:8D4D head Waits for the next NMI. Called with jsr. Needs 8-bit A. Clobbers A; keeps X, Y.
 84:8D54 head A step of the dimming of the map's palette: paletteLight goes on by rampSteps until paletteLightAim, and the
-84:8D54 head colours of the map are its colours times paletteLight through 128. At 128 the palette is loaded as it was.
-84:8D54 head For the ring of tools. 8-bit A, 16-bit index. Called with jsl. Needs 16-bit index. Clobbers A, X, Y, $54,
-84:8D54 head $56-$59, $73.
-84:8E07 head A step of the ramp of the map's palette: rampRed, rampGreen and rampBlue grow by their steps, or shrink if
-84:8E07 head bit 7 of rampBits is set, and are added to each colour, or taken off it with bit 6, within 0 to 31. Bit 1 of
-84:8E07 head colorWork is cleared at the end of rampSteps. 8-bit A at the end. Called with jsl. Needs 8-bit A. Clobbers
-84:8E07 head A, X, Y, $54-$5B, $63-$64, $73.
+84:8D54 head colours of the map are its colours times paletteLight through 128. At 128 the palette is loaded as it was. For
+84:8D54 head the ring of tools. 8-bit A, 16-bit index. Called with jsl. Needs 16-bit index; returns with 8-bit A. Clobbers A,
+84:8D54 head X, Y, $54, $56-$59, $73.
+84:8E07 head A step of the ramp of the map's palette: rampRed, rampGreen and rampBlue grow by their steps, or shrink if bit 7
+84:8E07 head of rampBits is set, and are added to each colour, or taken off it with bit 6, within 0 to 31. Bit 1 of colorWork
+84:8E07 head is cleared at the end of rampSteps. 8-bit A at the end. Called with jsl. Needs 8-bit A; returns with 16-bit
+84:8E07 head index. Clobbers A, X, Y, $54-$5B, $63-$64, $73.
