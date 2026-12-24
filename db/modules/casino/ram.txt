@@ -67,7 +67,7 @@
 7E:713D 2 roundsLeft             in=84:A705-84:C826
 7E:713F 2 foldedPlayers          in=84:A705-84:C826
 7E:7141 8 handOrder              in=84:A705-84:C826 note=words: players, the best hand first
-7E:7149 2 digitPosition          in=84:A705-84:C826
+7E:7149 2 pilePosition          in=84:A705-84:C826
 7E:714B 2 pokerStock             in=84:A705-84:C826 note=tens of coins left by a draw
 7E:0015 2 deckPlace              in=84:A705-84:C826 note=twice the number of the next card
 7E:0017 2 dealtPlayer            in=84:A705-84:C826 note=0 the player; in blackjack 3 the dealer
