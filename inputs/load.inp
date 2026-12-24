@@ -1,0 +1,10 @@
+# With a battery file (--sram build/example.srm, made by tools/game/saveslot.py example): loads the game of slot 1 and walks a few steps.
+wait 620
+press Start 4 190       # title: file menu
+press A 4 120           # slot 1
+press A 4 200           # YES
+save loaded
+hold Down 20
+wait 20
+hold Right 20
+wait 20

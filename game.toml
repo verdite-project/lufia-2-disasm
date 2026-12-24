@@ -25,3 +25,9 @@ codecs = "tools/formats/plugin.py"
 
 [output]
 expand = 0x400000            # size of an output with room to grow (build.py --move)
+
+[plugins]
+emulator = "tools/game/emu.py"
+
+[emulator]
+boot = ["inputs/start.inp"]
