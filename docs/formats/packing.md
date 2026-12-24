@@ -80,7 +80,7 @@ that loads the blocks:
 | 652, 655 | world map: a head, and 128 x 128 numbers of blocks | the same, to `7F:4000` |
 | 653 | 4 bpp tiles of the name of the game | `86:CE68` |
 | 656-660 | 4 bpp tiles of effects | `86:B6AC`, `86:BBE6`, `86:B19A`, `86:BFA2`, `86:C08C`, to `7E:86E0` and `7E:86F0` |
-| 661-669 | casino: 4 bpp tiles, two blocks for a game; codec `casino` ([casino.md](casino.md)) | `Casino_LoadTiles`, number from the caller |
+| 661-669 | casino: 4 bpp tiles, two blocks for a game; codec `casino` ([casino.md](casino.md)) | `Casino_SendBlock`, number from the caller |
 | 670-679 | casino: screens, 32 x 29 words; the same codec | `Cards_LoadTable`, `Bingo_LoadScreens`, `Slot_LoadScreens`, `Slot_UnpackScreen`, `AutoSlot_LoadScreens` |
 
 Maps, metatiles and their tiles (65-363), the world map (403, 651, 652, 654, 655) and the backgrounds of the fights (364-396) come from the files of other codecs: [map.md](../map.md), [backdrops.md](backdrops.md).

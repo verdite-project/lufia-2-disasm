@@ -68,6 +68,10 @@ dictionary (`wordReturn`, `7E:1252`) and a copy inside a text (`copyReturn`, `7E
   `choose` close the text; behind the last two, commands follow again.
 - **`end`** lets all persons move again and sets `scriptState` to 0.
 
+**The picture** can shake, get dark, white or coloured while the script goes on: the commands set bits of `effectFlags` (`7E:1261`), and `Picture_RunEffects` (`84:8000`), which `Script_RunFrame` calls,
+makes one step in every frame and clears a bit when its effect is over. Bit 0 darker, 1 brighter, 2 shaking, 4 back from white, 5 to white, 7 the fixed colour; bit 0 of the second byte the colours of the thunder.
+Darker and brighter go by `fadeAmount` every `fadeFrames` frames, white by 32 steps.
+
 | Cell | | |
 |---|---|---|
 | `7E:099B` | `scriptState` | bit 0 in a text, 1 waits for a button, 3 waits for the button that closes the last window, 4 name of the hero, 5 waits for time, 7 runs |

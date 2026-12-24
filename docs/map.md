@@ -92,6 +92,8 @@ It has room for 16,384 cells, and so has `roomBits`: that is the largest map.
 - **A palette** has the colours 24 to 127, `$D0` bytes. A map whose further layer has its own tiles needs four colours for each palette from 16 on; its palette begins with colour 16. Some palettes lack the last row and go on in
   the next one, since all lie back to back from `9B:BC08` on. The last one, 87, has eight bytes less than it needs: map `$F0` gets whatever stands behind the bank as colours 124 to 127.
 - **Colours that change:** `PS`, the number of tracks, their distances; a track is the number of a colour and rows of (frames, new colour) up to a 0, where it begins again. 176 maps have one.
+- **Colours on their way:** `colorWork` (`7E:09A9`) asks for them in every frame. Bit 1: red, green and blue of all colours of the map go up or down by a step until `rampSteps` is 0 (`Colors_Ramp` `84:8E07`,
+  cells `rampRed` on, `7E:1274`). Bit 2: the palette is multiplied by `paletteLight` / 128 on its way to `paletteLightAim` (`Colors_Dim` `84:8D54`).
 
 ## The record of a map
 
