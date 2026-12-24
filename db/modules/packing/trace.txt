@@ -1,0 +1,46 @@
+# A packed block that lies over a bank edge: its two parts stay together (python tools/formats/packed/cli.py units)
+unit A7:FD78-A8:8378
+unit A8:FA87-A9:8976
+unit A9:F6C7-AA:81F3
+unit AA:F9FD-AB:8211
+unit AB:FFB3-AC:84F2
+unit AC:FBE7-AD:84EC
+unit AD:FD9A-AE:874C
+unit AE:FF3D-AF:8814
+unit AF:FC03-B0:8525
+unit B0:FB7F-B1:8518
+unit B1:FD96-B2:81EF
+unit B2:FDEB-B3:84B6
+unit B3:FAD5-B4:8630
+unit B4:FC5D-B5:821B
+unit B5:F71A-B6:8668
+unit B6:FB79-B7:9090
+unit B7:F819-B8:8E7A
+unit B8:F9D8-B9:A74A
+unit B9:FA6C-BA:BB98
+unit BA:BB98-BB:8BC9
+unit BB:EEF2-BC:B5FE
+unit BC:F5F9-BD:B34C
+unit BD:CDB1-BE:97B1
+unit BE:DF0E-BF:899B
+unit BF:D24C-C0:901D
+unit C0:D8A4-C1:A69A
+unit C1:DB88-C2:8E7F
+unit C2:FB9F-C3:8D8B
+unit C3:F46B-C4:8417
+unit C4:FF36-C5:8100
+unit C5:FF2C-C6:81FF
+unit C6:FEA5-C7:8442
+unit C7:FC23-C8:80F6
+unit C8:FC84-C9:8D9D
+unit C9:FA59-CA:8C65
+unit CA:FC3C-CB:8436
+unit CB:FB65-CC:A426
+unit CC:DBC2-CD:80C9
+unit CD:E7F3-CE:A8D9
+unit CE:F316-CF:80B6
+
+seed 81:F1AB m8 x16 t2      # a whole routine between two others, with the same first instructions as 81:F194; nothing calls it
+
+# The records of the items hold distances from the table (its words) and from the record (words 0-3), and what these lead to
+unit 96:CF69-96:FADD

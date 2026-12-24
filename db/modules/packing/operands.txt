@@ -1,0 +1,7 @@
+81:F1A1 ^ItemRecords
+81:F1B8 ^ItemRecords
+81:F1DB ^ItemRecords
+81:F2A1 .loword(ItemRecords)
+81:F2AA ^ItemNames
+81:F1CB itemName+$36
+81:F1D2 itemName
