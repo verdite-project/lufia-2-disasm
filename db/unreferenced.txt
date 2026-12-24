@@ -169,3 +169,6 @@ A6:BB00 codec Unused_Colors12
 A6:FB2D raw   Unused_Packed4
 CF:E300 codec Unused_Picture2
 CF:EF00 raw   Unused_PictureEnd
+# module casino: words in front of or behind tables that nothing reads
+84:B6E5 raw   Cards_UnusedTiles
+84:B7A3 raw   Cards_UnusedPlaces

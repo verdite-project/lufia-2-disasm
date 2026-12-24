@@ -6,10 +6,10 @@ The cells and tables with a name, from `db/modules/*/ram.txt`. A place may have 
 
 | Area | Names | Bytes with a name |
 |---|---|---|
-| direct page, from 7E:0000 | 148 | 164 |
-| low work RAM, from 7E:0100 | 606 | 7,446 |
-| 7E, from 7E:2000 | 62 | 46,293 |
-| 7F, from 7F:0000 | 252 | 63,495 |
+| direct page, from 7E:0000 | 159 | 172 |
+| low work RAM, from 7E:0100 | 626 | 7,454 |
+| 7E, from 7E:2000 | 207 | 46,293 |
+| 7F, from 7F:0000 | 261 | 63,500 |
 | save RAM, from 70:0000 | 1 | 8,192 |
 
 ## Tables and buffers of 16 bytes or more
@@ -127,18 +127,42 @@ The cells and tables with a name, from `db/modules/*/ram.txt`. A place may have 
 | 7E:1E58 | $58 | `titleLetters` | worldmap | 86:E8CE-86:EA43 | four bytes for each: place now, place at rest |
 | 7E:1E68 | $5A | `rings` | worldmap | 86:AEB1-86:CC3C |  |
 | 7E:1EC2 | $60 | `sparks` | worldmap | 86:E71E-86:E8CE |  |
+| 7E:2000 | $800 | `tableMap` | casino | casino | map of layer 1 |
 | 7E:2000 | $800 | `windowMap` | menu | menu,title |  |
 | 7E:2000 | $20 | `sentDrums` | sound | 80:941A-80:9528 | samples that a drum note of this song has sent already |
 | 7E:2022 | $50 | `songHeader` | sound | 80:941A-80:9528 |  |
 | 7E:2800 | $800 | `backgroundMap` | menu | menu,title |  |
+| 7E:2800 | $800 | `tableBackground` | casino | casino | map of layer 2 |
+| 7E:3000 | $800 | `tableTextMap` | casino | casino | map of layer 3 |
 | 7E:3000 | $800 | `textMap` | menu | menu,title |  |
 | 7E:3800 | $800 | `saveBuffer` | system | 80:9037-80:91DF,8E:B993-8E:BA81 | a saved game as it is, without the random numbers |
+| 7E:3800 | $800 | `tableUnusedMap` | casino | casino |  |
 | 7E:3800 | $800 | `wideMap` | menu | title |  |
 | 7E:4000 | $4000 | `attributeMap` | field |  | one byte for each cell of the main layer (Map_BuildAttributes) |
+| 7E:4000 | $2000 | `casinoBuffer` | casino | casino | a block of the archive is unpacked here; in the slot machines later the lines of the fixed colour |
 | 7E:4F0B | $84 | `shownResults` | battle | battle |  |
 | 7E:4F8F | $528 | `animTracks` | battle | battle | 30 times the first $2C bytes of AnimThread |
 | 7E:54B7 | $B40 | `animSprites` | battle | battle |  |
 | 7E:6000 | $1800 | `creditsTiles` | text | 8E:B2EE-8E:B5FB | letters and pictures, 2 bpp made to 4 bpp |
+| 7E:605E | $800 | `keptCells` | casino | casino | what the open windows cover |
+| 7E:6860 | $3C | `pickRecords` | casino | casino |  |
+| 7E:68D8 | $100 | `pickTemplate` | casino | casino | the choice that is opened next |
+| 7E:7000 | $3C | `ballPlaces` | casino | 84:C826-84:DA9B | 25 words: x, y in the drum |
+| 7E:7006 | $AE | `reelStrips` | casino | 84:DA9B-84:F922 | three strips of 29 words |
+| 7E:7006 | $30 | `cardTiles` | casino | 84:A705-84:C826 | 4 x 6 words, the card that is drawn next |
+| 7E:7036 | $68 | `cardDeck` | casino | 84:A705-84:C826 | 52 words: rank 1 to 13, suit 0 to 3 in the high byte |
+| 7E:703C | $3C | `ballSpeeds` | casino | 84:C826-84:DA9B | 25 words: pixels to the side in a frame |
+| 7E:7078 | $3C | `ballFalls` | casino | 84:C826-84:DA9B | 25 words: twice the pixels down in a frame |
+| 7E:709E | $28 | `cardHands` | casino | 84:A705-84:C826 | four hands of five words; the player first, in blackjack the dealer last |
+| 7E:70B4 | $50 | `symbolTiles` | casino | 84:DA9B-84:F922 | ten symbols of four sprites |
+| 7E:70B8 | $32 | `bingoBoard` | casino | 84:C826-84:DA9B | 25 words: number 0 to 24; high byte: $08 open, $14 hit, $18 hit by a bonus ball |
+| 7E:70EA | $32 | `numberCells` | casino | 84:C826-84:DA9B | for each number twice its cell |
+| 7E:7104 | $20 | `lampPlaces` | casino | 84:DA9B-84:F922 | eight lamps: tiles, place in the map; five for the lines, three for the reels |
+| 7E:711C | $32 | `cellBlocks` | casino | 84:C826-84:DA9B | for each cell the block that can be turned, 1 to 4; 0: none |
+| 7E:714E | $64 | `ballOrder` | casino | 84:C826-84:DA9B | words: the balls of a game, drawn from place 13 down to 1; 14 the ball of chance |
+| 7E:7150 | $12 | `shownSymbols` | casino | 84:DA9B-84:F922 | words: middle, upper, lower row of each reel; symbol + 1 |
+| 7E:71B2 | $18 | `lineSums` | casino | 84:C826-84:DA9B | words: rows, columns, both diagonals; the high bytes of the cells |
+| 7E:71C2 | $1C | `codeButtons` | casino | 84:DA9B-84:F922 | the last buttons pressed on the help pages |
 | 7E:8000 | $C0 | `bagCopy` | menu | Bag_Copy,Bag_CopyBack |  |
 | 7E:80C0 | $100 | `bandsTable1` | menu | title |  |
 | 7E:80C0 | $100 | `textRowsTable` | menu | menu | HDMA table for the scroll of the text |
@@ -163,6 +187,7 @@ The cells and tables with a name, from `db/modules/*/ram.txt`. A place may have 
 | 7E:9CF0 | $30 | `changeLine` | menu | CapsuleChange_DrawMasks |  |
 | 7E:9CF0 | $30 | `wearableColours` | menu | menu |  |
 | 7E:9D20 | $C00 | `changeMasks` | menu | CapsuleChange_DrawMasks | 64 lines of 48 bytes |
+| 7E:A000 | $1000 | `screenBuffer` | casino | casino | the screens of the slot machines are unpacked here |
 | 7E:A3C0 | $1000 | `mapUnpacked2` | title | title | packed block 647 |
 | 7E:A498 | $15B | `soldThingsKept` | menu | Game_Keep,Game_BringBack |  |
 | 7E:A5F3 | $48 | `fileSummaries` | menu | menu |  |
@@ -175,11 +200,14 @@ The cells and tables with a name, from `db/modules/*/ram.txt`. A place may have 
 | 7E:E000 | $100 | `foundText` | field | 8E:B5FB-8E:B7CD,8E:C1DE-8E:C338 |  |
 | 7E:E100 | $80 | `spriteTiles` | actor |  | who has each square of video memory for sprites: slot + $80; 0: free |
 | 7E:E200 | $90 | `drawKeys` | actor |  | words, y in the picture; the greatest first |
+| 7E:E202 | $8E | `broughtThings` | cave | 84:878A-84:8BC7 | words |
 | 7E:E300 | $90 | `drawSlots` | actor |  |  |
 | 7E:F000 | $800 | `mapRecord` | field |  | copy of the record of the map: a word, 21 offsets of tables, the tables (docs/map.md) |
 | 7E:F800 | $22 | `floorChestRows` | cave | 8E:B847-8E:B993 | table `chests` of the record: number, x, y, 1 red or 2 blue |
 | 7F:0000 | $4000 | `worldTileMap` | worldmap | 86:919E-86:F3A4 | 128 x 128 tiles, the copy of the tile map in VRAM |
 | 7F:4040 | $8000 | `worldBlocks` | worldmap | 86:919E-86:F3A4 | 128 x 128 words: blocks of 2 x 2 squares |
+| 7F:B000 | $800 | `keptState` | cave | 84:878A-84:8BC7 | the state from before the visit |
+| 7F:BF00 | $100 | `takenIn` | cave |  | words: which of the KeptThings the party took into the cave; 0 at the end |
 | 7F:C000 | $1000 | `roomBits` | field |  | bits 12 and 13 of the cells of the main layer as the map has them |
 | 7F:D100 | $14 | `logicFlags` | field |  | flags $00 to $9F; the first 32 stay from map to map, until the party is on the world map |
 | 7F:D100 | $14 | `mapFlags` | menu | Debug_Change,Debug_ShowPage |  |

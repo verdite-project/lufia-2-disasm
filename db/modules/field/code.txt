@@ -74,6 +74,9 @@ code 83:FB61-83:FB71 m8 x16 t2
 code 83:FB71-83:FBC6 m8 x16 t1
 jumptable 83:FBC6-83:FBCE site=83:FBC2 bank=83 m8 x16 call
 code 83:FBCE-83:FD0B m8 x16 t1
+code 84:82E7-84:836A m8 x16 t1
+code 84:8BC7-84:8D54 m8 x16 t1
+code 84:8D54-84:8F10 m8 x16 t1
 code 85:8045-85:826A m8 x16 t1
 code 85:826A-85:8277 m16 x16 t1
 code 85:8277-85:829D m16 x16 t1

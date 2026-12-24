@@ -1,0 +1,5 @@
+# A range of work RAM
+struct MemoryRange size=5
+  $00 3 rangeStart
+  $03 2 rangeLength
+end

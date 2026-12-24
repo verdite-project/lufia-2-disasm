@@ -570,3 +570,12 @@ CF:EF00 head The upper half of the next frame of the picture in front of it, whi
 CF:F000 head The record of each look, words, and behind them the records: byte 0 bits 0 to 2 shape, 3 and 4 kind of the
 CF:F000 head frames, 5 to 7 voice; byte 1 palette; then the far address of the pictures (docs/formats/sprites.md).
 CF:F6B5 head Behaviour of a monster by its look less $80.
+84:8193 head For the NMI: sends the asked pictures of the persons, up to eight, to the picture memory, each as two rows
+84:8193 head of tiles, and empties the list. Called with jsl. Any widths. Clobbers A, X, Y, $54-$59.
+84:8204 head Makes persons of the heroes: takes persons 0 to 5 away and puts the party, each with its look, all on the
+84:8204 head square and with the heading of person 0. In a vehicle only the first one, with the look of the vehicle and
+84:8204 head eight pixels further left; in the cave only one too. Called with jsl. Needs 8-bit A and 16-bit index.
+84:8204 head Clobbers A, X, Y, $54, $A7-$A8 and in what it calls more of the direct page.
+84:82D0 head Behaviour of each person of the party: the first by the pad, the others behind it.
+84:82D5 head In: slot. Out: slot2 and slot3, its double and its triple, as words; high byte of slot 0; A = 0. Called with
+84:82D5 head jsl. Needs 8-bit A. Clobbers A, $A8-$AD; keeps X, Y.

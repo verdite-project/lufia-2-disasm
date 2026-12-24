@@ -50,9 +50,9 @@ callers, or every use of a RAM address.
 |---|---|---|
 | ROM | byte-identical | `python tools/build.py --build-dir build/x --strict-assets` |
 | Code found | 201,933 bytes | `python tools/dis/trace.py` |
-| Data | 1,519 ranges rebuilt from decoded files: enemies, items, spells, heroes, capsule monsters and shops, the event scripts of 242 maps with their dialogue, all other texts, the font, 240 maps for the editor Tiled with metatiles, tiles, palettes, exits, doors and chests, the world map, the backgrounds of the fights, the movement of persons, the tables of the Ancient Cave, the windows and lists of the menus, the title, the animations of the fights as text, 249 files of pictures and 29 palettes, 680 packed blocks (enemies and tiles as PNG, some not yet decoded further), songs, effects and samples | the first command |
-| Bytes | all but 4,725 are code, files, tables, free or known to be read by nothing; the rest belongs to the casino | `python tools/game/coverage.py` |
-| Names | fights and their numbers, items and spells, the event scripts and their 205 commands, texts, the unpacker and the sound, maps and their logic, the world map, persons and movement, the Ancient Cave, menus and title, start and services of the engine; the casino is not begun | `python tools/show.py --modules` |
+| Data | 1,558 ranges rebuilt from decoded files: enemies, items, spells, heroes, capsule monsters and shops, the event scripts of 242 maps with their dialogue, all other texts, the font, 240 maps for the editor Tiled with metatiles, tiles, palettes, exits, doors and chests, the world map, the backgrounds of the fights, the movement of persons, the tables of the Ancient Cave, the windows and lists of the menus, the title, the casino, the animations of the fights as text, 249 files of pictures and 29 palettes, 680 packed blocks (enemies and tiles as PNG, some not yet decoded further), songs, effects and samples | the first command |
+| Bytes | all are code, files, tables or free space, but for 11,922 for which no reader was found | `python tools/game/coverage.py` |
+| Names | every routine and every table; loops and exits inside of routines keep the label the tool gave them | `python tools/show.py --modules` |
 | Moved ROM | builds, and does not yet play like the original | `make moved` |
 
 | Read | For |
@@ -64,6 +64,7 @@ callers, or every use of a RAM address.
 | [docs/battle.md](docs/battle.md) | how a fight runs, with its formulas |
 | [docs/actor.md](docs/actor.md) | persons, monsters, the party and its tools on a map |
 | [docs/cave.md](docs/cave.md) | how a floor of the Ancient Cave is made |
+| [docs/casino.md](docs/casino.md) | the games of the casino: rules, odds, wins, random numbers |
 | [docs/script.md](docs/script.md), [docs/script-commands.md](docs/script-commands.md) | the language of the event scripts |
 | [docs/map-logic.md](docs/map-logic.md), [docs/logic-commands.md](docs/logic-commands.md) | the language of the switches, doors and riddles of the maps |
 | [docs/map.md](docs/map.md) | maps and the world map: how they are stored, loaded and drawn |

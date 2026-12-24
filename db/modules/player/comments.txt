@@ -119,3 +119,29 @@
 83:C729 head between two of them. Keeps the widths. Called with jsl. Any widths. Clobbers A, X, Y, $07, $54, $A7-$AD.
 83:C7C7 head The party has done something: everybody else and every effect may make one move (bit 6 of personFlags and
 83:C7C7 head effectMode). Keeps the widths. Called with jsr. Any widths. Clobbers A, X.
+84:836A head A frame of the ring of tools, by toolRingState. Bit 0: when the ring has opened, or a button is pressed, it
+84:836A head is put to rest and the name of the tool is shown. Bit 1: left and right turn the ring, up and down go to
+84:836A head "Reset" and back if the party knows it, A takes the tool, or, on "Reset", asks once more and then lets the
+84:836A head room start anew; B goes back or closes. Bit 2: waits until the ring closes, 60 frames after a tool. Bit 3:
+84:836A head removes the sprites when they have gone. In: DB = $83, 8-bit A, 16-bit index. Called with jsl. Needs 8-bit A
+84:836A head and 16-bit index. Clobbers A, X, Y, DB, $54-$5B, $64-$65, $74, $A7-$A8 and in what it calls more of the
+84:836A head direct page.
+84:863E head Turns the choice from the tools to "Reset" or back: both rings tilt, the name is shown, with a sound. In: A
+84:863E head = the way in which they tilt. Called with jsr. Needs 8-bit A and 16-bit index. Clobbers A, X, Y, DB, $54,
+84:863E head $58-$5A, $63 and in what it calls more of the direct page.
+84:8685 head In: A for the mosaic register. Waits a frame. Called with jsr. Needs 8-bit A. Clobbers A; keeps X, Y.
+84:868C head Lets the cursor blink. In: A = how. Called with jsr. Needs 8-bit A and 16-bit index. Clobbers A, X; keeps Y.
+84:869E head Ends the blinking and leaves toolRingChoice at 1. Called with jsr. Needs 8-bit A and 16-bit index. Clobbers
+84:869E head A, X; keeps Y.
+84:86C0 head Out: A = number of the tool in front, low byte in A, high byte in the other half; X = twice its place in
+84:86C0 head ringTools. Called with jsr. Needs 8-bit A and 16-bit index. Clobbers A, X; keeps Y.
+84:86D7 head Writes the name of the tool in front, in the middle, or "Reset", into the text map, if nothing else uses
+84:86D7 head layer 3. Called with jsr. Needs 8-bit A and 16-bit index. Clobbers A, X, Y, DB, $54-$55, $5F, $74 and in
+84:86D7 head what it calls more of the direct page.
+84:8758 head Asks for buttons that are held, B, Y, Select, Start and the pad, and takes back that they were pressed. In:
+84:8758 head A = bits. Out: A = those held, zero flag. Called with jsr. Needs 8-bit A. Clobbers A, $4B; keeps X, Y.
+84:875F head The same for A, X, L and R. Called with jsr. Needs 8-bit A. Clobbers A, $4A; keeps X, Y.
+84:8766 head Asks for a sound, unless bit 1 of mapIsBuilt says that the map is still made. In: A = the sound. Clobbers
+84:8766 head both halves of A.
+84:8775 head Plays a sound at once, under the same condition, and forgets the one that was asked for. In: A = the sound.
+84:8775 head Called with jsl. Needs 8-bit A. Clobbers A; keeps X, Y.

@@ -35,3 +35,10 @@
 83:9C6B .loword(roomGrid)-1
 83:9C89 .loword(roomGrid)-1
 
+# Length and bank of a record
+84:883B .loword(Cave_KeptRanges+3)
+84:8842 .loword(Cave_KeptRanges+2)
+84:889B .loword(Cave_ClearedRanges+3)
+84:88A2 .loword(Cave_ClearedRanges+2)
+84:8A16 .loword(Cave_KeptRanges+3)
+84:8A1D .loword(Cave_KeptRanges+2)

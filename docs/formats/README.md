@@ -20,6 +20,7 @@ back into the bytes of the ROM. The build uses the files; without a change it gi
 | `animations` | the animations of the fights as text | [animations.md](animations.md) |
 | `colours` | the palettes that lie in the ROM as they are: animations, heroes, capsule monsters, windows, menus, title | [colours.md](colours.md) |
 | `cave` | chests, monsters, tilesets and patterns of the Ancient Cave | [cave.md](cave.md) |
+| `casino` | pictures, screens, colours of the casino, reels, odds and codes of the slot machines, places of the cards and of the bingo board | [casino.md](casino.md) |
 
 ```
 python tools/formats/<codec>/cli.py extract     ROM -> assets/<codec>/

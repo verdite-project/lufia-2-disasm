@@ -98,7 +98,7 @@ the list goes on with the same result.
 | `scene world n` | 4 | scene n on the world map (86:AEB1), then the map comes back |
 | `scene staff n` | 5 | the staff (8E:B2EE) |
 | `scene stop` | 6 | stands still for good |
-| `scene picture n` | 7 | tiles 9F:BA80 to the picture memory (84:82E7) |
+| `scene picture n` | 7 | tiles 9F:BA80 to the picture memory (`Layer_SendLetterTiles` 84:82E7) |
 | `scene dark n` | 8 | picture off, backgrounds emptied (80:BAA2) |
 
 ## Large letters

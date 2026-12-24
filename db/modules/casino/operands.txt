@@ -1,0 +1,33 @@
+# Sizes, not addresses
+84:DADB $8000
+84:F3CA $8000
+# Bank bytes of a pointer or of nmiHook
+84:B475 ^Cards_TurnTiles
+84:B5DE ^Text_Casino
+84:DB13 ^Slot_Nmi
+84:F402 ^Slot_Nmi
+# The index starts at 1
+84:B35A .loword(Cards_RankTiles-2)
+84:A945 Cards_HandPlaces-2
+84:C746 Cards_HandPlaces-2
+84:AEC2 .loword(handValues-1)
+# The second round of the ways: blackjack gives the first card by itself
+84:B190 ^Cards_DealWays
+84:B194 .loword(Cards_DealWays+24)
+# Second half of a record
+84:EFE8 Slot_Codes+2
+84:F009 Slot_CodeEffects+2
+# Wins and games (consts.txt)
+84:F5F5 AUTOSLOT_WIN_SEVENS
+84:F620 AUTOSLOT_WIN_BARS
+84:F632 AUTOSLOT_WIN_PLAIN
+84:E4A7 SLOT_WIN_CHERRY
+84:E4FB SLOT_WIN_PLAIN
+84:E525 SLOT_WIN_SEVENS
+84:E56F SLOT_WIN_BARS
+84:E461 SLOT_WIN_BONUS
+84:E54C SLOT_BIG_GAMES
+84:E546 SLOT_BIG_BONUSES
+84:E584 SLOT_SMALL_GAMES
+84:B86E POKER_ANTE
+84:B883 POKER_ANTE
