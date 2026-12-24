@@ -17,7 +17,7 @@ python tools/emu/audit.py --inputs inputs/power_on.inp --moved build/x-lab
 | `rot` | 816,162 |
 | `shuf` | 1,946,170 |
 | `lab` | 1,957,294 |
-| `r256` | 704,148 |
+| `r256` | 736,916 |
 
 `build.py` prints them. **The moved ROMs play like the original on everything tried, but for the differences explained below.**
 
