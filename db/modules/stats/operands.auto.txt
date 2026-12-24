@@ -1,0 +1,8 @@
+# Operand expressions derived by tools/dis/reloc.py (toolkit/snesdis/model/ptrs.py) -- do not edit.
+# A hand-written operands.txt line for the same address always wins. After `#`: the evidence.
+81:EC8A .loword(Hero_NewGame)  # xptr X holds the address, used as the index of 81:EC90
+81:ED4C .loword(Hero_SecondGame)  # xptr X holds the address, used as the index of 81:EEA1
+81:F8B2 .loword(Hero_Growth)  # ptrimm, seeds.txt:322
+81:F9FF .loword(Hero_Growth+7)  # ptrimm, seeds.txt:323
+81:FC35 .loword(Enemy_Records)  # ptrimm, seeds.txt:293
+81:FCF7 .loword(Enemy_Records)  # ptrimm, seeds.txt:294

@@ -292,7 +292,6 @@ ptrimm 81:9137 bank=96
 unit 96:85C0-96:CF69
 ptrimm 81:FC35 bank=96
 ptrimm 81:FCF7 bank=96
-unit 96:CF69-96:FADD
 ptrimm 81:F2A1 bank=96
 unit 96:FADD-96:FE40
 ptrimm 85:BDA7 bank=96

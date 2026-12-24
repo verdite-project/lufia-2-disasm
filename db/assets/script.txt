@@ -1,0 +1,13 @@
+# db/assets/script.txt -- event scripts, names of the maps and the dictionary of the texts, rebuilt by tools/formats/script/cli.py from assets/script/.
+# Written by `python tools/formats/script/cli.py manifest`. What they are: docs/script.md, docs/formats/text.md.
+!build {python} tools/formats/script/cli.py build --build-dir {build}
+
+87:8000  +$8000  {build}/assets/script/maps_87.bin  label=Script_Maps
+88:8000  +$8000  {build}/assets/script/maps_88.bin  label=Script_Maps88
+89:8000  +$8000  {build}/assets/script/maps_89.bin  label=Script_Maps89
+8A:8000  +$8000  {build}/assets/script/maps_8a.bin  label=Script_Maps8A
+8B:8000  +$8000  {build}/assets/script/maps_8b.bin  label=Script_Maps8B
+8C:8000  +$8000  {build}/assets/script/maps_8c.bin  label=Script_Maps8C
+8D:8000  +$8000  {build}/assets/script/maps_8d.bin  label=Script_Maps8D
+8E:8000  +$3000  {build}/assets/script/maps_8e.bin  label=Script_Maps8E
+8E:EA00  +$1600  {build}/assets/script/dictionary.bin  label=Text_Dictionary

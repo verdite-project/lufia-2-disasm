@@ -1,0 +1,30 @@
+# Code map written by tools/dis/trace.py -- do not edit by hand.
+# Change the seeds (db/seeds.txt, trace.txt in this directory) and re-run the tracer.
+# code <range> <A width> <index width> <tier>   tier 1 = reached from a vector or a
+#   hand-verified seed, tier 2/3 = heuristic (see docs/database.md)
+# jumptable <range> ...  16-bit code pointers read by the dispatch at site= (minus1: the byte before,
+#   as RTS takes it)
+# immptr <site> <target>  the immediate at <site> is the low word of the code address <target>
+#   (minus1: of the byte before it)
+code 81:EC35-81:ED58 m8 x16 t1
+code 81:ED58-81:ED8E m16 x16 t1
+code 81:ED8E-81:EF93 m16 x16 t1
+code 81:F481-81:F4E9 m16 x16 t1
+code 81:F4E9-81:F577 m8 x16 t1
+code 81:F577-81:F5BD m8 x16 t2
+code 81:F5BD-81:F639 m8 x16 t1
+code 81:F639-81:F6C7 m8 x16 t2
+code 81:F6C7-81:F6D3 m16 x16 t2
+code 81:F6D3-81:F71A m8 x16 t2
+code 81:F71A-81:F723 m16 x16 t2
+code 81:F723-81:F73C m8 x16 t1
+code 81:F73C-81:F742 m8 x8 t1
+code 81:F742-81:F763 m8 x8 t1
+code 81:F763-81:F76F m8 x8 t1
+code 81:F76F-81:F7CA m8 x8 t1
+code 81:F7CA-81:FAC9 m8 x16 t1
+code 81:FAC9-81:FAF4 m8 x16 t1
+code 81:FAF4-81:FBA2 m8 x16 t1
+code 81:FBA2-81:FBDB m8 x16 t1
+code 81:FBDB-81:FD00 m8 x16 t1
+code 85:C60E-85:CCCE m8 x16 t1

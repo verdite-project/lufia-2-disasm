@@ -1,0 +1,4 @@
+# Constants of this module that are addresses: palettes (97), frames (81), texts and HDMA tables (85), records
+ptrimm 81:F455 bank=95
+ptrimm 81:F472 bank=95
+ptrimm 81:F47D bank=97

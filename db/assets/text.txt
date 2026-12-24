@@ -1,0 +1,20 @@
+# db/assets/text.txt -- texts of the menus and of the fights, names, descriptions, credits, rebuilt by tools/formats/text/cli.py from assets/text/.
+# Written by `python tools/formats/text/cli.py manifest`. What they are: docs/formats/text.md.
+!build {python} tools/formats/text/cli.py build --build-dir {build}
+
+84:F922  +$41F  {build}/assets/text/casino.bin  label=Text_Casino
+85:8000  +$45  {build}/assets/text/found.bin
+85:8523  +$32D  {build}/assets/text/debug.bin  label=Text_Debug
+85:EFE1  +$2F6  {build}/assets/text/battle.bin  label=Text_Battle
+85:F2D7  +$7DF  {build}/assets/text/attacks.bin  label=Text_Attacks
+8E:C37D  +$822  {build}/assets/text/menu.bin  label=Text_Menu
+8E:CBE6  +$488  {build}/assets/text/menu_shop.bin  label=Text_MenuShop
+8E:D06E  +$17B  {build}/assets/text/places.bin  label=Text_Places
+8E:D1E9  +$36F  {build}/assets/text/menu_main.bin  label=Text_MenuMain
+8E:D558  +$24  {build}/assets/text/capsules.bin  label=Text_Capsules
+8E:D57C  +$33F  {build}/assets/text/menu_save.bin  label=Text_MenuSave
+91:9AFF  +$6D5  {build}/assets/text/credits.bin  label=Text_Credits
+97:8000  +$3126  {build}/assets/text/descriptions.bin  label=Text_Descriptions
+9E:C7E8  +$15E4  {build}/assets/text/items.bin
+9E:DDCC  +$15AF  {build}/assets/text/words.bin  label=Text_Words
+A5:DF00  +$3FC  {build}/assets/text/capsule_attacks.bin  label=Text_CapsuleAttacks

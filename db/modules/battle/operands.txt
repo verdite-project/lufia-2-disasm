@@ -1,0 +1,6 @@
+# EnemyGroup_Draw: X is the place of the record plus $100, and counts down to its first number
+81:84DE mapGroups+6-$100
+81:84E3 mapGroups+7-$100
+81:84E7 mapGroups+8-$100
+81:84EB mapGroups+9-$100
+81:84F2 mapGroups+5-$100
