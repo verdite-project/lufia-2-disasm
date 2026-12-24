@@ -1,102 +1,102 @@
 # Operand expressions derived by tools/dis/reloc.py (toolkit/snesdis/model/ptrs.py) -- do not edit.
 # A hand-written operands.txt line for the same address always wins. After `#`: the evidence.
-82:850E .loword(Text_Menu+1588)  # ptrimm, seeds.txt:537
-82:8519 .loword(Text_Menu+1594)  # ptrimm, seeds.txt:542
-82:8562 .loword(Text_Menu+1679)  # ptrimm, seeds.txt:545
-82:856B .loword(Text_Menu+1719)  # ptrimm, seeds.txt:548
-82:85BA .loword(Text_Menu+1588)  # ptrimm, seeds.txt:538
-82:85C5 .loword(Text_Menu+1594)  # ptrimm, seeds.txt:543
-82:85F5 .loword(Text_Menu+1588)  # ptrimm, seeds.txt:539
-82:8614 .loword(Text_Menu+1605)  # ptrimm, seeds.txt:544
-82:864D .loword(Text_Menu+1679)  # ptrimm, seeds.txt:546
-82:865F .loword(Text_Menu+1685)  # ptrimm, seeds.txt:547
-82:86A2 .loword(Text_MenuShop+1148)  # ptrimm, seeds.txt:570
-82:86F8 .loword(Text_Menu+1588)  # ptrimm, seeds.txt:540
-82:9321 .loword(Text_MenuMain+757)  # ptrimm, seeds.txt:583
-82:9506 .loword(Text_MenuMain+592)  # ptrimm, seeds.txt:582
+82:850E .loword(Text_Menu+1588)  # ptrimm, seeds.txt:536
+82:8519 .loword(Text_Menu+1594)  # ptrimm, seeds.txt:541
+82:8562 .loword(Text_Menu+1679)  # ptrimm, seeds.txt:544
+82:856B .loword(Text_Menu+1719)  # ptrimm, seeds.txt:547
+82:85BA .loword(Text_Menu+1588)  # ptrimm, seeds.txt:537
+82:85C5 .loword(Text_Menu+1594)  # ptrimm, seeds.txt:542
+82:85F5 .loword(Text_Menu+1588)  # ptrimm, seeds.txt:538
+82:8614 .loword(Text_Menu+1605)  # ptrimm, seeds.txt:543
+82:864D .loword(Text_Menu+1679)  # ptrimm, seeds.txt:545
+82:865F .loword(Text_Menu+1685)  # ptrimm, seeds.txt:546
+82:86A2 .loword(Text_MenuShop+1148)  # ptrimm, seeds.txt:569
+82:86F8 .loword(Text_Menu+1588)  # ptrimm, seeds.txt:539
+82:9321 .loword(Text_MenuMain+757)  # ptrimm, seeds.txt:582
+82:9506 .loword(Text_MenuMain+592)  # ptrimm, seeds.txt:581
 82:9AE4 .loword(data_8ED8E3)  # ptrimm, seeds.txt:78
-82:9BC2 .loword(Text_MenuMain+84)  # ptrimm, seeds.txt:572
-82:9C93 .loword(Text_MenuSave)  # ptrimm, seeds.txt:588
-82:9CE6 .loword(Text_MenuShop+1119)  # ptrimm, seeds.txt:569
+82:9BC2 .loword(Text_MenuMain+84)  # ptrimm, seeds.txt:571
+82:9C93 .loword(Text_MenuSave)  # ptrimm, seeds.txt:587
+82:9CE6 .loword(Text_MenuShop+1119)  # ptrimm, seeds.txt:568
 82:9D66 .loword(data_8ED8F3)  # ptrimm, seeds.txt:79
-82:9E5F .loword(Text_MenuMain+309)  # ptrimm, seeds.txt:578
-82:9F8E .loword(Text_MenuMain+197)  # ptrimm, seeds.txt:574
-82:A052 .loword(Text_MenuMain+297)  # ptrimm, seeds.txt:577
-82:A059 .loword(Text_Menu+1405)  # ptrimm, seeds.txt:531
-82:A08C .loword(Text_Menu+1471)  # ptrimm, seeds.txt:532
-82:A09D .loword(Text_Menu+1504)  # ptrimm, seeds.txt:533
-82:A0AE .loword(Text_Menu+1551)  # ptrimm, seeds.txt:535
-82:A0BF .loword(Text_Menu+1528)  # ptrimm, seeds.txt:534
-82:A163 .loword(Text_MenuMain+245)  # ptrimm, seeds.txt:575
-82:A1F4 .loword(Text_MenuMain+271)  # ptrimm, seeds.txt:576
-82:A2D8 .loword(Text_Menu+1394)  # ptrimm, seeds.txt:530
-82:A330 .loword(Text_MenuMain)  # ptrimm, seeds.txt:571
-82:A33B .loword(Text_MenuMain+757)  # ptrimm, seeds.txt:584
-82:A3B4 .loword(Text_Menu)  # ptrimm, seeds.txt:517
-82:A3BB .loword(Text_Menu+335)  # ptrimm, seeds.txt:520
-82:A3C2 .loword(Text_MenuMain+169)  # ptrimm, seeds.txt:573
-82:A3CD .loword(Text_MenuSave+21)  # ptrimm, seeds.txt:589
-82:A3F0 .loword(Text_Menu)  # ptrimm, seeds.txt:518
-82:A3FB .loword(Text_MenuSave+21)  # ptrimm, seeds.txt:590
+82:9E5F .loword(Text_MenuMain+309)  # ptrimm, seeds.txt:577
+82:9F8E .loword(Text_MenuMain+197)  # ptrimm, seeds.txt:573
+82:A052 .loword(Text_MenuMain+297)  # ptrimm, seeds.txt:576
+82:A059 .loword(Text_Menu+1405)  # ptrimm, seeds.txt:530
+82:A08C .loword(Text_Menu+1471)  # ptrimm, seeds.txt:531
+82:A09D .loword(Text_Menu+1504)  # ptrimm, seeds.txt:532
+82:A0AE .loword(Text_Menu+1551)  # ptrimm, seeds.txt:534
+82:A0BF .loword(Text_Menu+1528)  # ptrimm, seeds.txt:533
+82:A163 .loword(Text_MenuMain+245)  # ptrimm, seeds.txt:574
+82:A1F4 .loword(Text_MenuMain+271)  # ptrimm, seeds.txt:575
+82:A2D8 .loword(Text_Menu+1394)  # ptrimm, seeds.txt:529
+82:A330 .loword(Text_MenuMain)  # ptrimm, seeds.txt:570
+82:A33B .loword(Text_MenuMain+757)  # ptrimm, seeds.txt:583
+82:A3B4 .loword(Text_Menu)  # ptrimm, seeds.txt:516
+82:A3BB .loword(Text_Menu+335)  # ptrimm, seeds.txt:519
+82:A3C2 .loword(Text_MenuMain+169)  # ptrimm, seeds.txt:572
+82:A3CD .loword(Text_MenuSave+21)  # ptrimm, seeds.txt:588
+82:A3F0 .loword(Text_Menu)  # ptrimm, seeds.txt:517
+82:A3FB .loword(Text_MenuSave+21)  # ptrimm, seeds.txt:589
 82:A55D ^data_82A604  # ptr24 bank byte of the pointer at 82:A561
 82:A561 .loword(data_82A604)  # ptr24 low word to 82:A561, used by [$0008]
-82:B29E .loword(Text_Menu+1575)  # ptrimm, seeds.txt:536
-82:B2A8 .loword(Text_Menu+1588)  # ptrimm, seeds.txt:541
-82:B97C .loword(Text_Menu+399)  # ptrimm, seeds.txt:521
-82:B98E .loword(Text_Menu+79)  # ptrimm, seeds.txt:519
+82:B29E .loword(Text_Menu+1575)  # ptrimm, seeds.txt:535
+82:B2A8 .loword(Text_Menu+1588)  # ptrimm, seeds.txt:540
+82:B97C .loword(Text_Menu+399)  # ptrimm, seeds.txt:520
+82:B98E .loword(Text_Menu+79)  # ptrimm, seeds.txt:518
 82:C3A7 .loword(Capsule_Records)  # ptrimm, seeds.txt:299
 82:C3BD .loword(Text_CapsuleAttacks)  # ptrimm, seeds.txt:304
-82:C5E5 .loword(Text_Menu+1374)  # ptrimm, seeds.txt:526
-82:C67B .loword(Text_Menu+1058)  # ptrimm, seeds.txt:524
+82:C5E5 .loword(Text_Menu+1374)  # ptrimm, seeds.txt:525
+82:C67B .loword(Text_Menu+1058)  # ptrimm, seeds.txt:523
 82:C88E .loword(data_9F8366)  # mvn source of 82:C897
 82:C897 data_9F8366,$000000  # mvn bank of 82:C897
 82:CF8E .loword(data_97D258)  # mvn source of 82:CF96
 82:CF96 data_97D258,$000000  # mvn bank of 82:CF96
-82:D091 .loword(Text_Menu+848)  # ptrimm, seeds.txt:522
-82:D0A8 .loword(Text_Menu+1374)  # ptrimm, seeds.txt:527
-82:D0CF .loword(Text_Menu+1249)  # ptrimm, seeds.txt:525
-82:D0DA .loword(Text_Menu+1374)  # ptrimm, seeds.txt:528
-82:D114 .loword(Text_Menu+1374)  # ptrimm, seeds.txt:529
-82:D132 .loword(Text_Menu+908)  # ptrimm, seeds.txt:523
-82:D4A8 .loword(data_8EE44E)  # ptrimm, seeds.txt:676
+82:D091 .loword(Text_Menu+848)  # ptrimm, seeds.txt:521
+82:D0A8 .loword(Text_Menu+1374)  # ptrimm, seeds.txt:526
+82:D0CF .loword(Text_Menu+1249)  # ptrimm, seeds.txt:524
+82:D0DA .loword(Text_Menu+1374)  # ptrimm, seeds.txt:527
+82:D114 .loword(Text_Menu+1374)  # ptrimm, seeds.txt:528
+82:D132 .loword(Text_Menu+908)  # ptrimm, seeds.txt:522
+82:D4A8 .loword(data_8EE44E)  # ptrimm, seeds.txt:675
 82:D53A .loword(data_9F8380)  # mvn source of 82:D543
 82:D543 data_9F8380,$000000  # mvn bank of 82:D543
 82:D6E2 ^data_8ED8EB  # ptr24 bank byte of the pointer at 82:D6E6
 82:D6E6 .loword(data_8ED8EB)  # ptr24 low word to 82:D6E6, used by [$005D]
-82:D759 .loword(Text_MenuShop+279)  # ptrimm, seeds.txt:559
-82:D769 .loword(Text_MenuShop+321)  # ptrimm, seeds.txt:561
-82:D867 .loword(Text_MenuShop+347)  # ptrimm, seeds.txt:562
-82:D87E .loword(Text_MenuShop+452)  # ptrimm, seeds.txt:564
-82:D8AF .loword(Text_MenuSave+47)  # ptrimm, seeds.txt:591
-82:D92B .loword(Text_MenuShop+485)  # ptrimm, seeds.txt:567
-82:D9D8 .loword(Text_MenuShop+347)  # ptrimm, seeds.txt:563
-82:D9EC .loword(Text_MenuShop+452)  # ptrimm, seeds.txt:565
-82:DC7F .loword(Text_MenuShop+279)  # ptrimm, seeds.txt:560
-82:DE5E .loword(Text_MenuShop+545)  # ptrimm, seeds.txt:568
-82:E284 .loword(Text_MenuShop+452)  # ptrimm, seeds.txt:566
-82:E4A7 .loword(Text_MenuMain+381)  # ptrimm, seeds.txt:579
+82:D759 .loword(Text_MenuShop+279)  # ptrimm, seeds.txt:558
+82:D769 .loword(Text_MenuShop+321)  # ptrimm, seeds.txt:560
+82:D867 .loword(Text_MenuShop+347)  # ptrimm, seeds.txt:561
+82:D87E .loword(Text_MenuShop+452)  # ptrimm, seeds.txt:563
+82:D8AF .loword(Text_MenuSave+47)  # ptrimm, seeds.txt:590
+82:D92B .loword(Text_MenuShop+485)  # ptrimm, seeds.txt:566
+82:D9D8 .loword(Text_MenuShop+347)  # ptrimm, seeds.txt:562
+82:D9EC .loword(Text_MenuShop+452)  # ptrimm, seeds.txt:564
+82:DC7F .loword(Text_MenuShop+279)  # ptrimm, seeds.txt:559
+82:DE5E .loword(Text_MenuShop+545)  # ptrimm, seeds.txt:567
+82:E284 .loword(Text_MenuShop+452)  # ptrimm, seeds.txt:565
+82:E4A7 .loword(Text_MenuMain+381)  # ptrimm, seeds.txt:578
 82:E729 .loword(Shop_Records)  # ptr24 low word to 82:E729, used by [$0008]
 82:E72E ^Shop_Records  # ptr24 bank byte of the pointer at 82:E729
 82:E73E .loword(Shop_Records)  # ptr24 table base added to an offset, stored to [$0008] (bank $97)
 82:E931 .loword(data_8ED8E3)  # ptrimm, seeds.txt:80
-82:EE1D .loword(Text_MenuMain+757)  # ptrimm, seeds.txt:585
-82:EED8 .loword(Text_MenuSave+78)  # ptrimm, seeds.txt:592
-82:EEE3 .loword(Text_Menu+1730)  # ptrimm, seeds.txt:549
-82:EF8D .loword(Text_MenuMain+512)  # ptrimm, seeds.txt:580
-82:EFEE .loword(Text_Menu+1892)  # ptrimm, seeds.txt:555
-82:F06B .loword(Text_Menu+1821)  # ptrimm, seeds.txt:554
-82:F076 .loword(Text_Menu+1730)  # ptrimm, seeds.txt:550
-82:F084 .loword(Text_MenuMain+757)  # ptrimm, seeds.txt:586
-82:F10C .loword(Text_Menu+1906)  # ptrimm, seeds.txt:556
-82:F12D .loword(Text_Menu+1924)  # ptrimm, seeds.txt:557
-82:F166 .loword(Text_MenuMain+570)  # ptrimm, seeds.txt:581
-82:F1E2 .loword(Text_Menu+1730)  # ptrimm, seeds.txt:551
-82:F1F0 .loword(Text_MenuMain+757)  # ptrimm, seeds.txt:587
-82:F33E .loword(Text_Menu+1738)  # ptrimm, seeds.txt:552
-82:F45C .loword(Text_Menu+1813)  # ptrimm, seeds.txt:553
-82:F64F .loword(Text_MenuShop)  # ptrimm, seeds.txt:558
-82:FE98 .loword(data_8EE447)  # ptrimm, seeds.txt:677
-82:FFAF .loword(Text_MenuSave+152)  # ptrimm, seeds.txt:593
+82:EE1D .loword(Text_MenuMain+757)  # ptrimm, seeds.txt:584
+82:EED8 .loword(Text_MenuSave+78)  # ptrimm, seeds.txt:591
+82:EEE3 .loword(Text_Menu+1730)  # ptrimm, seeds.txt:548
+82:EF8D .loword(Text_MenuMain+512)  # ptrimm, seeds.txt:579
+82:EFEE .loword(Text_Menu+1892)  # ptrimm, seeds.txt:554
+82:F06B .loword(Text_Menu+1821)  # ptrimm, seeds.txt:553
+82:F076 .loword(Text_Menu+1730)  # ptrimm, seeds.txt:549
+82:F084 .loword(Text_MenuMain+757)  # ptrimm, seeds.txt:585
+82:F10C .loword(Text_Menu+1906)  # ptrimm, seeds.txt:555
+82:F12D .loword(Text_Menu+1924)  # ptrimm, seeds.txt:556
+82:F166 .loword(Text_MenuMain+570)  # ptrimm, seeds.txt:580
+82:F1E2 .loword(Text_Menu+1730)  # ptrimm, seeds.txt:550
+82:F1F0 .loword(Text_MenuMain+757)  # ptrimm, seeds.txt:586
+82:F33E .loword(Text_Menu+1738)  # ptrimm, seeds.txt:551
+82:F45C .loword(Text_Menu+1813)  # ptrimm, seeds.txt:552
+82:F64F .loword(Text_MenuShop)  # ptrimm, seeds.txt:557
+82:FE98 .loword(data_8EE447)  # ptrimm, seeds.txt:676
+82:FFAF .loword(Text_MenuSave+152)  # ptrimm, seeds.txt:592
 83:967B .loword(data_839F3F)  # mvn source of 83:9684
 83:9684 data_839F3F,$7F0000  # mvn bank of 83:9684
 83:9687 .loword(data_839F45)  # mvn source of 83:9690
@@ -109,11 +109,11 @@
 83:B077 data_A6BF00,$000000  # mvn bank of 83:B077
 83:B07A .loword(data_A6FB0D)  # mvn source of 83:B083
 83:B083 data_A6FB0D,$000000  # mvn bank of 83:B083
-83:C477 .loword(data_83C633)  # ptrimm, seeds.txt:940
-83:C47D .loword(data_83C634)  # ptrimm, seeds.txt:941
-83:C613 .loword(data_83C63F)  # ptrimm, seeds.txt:942
-83:C621 .loword(data_83C646)  # ptrimm, seeds.txt:943
-83:C628 .loword(data_83C64C)  # ptrimm, seeds.txt:944
+83:C477 .loword(data_83C633)  # ptrimm, seeds.txt:935
+83:C47D .loword(data_83C634)  # ptrimm, seeds.txt:936
+83:C613 .loword(data_83C63F)  # ptrimm, seeds.txt:937
+83:C621 .loword(data_83C646)  # ptrimm, seeds.txt:938
+83:C628 .loword(data_83C64C)  # ptrimm, seeds.txt:939
 83:CA89 .loword(data_918EC7)  # ptrimm, seeds.txt:275
 83:D1DD .loword(data_91A1D4)  # ptrimm, seeds.txt:280
 83:D216 .loword(data_91A1D4)  # ptrimm, seeds.txt:281
@@ -129,7 +129,7 @@
 83:F15B .loword(data_918EC7)  # ptrimm, seeds.txt:278
 84:82ED .loword(data_9FBA80)  # ptr24 low word to 84:82ED, used by [$4302]
 84:82F3 ^data_9FBA80  # ptr24 bank byte of the pointer at 84:82ED
-84:873C .loword(Text_AncientFloor+18)  # ptrimm, seeds.txt:510
+84:873C .loword(Text_AncientFloor+18)  # ptrimm, seeds.txt:509
 84:A4B2 .loword(data_9F8500)  # ptr24 low word to 84:A4B2, used by [$4302]
 84:A4B8 ^data_9F8500  # ptr24 bank byte of the pointer at 84:A4B2
 84:A52F .loword(data_A6EC20)  # mvn source of 84:A538
@@ -140,15 +140,15 @@
 84:A76E .loword(data_84B7E5)  # ptr24 low word to 84:A76E, used by [$0008]
 84:A994 ^data_84B7AB  # ptr24 bank byte of the pointer at 84:A998
 84:A998 .loword(data_84B7AB)  # ptr24 low word to 84:A998, used by [$0008]
-84:AA41 .loword(Text_Casino+267)  # ptrimm, seeds.txt:493
-84:AA80 .loword(Text_Casino+232)  # ptrimm, seeds.txt:490
+84:AA41 .loword(Text_Casino+267)  # ptrimm, seeds.txt:492
+84:AA80 .loword(Text_Casino+232)  # ptrimm, seeds.txt:489
 84:AB2E ^data_84B807  # ptr24 bank byte of the pointer at 84:AB32
 84:AB32 .loword(data_84B807)  # ptr24 low word to 84:AB32, used by [$0008]
-84:AC79 .loword(Text_Casino+50)  # ptrimm, seeds.txt:480
-84:ACFE .loword(Text_Casino+50)  # ptrimm, seeds.txt:481
-84:AEEC .loword(Text_Casino)  # ptrimm, seeds.txt:458
-84:AF0A .loword(Text_Casino+16)  # ptrimm, seeds.txt:460
-84:AF14 .loword(Text_Casino+35)  # ptrimm, seeds.txt:464
+84:AC79 .loword(Text_Casino+50)  # ptrimm, seeds.txt:479
+84:ACFE .loword(Text_Casino+50)  # ptrimm, seeds.txt:480
+84:AEEC .loword(Text_Casino)  # ptrimm, seeds.txt:457
+84:AF0A .loword(Text_Casino+16)  # ptrimm, seeds.txt:459
+84:AF14 .loword(Text_Casino+35)  # ptrimm, seeds.txt:463
 84:AF4D ^data_84B6ED  # ptr24 bank byte of the pointer at 84:AF51
 84:AF51 .loword(data_84B6ED)  # ptr24 low word to 84:AF51, used by [$0019]
 84:AF8B ^data_84B6FC  # ptr24 bank byte of the pointer at 84:AF90
@@ -161,50 +161,50 @@
 84:B0E0 .loword(data_84B791)  # ptr24 low word to 84:B0E0, used by [$0008]
 84:B190 ^data_84B719  # ptr24 bank byte of the pointer at 84:B194
 84:B194 .loword(data_84B719)  # ptr24 low word to 84:B194, used by [$0019]
-84:B24A .loword(data_84B663)  # ptrimm, seeds.txt:961
-84:B25F .loword(data_84B693)  # ptrimm, seeds.txt:962
+84:B24A .loword(data_84B663)  # ptrimm, seeds.txt:957
+84:B25F .loword(data_84B693)  # ptrimm, seeds.txt:958
 84:B2BF ^data_84B633  # ptr24 bank byte of the pointer at 84:B2CC
-84:B2C3 .loword(data_84B603)  # ptrimm, seeds.txt:679
+84:B2C3 .loword(data_84B603)  # ptrimm, seeds.txt:678
 84:B2CC .loword(data_84B633)  # ptr24 low word to 84:B2CC, used by [$002A]
-84:B2F6 .loword(data_84B6C3)  # ptrimm, seeds.txt:680
-84:B35A .loword(data_84B6C9)  # ptrimm, seeds.txt:681
+84:B2F6 .loword(data_84B6C3)  # ptrimm, seeds.txt:679
+84:B35A .loword(data_84B6C9)  # ptrimm, seeds.txt:680
 84:B583 .loword(data_A6ED20)  # mvn source of 84:B58C
 84:B58C data_A6ED20,$000000  # mvn bank of 84:B58C
 84:B58F .loword(data_A6ED20)  # mvn source of 84:B598
 84:B598 data_A6ED20,$000000  # mvn bank of 84:B598
-84:B94A .loword(Text_Casino+1010)  # ptrimm, seeds.txt:508
-84:B9B8 .loword(Text_Casino+267)  # ptrimm, seeds.txt:494
-84:BA04 .loword(Text_Casino+232)  # ptrimm, seeds.txt:491
-84:BB26 .loword(Text_Casino+811)  # ptrimm, seeds.txt:507
-84:BCEA .loword(Text_Casino+745)  # ptrimm, seeds.txt:503
-84:BCF4 .loword(Text_Casino+758)  # ptrimm, seeds.txt:504
-84:BD50 .loword(Text_Casino+777)  # ptrimm, seeds.txt:505
-84:BFF9 .loword(Text_Casino+777)  # ptrimm, seeds.txt:506
-84:C075 .loword(Text_Casino+556)  # ptrimm, seeds.txt:502
-84:C0BE .loword(Text_Casino+75)  # ptrimm, seeds.txt:484
-84:C159 .loword(Text_Casino+75)  # ptrimm, seeds.txt:485
-84:C580 .loword(Text_Casino)  # ptrimm, seeds.txt:459
-84:C5A7 .loword(Text_Casino+16)  # ptrimm, seeds.txt:461
+84:B94A .loword(Text_Casino+1010)  # ptrimm, seeds.txt:507
+84:B9B8 .loword(Text_Casino+267)  # ptrimm, seeds.txt:493
+84:BA04 .loword(Text_Casino+232)  # ptrimm, seeds.txt:490
+84:BB26 .loword(Text_Casino+811)  # ptrimm, seeds.txt:506
+84:BCEA .loword(Text_Casino+745)  # ptrimm, seeds.txt:502
+84:BCF4 .loword(Text_Casino+758)  # ptrimm, seeds.txt:503
+84:BD50 .loword(Text_Casino+777)  # ptrimm, seeds.txt:504
+84:BFF9 .loword(Text_Casino+777)  # ptrimm, seeds.txt:505
+84:C075 .loword(Text_Casino+556)  # ptrimm, seeds.txt:501
+84:C0BE .loword(Text_Casino+75)  # ptrimm, seeds.txt:483
+84:C159 .loword(Text_Casino+75)  # ptrimm, seeds.txt:484
+84:C580 .loword(Text_Casino)  # ptrimm, seeds.txt:458
+84:C5A7 .loword(Text_Casino+16)  # ptrimm, seeds.txt:460
 84:C5B2 ^data_84B701  # ptr24 bank byte of the pointer at 84:C5B6
 84:C5B6 .loword(data_84B701)  # ptr24 low word to 84:C5B6, used by [$0019]
-84:C7B2 .loword(Text_Casino+207)  # ptrimm, seeds.txt:486
-84:C7BC .loword(Text_Casino+35)  # ptrimm, seeds.txt:465
-84:C7F1 .loword(Text_Casino+207)  # ptrimm, seeds.txt:487
-84:C7FB .loword(Text_Casino+35)  # ptrimm, seeds.txt:466
-84:C81E .loword(Text_Casino+1038)  # ptrimm, seeds.txt:509
+84:C7B2 .loword(Text_Casino+207)  # ptrimm, seeds.txt:485
+84:C7BC .loword(Text_Casino+35)  # ptrimm, seeds.txt:464
+84:C7F1 .loword(Text_Casino+207)  # ptrimm, seeds.txt:486
+84:C7FB .loword(Text_Casino+35)  # ptrimm, seeds.txt:465
+84:C81E .loword(Text_Casino+1038)  # ptrimm, seeds.txt:508
 84:C830 .loword(data_A6EE20)  # mvn source of 84:C839
 84:C839 data_A6EE20,$000000  # mvn bank of 84:C839
 84:C83C .loword(data_A6EE20)  # mvn source of 84:C845
 84:C845 data_A6EE20,$000000  # mvn bank of 84:C845
-84:C88F .loword(Text_Casino+35)  # ptrimm, seeds.txt:467
-84:C8F8 .loword(Text_Casino+519)  # ptrimm, seeds.txt:501
-84:C96C .loword(Text_Casino+374)  # ptrimm, seeds.txt:496
-84:CA13 .loword(Text_Casino+410)  # ptrimm, seeds.txt:497
-84:CA40 .loword(Text_Casino+443)  # ptrimm, seeds.txt:499
-84:CA77 .loword(Text_Casino+493)  # ptrimm, seeds.txt:500
-84:CAA1 .loword(Text_Casino+307)  # ptrimm, seeds.txt:495
-84:CACD .loword(Text_Casino+232)  # ptrimm, seeds.txt:492
-84:CBB4 .loword(Text_Casino+410)  # ptrimm, seeds.txt:498
+84:C88F .loword(Text_Casino+35)  # ptrimm, seeds.txt:466
+84:C8F8 .loword(Text_Casino+519)  # ptrimm, seeds.txt:500
+84:C96C .loword(Text_Casino+374)  # ptrimm, seeds.txt:495
+84:CA13 .loword(Text_Casino+410)  # ptrimm, seeds.txt:496
+84:CA40 .loword(Text_Casino+443)  # ptrimm, seeds.txt:498
+84:CA77 .loword(Text_Casino+493)  # ptrimm, seeds.txt:499
+84:CAA1 .loword(Text_Casino+307)  # ptrimm, seeds.txt:494
+84:CACD .loword(Text_Casino+232)  # ptrimm, seeds.txt:491
+84:CBB4 .loword(Text_Casino+410)  # ptrimm, seeds.txt:497
 84:CCD6 ^data_84DA69  # ptr24 bank byte of the pointer at 84:CCDA
 84:CCDA .loword(data_84DA69)  # ptr24 low word to 84:CCDA, used by [$0008]
 84:CEE7 ^data_84DA31  # ptr24 bank byte of the pointer at 84:CEEB
@@ -219,20 +219,20 @@
 84:D061 .loword(data_84D9E9)  # ptr24 low word to 84:D061, used by [$0008]
 84:D0F2 ^data_84D909  # ptr24 bank byte of the pointer at 84:D0F6
 84:D0F6 .loword(data_84D909)  # ptr24 low word to 84:D0F6, used by [$0008]
-84:D11E .loword(data_84D8ED)  # ptrimm, seeds.txt:682
-84:D123 .loword(data_84D8F9)  # ptrimm, seeds.txt:683
+84:D11E .loword(data_84D8ED)  # ptrimm, seeds.txt:681
+84:D123 .loword(data_84D8F9)  # ptrimm, seeds.txt:682
 84:D17D ^data_84DA69  # ptr24 bank byte of the pointer at 84:D181
 84:D181 .loword(data_84DA69)  # ptr24 low word to 84:D181, used by [$0019]
-84:D20B .loword(Text_Casino+50)  # ptrimm, seeds.txt:482
-84:D29F .loword(Text_Casino+50)  # ptrimm, seeds.txt:483
-84:D2E7 .loword(Text_Casino+35)  # ptrimm, seeds.txt:468
-84:D3F3 .loword(Text_Casino+35)  # ptrimm, seeds.txt:469
-84:D402 .loword(Text_Casino+16)  # ptrimm, seeds.txt:462
-84:D4CE .loword(Text_Casino+207)  # ptrimm, seeds.txt:488
-84:D4D8 .loword(Text_Casino+35)  # ptrimm, seeds.txt:470
-84:D515 .loword(Text_Casino+207)  # ptrimm, seeds.txt:489
-84:D51F .loword(Text_Casino+35)  # ptrimm, seeds.txt:471
-84:D701 .loword(Text_Casino+16)  # ptrimm, seeds.txt:463
+84:D20B .loword(Text_Casino+50)  # ptrimm, seeds.txt:481
+84:D29F .loword(Text_Casino+50)  # ptrimm, seeds.txt:482
+84:D2E7 .loword(Text_Casino+35)  # ptrimm, seeds.txt:467
+84:D3F3 .loword(Text_Casino+35)  # ptrimm, seeds.txt:468
+84:D402 .loword(Text_Casino+16)  # ptrimm, seeds.txt:461
+84:D4CE .loword(Text_Casino+207)  # ptrimm, seeds.txt:487
+84:D4D8 .loword(Text_Casino+35)  # ptrimm, seeds.txt:469
+84:D515 .loword(Text_Casino+207)  # ptrimm, seeds.txt:488
+84:D51F .loword(Text_Casino+35)  # ptrimm, seeds.txt:470
+84:D701 .loword(Text_Casino+16)  # ptrimm, seeds.txt:462
 84:D821 ^data_84DA39  # ptr24 bank byte of the pointer at 84:D825
 84:D825 .loword(data_84DA39)  # ptr24 low word to 84:D825, used by [$0008]
 84:DAB2 .loword(data_A6F020)  # mvn source of 84:DABB
@@ -240,15 +240,15 @@
 84:DABE .loword(data_A6EF20)  # mvn source of 84:DAC7
 84:DAC7 data_A6EF20,$000000  # mvn bank of 84:DAC7
 84:DADB .loword(sub_868000)  # ptr16 stored to $0000, used as ($0000) at a known data bank
-84:DB45 .loword(Text_Casino+35)  # ptrimm, seeds.txt:472
-84:DC0F .loword(Text_Casino+35)  # ptrimm, seeds.txt:473
-84:E304 .loword(Text_Casino+35)  # ptrimm, seeds.txt:474
-84:E3A1 .loword(Text_Casino+35)  # ptrimm, seeds.txt:475
+84:DB45 .loword(Text_Casino+35)  # ptrimm, seeds.txt:471
+84:DC0F .loword(Text_Casino+35)  # ptrimm, seeds.txt:472
+84:E304 .loword(Text_Casino+35)  # ptrimm, seeds.txt:473
+84:E3A1 .loword(Text_Casino+35)  # ptrimm, seeds.txt:474
 84:EE58 .loword(data_A6F120)  # mvn source of 84:EE61
 84:EE61 data_A6F120,$000000  # mvn bank of 84:EE61
 84:EEF8 .loword(data_A6F020)  # mvn source of 84:EF01
 84:EF01 data_A6F020,$000000  # mvn bank of 84:EF01
-84:EF30 .loword(Text_Casino+35)  # ptrimm, seeds.txt:476
+84:EF30 .loword(Text_Casino+35)  # ptrimm, seeds.txt:475
 84:F178 ^data_84F19D  # ptr24 bank byte of the pointer at 84:F17C
 84:F17C .loword(data_84F19D)  # ptr24 low word to 84:F17C, used by [$0008]
 84:F3A1 .loword(data_A6F320)  # mvn source of 84:F3AA
@@ -256,21 +256,21 @@
 84:F3AD .loword(data_A6F220)  # mvn source of 84:F3B6
 84:F3B6 data_A6F220,$000000  # mvn bank of 84:F3B6
 84:F3CA .loword(sub_868000)  # ptr16 stored to $0000, used as ($0000) at a known data bank
-84:F437 .loword(Text_Casino+35)  # ptrimm, seeds.txt:477
-84:F56E .loword(Text_Casino+35)  # ptrimm, seeds.txt:478
-84:F784 .loword(Text_Casino+35)  # ptrimm, seeds.txt:479
-85:8080 .loword(Text_Debug+141)  # ptrimm, seeds.txt:638
-85:8087 .loword(Text_Debug+170)  # ptrimm, seeds.txt:511
-85:818F .loword(Text_Debug+692)  # ptrimm, seeds.txt:516
-85:82C8 .loword(Text_Debug+199)  # ptrimm, seeds.txt:512
-85:82EC .loword(Text_Debug+221)  # ptrimm, seeds.txt:513
-85:832D .loword(Text_Debug+237)  # ptrimm, seeds.txt:514
-85:8357 .loword(Text_Debug+348)  # ptrimm, seeds.txt:515
+84:F437 .loword(Text_Casino+35)  # ptrimm, seeds.txt:476
+84:F56E .loword(Text_Casino+35)  # ptrimm, seeds.txt:477
+84:F784 .loword(Text_Casino+35)  # ptrimm, seeds.txt:478
+85:8080 .loword(Text_Debug+141)  # ptrimm, seeds.txt:637
+85:8087 .loword(Text_Debug+170)  # ptrimm, seeds.txt:510
+85:818F .loword(Text_Debug+692)  # ptrimm, seeds.txt:515
+85:82C8 .loword(Text_Debug+199)  # ptrimm, seeds.txt:511
+85:82EC .loword(Text_Debug+221)  # ptrimm, seeds.txt:512
+85:832D .loword(Text_Debug+237)  # ptrimm, seeds.txt:513
+85:8357 .loword(Text_Debug+348)  # ptrimm, seeds.txt:514
 86:815A .loword(data_A6B000)  # mvn source of 86:8163
 86:8163 data_A6B000,$000000  # mvn bank of 86:8163
 86:8166 .loword(data_A6B100)  # mvn source of 86:816F
 86:816F data_A6B100,$000000  # mvn bank of 86:816F
-86:8EB0 .loword(data_9F8500)  # ptrimm, seeds.txt:324
+86:8EB0 .loword(data_9F8500)  # ptrimm, seeds.txt:323
 86:90C3 .loword(data_9F8200)  # mvn source of 86:90CC
 86:90CC data_9F8200,$000000  # mvn bank of 86:90CC
 86:90D6 .loword(data_9F8420)  # mvn source of 86:90DF
@@ -286,119 +286,119 @@
 86:917F .loword(data_A6BF00)  # mvn source of 86:9188
 86:9188 data_A6BF00,$000000  # mvn bank of 86:9188
 86:92FE .loword(data_86DC8F)  # xptr X holds the address, used as the index of 86:947A
-86:9301 .loword(data_86DC81)  # ptrimm, seeds.txt:688
+86:9301 .loword(data_86DC81)  # ptrimm, seeds.txt:687
 86:93C1 .loword(data_86F32C)  # xptr X holds the address, used as the index of 86:EA45
 86:9409 .loword(data_86DD07)  # xptr X holds the address, used as the index of 86:947A
 86:9DFE .loword(data_86DD31)  # xptr X holds the address, used as the index of 86:947A
 86:9FBA .loword(data_86DC59)  # xptr X holds the address, used as the index of 86:947A
-86:9FFC .loword(data_A6B400)  # ptrimm, seeds.txt:685
+86:9FFC .loword(data_A6B400)  # ptrimm, seeds.txt:684
 86:A126 .loword(data_86DC6D)  # xptr X holds the address, used as the index of 86:947A
-86:A15B .loword(data_A6B200)  # ptrimm, seeds.txt:686
-86:AEEA .loword(sub_86AF38)  # ptrimm, seeds.txt:726
+86:A15B .loword(data_A6B200)  # ptrimm, seeds.txt:685
+86:AEEA .loword(sub_86AF38)  # ptrimm, seeds.txt:725
 86:AF3A .loword(data_86DD55)  # xptr X holds the address, used as the index of 86:947A
-86:AF3D .loword(data_86DD47)  # ptrimm, seeds.txt:689
-86:AF66 .loword(data_86AF6D)  # ptrimm, seeds.txt:710
+86:AF3D .loword(data_86DD47)  # ptrimm, seeds.txt:688
+86:AF66 .loword(data_86AF6D)  # ptrimm, seeds.txt:709
 86:AF88 .loword(data_86DDA3)  # xptr X holds the address, used as the index of 86:947A
-86:AF8B .loword(data_86DD95)  # ptrimm, seeds.txt:690
+86:AF8B .loword(data_86DD95)  # ptrimm, seeds.txt:689
 86:AF90 .loword(data_86DDE3)  # xptr X holds the address, used as the index of 86:947A
-86:AF93 .loword(data_86DD47)  # ptrimm, seeds.txt:691
+86:AF93 .loword(data_86DD47)  # ptrimm, seeds.txt:690
 86:AF98 .loword(data_86DE39)  # xptr X holds the address, used as the index of 86:947A
-86:AF9B .loword(data_86DE2B)  # ptrimm, seeds.txt:692
+86:AF9B .loword(data_86DE2B)  # ptrimm, seeds.txt:691
 86:AFA0 .loword(data_86DE81)  # xptr X holds the address, used as the index of 86:947A
-86:AFA3 .loword(data_86DD95)  # ptrimm, seeds.txt:693
+86:AFA3 .loword(data_86DD95)  # ptrimm, seeds.txt:692
 86:AFA8 .loword(data_86DECF)  # xptr X holds the address, used as the index of 86:947A
-86:AFAB .loword(data_86DEC1)  # ptrimm, seeds.txt:694
+86:AFAB .loword(data_86DEC1)  # ptrimm, seeds.txt:693
 86:AFB2 .loword(data_86DF1D)  # xptr X holds the address, used as the index of 86:947A
-86:AFB5 .loword(data_86DF0F)  # ptrimm, seeds.txt:695
-86:AFD6 .loword(data_86AFDD)  # ptrimm, seeds.txt:711
+86:AFB5 .loword(data_86DF0F)  # ptrimm, seeds.txt:694
+86:AFD6 .loword(data_86AFDD)  # ptrimm, seeds.txt:710
 86:AFE3 .loword(data_86DF4F)  # xptr X holds the address, used as the index of 86:947A
-86:AFE6 .loword(data_86DF41)  # ptrimm, seeds.txt:696
-86:B019 .loword(data_86B020)  # ptrimm, seeds.txt:712
-86:B0BA .loword(data_86B106)  # ptrimm, seeds.txt:733
-86:B0C8 .loword(data_86B114)  # ptrimm, seeds.txt:734
-86:B0CF .loword(data_86B122)  # ptrimm, seeds.txt:735
-86:B0D6 .loword(data_86B130)  # ptrimm, seeds.txt:736
-86:B0DD .loword(data_86B13E)  # ptrimm, seeds.txt:737
-86:B0E4 .loword(data_86B14C)  # ptrimm, seeds.txt:738
+86:AFE6 .loword(data_86DF41)  # ptrimm, seeds.txt:695
+86:B019 .loword(data_86B020)  # ptrimm, seeds.txt:711
+86:B0BA .loword(data_86B106)  # ptrimm, seeds.txt:732
+86:B0C8 .loword(data_86B114)  # ptrimm, seeds.txt:733
+86:B0CF .loword(data_86B122)  # ptrimm, seeds.txt:734
+86:B0D6 .loword(data_86B130)  # ptrimm, seeds.txt:735
+86:B0DD .loword(data_86B13E)  # ptrimm, seeds.txt:736
+86:B0E4 .loword(data_86B14C)  # ptrimm, seeds.txt:737
 86:B162 .loword(data_86DF71)  # xptr X holds the address, used as the index of 86:947A
-86:B165 .loword(data_86DF63)  # ptrimm, seeds.txt:697
-86:B193 .loword(data_86B1AD)  # ptrimm, seeds.txt:713
-86:B264 .loword(data_86B3C6)  # ptrimm, seeds.txt:739
-86:B272 .loword(data_86B3D4)  # ptrimm, seeds.txt:740
-86:B277 .loword(data_86B3E2)  # ptrimm, seeds.txt:741
-86:B27C .loword(data_86B3F0)  # ptrimm, seeds.txt:742
-86:B292 .loword(data_86B3FE)  # ptrimm, seeds.txt:743
-86:B297 .loword(data_86B40C)  # ptrimm, seeds.txt:744
-86:B29C .loword(data_86B39C)  # ptrimm, seeds.txt:745
-86:B2B1 .loword(data_86B3AA)  # ptrimm, seeds.txt:746
-86:B2B6 .loword(data_86B3B8)  # ptrimm, seeds.txt:747
-86:B2BD .loword(data_86B41A)  # ptrimm, seeds.txt:748
-86:B2C3 .loword(data_86B428)  # ptrimm, seeds.txt:749
-86:B2C9 .loword(data_86B436)  # ptrimm, seeds.txt:750
-86:B2CF .loword(data_86B39C)  # ptrimm, seeds.txt:751
-86:B2D5 .loword(data_86B3AA)  # ptrimm, seeds.txt:752
-86:B2DB .loword(data_86B3B8)  # ptrimm, seeds.txt:753
-86:B2FA .loword(data_86B444)  # ptrimm, seeds.txt:754
+86:B165 .loword(data_86DF63)  # ptrimm, seeds.txt:696
+86:B193 .loword(data_86B1AD)  # ptrimm, seeds.txt:712
+86:B264 .loword(data_86B3C6)  # ptrimm, seeds.txt:738
+86:B272 .loword(data_86B3D4)  # ptrimm, seeds.txt:739
+86:B277 .loword(data_86B3E2)  # ptrimm, seeds.txt:740
+86:B27C .loword(data_86B3F0)  # ptrimm, seeds.txt:741
+86:B292 .loword(data_86B3FE)  # ptrimm, seeds.txt:742
+86:B297 .loword(data_86B40C)  # ptrimm, seeds.txt:743
+86:B29C .loword(data_86B39C)  # ptrimm, seeds.txt:744
+86:B2B1 .loword(data_86B3AA)  # ptrimm, seeds.txt:745
+86:B2B6 .loword(data_86B3B8)  # ptrimm, seeds.txt:746
+86:B2BD .loword(data_86B41A)  # ptrimm, seeds.txt:747
+86:B2C3 .loword(data_86B428)  # ptrimm, seeds.txt:748
+86:B2C9 .loword(data_86B436)  # ptrimm, seeds.txt:749
+86:B2CF .loword(data_86B39C)  # ptrimm, seeds.txt:750
+86:B2D5 .loword(data_86B3AA)  # ptrimm, seeds.txt:751
+86:B2DB .loword(data_86B3B8)  # ptrimm, seeds.txt:752
+86:B2FA .loword(data_86B444)  # ptrimm, seeds.txt:753
 86:B30B .loword(data_A6B420)  # mvn source of 86:B315
 86:B315 data_A6B420,$7E0000  # mvn bank of 86:B315
 86:B318 .loword(data_A6EB20)  # mvn source of 86:B321
 86:B321 data_A6EB20,$7E0000  # mvn bank of 86:B321
 86:B59E .loword(data_86DF93)  # xptr X holds the address, used as the index of 86:947A
-86:B5A1 .loword(data_86DF85)  # ptrimm, seeds.txt:698
-86:B5CB .loword(data_86B5D2)  # ptrimm, seeds.txt:714
+86:B5A1 .loword(data_86DF85)  # ptrimm, seeds.txt:697
+86:B5CB .loword(data_86B5D2)  # ptrimm, seeds.txt:713
 86:B643 .loword(data_86DFDF)  # xptr X holds the address, used as the index of 86:947A
-86:B646 .loword(data_86DFD1)  # ptrimm, seeds.txt:699
-86:B66A .loword(data_86B82F)  # ptrimm, seeds.txt:755
-86:B692 .loword(data_86B732)  # ptrimm, seeds.txt:715
+86:B646 .loword(data_86DFD1)  # ptrimm, seeds.txt:698
+86:B66A .loword(data_86B82F)  # ptrimm, seeds.txt:754
+86:B692 .loword(data_86B732)  # ptrimm, seeds.txt:714
 86:B6C1 .loword(data_86E001)  # xptr X holds the address, used as the index of 86:947A
-86:B6C4 .loword(data_86DFF3)  # ptrimm, seeds.txt:700
+86:B6C4 .loword(data_86DFF3)  # ptrimm, seeds.txt:699
 86:B6D2 .loword(data_A6B220)  # mvn source of 86:B6DC
 86:B6DC data_A6B220,$7E0000  # mvn bank of 86:B6DC
-86:B72B .loword(data_86B835)  # ptrimm, seeds.txt:716
-86:B7DF .loword(data_86B805)  # ptrimm, seeds.txt:756
-86:B7F7 .loword(data_86B813)  # ptrimm, seeds.txt:757
-86:B7FE .loword(data_86B821)  # ptrimm, seeds.txt:758
+86:B72B .loword(data_86B835)  # ptrimm, seeds.txt:715
+86:B7DF .loword(data_86B805)  # ptrimm, seeds.txt:755
+86:B7F7 .loword(data_86B813)  # ptrimm, seeds.txt:756
+86:B7FE .loword(data_86B821)  # ptrimm, seeds.txt:757
 86:B903 .loword(sub_86B90A-1)  # ptrimm, seeds.txt:81
-86:B971 .loword(sub_86B9A3)  # ptrimm, seeds.txt:727
-86:B997 .loword(sub_86BA48)  # ptrimm, seeds.txt:728
-86:B9D6 .loword(sub_86B9E5)  # ptrimm, seeds.txt:729
-86:B9FC .loword(sub_86BA16)  # ptrimm, seeds.txt:730
-86:BA26 .loword(sub_86BA2C)  # ptrimm, seeds.txt:731
-86:BAEC .loword(data_86BB16)  # ptrimm, seeds.txt:759
-86:BAFA .loword(data_86BB24)  # ptrimm, seeds.txt:760
-86:BB01 .loword(data_86BB32)  # ptrimm, seeds.txt:761
-86:BB08 .loword(data_86BB40)  # ptrimm, seeds.txt:762
-86:BB0F .loword(data_86BB4E)  # ptrimm, seeds.txt:763
+86:B971 .loword(sub_86B9A3)  # ptrimm, seeds.txt:726
+86:B997 .loword(sub_86BA48)  # ptrimm, seeds.txt:727
+86:B9D6 .loword(sub_86B9E5)  # ptrimm, seeds.txt:728
+86:B9FC .loword(sub_86BA16)  # ptrimm, seeds.txt:729
+86:BA26 .loword(sub_86BA2C)  # ptrimm, seeds.txt:730
+86:BAEC .loword(data_86BB16)  # ptrimm, seeds.txt:758
+86:BAFA .loword(data_86BB24)  # ptrimm, seeds.txt:759
+86:BB01 .loword(data_86BB32)  # ptrimm, seeds.txt:760
+86:BB08 .loword(data_86BB40)  # ptrimm, seeds.txt:761
+86:BB0F .loword(data_86BB4E)  # ptrimm, seeds.txt:762
 86:BB62 .loword(data_86E01D)  # xptr X holds the address, used as the index of 86:947A
-86:BB65 .loword(data_86E00F)  # ptrimm, seeds.txt:701
-86:BB85 .loword(data_86BBF9)  # ptrimm, seeds.txt:717
-86:BC97 .loword(data_86BE24)  # ptrimm, seeds.txt:764
+86:BB65 .loword(data_86E00F)  # ptrimm, seeds.txt:700
+86:BB85 .loword(data_86BBF9)  # ptrimm, seeds.txt:716
+86:BC97 .loword(data_86BE24)  # ptrimm, seeds.txt:763
 86:BE33 .loword(data_86E04F)  # xptr X holds the address, used as the index of 86:947A
-86:BE36 .loword(data_86E033)  # ptrimm, seeds.txt:702
-86:BE6B .loword(data_86BED9)  # ptrimm, seeds.txt:718
-86:BF34 .loword(data_86BF6A)  # ptrimm, seeds.txt:765
-86:BF70 .loword(data_86BFDE)  # ptrimm, seeds.txt:719
+86:BE36 .loword(data_86E033)  # ptrimm, seeds.txt:701
+86:BE6B .loword(data_86BED9)  # ptrimm, seeds.txt:717
+86:BF34 .loword(data_86BF6A)  # ptrimm, seeds.txt:764
+86:BF70 .loword(data_86BFDE)  # ptrimm, seeds.txt:718
 86:BF74 .loword(data_86E04F)  # xptr X holds the address, used as the index of 86:947A
-86:BF77 .loword(data_86E041)  # ptrimm, seeds.txt:703
-86:BFF5 .loword(data_86BFDE)  # ptrimm, seeds.txt:720
+86:BF77 .loword(data_86E041)  # ptrimm, seeds.txt:702
+86:BFF5 .loword(data_86BFDE)  # ptrimm, seeds.txt:719
 86:BFF9 .loword(data_86E04F)  # xptr X holds the address, used as the index of 86:947A
-86:BFFC .loword(data_86E05D)  # ptrimm, seeds.txt:704
-86:C002 .loword(data_86BFDE)  # ptrimm, seeds.txt:721
+86:BFFC .loword(data_86E05D)  # ptrimm, seeds.txt:703
+86:C002 .loword(data_86BFDE)  # ptrimm, seeds.txt:720
 86:C006 .loword(data_86E04F)  # xptr X holds the address, used as the index of 86:947A
-86:C009 .loword(data_86E06B)  # ptrimm, seeds.txt:705
-86:C00F .loword(data_86C01C)  # ptrimm, seeds.txt:722
+86:C009 .loword(data_86E06B)  # ptrimm, seeds.txt:704
+86:C00F .loword(data_86C01C)  # ptrimm, seeds.txt:721
 86:C013 .loword(data_86E04F)  # xptr X holds the address, used as the index of 86:947A
-86:C016 .loword(data_86E079)  # ptrimm, seeds.txt:706
-86:C041 .loword(data_86BFDE)  # ptrimm, seeds.txt:723
+86:C016 .loword(data_86E079)  # ptrimm, seeds.txt:705
+86:C041 .loword(data_86BFDE)  # ptrimm, seeds.txt:722
 86:C045 .loword(data_86E04F)  # xptr X holds the address, used as the index of 86:947A
-86:C048 .loword(data_86E087)  # ptrimm, seeds.txt:707
+86:C048 .loword(data_86E087)  # ptrimm, seeds.txt:706
 86:C051 .loword(data_86E0A3)  # xptr X holds the address, used as the index of 86:947A
-86:C054 .loword(data_86E095)  # ptrimm, seeds.txt:708
-86:C085 .loword(data_86C09F)  # ptrimm, seeds.txt:724
+86:C054 .loword(data_86E095)  # ptrimm, seeds.txt:707
+86:C085 .loword(data_86C09F)  # ptrimm, seeds.txt:723
 86:C26B .loword(loc_86C272-1)  # ptrimm, seeds.txt:82
 86:C27C .loword(sub_86C283-1)  # ptrimm, seeds.txt:83
-86:CB72 .loword(data_86DBB9)  # ptrimm, seeds.txt:964
-86:CBB1 .loword(data_86DBB9)  # ptrimm, seeds.txt:965
+86:CB72 .loword(data_86DBB9)  # ptrimm, seeds.txt:960
+86:CBB1 .loword(data_86DBB9)  # ptrimm, seeds.txt:961
 86:CDDE .loword(data_A6C000)  # ptr24 low word to 86:CDDE, used by [$4372]
 86:CDE4 ^data_A6C000  # ptr24 bank byte of the pointer at 86:CDDE
 86:CEB8 .loword(data_A6B800)  # ptr24 low word to 86:CEB8, used by [$4372]
@@ -407,9 +407,9 @@
 86:CED4 ^data_A6EA20  # ptr24 bank byte of the pointer at 86:CECE
 86:D1B3 .loword(data_86D1E7)  # ptr24 low word to 86:D1B3, used by [$4372]
 86:D1B9 ^data_86D1E7  # ptr24 bank byte of the pointer at 86:D1B3
-86:E0C2 .loword(data_86EBA7)  # ptrimm, seeds.txt:945
-8E:B741 .loword(Text_Locked)  # ptrimm, seeds.txt:640
+86:E0C2 .loword(data_86EBA7)  # ptrimm, seeds.txt:940
+8E:B741 .loword(Text_Locked)  # ptrimm, seeds.txt:639
 8E:B747 ^Text_Locked  # ptrimm bank, trace.txt:4
-8E:B764 .loword(Text_Used)  # ptrimm, seeds.txt:641
-8E:C1EF .loword(Text_Found)  # ptrimm, seeds.txt:966
-8E:E678 .loword(Text_MenuSave+167)  # ptrimm, seeds.txt:643
+8E:B764 .loword(Text_Used)  # ptrimm, seeds.txt:640
+8E:C1EF .loword(Text_Found)  # ptrimm, seeds.txt:962
+8E:E678 .loword(Text_MenuSave+167)  # ptrimm, seeds.txt:642

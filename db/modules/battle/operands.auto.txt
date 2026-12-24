@@ -4,17 +4,17 @@
 81:8685 ^data_9F8500  # ptr24 bank byte of the pointer at 81:867F
 81:86A5 .loword(data_96FF3C)  # ptr24 low word to 81:86A5, used by [$4302]
 81:86AB ^data_96FF3C  # ptr24 bank byte of the pointer at 81:86A5
-81:86C8 .loword(data_97FDE6)  # ptrimm, seeds.txt:595
-81:86D3 .loword(data_97CD38)  # ptrimm, seeds.txt:596
+81:86C8 .loword(data_97FDE6)  # ptrimm, seeds.txt:594
+81:86D3 .loword(data_97CD38)  # ptrimm, seeds.txt:595
 81:8754 .loword(Text_Battle+688)  # xptr X holds the address, used as the index of 85:94FE
 81:8759 .loword(Text_Battle+674)  # xptr X holds the address, used as the index of 85:94FE
 81:8A92 .loword(Anim_TrackDone-1)  # retaddr pushed for RTS/RTL, $8AA8+1 is a labelled instruction
 81:8B05 .loword(Anim_SpriteDone-1)  # retaddr pushed for RTS/RTL, $8B19+1 is a labelled instruction
-81:8C0E .loword(data_97CD38)  # ptrimm, seeds.txt:597
+81:8C0E .loword(data_97CD38)  # ptrimm, seeds.txt:596
 81:9137 .loword(data_968000)  # ptrimm, seeds.txt:291
 81:92E1 .loword(Anim_EffectDone-1)  # retaddr pushed for RTS/RTL, $92E6+1 is the instruction after the jump
-81:A915 .loword(data_85EF26)  # ptrimm, seeds.txt:603
-81:A925 .loword(data_85EF24)  # ptrimm, seeds.txt:604
+81:A915 .loword(data_85EF26)  # ptrimm, seeds.txt:602
+81:A925 .loword(data_85EF24)  # ptrimm, seeds.txt:603
 81:A9ED .loword(Text_Battle+541)  # xptr X holds the address, used as the index of 85:94FE
 81:A9F4 .loword(Text_Battle+555)  # xptr X holds the address, used as the index of 85:94FE
 81:AB6D .loword(Text_Battle+570)  # xptr X holds the address, used as the index of 85:94FE
@@ -29,84 +29,84 @@
 81:AEEA .loword(Text_Battle+727)  # xptr X holds the address, used as the index of 85:94FE
 81:B0D1 .loword(Text_Battle+527)  # xptr X holds the address, used as the index of 85:94FE
 81:B0FE .loword(Text_Battle+518)  # xptr X holds the address, used as the index of 85:94FE
-81:B1B9 .loword(data_85EF20)  # ptrimm, seeds.txt:605
-81:B1EA .loword(data_85EF20)  # ptrimm, seeds.txt:606
-81:B213 .loword(data_85EF24)  # ptrimm, seeds.txt:607
-81:BA39 .loword(data_97CD58)  # ptrimm, seeds.txt:598
+81:B1B9 .loword(data_85EF20)  # ptrimm, seeds.txt:604
+81:B1EA .loword(data_85EF20)  # ptrimm, seeds.txt:605
+81:B213 .loword(data_85EF24)  # ptrimm, seeds.txt:606
+81:BA39 .loword(data_97CD58)  # ptrimm, seeds.txt:597
 81:C625 .loword(Text_Battle+747)  # xptr X holds the address, used as the index of 85:94FE
-81:C77F .loword(data_97FE46)  # ptrimm, seeds.txt:599
-81:CB7E .loword(data_97FDE6)  # ptrimm, seeds.txt:600
-81:CC5D .loword(data_8187C7)  # ptrimm, seeds.txt:925
-81:CC88 .loword(data_97FE06)  # ptrimm, seeds.txt:601
-81:CD17 .loword(data_8187B7)  # ptrimm, seeds.txt:926
-81:CDF2 .loword(data_8187B7)  # ptrimm, seeds.txt:927
-81:CECC .loword(data_8187B7)  # ptrimm, seeds.txt:928
-81:CFA2 .loword(data_8187B7)  # ptrimm, seeds.txt:929
-81:D065 .loword(data_8187B7)  # ptrimm, seeds.txt:930
-81:D0BB .loword(data_8187B7)  # ptrimm, seeds.txt:931
-81:D10E .loword(data_8187B7)  # ptrimm, seeds.txt:932
-81:D138 .loword(Text_Battle+79)  # ptrimm, seeds.txt:609
-81:D144 .loword(Text_Battle+102)  # ptrimm, seeds.txt:610
-81:D14C .loword(Text_Battle+125)  # ptrimm, seeds.txt:611
+81:C77F .loword(data_97FE46)  # ptrimm, seeds.txt:598
+81:CB7E .loword(data_97FDE6)  # ptrimm, seeds.txt:599
+81:CC5D .loword(data_8187C7)  # ptrimm, seeds.txt:920
+81:CC88 .loword(data_97FE06)  # ptrimm, seeds.txt:600
+81:CD17 .loword(data_8187B7)  # ptrimm, seeds.txt:921
+81:CDF2 .loword(data_8187B7)  # ptrimm, seeds.txt:922
+81:CECC .loword(data_8187B7)  # ptrimm, seeds.txt:923
+81:CFA2 .loword(data_8187B7)  # ptrimm, seeds.txt:924
+81:D065 .loword(data_8187B7)  # ptrimm, seeds.txt:925
+81:D0BB .loword(data_8187B7)  # ptrimm, seeds.txt:926
+81:D10E .loword(data_8187B7)  # ptrimm, seeds.txt:927
+81:D138 .loword(Text_Battle+79)  # ptrimm, seeds.txt:608
+81:D144 .loword(Text_Battle+102)  # ptrimm, seeds.txt:609
+81:D14C .loword(Text_Battle+125)  # ptrimm, seeds.txt:610
 81:D97C .loword(Text_Battle+150)  # ptrimm, trace.txt:25
-81:DA8E .loword(Text_Battle+177)  # ptrimm, seeds.txt:613
-81:DA97 .loword(Text_Battle+193)  # ptrimm, seeds.txt:614
-81:DAB2 .loword(Text_Battle+166)  # ptrimm, seeds.txt:615
-81:DABD .loword(Text_Battle+164)  # ptrimm, seeds.txt:616
-81:DB4D .loword(Text_Battle+290)  # ptrimm, seeds.txt:617
-81:DB5B .loword(Text_Battle+311)  # ptrimm, seeds.txt:618
-81:DB69 .loword(Text_Battle+339)  # ptrimm, seeds.txt:619
-81:DB77 .loword(Text_Battle+367)  # ptrimm, seeds.txt:620
-81:DB85 .loword(Text_Battle+392)  # ptrimm, seeds.txt:621
-81:DB93 .loword(Text_Battle+417)  # ptrimm, seeds.txt:622
-81:DBA1 .loword(Text_Battle+442)  # ptrimm, seeds.txt:623
-81:DBAF .loword(Text_Battle+467)  # ptrimm, seeds.txt:624
-81:DBE3 .loword(Text_Battle+210)  # ptrimm, seeds.txt:625
-81:DC5F .loword(Text_Battle+290)  # ptrimm, seeds.txt:626
-81:DC6D .loword(Text_Battle+311)  # ptrimm, seeds.txt:627
-81:DC7B .loword(Text_Battle+367)  # ptrimm, seeds.txt:628
-81:DC89 .loword(Text_Battle+392)  # ptrimm, seeds.txt:629
-81:DC97 .loword(Text_Battle+417)  # ptrimm, seeds.txt:630
-81:DCA5 .loword(Text_Battle+442)  # ptrimm, seeds.txt:631
-81:DCB3 .loword(Text_Battle+467)  # ptrimm, seeds.txt:632
-81:DCCC .loword(Text_Battle+492)  # ptrimm, seeds.txt:633
-81:DD08 .loword(Text_Battle+210)  # ptrimm, seeds.txt:634
-81:DD54 .loword(Text_Battle+164)  # ptrimm, seeds.txt:635
-81:DD5A .loword(Text_Battle+266)  # ptrimm, seeds.txt:636
-81:DF7F .loword(data_8187B7)  # ptrimm, seeds.txt:933
-81:E3A3 .loword(data_8187B7)  # ptrimm, seeds.txt:934
-81:E3C2 .loword(data_8187E3)  # ptrimm, seeds.txt:935
-81:E3E1 .loword(data_8187F9)  # ptrimm, seeds.txt:936
+81:DA8E .loword(Text_Battle+177)  # ptrimm, seeds.txt:612
+81:DA97 .loword(Text_Battle+193)  # ptrimm, seeds.txt:613
+81:DAB2 .loword(Text_Battle+166)  # ptrimm, seeds.txt:614
+81:DABD .loword(Text_Battle+164)  # ptrimm, seeds.txt:615
+81:DB4D .loword(Text_Battle+290)  # ptrimm, seeds.txt:616
+81:DB5B .loword(Text_Battle+311)  # ptrimm, seeds.txt:617
+81:DB69 .loword(Text_Battle+339)  # ptrimm, seeds.txt:618
+81:DB77 .loword(Text_Battle+367)  # ptrimm, seeds.txt:619
+81:DB85 .loword(Text_Battle+392)  # ptrimm, seeds.txt:620
+81:DB93 .loword(Text_Battle+417)  # ptrimm, seeds.txt:621
+81:DBA1 .loword(Text_Battle+442)  # ptrimm, seeds.txt:622
+81:DBAF .loword(Text_Battle+467)  # ptrimm, seeds.txt:623
+81:DBE3 .loword(Text_Battle+210)  # ptrimm, seeds.txt:624
+81:DC5F .loword(Text_Battle+290)  # ptrimm, seeds.txt:625
+81:DC6D .loword(Text_Battle+311)  # ptrimm, seeds.txt:626
+81:DC7B .loword(Text_Battle+367)  # ptrimm, seeds.txt:627
+81:DC89 .loword(Text_Battle+392)  # ptrimm, seeds.txt:628
+81:DC97 .loword(Text_Battle+417)  # ptrimm, seeds.txt:629
+81:DCA5 .loword(Text_Battle+442)  # ptrimm, seeds.txt:630
+81:DCB3 .loword(Text_Battle+467)  # ptrimm, seeds.txt:631
+81:DCCC .loword(Text_Battle+492)  # ptrimm, seeds.txt:632
+81:DD08 .loword(Text_Battle+210)  # ptrimm, seeds.txt:633
+81:DD54 .loword(Text_Battle+164)  # ptrimm, seeds.txt:634
+81:DD5A .loword(Text_Battle+266)  # ptrimm, seeds.txt:635
+81:DF7F .loword(data_8187B7)  # ptrimm, seeds.txt:928
+81:E3A3 .loword(data_8187B7)  # ptrimm, seeds.txt:929
+81:E3C2 .loword(data_8187E3)  # ptrimm, seeds.txt:930
+81:E3E1 .loword(data_8187F9)  # ptrimm, seeds.txt:931
 85:8F33 .loword(Nmi_EffectDone-1)  # retaddr pushed for RTS/RTL, $8F3B+1 is a labelled instruction
-85:A715 .loword(data_859F17)  # ptrimm, seeds.txt:645
-85:A86C .loword(data_859FEA)  # ptrimm, seeds.txt:646
-85:A886 .loword(data_85A024)  # ptrimm, seeds.txt:647
-85:A8B1 .loword(data_85A013)  # ptrimm, seeds.txt:648
-85:A8C6 .loword(data_85A034)  # ptrimm, seeds.txt:649
-85:A9DD .loword(data_85A03E)  # ptrimm, seeds.txt:650
-85:A9F6 .loword(data_85A05D)  # ptrimm, seeds.txt:651
-85:AA0B .loword(data_85A062)  # ptrimm, seeds.txt:652
-85:AA1F .loword(data_85A069)  # ptrimm, seeds.txt:653
-85:AA89 .loword(data_85A06E)  # ptrimm, seeds.txt:654
-85:AAFF .loword(data_85A0CE)  # ptrimm, seeds.txt:655
-85:AB64 .loword(data_85A081)  # ptrimm, seeds.txt:656
-85:AB82 .loword(data_85A092)  # ptrimm, seeds.txt:657
-85:ABAE .loword(data_85A09E)  # ptrimm, seeds.txt:658
-85:ABC9 .loword(data_85A0AE)  # ptrimm, seeds.txt:659
-85:AC00 .loword(data_85A10D)  # ptrimm, seeds.txt:660
-85:AC3A .loword(data_85A0DF)  # ptrimm, seeds.txt:661
-85:AC55 .loword(data_85A0E6)  # ptrimm, seeds.txt:662
-85:AD03 .loword(data_85A10D)  # ptrimm, seeds.txt:663
-85:AD1E .loword(data_85A10D)  # ptrimm, seeds.txt:664
-85:ADBF .loword(data_85A295)  # ptrimm, seeds.txt:665
-85:AE46 .loword(data_85A295)  # ptrimm, seeds.txt:666
-85:AEC9 .loword(data_85A295)  # ptrimm, seeds.txt:667
-85:AF3C .loword(data_85A114)  # ptrimm, seeds.txt:668
-85:AFBE .loword(data_85A114)  # ptrimm, seeds.txt:669
-85:B036 .loword(data_85A114)  # ptrimm, seeds.txt:670
-85:B0A1 .loword(data_85A39C)  # ptrimm, seeds.txt:671
-85:B119 .loword(data_85A39C)  # ptrimm, seeds.txt:672
-85:B182 .loword(data_85A39C)  # ptrimm, seeds.txt:673
-85:B1E6 .loword(data_85A572)  # ptrimm, seeds.txt:674
+85:A715 .loword(data_859F17)  # ptrimm, seeds.txt:644
+85:A86C .loword(data_859FEA)  # ptrimm, seeds.txt:645
+85:A886 .loword(data_85A024)  # ptrimm, seeds.txt:646
+85:A8B1 .loword(data_85A013)  # ptrimm, seeds.txt:647
+85:A8C6 .loword(data_85A034)  # ptrimm, seeds.txt:648
+85:A9DD .loword(data_85A03E)  # ptrimm, seeds.txt:649
+85:A9F6 .loword(data_85A05D)  # ptrimm, seeds.txt:650
+85:AA0B .loword(data_85A062)  # ptrimm, seeds.txt:651
+85:AA1F .loword(data_85A069)  # ptrimm, seeds.txt:652
+85:AA89 .loword(data_85A06E)  # ptrimm, seeds.txt:653
+85:AAFF .loword(data_85A0CE)  # ptrimm, seeds.txt:654
+85:AB64 .loword(data_85A081)  # ptrimm, seeds.txt:655
+85:AB82 .loword(data_85A092)  # ptrimm, seeds.txt:656
+85:ABAE .loword(data_85A09E)  # ptrimm, seeds.txt:657
+85:ABC9 .loword(data_85A0AE)  # ptrimm, seeds.txt:658
+85:AC00 .loword(data_85A10D)  # ptrimm, seeds.txt:659
+85:AC3A .loword(data_85A0DF)  # ptrimm, seeds.txt:660
+85:AC55 .loword(data_85A0E6)  # ptrimm, seeds.txt:661
+85:AD03 .loword(data_85A10D)  # ptrimm, seeds.txt:662
+85:AD1E .loword(data_85A10D)  # ptrimm, seeds.txt:663
+85:ADBF .loword(data_85A295)  # ptrimm, seeds.txt:664
+85:AE46 .loword(data_85A295)  # ptrimm, seeds.txt:665
+85:AEC9 .loword(data_85A295)  # ptrimm, seeds.txt:666
+85:AF3C .loword(data_85A114)  # ptrimm, seeds.txt:667
+85:AFBE .loword(data_85A114)  # ptrimm, seeds.txt:668
+85:B036 .loword(data_85A114)  # ptrimm, seeds.txt:669
+85:B0A1 .loword(data_85A39C)  # ptrimm, seeds.txt:670
+85:B119 .loword(data_85A39C)  # ptrimm, seeds.txt:671
+85:B182 .loword(data_85A39C)  # ptrimm, seeds.txt:672
+85:B1E6 .loword(data_85A572)  # ptrimm, seeds.txt:673
 85:BDA7 .loword(Script_Library)  # ptrimm, seeds.txt:297
 85:EAEF .loword(Text_Battle+585)  # xptr X holds the address, used as the index of 85:94FE

@@ -58,6 +58,8 @@ Data between and behind the code of these banks:
 | 82:827E | corners and edges of windows | 82:81E6 |
 | 83:F388 | 30 far addresses of tiles, four bytes each | 83:ECA7 |
 | 84:8F10-9B3D | 168 addresses, and the IP skills of the items behind them ([stats](formats/stats.md)) | 81:F463, 82:FF15 |
+| 83:9F3F-9FA8 | the Ancient Cave: what differs between its three kinds of floor, with addresses of sheets (bank A1) and of palettes (bank 9B) | 83:9EA2 |
+| 84:B603-B826, D8ED-DA9A, F19D-F389 | tables of three of the games for coins | 84:B027, 84:D133 |
 | 84:F922-FD40 | texts of the casino ([text](formats/text.md)) | 84:AEEC, 84:C580 |
 | 85:8000-8850 | texts ([text](formats/text.md)) and the numbers and pointers between them | 80:8878, called from 80:D623, 85:919C |
 | 85:9E05 | 16 addresses of routines, one less each, for an `rts` | 85:8F30 |
@@ -84,7 +86,7 @@ Data between and behind the code of these banks:
 | 91:A807 to 94:F13D, between the tables of the next line | one block for each of the 242 rooms, the largest first; it is copied to 7E:F000. Their addresses are at CF:FCBC | 83:B601, 86:9F44 |
 | A1:8B80-A0F1 | 18 blocks; a byte for each room (CF:FBA6) names one, the addresses are at CF:FC98 | 80:EFD3 |
 | 91:B8B5 | words for each room, counted from there | 80:E85D, 8E:B817 |
-| 93:D59B-D786, 94:C998, D95C-DE00, EEA0-EEF1, F13E-FFFF | small tables between those blocks | 83:962C, 8E:B7F3, 83:9A42, 83:91CD, 83:9166 |
+| 93:D59B-D786, 94:C998, D95C-DE00, EEA0-EEF1, F13D-FFFF | small tables between those blocks; EEA0, F13D and 91:FFDC are what the chests of the Ancient Cave can hold | 83:962C, 8E:B7F3, 83:9A42, 83:91CD, 83:915F, 83:91B8 |
 | 95:8000-F1EE | scripts of the battle animations: 319 addresses, then the commands ([battle](battle.md)) | 81:895E, 81:9F47 |
 | 95:F1EF-FA5A | scripts of the IP skills ([stats](formats/stats.md)) | 81:F46D |
 | 95:FA5B-FF15 | spells and their scripts | 81:F450 |
@@ -102,7 +104,7 @@ Data between and behind the code of these banks:
 | 99:DE6C-FA6B, 9C:B400-E7FF, 9D:E000-F7FF, 9E:8000-AFFF, 9F:9500-A8FF | pictures of the seven scenes named at 8E:E5C2 | 81:BB9E, 86:8F90 |
 | 9A:8000-F96F, 9B:8000-BC07, 9E:B000-C7E7, A1:A8F2, A6:B200-BFFF | pictures of three scenes with a fight (86:CE38), palettes | 86:CDA5, 86:CE09 |
 | 9A:F970-FF6F | letters of 8 x 16 dots ([text](formats/text.md)) | 80:C7F8, 81:EB48 |
-| 9B:BC08-FF17 | 86 palettes of the places behind a fight, `$B0-$E0` bytes; the number is a byte for each room (CF:FA08), the addresses are at CF:FAFA | 80:F2D2 |
+| 9B:BC08-FFFF | 87 palettes of the places behind a fight, the last for the Ancient Cave, `$B0-$E0` bytes; the number is a byte for each room (CF:FA08), the addresses are at CF:FAFA | 80:F2D2 |
 | 9C:8000-B3FF, A0:BC00-C7FF, A1:A0F2-A8F1, A5:9200-96FF, A6:E120-E31F | tiles of the figures of the scenes (86:F089) | 86:E186 |
 | 9C:E800-FFFF, 9D:8000-DFFF | the party: four sheets of `$600` bytes for each of five figures, and the pictures are numbered through all four | 83:AB04, 86:9036 |
 | 9E:C7E8-DDCB | names of 467 items | 81:F2C2 |
@@ -127,4 +129,4 @@ Found while the moved ROMs were compared; none of it is changed here.
 | 80:C33C | With `$125D` not 0 the branch goes to 80:C431 with an 8-bit accumulator, where the code is written for 16 bits. The next instruction becomes another one, `sbc $059E8D,x`; its result is not used |
 | 82:BF4F | Page CONFIG, A on the line MUSIC: the table at 82:BF52 has three entries and the fourth is asked for. The instruction behind it, read as an address, gives 82:B3AD, which sorts the spells; the list of items opens. In a changed ROM where another thing lies at 82:B3AD the game can stop |
 | 86:EEB9, 86:EED5 | Two animations count one step more than they hold |
-| 80:F338 | 208 or 224 bytes are copied from a palette of any length, so a short one takes the start of the next |
+| 80:F338 | 208 or 224 bytes are copied from a palette of any length, so a short one takes the start of the next. The last begins at 9B:FF38: its last 8 bytes come from behind the end of the bank, work RAM. No picture shows them |

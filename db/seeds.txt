@@ -305,7 +305,6 @@ ptrimm 82:C3BD bank=A5
 # Rooms again: 5-byte records with the graphics of each (word table CF:F000 of all of them), the packed block of each, sprites
 ptrfield CF:F1F8 ptr24 stride=5 count=242
 ptrfield CF:FCBC ptr24 stride=3 count=242
-ptrfield CF:FAFA ptr16 bank=9B count=35
 ptrfield 83:F388 ptr24 stride=4 count=30
 ptrfield 83:AC14 ptr16 count=3
 ptrfield 86:90AB ptr24 count=7
@@ -873,14 +872,10 @@ unit 80:9B80-80:9C0F
 unit 81:8E5C-81:8E92
 unit 81:EBE0-81:EBF4
 unit 82:82DA-82:82E0
-unit 83:9F73-83:9F7F
-unit 83:9F7F-83:9FA9
 unit 83:C6FB-83:C729
 unit 83:F388-83:F400
 unit 84:8B20-84:8B59
 unit 84:8B59-84:8B9C
-unit 84:F308-84:F37A
-unit 84:F37A-84:F38A
 unit 85:EF24-85:EF53
 unit 86:8A87-86:8A9D
 unit 86:8AC0-86:8ADA
@@ -945,8 +940,9 @@ ptrimm 83:C628 bank=83
 ptrimm 86:E0C2 bank=86
 # Palettes of the places behind a fight: a byte for each room (CF:FA08), the addresses, and a copy of 208 or 224 bytes from there
 # whatever their length (80:F2D2, 80:F338)
-ptrfield CF:FAFA ptr16 bank=9B count=86
-unit 9B:BC08-9B:FF48
+# The last one is that of the Ancient Cave; it takes the two bytes at which the table of the next byte for each room begins (CF:FBA6)
+ptrfield CF:FAFA ptr16 bank=9B count=87
+unit 9B:BC08-9C:0000
 # The sine table: the cosine begins $40 bytes later
 unit 80:84ED-80:862D
 # The people of the party: four sheets each, and the number of a picture counts through all of them (83:AB04)
@@ -980,3 +976,19 @@ unit 85:F3EB-85:FAB9
 unit A6:B200-A6:B300
 unit A6:B400-A6:B500
 unit A6:EB20-A6:EC20
+# The Ancient Cave: a floor is one of three kinds (83:9EA2). The addresses of the sheets (83:9F6B, bank A1) and three lists of
+# four palettes, the first words of 83:9F7F are the distances of the lists
+ptrfield 83:9F6D ptr16 bank=A1 stride=2 count=2
+ptrfield 83:9F85 ptr24 stride=3 count=12
+unit 83:9F3F-83:9FA9
+# What lies in its chests: tables of words that 83:9E11 and 83:9DE4 choose from
+unit 94:F13D-94:F17B
+unit 91:FFDC-91:FFEE
+# The games for coins (84:A689): each program reads its tables from the address of a neighbour
+unit 84:B603-84:B827
+unit 84:D8ED-84:DA9B
+unit 84:F19D-84:F38A
+ptrfield 84:B7AF ptr16 bank=84 stride=6 count=7
+ptrfield 84:B807 ptr24
+# The palettes of the party in a fight; a place without a hero has the number $FF and reads in the table behind (81:8570)
+unit 97:B411-97:B518
