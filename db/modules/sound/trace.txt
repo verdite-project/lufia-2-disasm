@@ -16,3 +16,7 @@ seed 80:99CA m8 x16 t2
 seed 80:99D8 m8 x16 t2
 seed 80:99E6 m8 x16 t2
 notcode 80:9A34-80:9C0F      # tables
+
+# A sample and a song that lie over a bank edge: their two parts stay together (python tools/formats/sound/cli.py units)
+unit 98:FD22-99:80ED
+unit A7:FD78-A8:8378
