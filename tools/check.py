@@ -40,6 +40,8 @@ def parts(build):
     yield "logic-docs", [py, "tools/formats/logic/cli.py", "docs", "--check"]
     yield "logic-handlers", [py, "tools/formats/logic/cli.py", "handlers"]
     yield "logic-edits", [py, "tools/formats/logic/cli.py", "errors"]
+    yield "maps", [py, "tools/formats/maps/cli.py", "verify", "--build-dir", build + "-maps"]
+    yield "maps-edits", [py, "tools/formats/maps/cli.py", "errors"]
     yield "build", [py, "tools/build.py", "--build-dir", build]
     for name in test_classes():
         yield "unit-" + name.split(".tests.")[-1], [py, "-m", "unittest", name]

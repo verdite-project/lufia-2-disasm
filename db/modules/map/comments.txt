@@ -118,14 +118,21 @@
 9B:BC08 head has tiles of its own.
 A1:8B80 head Changes of colours: "PS", number of tracks, a word for each with its offset; a track is a colour and rows of frames
 A1:8B80 head and the new colour (word), up to a 0, where it begins again.
-CF:F72E head Metatile set of each of the first 240 maps, less block $130.
-CF:F81E head Tile set of each of the first 240 maps, less block $14B.
-CF:F90E head Number of the word of MapPairs for each of the first 240 maps; 0: a map without anything more.
-CF:F9FE head A word for each: bits 0-3 a further layer (block $162 + n), 4-7 animated tiles (block $15F + n), 8-11 metatiles for
-CF:F9FE head it ($166 + n), 12-15 tiles for it ($164 + n). 0: none.
-CF:FA08 head Number of the palette of each of the 242 maps, from 1 on.
-CF:FAFA head Addresses of the 86 palettes in bank $9B.
-CF:FBA6 head Number of the palette animation of each map, from 1 on; 0: none.
+CF:F730 head Metatile set of each of the 240 maps from 2 on (maps 0 and 1 are the world), less block $130. The code reads from
+CF:F730 head two bytes before the table on.
+CF:F81E head The code counts MapTiles from here, as if maps 0 and 1 were in it; these two bytes are the last ones of
+CF:F81E head MapMetatiles.
+CF:F820 head Tile set of each of the maps from 2 on, less block $14B.
+CF:F90E head The same for MapPairIndex.
+CF:F910 head Number of the word of MapPairs for each of the maps from 2 on, from 1 on; 0: a map without anything more.
+CF:F9FE head The same for MapPairs, which begins with number 1.
+CF:FA00 head Five words: bits 0-3 a further layer (block $162 + n), 4-7 animated tiles (block $15F + n), 8-11 metatiles for it
+CF:FA00 head ($166 + n), 12-15 tiles for it ($164 + n). 0: none.
+CF:FA08 head The same for MapPalette; it is the last word of MapPairs.
+CF:FA0A head Number of the palette of each of the maps from 2 on, from 1 on.
+CF:FAFA head Addresses of the 87 palettes in bank $9B.
+CF:FBA6 head The same for MapPaletteAnimation; it is the last word of PaletteAddresses.
+CF:FBA8 head Number of the palette animation of each of the maps from 2 on, from 1 on; 0: none.
 CF:FC98 head Addresses of the 18 palette animations in bank $A1.
 CF:FCBC head Address and bank of the record of each of the 242 maps.
 CF:FF92 head Nothing is known to read these bytes, up to the end of the bank.

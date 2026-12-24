@@ -227,8 +227,8 @@
 86:AEB1 head Clobbers A, X, Y and in what it calls more of the direct page.
 86:AF38 head Called with jsr. Any widths. Keeps A, X, Y.
 86:AF39 head Called with jsr. Any widths. Keeps A, X, Y.
-86:AF3A head The party's ship on the way to the north, seen from behind; it ends when a track ends. Called with jsr. Needs 8-bit
-86:AF3A head A and 16-bit index. Clobbers A, X, Y, $02-$03, $05-$06, $0F and in what it calls more of the direct page.
+86:AF3A head A ship sails from one harbour to another, seen from above; scenes 2 to 7 are such journeys. Called with jsr. Needs
+86:AF3A head 8-bit A and 16-bit index. Clobbers A, X, Y, $02-$03, $05-$06, $0F and in what it calls more of the direct page.
 86:AF40 head In: X = the tracks, Y = their start. Called with jsr. Needs 8-bit A and 16-bit index. Clobbers A, X, Y, $02-$03,
 86:AF40 head $05-$06, $0F and in what it calls more of the direct page.
 86:AF71 head Called with jsr. Needs 8-bit A and 16-bit index. Clobbers A, X, Y, $02-$03, $05-$06 and in what it calls more of
@@ -245,11 +245,11 @@
 86:AFA8 head of the direct page.
 86:AFB0 head Empty. Called with jsr. Any widths. Keeps A, X, Y.
 86:AFB1 head Empty. Called with jsr. Any widths. Keeps A, X, Y.
-86:AFB2 head A look at the island in the sky. Called with jsr. Needs 8-bit A and 16-bit index. Clobbers A, X, Y and in what it
-86:AFB2 head calls more of the direct page.
+86:AFB2 head The view goes over land until the island in the sky is in the picture. Called with jsr. Needs 8-bit A and 16-bit
+86:AFB2 head index. Clobbers A, X, Y and in what it calls more of the direct page.
 86:AFE2 head Called with jsr. Any widths. Keeps A, X, Y.
-86:AFE3 head Rings of light around the island in the sky, then a light over the whole picture. Called with jsr. Needs 8-bit A
-86:AFE3 head and 16-bit index. Clobbers A, X, Y and in what it calls more of the direct page.
+86:AFE3 head A ray from the island in the sky hits a place on the ground, and a red light grows there. Called with jsr. Needs
+86:AFE3 head 8-bit A and 16-bit index. Clobbers A, X, Y and in what it calls more of the direct page.
 86:B039 head Called with jsr. Needs 8-bit A and 16-bit index. Clobbers A, X, Y, $00, $02, $08, $0A, $63 and in what it calls
 86:B039 head more of the direct page.
 86:B0BA head Called with jsr. Needs 8-bit A and 16-bit index. Clobbers A, X, Y and in what it calls more of the direct page.
@@ -262,8 +262,9 @@
 86:B0E4 head Called with jsr. Needs 8-bit A and 16-bit index. Clobbers A, X, Y and in what it calls more of the direct page.
 86:B0EB head Called with jsr. Needs 8-bit A and 16-bit index. Clobbers A, X, Y, $00-$03.
 86:B106 head Six rings of 14 bytes (struct Ring).
-86:B15A head The island over the tower: rays between them, and an explosion. Called with jsr. Needs 8-bit A and 16-bit index.
-86:B15A head Clobbers A, X, Y and in what it calls more of the direct page.
+86:B15A head The picture grows dark; beams of light between the ground and the island in the sky, then a dark circle around the
+86:B15A head island. Called with jsr. Needs 8-bit A and 16-bit index. Clobbers A, X, Y and in what it calls more of the direct
+86:B15A head page.
 86:B19A head Unpacks the tiles of the sprites for scenes 12 and 14 to 7E:E000. Called with jsr. Needs 8-bit A and 16-bit index.
 86:B19A head Clobbers A, X, Y, $54-$55, $60-$62 and in what it calls more of the direct page.
 86:B1DE head Called with jsr. Needs 8-bit A and 16-bit index. Clobbers A, X, Y, $63 and in what it calls more of the direct
@@ -316,15 +317,15 @@
 86:B51C head 16-bit index. Clobbers A, X, Y, $04-$06 and in what it calls more of the direct page.
 86:B56D head In: X = the sprite. Called with jsr. Needs 8-bit A and 16-bit index. Clobbers A, Y, $02-$03, $05-$06, $0F and in
 86:B56D head what it calls more of the direct page; keeps X.
-86:B59E head The ship comes down in the air and turns. Called with jsr. Needs 8-bit A and 16-bit index. Clobbers A, X, Y,
-86:B59E head $02-$03, $05-$06, $0F and in what it calls more of the direct page.
+86:B59E head The ship leaves the water and flies over the land. Called with jsr. Needs 8-bit A and 16-bit index. Clobbers A, X,
+86:B59E head Y, $02-$03, $05-$06, $0F and in what it calls more of the direct page.
 86:B5DF head Called with jsr. Needs 16-bit index. Clobbers A, X, Y, $02-$03, $05-$06, $0D-$0E.
 86:B60D head Called with jsr. Needs 8-bit A and 16-bit index. Clobbers A, X, Y, $05-$0A, $0F and in what it calls more of the
 86:B60D head direct page.
 86:B637 head Called with jsr. Needs 8-bit A. Clobbers A; keeps X, Y.
-86:B63B head The end of the island in the sky, then the ship over the sea, hit and rising again. Called with jsr. Needs 8-bit A
-86:B63B head and 16-bit index. Clobbers A, X, Y, $00, $02-$03, $05-$0A, $0D-$0F, $12, $54-$55, $60-$62 and in what it calls more
-86:B63B head of the direct page.
+86:B63B head The dark circle around the island goes away, and a beam hits the ground. Then the ship over the sea: beams pass it,
+86:B63B head it is hit, falls to the water and flies off. Called with jsr. Needs 8-bit A and 16-bit index. Clobbers A, X, Y,
+86:B63B head $00, $02-$03, $05-$0A, $0D-$0F, $12, $54-$55, $60-$62 and in what it calls more of the direct page.
 86:B748 head Called with jsr. Needs 8-bit A and 16-bit index. Clobbers A, X, Y, $00, $05, $08, $0A, $0C, $0E, $63 and in what it
 86:B748 head calls more of the direct page.
 86:B7CF head Called with jsr. Needs 8-bit A. Keeps A, X, Y.
@@ -359,7 +360,7 @@
 86:BB08 head Called with jsr. Needs 8-bit A and 16-bit index. Clobbers A, X, Y and in what it calls more of the direct page.
 86:BB0F head Called with jsr. Needs 8-bit A and 16-bit index. Clobbers A, X, Y and in what it calls more of the direct page.
 86:BB16 head Five rings of 14 bytes (struct Ring).
-86:BB5C head The island over the sea with explosions and lights around it. Called with jsr. Needs 8-bit A and 16-bit index.
+86:BB5C head The view turns around the burning island, and two lights leave it. Called with jsr. Needs 8-bit A and 16-bit index.
 86:BB5C head Clobbers A, X, Y and in what it calls more of the direct page.
 86:BB8C head Takes the colour $14A5 (5 steps of each part) from the background palettes. Called with jsr. Needs 8-bit A and
 86:BB8C head 16-bit index. Clobbers A, X, Y, $00-$01, $04-$07, $15-$16, $26.
@@ -382,8 +383,8 @@
 86:BD9F head jsr. Needs 8-bit A and 16-bit index. Clobbers A, X, Y, $00, $02, $04 and in what it calls more of the direct page.
 86:BDF6 head Called with jsr. Needs 8-bit A and 16-bit index. Clobbers A, X, Y, $00-$05.
 86:BE2A head Called with jsr. Needs 8-bit A. Clobbers A; keeps X, Y.
-86:BE30 head Three small ships fly from the island. Called with jsr. Needs 8-bit A and 16-bit index. Clobbers A, X, Y, $11 and
-86:BE30 head in what it calls more of the direct page.
+86:BE30 head The view turns around the burning island, with three fires that leave smoke. Called with jsr. Needs 8-bit A and
+86:BE30 head 16-bit index. Clobbers A, X, Y, $11 and in what it calls more of the direct page.
 86:BE72 head Called with jsr. Needs 8-bit A and 16-bit index. Clobbers A, Y, $0F and in what it calls more of the direct page;
 86:BE72 head keeps X.
 86:BE7A head Called with jsr. Needs 16-bit index. Clobbers A, X, Y, $02-$07.
@@ -393,8 +394,8 @@
 86:BEE6 head the direct page.
 86:BF3B head In: X, Y = the place. Called with jsr. Needs 16-bit index. Clobbers A, X, Y, $02-$07, $0F and in what it calls more
 86:BF3B head of the direct page.
-86:BF70 head A trail of sparks in the shape of a double spiral flies over the world. Called with jsr. Needs 8-bit A and 16-bit
-86:BF70 head index. Clobbers A, X, Y and in what it calls more of the direct page.
+86:BF70 head Two lights with a trail of sparks fly over the world, turning around each other; scenes 17 to 21 are such flights.
+86:BF70 head Called with jsr. Needs 8-bit A and 16-bit index. Clobbers A, X, Y and in what it calls more of the direct page.
 86:BF7A head In: X = the tracks, Y = their start; the scene's record is on the stack. Called with jsr. Needs 8-bit A and 16-bit
 86:BF7A head index. Clobbers A, X, Y and in what it calls more of the direct page.
 86:BF99 head Block 659 to VRAM $4000. Called with jsr. Needs 8-bit A and 16-bit index. Clobbers A, X, Y, $54-$55, $60-$62 and in
@@ -407,8 +408,8 @@
 86:C02C head Called with jsr. Needs 8-bit A and 16-bit index. Clobbers A, X, Y and in what it calls more of the direct page.
 86:C036 head Called with jsr. Needs 8-bit A. Clobbers A; keeps X, Y.
 86:C041 head Called with jsr. Needs 8-bit A and 16-bit index. Clobbers A, X, Y and in what it calls more of the direct page.
-86:C04E head Two lights rise in a spiral with a trail. Called with jsr. Needs 8-bit A and 16-bit index. Clobbers A, X, Y, $0F
-86:C04E head and in what it calls more of the direct page.
+86:C04E head Two lights turn around each other over a town and rise into the sky. Called with jsr. Needs 8-bit A and 16-bit
+86:C04E head index. Clobbers A, X, Y, $0F and in what it calls more of the direct page.
 86:C08C head Unpacks the tiles of the sprites for scenes 15 and 22 to 7E:F000. Called with jsr. Needs 8-bit A and 16-bit index.
 86:C08C head Clobbers A, X, Y, $54-$55, $60-$62 and in what it calls more of the direct page.
 86:C0AC head Called with jsr. Needs 8-bit A and 16-bit index. Clobbers A, X, Y, $00-$06, $0C-$0D, $0F, $63-$64 and in what it

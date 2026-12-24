@@ -184,11 +184,19 @@ def extract(top):
     _deal(_extract_some, top, given(top))
 
 
+def unchanged(path, i, archive):
+    """A file from before another codec had this block, with the bytes of the original."""
+    if path.endswith(".png"):
+        return pictures.kind(i) and pictures.read(path, i, archive.block(i), archive.rom) == archive.block(i)
+    with open(path, "rb") as f:
+        return f.read() == archive.block(i)
+
+
 def read(top):
-    blocks = given(top)
+    blocks, archive = given(top), P.Archive(profile.current().read_rom())
     for i in blocks:
         for kind in ("png", "bin"):
-            if os.path.exists(path_of(top, i, kind)):
+            if os.path.exists(path_of(top, i, kind)) and not unchanged(path_of(top, i, kind), i, archive):
                 raise TreeError("%s: this block comes from the files of another codec; remove it" % path_of(top, i, kind))
     blocks.update((i, b) for part in _deal(_read_some, top, blocks) for i, b in part.items())
     return [blocks[i] for i in range(P.BLOCKS)]

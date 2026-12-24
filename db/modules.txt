@@ -141,5 +141,5 @@ CB:8000-CC:0000  unsorted  unsorted/bank_cb.s
 CC:8000-CD:0000  unsorted  unsorted/bank_cc.s
 CD:8000-CE:0000  unsorted  unsorted/bank_cd.s
 CE:8000-CF:0000  unsorted  unsorted/bank_ce.s
-CF:8000-CF:F72E  unsorted  unsorted/bank_cf.s
-CF:F72E-D0:0000  map  map/tables.s
+CF:8000-CF:F730  unsorted  unsorted/bank_cf.s
+CF:F730-D0:0000  map  map/tables.s

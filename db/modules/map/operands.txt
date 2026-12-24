@@ -1,3 +1,11 @@
-# Second byte of the pairs
-80:EB59 MapPairs+1
-80:F22A MapPairs+1
+# The tables of the maps begin with map 2, those of the pairs with number 1
+80:EB4B MapPairIndex-2
+80:F217 MapPairIndex-2
+80:EB53 MapPairs-2
+80:F224 MapPairs-2
+80:EB59 MapPairs+1-2
+80:F22A MapPairs+1-2
+80:EB8B MapMetatiles-2
+80:F03B MapTiles-2
+80:F2D2 MapPalette-2
+80:EFC8 MapPaletteAnimation-2
