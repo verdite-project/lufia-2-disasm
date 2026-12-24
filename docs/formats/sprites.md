@@ -6,7 +6,7 @@ Codec `tools/formats/sprites/`, ranges `db/assets/sprites.txt`, files `assets/sp
 | File | Range | |
 |---|---|---|
 | `looks.txt` | CF:F000-F6B5 | a **look** is what a person looks like: picture, shape, use of the frames, voice, palette |
-| `monsters.txt` | CF:F6B5-F72E | behaviour of a monster by its look, $80 to $F8 |
+| `monsters.txt` | CF:F6B5-F730 | behaviour of a monster by its look, $80 to $FA |
 | `effects.txt` | 83:F388-F400 | the 30 pictures of the effects |
 | `palettes.txt` | A6:BF00-C000 | the eight palettes of the sprites, the same on every map |
 | `sheets/*.png` | in many banks | the pictures: 235 files with 1036 frames |

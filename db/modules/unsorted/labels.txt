@@ -12,3 +12,4 @@
 94:DDF6 data EnemyLooks
 94:EEA0 data KeptThings
 94:F13D data CaveRareThings
+CF:F730 data MapMetatiles

@@ -32,7 +32,7 @@ code needs both.
 | 7E:05FA | personNumber | $FF free; 0-6 heroes, 7 capsule monster, $10-$4F persons that travel from map to map, $50 and up those of the map; $FD the boat that waits |
 | 7E:05D2 | personLook | what it looks like (`LookTable`), from $80 on a monster |
 | 7E:0622 | personFlags | bit 0 stopped; 1 takes no square and is not stopped by anything; 2 not to be seen; 3 a script moves it, as bit 1 besides; 5 one of the party or a thing that it holds: no area; 6 it may move (dungeon); 7 a motion runs |
-| 7E:0736 | personState | bit 5 beaten; bits 2 and 4 the party just escaped from it |
+| 7E:0736 | personState | bit 5 beaten; 2 hit by a shot, 4 the party has just escaped from it: it stands still and starts no fight |
 | 7E:066A, 0692 | personHeading, personFacing | the direction of the picture and of the person: 0 down, 2 left, 4 up, 6 right; bit 0 of the heading is the second picture of a step |
 | 7E:06BA, 06E2 | personX, personY | its square |
 | 7E:070A | personBehaviour | number of the behaviour |
@@ -128,7 +128,7 @@ the four squares beside the party, no wall between. In a map with scripts the pe
    $80 the monster behind the party's. What the fight makes of it is in [battle.md](battle.md).
 2. `battleNumber` = number of the person less $50, `battleKind` = 0: the zone tables of the map give the group ([battle.md](battle.md)).
 3. `Field_StartBattle` (83:83EB) waits for the NMI, plays the music, blurs the picture and calls the fight.
-4. Won: the person gets bit 5 of `personState` and goes (8E:BB17). Escaped: it stands still for a moment (8E:BAE7). Lost: the title, in the Ancient Cave the way out.
+4. Won: the person gets bit 5 of `personState` and goes (8E:BB17). Escaped: bit 4 of `personState`, and it waits for two acts of the party (8E:BAE7). Lost: the title, in the Ancient Cave the way out.
 5. The map is made anew, `Enemies_CheckTouch` asks at once for the next one, and event 6 of the map logic starts.
 
 ## The tools
@@ -137,7 +137,7 @@ The tool in the hand is an item (`Fighter::tool` of the first hero). The lower h
 
 | Kind | Tool | Effect | Reach | What it does |
 |---|---|---|---|---|
-| 1 | arrow | $21 | 10 squares | stops at a higher floor, at what stops things that fly, or at a person; a person without a script stands still for a while; a target of the map (table $1E) starts its program |
+| 1 | arrow | $21 | 10 squares | stops at a higher floor, at what stops things that fly, or at a person; a person without a script stands still for nine acts of the party; a target of the map (table $1E) starts its program |
 | 3 | hook | 5 | 6 squares | the same; where bit 2 of `kindTraits2` is set it holds, and the party flies to it (behaviour command `to_hook`). Before it, event $0B of the logic |
 | 4 | bomb | 4 | the square of the party and its neighbours | goes off after six acts of the party, first in its own square and then beside it, where no wall is between. Every thing there that an explosion changes is changed, and another bomb goes off too |
 | 6 | fire arrow | $23 | 10 squares | as the arrow, and burns what can be burnt on its way |

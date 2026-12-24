@@ -176,3 +176,4 @@
 8E:D64F +$2 ptr16 bank=8E  # text: menu_save
 A7:8000 +$7FB ptr24 lin=27  # packed: directory
 CF:FC98 +$24 ptr16 bank=A1  # loaded at 80:EFD3, used as the index of 80:EFE5
+CF:FCBC +$2D6 ptr24  # ptrfield, trace.txt:7

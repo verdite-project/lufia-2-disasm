@@ -240,4 +240,4 @@ A6:F90D  +$80  {build}/assets/sprites/look_7D.bin  label=Sheet_look_7D
 A6:F98D  +$80  {build}/assets/sprites/look_7F.bin  label=Sheet_look_7F
 A6:FA0D  +$200  {build}/assets/sprites/effect_14.bin  label=Sheet_effect_14
 CF:F000  +$6B5  {build}/assets/sprites/looks.bin  label=LookTable
-CF:F6B5  +$79  {build}/assets/sprites/monsters.bin  label=LookBehaviours
+CF:F6B5  +$7B  {build}/assets/sprites/monsters.bin  label=LookBehaviours

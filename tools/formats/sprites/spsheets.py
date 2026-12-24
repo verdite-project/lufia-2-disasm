@@ -15,7 +15,7 @@ KINDS = ("still", "two", "six")         # how the frames are used: FrameTables
 FRAMES = (1, 2, 6)
 SQUARE = 0x80
 TABLE, COUNT, FIRST, RECORDS, SIZE = 0xCFF000, 251, 0xCFF1F6, 243, 5
-MONSTERS, MONSTERS_END, FIRST_MONSTER = 0xCFF6B5, 0xCFF72E, 0x80
+MONSTERS, MONSTERS_END, FIRST_MONSTER = 0xCFF6B5, 0xCFF730, 0x80
 EFFECTS, EFFECT_COUNT = 0x83F388, 30
 PALETTES = 0xA6BF00
 # Pictures that only effects have: number of an effect picture and how many frames lie there

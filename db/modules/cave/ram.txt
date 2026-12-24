@@ -38,3 +38,6 @@
 7E:0027 1 blockRow           in=83:91E7-83:9266,83:9CA0-83:9CCB
 7E:002A 1 roomNumber         in=83:9266-83:9284,83:9BDD-83:9CA0
 7E:002D 2 passageCount       in=83:9284-83:940C,83:9B62-83:9BDD,83:9D39-83:9D46
+# Random numbers (80:82C7): the cave depends on them
+7E:0521 55 randomNumbers    note=taken one after the other and mixed when all are used up
+7E:0559 1 randomPlace       note=which of them was taken last

@@ -28,3 +28,4 @@
 83:ECBF EffectPictures+3
 # The way back of the hook, effect $32
 83:CA84 EffectPrograms+$64
+80:EB8B MapMetatiles-2

@@ -1,9 +1,9 @@
 # Persons have 40 slots, effects 32. Where an array serves both, the effects follow on the persons.
 7E:05C2 16 frameSource       note=pictures for the NMI, up to 8: address, bank, target, bytes; address 0: done
 7E:0732 2 frameQueue         note=twice their number
-7E:11D9 16 frameBank         scope=actor
-7E:11E9 16 frameTarget       scope=actor
-7E:11F9 16 frameSize         scope=actor
+7E:11D9 16 frameBank in=83:8000-84:0000,84:8193-84:8204
+7E:11E9 16 frameTarget in=83:8000-84:0000,84:8193-84:8204
+7E:11F9 16 frameSize in=83:8000-84:0000,84:8193-84:8204
 7E:064A 32 effectMode        note=bits 0, 1 mirrored, 2 not to be seen, 3 it waits as the enemies do, 4 a pause after each move, 5 its picture is asked for, 6 it may move, 7 there is one
 7E:081E 64 travellerNumber   note=persons that go from map to map; $FF: none. The last place of the four arrays is the waiting boat: y, map, x, look
 7E:085E 64 travellerMap
