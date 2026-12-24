@@ -15,7 +15,7 @@ import shutil
 import subprocess
 import sys
 import tempfile
-from concurrent.futures import ThreadPoolExecutor
+from concurrent.futures import ProcessPoolExecutor, ThreadPoolExecutor
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 for _p in (os.path.dirname(os.path.dirname(HERE)), HERE):
@@ -62,12 +62,10 @@ def add(text):
     return change("maps/00.txt", r"\nsection enter\n", "\nunused:\n" + text + "\nsection enter\n")
 
 
-def errors():
-    source = F.assets_dir()
-    if not os.path.isdir(source):
-        F.extract(source, profile.current().read_rom())
+def edits():
+    """[(name, edit, what the message must hold or None when it has to build)]"""
     enter = r"^enter:\n"
-    cases = [
+    return [
         ("a longer text and a command", change(SCENE, FIRST, r'\1    "more"\n    wait\n    give_gold 7\n'), None),
         ("a new script behind the others", add("    maxim\n" + '    "abc"\n' + "    wait\n    end\n"), None),
         ("a jump in an enter script", change("maps/00.txt", enter, "enter:\n    goto on\non:\n"), None),
@@ -87,17 +85,28 @@ def errors():
         ("a word missing in the dictionary", change("dictionary.txt", r'\A".*"\n', ""), "640"),
         ("a line missing in travellers.txt", change("travellers.txt", r"^none\n", ""), "63 lines"),
     ]
-    bad = 0
-    for name, edit, want in cases:
-        with tempfile.TemporaryDirectory() as tmp:
-            copy = os.path.join(tmp, "script")
-            shutil.copytree(source, copy)
-            edit(copy)
-            try:
-                F.build(copy)
-                got = None
-            except L.ScriptError as e:
-                got = str(e).replace(copy, "")
+
+
+def try_edit(i):
+    """-> the message of the codec for edit i on a copy of the asset tree, None when it builds."""
+    with tempfile.TemporaryDirectory() as tmp:
+        copy = os.path.join(tmp, "script")
+        shutil.copytree(F.assets_dir(), copy)
+        edits()[i][1](copy)
+        try:
+            F.build(copy)
+            return None
+        except L.ScriptError as e:
+            return str(e).replace(copy, "")
+
+
+def errors():
+    if not os.path.isdir(F.assets_dir()):
+        F.extract(F.assets_dir(), profile.current().read_rom())
+    bad, cases = 0, edits()
+    with ProcessPoolExecutor(min(4, os.cpu_count() or 1)) as pool:
+        results = list(pool.map(try_edit, range(len(cases))))
+    for (name, _edit, want), got in zip(cases, results):
         ok = got is None if want is None else got is not None and re.search(want, got) is not None
         bad += not ok
         print("%-6s %-38s %s" % ("ok" if ok else "WRONG", name, (got or "built").encode("ascii", "backslashreplace").decode()))
@@ -194,7 +203,7 @@ def edge(build):
             run(profile.current().rom_path, inputs, out)
             return out, None
         top = os.path.join(build, "edge%d" % n)
-        tree = os.path.join(top, "assets")
+        tree = os.path.join(top, "edited-assets")       # <build-dir>/assets is where the build writes
         copy_tree(tree)
         for m in UNREACHED:
             F.write(os.path.join(tree, "script", "maps", "%02X.txt" % m), "section enter\nenter:\n    end\n")
