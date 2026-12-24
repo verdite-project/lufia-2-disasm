@@ -53,7 +53,7 @@ that loads the blocks:
 
 | Blocks | What | Loaded by |
 |---|---|---|
-| 0-62 | songs, with the mark `S2` at offset 2 | `80:941A`, number = song, to `7E:2020` and from there to the sound CPU |
+| 0-62 | songs, with the mark `S2` at offset 2; their files are those of the sound, `assets/sound/songs/` ([sound.md](sound.md)) | `80:941A`, number = song, to `7E:2020` and from there to the sound CPU |
 | 63 | the first screens after power on: distances, tile maps, colours, tiles | `80:91DF` to `7E:4000` |
 | 64 | 2 bpp letters of the credits | `8E:B2EE` to `7E:4000` |
 | 65-304 | map data | `80:EAE7`, `$3F` + map number (2-241), to `7F:0000` |
