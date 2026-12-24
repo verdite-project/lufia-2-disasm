@@ -4,3 +4,8 @@
 # Texts at the start of bank $85; the first address of a bank
 8E:B607 ^Text_Found << 16
 8E:B7DE $8000
+# The third byte of a record address, and the second and third byte of a row of the chests
+83:B601 MapRecords+2
+8E:BCD9 ChestLists+1
+8E:C346 ChestLists+1
+8E:C378 ChestLists+2

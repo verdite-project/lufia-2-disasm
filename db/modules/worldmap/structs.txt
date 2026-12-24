@@ -1,0 +1,94 @@
+# A sprite of the world map; there are 22
+struct WorldSprite size=$1D
+  $00 1 number
+  $01 1 fractionX
+  $02 2 posX               note=on the world map, in pixels
+  $04 1 fractionY
+  $05 2 posY               note=negative: not there
+  $07 2 pictureX           note=in the picture
+  $09 2 pictureY
+  $0B 2 shiftX
+  $0D 2 shiftY
+  $0F 1 direction          note=0 up, 1 left, 2 down, 3 right
+  $10 1 animation
+  $11 1 step
+  $12 1 attributes         note=for the OAM
+  $13 1 flags              note=bit 0: begins again after the last step
+  $14 1 stepCount
+  $15 1 time               note=frames left of the step
+  $16 1 oamPlace
+  $17 1 size               note=0 32 x 32, 1 16 x 16, 2 16 x 32
+  $18 1 nextAnimation
+  $19 2 frame              note=in VRAM already: the first tile, or a SpriteFrame of bank $86
+  $1B 2 sameFrame
+end
+
+# A row of colours that turns, from the head of the world map's block
+struct ColorCycle size=5
+  $00 1 first
+  $01 1 count
+  $02 1 period
+  $03 1 shift
+  $04 1 time
+end
+
+# A circle of light, made by a window
+struct Circle size=6
+  $00 1 posX
+  $01 1 posY
+  $02 1 radius             note=0: not there
+  $03 1 half               note=not 0: half as high
+  $04 1 kind               note=what moves it; 0: nothing
+  $05 1 limit
+end
+
+# A beam of light from a point: the light between two edges. The scenes let first and length grow, so that it moves.
+struct Ring size=$0F
+  $00 2 posX
+  $02 2 posY
+  $04 1 direction          note=1/256 of a turn, 0 up, $40 left
+  $05 1 opening
+  $06 2 distance
+  $08 2 first              note=lines from the point to the beginning
+  $0A 2 length             note=lines; 0: not there
+  $0C 1 kind
+  $0D 1 limit
+  $0E 1 age
+end
+
+struct Spark size=6
+  $00 2 posX               note=1/256 first
+  $02 2 posY
+  $04 1 age
+  $05 1 tile               note=bit 7: not there
+end
+
+# A frame of an animation
+struct SpriteFrame size=6
+  $00 1 size               note=as WorldSprite::size; bit 7: the full size without a rest to clear
+  $01 1 rowBytes
+  $02 1 rows
+  $03 3 tiles
+end
+
+# What the world map is made of
+struct WorldRecord size=$12
+  $00 2 tiles              note=number of a packed block
+  $02 2 blocks
+  $04 2 map                note=number of its record: exits and places
+  $06 3 colors
+  $09 3 blockSquares
+  $0C 3 squareTiles
+  $0F 3 spriteColors
+end
+
+# The steps of an animation; the further steps follow with five bytes each, from frame on
+struct SpriteSteps size=8
+  $00 1 count
+  $01 1 attributes
+  $02 1 flags
+  $03 2 frame              note=a SpriteFrame of bank $86
+  $05 1 shiftX
+  $06 1 shiftY
+  $07 1 time
+end

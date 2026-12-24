@@ -110,11 +110,14 @@
 80:FBCE head picture off for so long. Returns with 8-bit A. Called with jsl. Needs 8-bit A and 16-bit index. Clobbers A, X, Y
 80:FBCE head and in what it calls more of the direct page.
 80:FC1A head Nothing reads these bytes; they fill the bank up to the header.
-91:A807 head Records of maps, in every order (MapRecords has their addresses): a word, 21 offsets of tables and the tables
-91:A807 head (docs/map.md).
 91:B8B5 head Treasure chests: a word for each map, the place of its list from here on; then the lists, three bytes for each
 91:B8B5 head chest: its number and flags, the number of its bit in openChests, the item. $FF ends a list. The word of map 0 is
 91:B8B5 head the number of chests in the game.
+92:8000 head Record of a map (docs/map.md): length, 21 offsets of tables, the tables. 83:B5D3 copies it to mapRecord.
+9B:BC08 head Colours of the backgrounds of maps, from colour 24 on (docs/map.md): 104 of them, 88 for a map whose further layer
+9B:BC08 head has tiles of its own.
+A1:8B80 head Changes of colours: "PS", number of tracks, a word for each with its offset; a track is a colour and rows of frames
+A1:8B80 head and the new colour (word), up to a 0, where it begins again.
 CF:F72E head Metatile set of each of the first 240 maps, less block $130.
 CF:F81E head Tile set of each of the first 240 maps, less block $14B.
 CF:F90E head Number of the word of MapPairs for each of the first 240 maps; 0: a map without anything more.
