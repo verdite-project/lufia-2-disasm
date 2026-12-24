@@ -75,15 +75,15 @@ the list goes on with the same result.
 | `came == 2` | $F0 + k, byte, n | upper half of 7E:05B2, the direction in which the party came, on maps 0 and 1; $FF on all others |
 | `dead $51` | $F8, person, byte | the enemy was beaten |
 
-`and` and `or` exist for flags only; every other comparison forgets the result so far.
+`and` and `or` exist for flags only; every other comparison forgets the result so far. Only `dead` keeps it when the enemy was not beaten.
 
 ## Camera
 
 | In a script file | Bytes | |
 |---|---|---|
 | `camera_move arrive` | $00, $FF | wait until the camera is where it shall go |
-| `camera_move tile, x, y, speed` | $60 + speed, x, y | go to a tile |
-| `camera_move place, n, speed` | $70 + speed, n | go to a place of the map |
+| `camera_move tile, x, y, speed` | $60 + speed, x, y | go until the tile to the right of x, y is in the upper left corner |
+| `camera_move place, n, speed` | $70 + speed, n | the same with a place of the map |
 | `camera_move party, speed` | speed, 0 | go back to the party and follow it; waits until it is there |
 | `camera_move up, tiles, speed` | $10 + speed, tiles | the same for `down` $20, `left` $30, `right` $40 |
 
@@ -99,12 +99,12 @@ the list goes on with the same result.
 | `scene staff n` | 5 | the staff (8E:B2EE) |
 | `scene stop` | 6 | stands still for good |
 | `scene picture n` | 7 | tiles 9F:BA80 to the picture memory (`Layer_SendLetterTiles` 84:82E7) |
-| `scene dark n` | 8 | picture off, backgrounds emptied (80:BAA2) |
+| `scene dark n` | 8 | picture off, the text background emptied (80:BAA2) |
 
 ## Large letters
 
 `big_text` empties the text background and writes letters of one tile, `tall_text` writes letters of two tiles, one over the other, without emptying it. `place` counts in bytes of the
-background's map: 64 for a row, 2 for a letter. Only the letters of the tables 80:B15E and 80:B1D7 have tiles.
+background's map: 64 for a row, 2 for a letter. Only the letters of the tables 80:B15E and 80:B1F7 have tiles.
 """
 
 
