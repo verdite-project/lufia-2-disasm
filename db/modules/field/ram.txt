@@ -1,0 +1,185 @@
+# What the loop of the map and its parts work with. The names of module map and logic stand here as they stand there.
+7E:05AA 2 mainLayer          note=2 * the layer on which the persons stand, mostly 2
+7E:05AC 2 currentMap
+7E:05AE 2 nextMap
+7E:05B0 1 nextX              note=where the party arrives on it
+7E:05B1 1 nextY
+7E:05B2 1 arrival            note=upper half: facing, $F as it walks; lower half: how it comes
+7E:05B3 1 enterFlags         note=bits 0 a story script starts, nextX is a place; 1 from another map; 2 on the same map; 3 the map starts over; 4 the enter script runs for a loaded game; 5 it wants another map; 6 to escapePlace; 7 to the ship
+7E:05B4 1 comesByExit        note=0: map $F0 is not made anew
+7E:05B5 1 mapEvents          note=bit 1 the logic has threads, 5 show the rooms anew, 7 go to nextMap
+7E:05B6 1 mapIsBuilt         note=bit 0: the floor was put together at run time
+7E:05B7 1 ringsRun           note=bit 0 the ring of tools, 1 the ring for HP, 2 for MP
+7E:05B8 1 enterScript        note=number of the script that starts with bit 0 of enterFlags
+7E:05B9 2 mapWidth           note=of the main layer, in metatiles
+7E:05BB 2 mapHeight
+7E:05BD 1 restartX           note=where the party stands when the map starts over
+7E:05BE 1 restartY
+7E:05BF 1 restartFacing
+7E:05C0 1 escapeMap          note=where the way out of a dungeon leads; $FF: nowhere
+7E:05C1 1 escapePlace
+7E:0594 16 bgScroll          note=x and y for BG1 to BG4, for the NMI
+7E:0736 40 personState       note=bit 5: beaten
+7E:093B 32 openChests        note=one bit for each treasure chest of the game
+7E:097B 32 mapsSeen          note=one bit for each map
+7E:09A8 1 effectsWaited      note=bit 3: an effect for which everything waits is there
+7E:09A9 1 colorWork          note=bit 0 palette animation, 1 a ramp of the colours, 2 they get dim
+7E:09AA 1 mosaicRuns
+7E:09DF 1 shipPower          note=0 sails, 1 dives too, 2 flies too
+7E:09E0 1 shipState          note=0 on the water, 1 under it, 2 in the air, 3 to 6 on the way to a state; bit 7: there is no ship
+7E:09E1 1 aboardShip
+7E:09E2 1 shipFacing         note=0 up, 1 left, 2 down, 3 right
+7E:09E3 1 shipX              note=in squares of 16 pixels
+7E:09E4 1 shipY
+7E:09EE 1 shipPlace          note=place that the ship goes to when the map is loaded; 0: none
+7E:09C9 1 travelKind         note=1: go to the exit travelPlace, 2: go to returnX, returnY
+7E:0B63 2 resetCount         note=how often the player let a map start over
+7E:1271 1 whiteLevel         note=how white the picture is, with bits 5 to 7 set
+7E:120E 1 placeLeft          note=answer of MapTable_GetPersonPlace: the area of the person and its behaviour
+7E:120F 1 placeTop
+7E:1210 1 placeRight
+7E:1211 1 placeBottom
+7E:1212 1 placeBehaviour
+7E:121E 8 layerX             note=position of each layer, in pixels
+7E:1226 8 layerY
+7E:122E 8 rowPlace           note=row for the NMI: address in the tile map; 0: none
+7E:1236 8 columnBuffer
+7E:123E 8 rowPlace2
+7E:1246 8 columnPlace
+7E:1274 2 rampRed            note=how much brighter or darker the colours are
+7E:1276 2 rampGreen
+7E:1278 2 rampBlue
+7E:127A 2 rampStepRed
+7E:127C 2 rampStepGreen
+7E:127E 2 rampStepBlue
+7E:1280 1 rampClock
+7E:1281 1 rampTime           note=frames between two steps
+7E:1282 1 rampSteps          note=how many are left
+7E:1283 1 rampBits           note=bit 7 back to nothing, 6 darker
+7E:17AA 1 doorsBusy          note=a bit for each of doorStates that runs
+7E:17AB 1 doorBit
+7E:17AC 1 soundAsked         note=sound for the end of this frame; $FF: none
+7E:4000 $4000 attributeMap   note=one byte for each cell of the main layer (Map_BuildAttributes)
+7E:F000 $800 mapRecord       note=copy of the record of the map: a word, 21 offsets of tables, the tables (docs/map.md)
+7F:C000 $1000 roomBits       note=bits 12 and 13 of the cells of the main layer as the map has them
+7F:D000 8 layerData          note=for each layer: its place in the unpacked map
+7F:D008 8 layerCells
+7F:D010 8 layerWidth
+7F:D018 8 layerHeight
+7F:D020 8 layerMode          note=$FF: not there; the upper byte has the speeds of a layer that moves by itself
+7F:D028 8 layerTileX
+7F:D030 8 layerTileY
+7F:D038 2 layerCount         note=twice the number
+7F:D03A 2 metatileSet
+7F:D03C 2 metatileTiles      note=four words of a tile map for each metatile
+7F:D03E 2 metatileKinds      note=one byte for each
+7F:D046 1 patchX             note=a rectangle of cells that is copied within the map: target, source, size, layers
+7F:D047 1 patchY
+7F:D048 1 patchPiece
+7F:D049 1 patchHasThings     note=bit 7
+7F:D04A 1 patchFromX
+7F:D04B 1 patchFromY
+7F:D04C 1 patchWidth
+7F:D04D 1 patchHeight
+7F:D04E 1 patchDoor
+7F:D04F 8 doorNumbers        note=doors that move; bit 7: a chest
+7F:D057 8 doorStates         note=bit 7 it moves, 6 it closes, 3 and 4 clock, 0 the second picture
+7F:D05F 1 patchLayers        note=bits 0-3 the metatiles of layers 0-3, bits 4-7 their walls; both: height too
+7F:D060 1 doorSound
+7F:D067 2 keptPatchTarget
+7F:D069 2 keptPatchFrom
+7F:D06B 2 keptPatchSize
+7F:D06D 1 keptPatchLayers
+7F:D06E 1 nextPiece          note=what a thing becomes that was struck
+7F:D06F 1 struckThing
+7F:D081 2 shakeNowX          note=how far the picture is moved
+7F:D083 2 shakeNowY
+7F:D095 8 doorsOpen          note=one bit for each door of the map
+7F:D0A1 1 partyHold          note=bit 0: holds a thing, 1: pushes one, 2: hangs or climbs
+7F:D0A2 1 heldFigure         note=slot of the thing the party holds
+7F:D0A3 1 heldState          note=$FF: nothing in the hands; else the end of the motion starts event 0
+7F:D0A4 2 pieceColors        note=address of the colours of the piece that moves, bank 0
+7F:D0BE 1 thingNumber
+7F:D0BF 1 currentDoor        note=$FF: none
+7F:D0C6 3 animatedTiles      note=place of the pictures of the animated tiles
+7F:D0C9 2 animatedTilesList  note=place of the next step; $FFFF: none
+7F:D0EE 2 startLayerX
+7F:D0F0 2 startLayerY
+7F:D0F2 1 mosaicSize         note=upper half the size, lower half the speed
+7F:D0F3 1 mosaicClock        note=bit 7: it grows
+7F:D0F4 1 heldKind           note=number of the piece of the thing the party holds
+7F:D0F5 2 paletteAnimation   note=its place in bank $A1
+7F:D0F7 1 paletteTracks      note=how many colour changes run; 0: none
+7F:D0F8 2 paletteSource      note=in bank $9B
+7F:D0FA 2 paletteStart       note=$30; $20 when the map has a further layer with tiles of its own
+7F:D0FD 1 songAsked          note=song that the enter script wants; $FF: none
+7F:D0FE 1 vehicleLook        note=$71 to $73: the party sits in this boat; 0: it walks
+7F:D100 20 logicFlags       note=flags $00 to $9F; the first 32 stay from map to map, until the party is on the world map
+7F:D114 32 logicVariables   note=variables $A0 to $BF; LogicCmd_Kind, LogicCmd_SlideUp and others leave their answer in $BF
+7F:D18C 8 threadState       note=bit 7 there is a thread, bits 0-6 frames to wait
+7F:D1A0 2 chestList         note=place of the map's list of treasure chests, from ChestLists
+7F:D1A3 64 areaLeft         note=areas $E0 to $FA; right and bottom are the first column and row that do not belong to it
+7F:D1E3 64 areaTop
+7F:D223 64 areaRight
+7F:D263 64 areaBottom
+7F:D2A4 1 keptTileX
+7F:D2A5 1 keptTileY
+7F:D2A6 $E0 kindTraits       note=by the kind of a metatile or a thing, from $10: bit 0 can be cut, 1 something happens in an explosion, 2 can be lifted, 3 can be pushed, 4 can be struck, 5 burns
+7F:D386 $E0 kindTraits2      note=bit 1 it stops what flies, 2 the hook holds on it
+7F:D4E6 8 callDepth
+7F:D4F8 2 patchQueue         note=twice the number of patches for the NMI
+7F:D4FA 30 patchQueueSource  note=address in the map of the layer
+7F:D51A 30 patchQueueTarget  note=address in video memory
+7F:D53A 30 patchQueueRows
+7F:D5DC 192 thingCells       note=the cells that a thing covers, two words for each
+7F:D69C 48 thingX            note=things that lie on the map, up to 48; $FF: none
+7F:D6CC 48 thingY
+7F:D6FC 48 thingKind         note=number of its piece + $10
+7F:D72C 48 thingFigure       note=slot of the person that moves in its place
+7F:D75C 48 thingFlags        note=bit 7: there is one, bit 0: lifted while the map under it changes
+7F:D78C $80 pieceTile        note=first sprite tile of a piece that can move
+7F:D80C $80 pieceShape       note=2 * (width - 1) + height - 1
+7F:D88C $80 piecePalette
+7F:E69D 2 builtTiles         note=of a floor put together at run time: block of its tiles, palette, palette animation
+7F:E69F 2 builtPalette
+7F:E6A2 2 builtAnimation
+7F:EC00 $80 paletteTrackPlace
+7F:ED00 $80 paletteTrackTime
+# Cells of the whole game: the pad, the NMI and the screen
+7E:0040 1 frameCount         note=counted by the NMI
+7E:0046 1 padHeldLow         note=A $80, X $40, L $20, R $10
+7E:0047 1 padHeldHigh        note=B $80, Y $40, Select $20, Start $10, up 8, down 4, left 2, right 1
+7E:004A 1 padPressedLow      note=pressed or repeated since it was read last
+7E:004B 1 padPressedHigh
+7E:0068 2 nmiHook            note=routine that the NMI calls; none if the bank is 0
+7E:006A 1 nmiHookBank
+7E:0072 1 spritesAsked       note=bit 7: the NMI sends the table of the sprites
+7E:0073 1 colorsAsked        note=bit 0 the colours of the background, 1 the last ones of the sprites, 7 all
+7E:0074 1 mapsAskedNow       note=for the NMI: bit 7 windows, 5 background, 3 text
+7E:0100 512 spriteTable      note=128 sprites of the hardware, 4 bytes each
+7E:0300 32 spriteTableHigh
+7E:0320 512 colors           note=copy of the palettes; the sprites have the second half
+7E:0562 1 repeatMaskLow      note=buttons that repeat while they are held
+7E:0563 1 repeatMaskHigh
+7E:0564 1 textTiles          note=upper byte of a letter in the map: palette and priority
+7E:057C 1 debugMode          note=not 0: the tools of the makers are on
+7E:057D 4 moveCode           note=an mvn with its banks, and rts
+7E:0581 1 fadeControl        note=bit 7 runs, bit 6 to dark, bits 0-5 the speed
+7E:0582 1 fadeClock
+7E:0583 1 brightness
+# Scratch cells
+7E:008F 2 tileX              in=80:CBAE-80:EF2F,83:8000-84:0000 note=a square of the map, for the routines that look at the map
+7E:0091 2 tileY              in=80:CBAE-80:EF2F,83:8000-84:0000
+7E:009F 1 boundLeft          in=80:CBAE-80:EA5B,83:C7F8-83:D508 note=answer of Logic_GetArea
+7E:00A0 1 boundTop           in=80:CBAE-80:EA5B,83:C7F8-83:D508
+7E:00A1 1 boundRight         in=80:CBAE-80:EA5B,83:C7F8-83:D508
+7E:00A2 1 boundBottom        in=80:CBAE-80:EA5B,83:C7F8-83:D508
+7E:00A7 2 slot               in=80:CBAE-80:EA5B,83:8000-84:0000 note=the thread, a person or an effect; slot2 and slot3 are its double and triple
+7E:00A9 2 slot2              in=80:CBAE-80:EA5B,83:8000-84:0000
+7E:00AB 2 slot3              in=80:CBAE-80:EA5B,83:8000-84:0000
+# The makers' menu
+7E:0000 1 debugPage          in=85:8045-85:8850 note=first number of the page
+7E:0002 1 debugColumn        in=85:8045-85:8850
+7E:0003 1 debugRow           in=85:8045-85:8850
+7E:0006 1 debugFilesEmpty    in=85:8045-85:8850 note=a bit for each saved game that is not there
+7E:000D 1 debugOfLogic       in=85:8045-85:8850 note=not 0: flags and variables of the map logic

@@ -1,0 +1,109 @@
+# Persons have 40 slots, effects 32. Where an array serves both, the effects follow on the persons.
+7E:05C2 16 frameSource       note=pictures for the NMI, up to 8: address, bank, target, bytes; address 0: done
+7E:0732 2 frameQueue         note=twice their number
+7E:11D9 16 frameBank         scope=actor
+7E:11E9 16 frameTarget       scope=actor
+7E:11F9 16 frameSize         scope=actor
+7E:064A 32 effectMode        note=bits 0, 1 mirrored, 2 not to be seen, 3 it waits as the enemies do, 4 a pause after each move, 5 its picture is asked for, 6 it may move, 7 there is one
+7E:081E 64 travellerNumber   note=persons that go from map to map; $FF: none. The last place of the four arrays is the waiting boat: y, map, x, look
+7E:085E 64 travellerMap
+7E:089E 64 travellerPlace    note=row of the table of the persons; $FF: none
+7E:08DE 64 travellerLook
+7E:0926 5 partyOrder         note=numbers of the heroes; $FF: none
+7E:09A1 5 partyTrail         note=the last steps of the hero, first the newest; bit 7: made in this frame; $FF: none
+7E:1291 40 personForm        note=bits 0-2 free moves that are left, 3 and 4 kind of its frames, 5-7 voice
+7E:12B9 120 personSheet      note=address of the pictures, three bytes
+7E:1331 80 personVram        note=words
+7E:1381 80 personSendSize    note=words
+7E:13D1 80 personFrames      note=words, one of FrameTables
+7E:1471 40 drawnHeading      note=for which the picture was sent; $FF: send it
+7E:1499 32 ringItems         note=words, the tools that the party has
+7E:14B9 32 ringTools         note=the same, from the tool in the hand on
+7E:14D9 32 ringTilt
+7E:14F9 32 ringTurn
+7E:1519 32 ringPointX        note=radius times cosine of the angle
+7E:1539 32 ringPointY        note=and sine
+7E:1559 32 effectRing        note=number of the ring to which an effect belongs; $FF: none
+7E:1579 32 ringRadius        note=twice the pixels
+7E:1599 32 ringAngle
+7E:15B9 32 ringFlags         note=bit 0 reckon the place, 1 the point too, 2 the effect ends when the radius rests, 3 it may shrink to 0
+7E:15D9 32 ringRadiusSpeed   note=upper half: signed step, lower half: frames between two
+7E:15F9 32 ringRadiusClock
+7E:1619 32 ringRadiusAim     note=bit 7: there is one
+7E:1639 32 ringTiltSpeed
+7E:1659 32 ringTiltClock
+7E:1679 32 ringTiltAim
+7E:1699 32 ringTurnSpeed
+7E:16B9 32 ringTurnClock
+7E:16D9 32 ringTurnAim
+7E:1719 1 ringStep           note=angle between two effects of a ring
+7E:1724 2 hookSlot           note=slot2 of the effect that is the hook
+7E:E100 $80 spriteTiles      note=who has each square of video memory for sprites: slot + $80; 0: free
+7E:E200 $90 drawKeys         note=words, y in the picture; the greatest first
+7E:E300 $90 drawSlots
+7F:D070 1 effectFloor        note=height of the square in front of an effect
+7F:D0A6 8 effectLinks        note=effects that make a chain, the thread of the hook; $FF: none
+7F:D0B0 1 spritesUsed        note=by the last picture; $FF: not known
+7F:D4F3 1 givenPicture       note=for the commands that take it from here
+7F:D4F4 1 givenFrame
+7F:D4F5 1 unpackedPicture    note=which packed picture lies at 7E:A000; $FF: none
+7F:D90C 96 effectFrameSource note=address of the frame, three bytes
+7F:D9CC 32 effectFacing
+7F:DA2C 32 effectValue       note=height of the floor; or the frame, or what happens to a thing
+7F:DA4C 32 effectValue2      note=number of a picture
+7F:DA6C 64 effectMove        note=x and y in a frame, signed bytes; of a ring: x of the centre, a word
+7F:DAAC 64 effectMoveKept    note=what Effect_KeepSpeed keeps; of a ring: y of the centre
+7F:DAEC 32 effectClock       note=frames until the picture changes while it waits
+7F:DB0C 32 effectBits        note=bit 4 blinks, 5 its picture is its own, 6 everything waits for it, 7 a bomb
+7F:DB2C 32 effectFrame
+7F:DB4C 80 personWork        note=words for the motions: a square to go to, the number of rounds, a place in pixels
+7F:DB9C 80 personWork2       note=the start of a loop, a place in pixels
+7F:DBEC 80 personWork3       note=speed of a fall, offset x
+7F:DC3C 80 personWork4       note=its growth, offset y
+7F:DC8C $90 personShiftX     note=words: how far beside its place it is drawn; the 32 effects follow
+7F:DD1C $90 personShiftY
+7F:DDAC 2 linksPlace
+7F:DDAE $90 personPixelX     note=words; the 32 effects follow on the 40 persons
+7F:DE3E $90 personPixelY
+7F:DEEE 96 effectPlace       note=next command of the effect, three bytes
+7F:DFAE 32 effectWait        note=frames
+7F:DFCE 96 effectLoopPlace
+7F:E08E 32 effectLoopCount
+7F:E0AE 64 effectVram        note=words
+7F:E0EE 96 effectSheet       note=address of the pictures, three bytes
+7F:E1AE 32 effectPicture     note=number of EffectPictures, or bit 7 and that of a packed picture; $FF: none
+7F:E1CE 40 personColors      note=palette, twice its number
+7F:E1F6 32 effectColors      note=number of the palette
+7F:E216 40 personWidth       note=2: two squares wide
+7F:E23E 32 effectShape       note=as SpriteShapes; $FF: nothing to draw
+7F:E25E 40 personTile
+7F:E286 32 effectTile
+7F:E2A6 40 personTileHigh
+7F:E2CE 32 effectTileHigh
+7F:E2EE 40 personPose        note=added to the heading to choose the frame
+7F:E316 40 figureHeight
+7F:E33E 32 effectState
+7F:E35E 40 personBlink       note=clock and length, half a byte each
+7F:E386 32 effectBlink
+7F:E3A6 32 effectShares      note=effect whose tiles it shows; $FF: its own
+7F:E3C6 40 personWait        note=frames, in a dungeon moves of the party
+7F:E3EE 120 motionPlace      note=next command of the motion, three bytes
+7F:E466 40 personMotion      note=number of the motion
+7F:E48E 40 motionClock
+7F:E4B6 40 motionPixels      note=how far the step has gone
+7F:E4DE 40 personSpeed
+7F:E506 120 behaviourPlace   note=next command of the behaviour, three bytes
+7F:E57E 40 behaviourBits
+7F:E5A6 40 personAimX        note=of a figure: its piece
+7F:E5CE 40 personAimY
+7F:E5F6 40 roamLeft          note=area in which the person walks by itself; right and bottom do not belong to it
+7F:E61E 40 roamTop
+7F:E646 40 roamRight
+7F:E66E 40 roamBottom
+# Scratch cells
+7E:002A 2 programPlace       in=83:C7F8-83:DF87 note=the command that runs
+7E:0097 1 drawAttributes     in=83:A21A-83:A686
+7E:009D 1 drawTile           in=83:A21A-83:A686
+7E:005F 1 drawCount          in=83:A21A-83:A686 note=number of the next sprite
+7E:009A 1 stepWidth          in=83:C079-83:C0EF,83:C7F8-83:DF87 note=width of who wants to step
+7E:0094 1 wayFacing          in=83:C079-83:C0EF,83:C7F8-83:DF87 note=direction of the look or of the way

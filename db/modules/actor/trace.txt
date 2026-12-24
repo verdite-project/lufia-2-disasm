@@ -1,0 +1,9 @@
+# The programs of motions, effects and behaviours are files of one piece each: their words count from their start.
+unit 91:8000-91:8EC7
+unit 91:8EC7-91:9AFF
+unit 91:A1D4-91:A807
+# Looks: the record of each, with the address of its pictures; frame tables; pictures of effects
+ptrfield CF:F000 ptr16 bank=CF stride=2 count=251
+ptrfield CF:F1F8 ptr24 stride=5 count=243
+ptrfield 83:AC14 ptr16 bank=83 stride=2 count=3
+ptrfield 83:F388 ptr24 stride=4 count=30

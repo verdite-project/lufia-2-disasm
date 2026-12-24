@@ -1,6 +1,0 @@
-# The records of the maps count from the start of the scripts
-83:B5BF .loword(Script_Maps)
-83:B5CC ^Script_Maps
-# Texts at the start of bank $85; the first address of a bank
-8E:B607 ^Text_Found << 16
-8E:B7DE $8000

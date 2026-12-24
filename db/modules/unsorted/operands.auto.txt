@@ -13,18 +13,6 @@
 82:E729 .loword(Shop_Records)  # ptr24 low word to 82:E729, used by [$0008]
 82:E72E ^Shop_Records  # ptr24 bank byte of the pointer at 82:E729
 82:E73E .loword(Shop_Records)  # ptr24 table base added to an offset, stored to [$0008] (bank $97)
-83:967B .loword(data_839F3F)  # mvn source of 83:9684
-83:9684 data_839F3F,$7F0000  # mvn bank of 83:9684
-83:9687 .loword(data_839F45)  # mvn source of 83:9690
-83:9690 data_839F45,$7F0000  # mvn bank of 83:9690
-83:B015 .loword(data_9F8500)  # ptr24 low word to 83:B015, used by [$4302]
-83:B01B ^data_9F8500  # ptr24 bank byte of the pointer at 83:B015
-83:B03B .loword(data_A5E2FC)  # ptr24 low word to 83:B03B, used by [$4302]
-83:B041 ^data_A5E2FC  # ptr24 bank byte of the pointer at 83:B03B
-83:B06E .loword(data_A6BF00)  # mvn source of 83:B077
-83:B077 data_A6BF00,$000000  # mvn bank of 83:B077
-83:B07A .loword(data_A6FB0D)  # mvn source of 83:B083
-83:B083 data_A6FB0D,$000000  # mvn bank of 83:B083
 84:82ED .loword(data_9FBA80)  # ptr24 low word to 84:82ED, used by [$4302]
 84:82F3 ^data_9FBA80  # ptr24 bank byte of the pointer at 84:82ED
 84:A4B2 .loword(data_9F8500)  # ptr24 low word to 84:A4B2, used by [$4302]

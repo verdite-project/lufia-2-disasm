@@ -1,0 +1,2 @@
+83:83EB-83:84E1 scope=battle
+83:B8BF-83:BA06 scope=battle

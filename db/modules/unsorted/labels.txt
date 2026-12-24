@@ -1,3 +1,14 @@
 # <address> <kind> <name>
 96:CF69 table ItemRecords
 9E:C7E8 data ItemNames
+91:FFCA data IrisTreasures
+91:FFDC data CaveCommonThings
+93:D59B data PatternByNeighbours
+93:D69B data PatternRows
+94:D2BF data CaveRecord1
+94:D54E data CaveRecord0
+94:D61F data CaveRecord2
+94:D95C data CaveEnemySteps
+94:DDF6 data EnemyLooks
+94:EEA0 data KeptThings
+94:F13D data CaveRareThings

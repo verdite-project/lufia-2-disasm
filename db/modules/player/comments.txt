@@ -1,0 +1,121 @@
+83:BA06 head Looks for a person in front of the party, over a counter too, on the same height. Out: carry set, $56 = its
+83:BA06 head slot, X the same. Called with jsr. Needs 8-bit A. Clobbers A, X, $54, $56-$57, $8F-$92.
+83:BA54 head By personFacing.
+83:BA5C head Goes with tileX, tileY to the next square where somebody stands; behind a wall one or two more are looked at.
+83:BA5C head Out: Z clear if somebody is there. Called through a table. Needs 8-bit A and 16-bit index. Clobbers A, X,
+83:BA5C head $90-$92.
+83:BA76 head Out: Z clear if somebody stands at tileX, tileY. Called with jsr. Needs 8-bit A and 16-bit index. Clobbers A, X,
+83:BA76 head $90, $92.
+83:BA80 head The same to the left. Called through a table. Needs 8-bit A and 16-bit index. Clobbers A, X, $8F-$90, $92.
+83:BA96 head The same upwards. Called through a table. Needs 8-bit A and 16-bit index. Clobbers A, X, $90-$92.
+83:BAAC head The same to the right. Called through a table. Needs 8-bit A and 16-bit index. Clobbers A, X, $8F-$90, $92.
+83:BAC2 head In: tileX, tileY. Out: carry set, X and $56 = slot of a person from 8 on that stands there; both squares of a
+83:BAC2 head wide one count. Called with jsr. Needs 8-bit A and 16-bit index. Clobbers A, X, $56-$57.
+83:BB08 head Starts the script of a person and lets it and the party look at each other. In: X = its slot. Out: carry set if
+83:BB08 head it has no script or walks. Called with jsr. Needs 8-bit A and 16-bit index. Clobbers A, X, Y, $54-$5A, $8F, $91,
+83:BB08 head $A7-$AD.
+83:BB76 head Sets the interpreter to run from scriptPos in the next frame. Called with jsr. Needs 8-bit A and 16-bit index.
+83:BB76 head Clobbers A.
+83:BB93 head Every person in turn: slot 0 by the pad, unless a script or a behaviour moves it, the others by their behaviour;
+83:BB93 head then the motion that each has goes on. Returns with 8-bit A and index. Called with jsl. Needs 8-bit A and 16-bit
+83:BB93 head index. Clobbers A, X, Y, $A7 and in what it calls more of the direct page.
+83:BBF3 head Lets the pad steer the party if nothing else holds it: one way on maps where the enemies move by steps (bit 0 of
+83:BBF3 head textStyle), another one elsewhere. Called with jsr. Needs 8-bit A. Clobbers A, X, Y and in what it calls more of
+83:BBF3 head the direct page.
+83:BC28 head Puts down the thing it holds with A or L, opens the ring of tools with Select, acts with A or L, strikes with B,
+83:BC28 head uses the tool with Y, and else walks. Called with jsr. Needs 8-bit A and 16-bit index. Clobbers A, X, Y, $A7 and
+83:BC28 head in what it calls more of the direct page.
+83:BCC8 head A step in the direction of the pad: with R it only turns. A closed way gives a jump down from an edge, a door
+83:BCC8 head that opens, a thing that is pushed (with A or L held), or steps on the spot. Called with jsr. Needs 8-bit A and
+83:BCC8 head 16-bit index. Clobbers A, X, Y, $54, $A7 and in what it calls more of the direct page.
+83:BDFC head The party stands on a metatile of kind 1, an edge, and walks against it: it jumps to the lower floor two or
+83:BDFC head three squares further, if the place is free. Not upwards. Out: carry set if it jumps. Event 1 of the logic comes
+83:BDFC head with it. Called with jsr. Needs 8-bit A and 16-bit index. Clobbers A, X, Y, $54-$56, $5D, $8F, $91.
+83:BE33 head By personFacing: down, left, up, right. Upwards there is no jump.
+83:BE3B head Called through a table. Needs 8-bit A and 16-bit index. Clobbers A, X, $8F, $91.
+83:BE3F head Called through a table. Needs 8-bit A and 16-bit index. Clobbers A, X, $8F, $91.
+83:BE43 head Goes to the square where the jump ends. Out: carry set if it is lower and free. Called through a table. Needs
+83:BE43 head 8-bit A and 16-bit index. Clobbers A, X, $91.
+83:BE64 head Turns the party to the direction of the pad, over a side when it looked the other way. Called with jsr. Needs
+83:BE64 head 8-bit A and 16-bit index. Clobbers A, X, $54, $8F, $91.
+83:BE90 head A or L: a program of the map for the place ahead, a chest, a person, a thing to lift, and with L also the sword
+83:BE90 head or the tool. Holding a heavy thing begins here too. Out: carry set if something came of it. Called with jsr.
+83:BE90 head Needs 8-bit A and 16-bit index. Clobbers A, X, Y and in what it calls more of the direct page.
+83:BF33 head Out: tileX, tileY = the square in front of the party. Called with jsr. Needs 8-bit A and 16-bit index. Clobbers
+83:BF33 head A, X, $8F, $91.
+83:BF3E head Puts the thing down that the party holds, if the square in front is free, on the same height and no water, hole
+83:BF3E head or stairs. Called with jsr. Needs 8-bit A and 16-bit index. Clobbers A, X, Y, $54, $56, $65, $8F-$92, $9A,
+83:BF3E head $A7-$AD.
+83:BFB4 head Lifts the thing in front, if it lies on the same height. Out: carry set. Called with jsr. Needs 8-bit A and
+83:BFB4 head 16-bit index. Clobbers A, X, $56, $8F, $91, $A7-$AD.
+83:C01C head Pushes the heavy thing in front by a square, if there is room. In: $23 = direction of the pad. Out: carry set if
+83:C01C head it goes. Called with jsr. Needs 8-bit A and 16-bit index. Clobbers A, X, Y, $22, $54, $56, $8F-$92, $94, $9A,
+83:C01C head $9F-$A0, $A7-$AD.
+83:C079 head Whether a thing can go one square further. In: A = direction as in personFacing, tileX, tileY. Out: carry set if
+83:C079 head so. Called with jsl. Needs 8-bit A and 16-bit index. Clobbers A, X, Y, $56, $8F-$92, $94, $9A.
+83:C0EF head Out: tileX, tileY = where the party stands. Called with jsr. Needs 8-bit A and 16-bit index. Clobbers A, $8F,
+83:C0EF head $91.
+83:C0FA head Closes the window that shows for a time, as the party walks on. Called with jsr. Needs 8-bit A and 16-bit index.
+83:C0FA head Clobbers A.
+83:C108 head Takes a free slot for the thing that the party lifts or pushes. Out: heldFigure. Called with jsl. Needs 8-bit A
+83:C108 head and 16-bit index. Clobbers A, X, $A7-$AD.
+83:C110 head In: X = slot. Makes a figure without a look of its own at the place of the party; Person_SetPiece gives it a
+83:C110 head picture.
+83:C161 head Out: carry set if a direction is held; $22 = 0 up, 1 down, 2 left, 3 right, $23 = the same as in personFacing,
+83:C161 head padMotion = $22. Of two directions PadMotions says which one counts. Called with jsr. Needs 8-bit A and 16-bit
+83:C161 head index. Clobbers A, X, $22-$23, $4B.
+83:C17F head Needs 8-bit A and 16-bit index.
+83:C180 head Ends the hold on a heavy thing. Called with jsr. Needs 8-bit A and 16-bit index. Clobbers A.
+83:C1A5 head Number of a direction for motions (0 up, 1 down, 2 left, 3 right) by personFacing.
+83:C1AC head The opposite way, as in personFacing, by number of a direction.
+83:C1B0 head The way as in personFacing by number of a direction.
+83:C1B4 head A or L talks and opens chests; else the party walks, opens doors and takes a ship. With debugMode and Select a
+83:C1B4 head fight starts. Called with jsr. Needs 8-bit A and 16-bit index. Clobbers A, X, Y and in what it calls more of the
+83:C1B4 head direct page.
+83:C246 head Out: A = the direction of the pad as in personFacing. Called with jsr. Needs 8-bit A and 16-bit index. Clobbers
+83:C246 head A, X.
+83:C24F head Uses the tool in the hand of the first hero. Its number for this is the lower half of the second byte of the
+83:C24F head item's record: 1 arrow, 3 hook, 4 bomb, 6 fire arrow, 7 hammer. Not on stairs or in water (kinds 2, 3) and not
+83:C24F head in a boat; a bomb not on the kinds 7, $0A, $0E or where an effect is already. Called with jsr. Needs 8-bit A and
+83:C24F head 16-bit index. Clobbers A, X, Y, $54-$56, $5D, $8F-$92, $94, $A7-$AD.
+83:C2FE head In: B = bits for partyHold, A = effect. The party stays held until the effect lets it go. Out: carry set. Called
+83:C2FE head with jsr. Needs 8-bit A and 16-bit index. Clobbers A, X, $54, $94, $A7-$AD.
+83:C311 head In: A = effect. The party makes the motion of using a tool, and is busy (bit 3 of partyHold) until the effect
+83:C311 head ends. Out: carry set. Called with jsr. Needs 8-bit A and 16-bit index. Clobbers X, $54, $A7-$AD.
+83:C32D head Out: A = number of the direction in which the party looks, 0 up, 1 down, 2 left, 3 right; slot = the party.
+83:C32D head Called with jsr. Needs 8-bit A and 16-bit index. Clobbers A, X, $A7-$AD.
+83:C33D head Out: carry set if an effect is at tileX, tileY. Called with jsr. Needs 8-bit A and 16-bit index. Clobbers A, X,
+83:C33D head Y, $90, $92.
+83:C375 head B: strikes with the sword. Starts event 7 of the logic and the program of the place (table lift), then cuts what
+83:C375 head lies ahead if it can be cut (bit 0 of its flags); else it strikes the air or something hard. Called with jsr.
+83:C375 head Needs 8-bit A and 16-bit index. Clobbers A, X, Y, $00-$01, $54-$5B, $5D-$66, $8F-$92, $94-$97, $9F-$A2, $A7-$AD.
+83:C3DC head Out: Z clear if what is ahead can be cut and the floor is as high, or the party looks up. A = its flags. patchX,
+83:C3DC head patchY = the square ahead. Called with jsr. Needs 8-bit A and 16-bit index. Clobbers A, X, $56, $8F, $91.
+83:C40E head Out: carry set if the sword reaches the square ahead: the party is not on kind 2 or 3, and the square is not
+83:C40E head higher, or it looks up. floorHere, floorAhead, kindHere. Called with jsr. Needs 8-bit A and 16-bit index.
+83:C40E head Clobbers A, X, $8F, $91.
+83:C442 head Starts the effect of a piece at the slot of the party. Needs 8-bit A and 16-bit index. Clobbers A, X, $54, $5A,
+83:C442 head $A7-$AD.
+83:C460 head Opens the ring with the tools that are in the bag, and Selan's spell behind it. Nothing without a tool or while
+83:C460 head a ring runs. Out: ringTools with the tool in the hand first, bit 0 of ringsRun; the colours get dim. Called with
+83:C460 head jsr. Needs 8-bit A and 16-bit index. Clobbers A, X, Y, $00-$0A, $0E-$0F, $54-$58, $A7-$AD.
+83:C5FE head Gives a sprite of the ring the picture of its tool. In: Y = place in ringTools, slot = the sprite. Out: Y two
+83:C5FE head further. Called with jsr. Needs 16-bit index. Clobbers A, X, Y, $54.
+83:C633 head The items that the ring shows, up to 0.
+83:C63F head Numbers of the tools, up to $FF; ToolRing_SetPicture looks up its row here.
+83:C646 head Picture of the effect for each.
+83:C64C head Its frame.
+83:C652 head In: A = number of a spell. Out: carry set if a hero of the party knows it. Called with jsl. Needs 8-bit A and
+83:C652 head 16-bit index. Clobbers A, X, Y, $54, $56-$57.
+83:C692 head In: thingNumber. Out: A = the second byte of the item's record; bits 0 to 3 the kind of the tool. Keeps X.
+83:C692 head Called with jsr. Needs 16-bit index. Clobbers A.
+83:C6AA head Changes the moves of all sprites of a ring. In: $54 = ring; $58, $59 = what changes: a bit for each row of
+83:C6AA head RingChanges; $55 to $5B, $63 to $65 the values. Called with jsl. Needs 8-bit A and 16-bit index. Clobbers A, X,
+83:C6AA head Y, $5D-$5E, $60-$61.
+83:C6FB head Rows of five bytes: bits to set in ringFlags with bit 7 for "bit of $59", the bit, the address of the values of
+83:C6FB head the sprites, the cell with the new value; 0 ends it.
+83:C729 head Makes sprites that go round a point. In: $00 how many, $01 number of the ring, $02, $04 the centre in pixels,
+83:C729 head $06 twice the radius, $08 tilt, $09 turn, $0A effect, $0E, $0F its picture and frame. Out: ringStep = the angle
+83:C729 head between two of them. Keeps the widths. Called with jsl. Any widths. Clobbers A, X, Y, $07, $54, $A7-$AD.
+83:C7C7 head The party has done something: everybody else and every effect may make one move (bit 6 of personFlags and
+83:C7C7 head effectMode). Keeps the widths. Called with jsr. Any widths. Clobbers A, X.

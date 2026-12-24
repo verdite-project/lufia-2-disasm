@@ -1,0 +1,87 @@
+# Code map written by tools/dis/trace.py -- do not edit by hand.
+# Change the seeds (db/seeds.txt, trace.txt in this directory) and re-run the tracer.
+# code <range> <A width> <index width> <tier>   tier 1 = reached from a vector or a
+#   hand-verified seed, tier 2/3 = heuristic (see docs/database.md)
+# jumptable <range> ...  16-bit code pointers read by the dispatch at site= (minus1: the byte before,
+#   as RTS takes it)
+# immptr <site> <target>  the immediate at <site> is the low word of the code address <target>
+#   (minus1: of the byte before it)
+code 83:8000-83:812E m8 x16 t1
+code 83:812E-83:829F m8 x16 t1
+code 83:829F-83:82A0 m8 x8 t1
+code 83:82A0-83:831E m8 x16 t1
+code 83:831E-83:8327 m16 x16 t1
+code 83:8327-83:8655 m8 x16 t1
+code 83:8655-83:8674 m8 x8 t1
+code 83:8674-83:8682 m8 x16 t1
+code 83:8682-83:8B40 m8 x16 t1
+code 83:8B40-83:8C82 m8 x16 t1
+code 83:8C8A-83:8D95 m8 x16 t1
+code 83:8D95-83:8D98 m16 x16 t1
+code 83:8D98-83:8D9B m8 x16 t1
+code 83:8D9B-83:8D9D m16 x16 t1
+code 83:8D9D-83:8D9F m8 x16 t2
+code 83:8D9F-83:8DA5 m8 x16 t1
+code 83:8DA5-83:8DA8 m16 x16 t1
+code 83:8DA8-83:8DAB m8 x16 t1
+code 83:8DAB-83:8DF0 m16 x16 t1
+code 83:8DF0-83:8E0C m16 x16 t1
+code 83:8E0C-83:8E1A m16 x16 t1
+code 83:8E1A-83:8E1D m8 x16 t1
+code 83:8E1D-83:8E2B m16 x16 t1
+code 83:8E2B-83:8E44 m8 x16 t1
+code 83:8E4C-83:8FF0 m8 x16 t1
+code 83:9000-83:900C m16 x16 t1
+code 83:900C-83:9013 m8 x16 t1
+code 83:9FA9-83:9FB7 m8 x8 t1
+code 83:9FB7-83:9FC3 m8 x8 t1
+code 83:9FC3-83:9FE0 m8 x16 t1
+code 83:9FE0-83:9FE1 m8 x8 t1
+code 83:9FE1-83:A070 m8 x16 t1
+code 83:A070-83:A21A m8 x8 t1
+code 83:ACB7-83:B007 m8 x8 t1
+code 83:B007-83:B15E m8 x16 t1
+immptr 83:B0E7 83:9FA9
+code 83:B18E-83:B220 m8 x16 t1
+code 83:B220-83:B254 m8 x16 t2
+code 83:B254-83:B478 m8 x16 t1
+code 83:B478-83:B503 m8 x8 t1
+code 83:B503-83:B66E m8 x16 t1
+code 83:B66E-83:B8BE m8 x16 t1
+code 83:B8BE-83:B9F6 m8 x16 t1
+code 83:F410-83:F672 m8 x16 t1
+code 83:F672-83:F731 m16 x16 t1
+code 83:F731-83:F747 m16 x16 t1
+code 83:F747-83:F784 m8 x16 t1
+code 83:F784-83:F795 m16 x16 t1
+code 83:F795-83:F86B m8 x16 t1
+code 83:F86B-83:F8A8 m8 x16 t1
+code 83:F8A8-83:F91E m16 x16 t1
+code 83:F91E-83:F91F m8 x16 t1
+code 83:F91F-83:F933 m16 x16 t1
+code 83:F933-83:F97C m8 x16 t1
+code 83:F984-83:FA8A m8 x16 t1
+code 83:FA8A-83:FAA7 m16 x16 t1
+code 83:FAA7-83:FACB m16 x16 t1
+code 83:FACB-83:FAD4 m8 x16 t1
+code 83:FAD4-83:FAE6 m16 x16 t1
+code 83:FAE6-83:FB05 m16 x16 t1
+code 83:FB05-83:FB12 m8 x16 t1
+code 83:FB12-83:FB1A m8 x16 t1
+jumptable 83:FB1A-83:FB22 site=83:FB17 bank=83 m8 x16
+code 83:FB22-83:FB61 m8 x16 t1
+code 83:FB61-83:FB71 m8 x16 t2
+code 83:FB71-83:FBC6 m8 x16 t1
+jumptable 83:FBC6-83:FBCE site=83:FBC2 bank=83 m8 x16 call
+code 83:FBCE-83:FD0B m8 x16 t1
+code 85:8045-85:826A m8 x16 t1
+code 85:826A-85:8277 m16 x16 t1
+code 85:8277-85:829D m16 x16 t1
+code 85:829D-85:830A m8 x16 t1
+code 85:8312-85:831F m8 x16 t1
+code 85:831F-85:8322 m8 x16 t2
+code 85:8322-85:84A4 m8 x16 t1
+code 85:84A4-85:84C6 m8 x16 t1
+code 85:84C6-85:8509 m8 x16 t2
+code 85:8509-85:850E m8 x16 t2
+code 85:850E-85:8523 m8 x16 t1

@@ -1,0 +1,3 @@
+# Records and palettes of the tilesets
+ptrfield 83:9F73 ptr24 stride=3 count=4
+ptrfield 83:9F85 ptr24 stride=3 count=12

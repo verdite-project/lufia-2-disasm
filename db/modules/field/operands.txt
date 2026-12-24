@@ -1,0 +1,32 @@
+# The records of the maps count from the start of the file: word below $8000 and bank, to which these are added.
+83:B5BF .loword(Script_Maps)
+83:B5CC ^Script_Maps
+# The index does not begin at 0: effects are figures 40 to 71, kinds of metatiles begin at $10, a queue counts down to 2.
+83:A1AA patchQueueSource-2
+83:A1B0 patchQueueTarget-2
+83:A1B6 patchQueueRows-2
+83:F41C pieceShape-$10
+83:FB45 kindTraits2-$10
+83:FB4A kindTraits-$10
+83:FB5A kindTraits-$10
+83:FB6A kindTraits2-$10
+83:FB96 kindTraits-$10
+83:FCE8 effectVram-$50
+83:FCF3 effectFrameSource+2-$78
+83:FCFC effectFrameSource-$78
+# Second byte of the rows of a table
+83:B0FC FieldRegisters+1
+# Texts of the makers
+85:8080 .loword(DebugText_Events)
+85:8087 .loword(DebugText_Logic)
+85:808A ^DebugText_Events
+85:818B ^DebugText_Menu
+85:818F .loword(DebugText_Menu)
+85:82C4 ^DebugText_Flag
+85:82C8 .loword(DebugText_Flag)
+85:82E8 ^DebugText_Variable
+85:82EC .loword(DebugText_Variable)
+85:8329 ^DebugText_Saves
+85:832D .loword(DebugText_Saves)
+85:8353 ^DebugText_Empty
+85:8357 .loword(DebugText_Empty)
