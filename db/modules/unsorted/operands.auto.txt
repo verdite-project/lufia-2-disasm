@@ -26,9 +26,9 @@
 81:C625 .loword(data_85F2CC)  # xptr X holds the address, used as the index of 85:94FE
 81:D14C .loword(data_85F05E)  # xcell stored to $001C, which indexes 81:D1C1
 81:D97C .loword(data_85F077)  # xptr X holds the address, used as the index of 81:D98B
-81:EC8A .loword(data_85B2A1)  # xptr X holds the address, used as the index of 81:EC90
-81:ED4C .loword(data_85B395)  # xptr X holds the address, used as the index of 81:EEA1
-81:FC35 .loword(data_9685C0)  # xptr adc base, then the index of 81:FC43
+81:EC8A .loword(Hero_NewGame)  # xptr X holds the address, used as the index of 81:EC90
+81:ED4C .loword(Hero_SecondGame)  # xptr X holds the address, used as the index of 81:EEA1
+81:FC35 .loword(Enemy_Records)  # xptr adc base, then the index of 81:FC43
 82:A55D ^data_82A604  # ptr24 bank byte of the pointer at 82:A561
 82:A561 .loword(data_82A604)  # ptr24 low word to 82:A561, used by [$0008]
 82:C88E .loword(data_9F8366)  # mvn source of 82:C897
@@ -39,9 +39,9 @@
 82:D543 data_9F8380,$000000  # mvn bank of 82:D543
 82:D6E2 ^data_8ED8EB  # ptr24 bank byte of the pointer at 82:D6E6
 82:D6E6 .loword(data_8ED8EB)  # ptr24 low word to 82:D6E6, used by [$005D]
-82:E729 .loword(data_97EE9F)  # ptr24 low word to 82:E729, used by [$0008]
-82:E72E ^data_97EE9F  # ptr24 bank byte of the pointer at 82:E729
-82:E73E .loword(data_97EE9F)  # ptr24 table base added to an offset, stored to [$0008] (bank $97)
+82:E729 .loword(Shop_Records)  # ptr24 low word to 82:E729, used by [$0008]
+82:E72E ^Shop_Records  # ptr24 bank byte of the pointer at 82:E729
+82:E73E .loword(Shop_Records)  # ptr24 table base added to an offset, stored to [$0008] (bank $97)
 83:967B .loword(data_839F3F)  # mvn source of 83:9684
 83:9684 data_839F3F,$7F0000  # mvn bank of 83:9684
 83:9687 .loword(data_839F45)  # mvn source of 83:9690

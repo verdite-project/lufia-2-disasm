@@ -6,6 +6,7 @@ back into the bytes of the ROM. The build uses the files; without a change it gi
 | Codec | Files in `assets/` | Page |
 |---|---|---|
 | `packed` | the 680 packed blocks: pictures and tiles as PNG, everything else unpacked | [packing.md](packing.md) |
+| `stats` | enemies, groups, items, spells, IP skills, capsule monsters, growth, shops, and the scripts of the fights | [stats.md](stats.md) |
 
 ```
 python tools/formats/<codec>/cli.py extract     ROM -> assets/<codec>/

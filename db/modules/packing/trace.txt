@@ -42,5 +42,3 @@ unit CE:F316-CF:80B6
 
 seed 81:F1AB m8 x16 t2      # a whole routine between two others, with the same first instructions as 81:F194; nothing calls it
 
-# The records of the items hold distances from the table (its words) and from the record (words 0-3), and what these lead to
-unit 96:CF69-96:FADD
