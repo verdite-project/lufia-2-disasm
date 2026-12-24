@@ -1,8 +1,12 @@
 # <range, end exclusive>  <module>  <source file>  [run=BB] [fixed]     (docs/database.md of the toolkit)
 # A first cut: split and name the files as the subsystems become known.
-80:8000-80:FFAA  system  system/bank_80.s  run=80
+80:8000-80:8E9D  system  system/bank_80.s  run=80
+80:8E9D-80:9037  packing  packing/unpack.s  run=80
+80:9037-80:FFAA  system  system/bank_80_rest.s  run=80
 80:FFAA-81:0000  system  system/header.s  run=00  fixed
-81:8000-82:0000  unsorted  unsorted/bank_81.s
+81:8000-81:F194  unsorted  unsorted/bank_81.s
+81:F194-81:F2E7  packing  packing/record.s
+81:F2E7-82:0000  unsorted  unsorted/bank_81_rest.s
 82:8000-83:0000  unsorted  unsorted/bank_82.s
 83:8000-84:0000  unsorted  unsorted/bank_83.s
 84:8000-85:0000  unsorted  unsorted/bank_84.s

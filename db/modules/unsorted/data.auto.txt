@@ -5,5 +5,6 @@
 85:EFD3 +$E ptr16 bank=85  # loaded at 85:917C, used as the index of 85:918A
 86:88B5 +$9 ptr24  # loaded at 86:8878/86:8886 as address and bank
 86:EBA7 +$5E ptr16 bank=86  # loaded at 86:E0C2 into pointer $0000
+A7:8000 +$7FB ptr24 lin=27  # packed: directory
 CF:F000 +$1F6 ptr16 bank=CF  # loaded at 83:9A55, used as the index of 83:9A5C
 CF:FC98 +$24 ptr16 bank=A1  # loaded at 80:EFD3, used as the index of 80:EFE5
