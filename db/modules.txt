@@ -9,7 +9,9 @@
 80:BD6C-80:C1DF  script  script/commands_2.s  run=80
 80:C1DF-80:CA14  text  text/window.s  run=80
 80:CA14-80:CBAE  script  script/command_table.s  run=80
-80:CBAE-80:FFAA  system  system/bank_80_cbae.s  run=80
+80:CBAE-80:EA5B  logic  logic/logic.s  run=80
+80:EA5B-80:F47A  map  map/load.s  run=80
+80:F47A-80:FFAA  map  map/draw.s  run=80
 80:FFAA-81:0000  system  system/header.s  run=00  fixed
 81:8000-81:895E  battle  battle/flow.s
 81:895E-81:A79A  battle  battle/animation.s
@@ -46,7 +48,8 @@
 85:DE8E-85:EC81  battle  battle/enemies.s
 85:EC81-85:F2D7  battle  battle/round.s
 85:F2D7-86:0000  unsorted  unsorted/bank_85_rest.s
-86:8000-87:0000  unsorted  unsorted/bank_86.s
+86:8000-86:919E  unsorted  unsorted/bank_86.s
+86:919E-87:0000  worldmap  worldmap/worldmap.s
 87:8000-88:0000  script  script/maps_87.s
 88:8000-89:0000  script  script/maps_88.s
 89:8000-8A:0000  script  script/maps_89.s
@@ -57,14 +60,15 @@
 8E:8000-8E:B000  script  script/maps_8e.s
 8E:B000-8E:EA00  unsorted  unsorted/bank_8e.s
 8E:EA00-8F:0000  text  text/dictionary.s
-8F:8000-90:0000  unsorted  unsorted/bank_8f.s
-90:8000-90:C000  unsorted  unsorted/bank_90.s
+8F:8000-90:0000  logic  logic/programs_8f.s
+90:8000-90:C000  logic  logic/programs_90.s
 90:C000-90:FD37  sound  sound/driver.s
 90:FD37-91:0000  unsorted  unsorted/bank_90_fd37.s
-91:8000-92:0000  unsorted  unsorted/bank_91.s
-92:8000-93:0000  unsorted  unsorted/bank_92.s
-93:8000-94:0000  unsorted  unsorted/bank_93.s
-94:8000-95:0000  unsorted  unsorted/bank_94.s
+91:8000-91:A807  unsorted  unsorted/bank_91.s
+91:A807-92:0000  map  map/records_91.s
+92:8000-93:0000  map  map/records_92.s
+93:8000-94:0000  map  map/records_93.s
+94:8000-95:0000  map  map/records_94.s
 95:8000-96:0000  unsorted  unsorted/bank_95.s
 96:8000-97:0000  unsorted  unsorted/bank_96.s
 97:8000-98:0000  unsorted  unsorted/bank_97.s
@@ -125,4 +129,5 @@ CB:8000-CC:0000  unsorted  unsorted/bank_cb.s
 CC:8000-CD:0000  unsorted  unsorted/bank_cc.s
 CD:8000-CE:0000  unsorted  unsorted/bank_cd.s
 CE:8000-CF:0000  unsorted  unsorted/bank_ce.s
-CF:8000-D0:0000  unsorted  unsorted/bank_cf.s
+CF:8000-CF:F72E  unsorted  unsorted/bank_cf.s
+CF:F72E-D0:0000  map  map/tables.s

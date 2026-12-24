@@ -1,0 +1,42 @@
+# Operand expressions derived by tools/dis/reloc.py (toolkit/snesdis/model/ptrs.py) -- do not edit.
+# A hand-written operands.txt line for the same address always wins. After `#`: the evidence.
+86:92FE .loword(data_86DC8F)  # xptr X holds the address, used as the index of 86:947A
+86:93C1 .loword(data_86F32C)  # xptr X holds the address, used as the index of 86:EA45
+86:9409 .loword(data_86DD07)  # xptr X holds the address, used as the index of 86:947A
+86:9DFE .loword(data_86DD31)  # xptr X holds the address, used as the index of 86:947A
+86:9FBA .loword(data_86DC59)  # xptr X holds the address, used as the index of 86:947A
+86:A126 .loword(data_86DC6D)  # xptr X holds the address, used as the index of 86:947A
+86:AF3A .loword(data_86DD55)  # xptr X holds the address, used as the index of 86:947A
+86:AF88 .loword(data_86DDA3)  # xptr X holds the address, used as the index of 86:947A
+86:AF90 .loword(data_86DDE3)  # xptr X holds the address, used as the index of 86:947A
+86:AF98 .loword(data_86DE39)  # xptr X holds the address, used as the index of 86:947A
+86:AFA0 .loword(data_86DE81)  # xptr X holds the address, used as the index of 86:947A
+86:AFA8 .loword(data_86DECF)  # xptr X holds the address, used as the index of 86:947A
+86:AFB2 .loword(data_86DF1D)  # xptr X holds the address, used as the index of 86:947A
+86:AFE3 .loword(data_86DF4F)  # xptr X holds the address, used as the index of 86:947A
+86:B162 .loword(data_86DF71)  # xptr X holds the address, used as the index of 86:947A
+86:B30B .loword(data_A6B420)  # mvn source of 86:B315
+86:B315 data_A6B420,$7E0000  # mvn bank of 86:B315
+86:B318 .loword(data_A6EB20)  # mvn source of 86:B321
+86:B321 data_A6EB20,$7E0000  # mvn bank of 86:B321
+86:B59E .loword(data_86DF93)  # xptr X holds the address, used as the index of 86:947A
+86:B643 .loword(data_86DFDF)  # xptr X holds the address, used as the index of 86:947A
+86:B6C1 .loword(data_86E001)  # xptr X holds the address, used as the index of 86:947A
+86:B6D2 .loword(data_A6B220)  # mvn source of 86:B6DC
+86:B6DC data_A6B220,$7E0000  # mvn bank of 86:B6DC
+86:BB62 .loword(data_86E01D)  # xptr X holds the address, used as the index of 86:947A
+86:BE33 .loword(data_86E04F)  # xptr X holds the address, used as the index of 86:947A
+86:BF74 .loword(data_86E04F)  # xptr X holds the address, used as the index of 86:947A
+86:BFF9 .loword(data_86E04F)  # xptr X holds the address, used as the index of 86:947A
+86:C006 .loword(data_86E04F)  # xptr X holds the address, used as the index of 86:947A
+86:C013 .loword(data_86E04F)  # xptr X holds the address, used as the index of 86:947A
+86:C045 .loword(data_86E04F)  # xptr X holds the address, used as the index of 86:947A
+86:C051 .loword(data_86E0A3)  # xptr X holds the address, used as the index of 86:947A
+86:CDDE .loword(data_A6C000)  # ptr24 low word to 86:CDDE, used by [$4372]
+86:CDE4 ^data_A6C000  # ptr24 bank byte of the pointer at 86:CDDE
+86:CEB8 .loword(data_A6B800)  # ptr24 low word to 86:CEB8, used by [$4372]
+86:CEBE ^data_A6B800  # ptr24 bank byte of the pointer at 86:CEB8
+86:CECE .loword(data_A6EA20)  # ptr24 low word to 86:CECE, used by [$4372]
+86:CED4 ^data_A6EA20  # ptr24 bank byte of the pointer at 86:CECE
+86:D1B3 .loword(data_86D1E7)  # ptr24 low word to 86:D1B3, used by [$4372]
+86:D1B9 ^data_86D1E7  # ptr24 bank byte of the pointer at 86:D1B3

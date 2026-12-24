@@ -58,4 +58,5 @@ callers, or every use of a RAM address.
 |---|---|
 | [docs/battle.md](docs/battle.md) | how a fight runs, with its formulas |
 | [docs/script.md](docs/script.md), [docs/script-commands.md](docs/script-commands.md) | the language of the event scripts |
+| [docs/map-logic.md](docs/map-logic.md), [docs/logic-commands.md](docs/logic-commands.md) | the language of the switches, doors and riddles of the maps |
 | [docs/formats/](docs/formats/README.md) | the data formats: packed blocks, sound, texts |

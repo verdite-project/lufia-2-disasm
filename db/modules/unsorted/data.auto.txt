@@ -29,7 +29,6 @@
 85:F2D7 +$114 ptr16 bank=85  # ptrfield, trace.txt:89
 85:F2D7 +$114 ptr16 bank=85  # text: attacks
 86:88B5 +$9 ptr24  # loaded at 86:8878/86:8886 as address and bank
-86:EBA7 +$5E ptr16 bank=86  # loaded at 86:E18F into pointer $0000
 8E:C413 +$2 ptr16 bank=8E  # text: menu
 8E:C417 +$2 ptr16 bank=8E  # text: menu
 8E:C41B +$2 ptr16 bank=8E  # text: menu
@@ -185,4 +184,3 @@
 8E:D64F +$2 ptr16 bank=8E  # text: menu_save
 A7:8000 +$7FB ptr24 lin=27  # packed: directory
 CF:F000 +$1F6 ptr16 bank=CF  # loaded at 83:9A55, used as the index of 83:9A5C
-CF:FC98 +$24 ptr16 bank=A1  # loaded at 80:EFD3, used as the index of 80:EFE5

@@ -1,0 +1,6 @@
+# db/assets/logic.txt -- the programs of the map logic, rebuilt by tools/formats/logic/cli.py from assets/logic/ (docs/map-logic.md).
+# Written by `python tools/formats/logic/cli.py manifest`.
+!build {python} tools/formats/logic/cli.py build --build-dir {build}
+
+8F:8000  +$8000  {build}/assets/logic/logic_8f.bin  label=LogicMaps
+90:8000  +$4000  {build}/assets/logic/logic_90.bin  label=LogicMaps90

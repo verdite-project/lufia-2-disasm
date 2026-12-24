@@ -69,3 +69,6 @@
 85:E0E1 code  EnemyPlace_NoGap
 85:E7C5 code  Unused_DissolvePicture
 85:EB5F code  Unused_FindPlace
+# modules logic, map: a piece of code that nothing calls, bytes behind the last routine, and the end of the bank
+80:D835 code  Unused_LogicStack
+80:FC1A raw   Unused_BankEnd

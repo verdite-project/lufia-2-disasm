@@ -36,6 +36,10 @@ def parts(build):
     yield "text", [py, "tools/formats/text/cli.py", "verify", "--build-dir", build + "-text"]
     yield "text-edits", [py, "tools/formats/text/cli.py", "errors"]
     yield "font", [py, "tools/formats/font/cli.py", "verify", "--build-dir", build + "-font"]
+    yield "logic", [py, "tools/formats/logic/cli.py", "verify", "--build-dir", build + "-logic"]
+    yield "logic-docs", [py, "tools/formats/logic/cli.py", "docs", "--check"]
+    yield "logic-handlers", [py, "tools/formats/logic/cli.py", "handlers"]
+    yield "logic-edits", [py, "tools/formats/logic/cli.py", "errors"]
     yield "build", [py, "tools/build.py", "--build-dir", build]
     for name in test_classes():
         yield "unit-" + name.split(".tests.")[-1], [py, "-m", "unittest", name]

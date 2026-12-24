@@ -9,6 +9,7 @@ back into the bytes of the ROM. The build uses the files; without a change it gi
 | `script` | the event scripts of every map with their dialogues, names of the maps, the words the dialogues are packed with | [../script.md](../script.md) |
 | `text` | texts of menus and fights, names, descriptions, credits | [text.md](text.md) |
 | `font` | the font of the dialogues as PNG | [text.md](text.md) |
+| `logic` | the programs of the map logic: switches, doors, pillars, traps | [../map-logic.md](../map-logic.md) |
 | `stats` | enemies, groups, items, spells, IP skills, capsule monsters, growth, shops, and the scripts of the fights | [stats.md](stats.md) |
 
 ```
