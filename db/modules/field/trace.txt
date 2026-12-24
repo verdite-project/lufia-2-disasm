@@ -1,0 +1,23 @@
+# Widths that the paths do not settle
+returns 83:8DF0 m8 x16      # sep #$20 in front of its only rts
+setmx 83:FAFA m8 x16        # ora #$00 / bpl / xba / lda #$FF / xba: made for 8-bit A. 83:DDAC calls it with 16-bit A (a fault of the original)
+setmx 83:8D98 m8 x16        # behind the call of 83:8DF0
+setmx 83:8E2B m8 x16        # and #$07 / tay / tdc / lda $8E44,y: with 16-bit A nothing sensible follows
+
+# Code that nothing reaches: no call, jump, table or constant names it. It decodes cleanly from its first instruction to a return (or into
+# known code), with calls of known routines. Tier 2, because no path proves the widths where the code does not set them itself.
+seed 83:B220 m8 x16 t2 entry
+seed 83:8D9D m8 x16 t2 entry
+seed 83:FB61 m8 x16 t2
+seed 85:831F m8 x16 t2 entry
+seed 85:84C6 m8 x16 t2
+seed 8E:B0D4 m8 x16 t2
+seed 8E:B288 m8 x16 t2
+seed 8E:BBA1 m8 x16 t2
+
+# Left over from another version of the program: these bytes decode as code, but nothing here leads to them, and their calls
+# (82:F5EE, 81:FB55, 83:FEC4 ...) go into the middle of instructions or into filler of this ROM
+notcode 83:FD0B-83:FFBA
+
+# The free end of a bank: what an erased chip holds, bytes of ones and zeros with no pattern the tools could see
+filler 83:FFBA-84:0000

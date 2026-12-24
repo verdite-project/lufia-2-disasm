@@ -1,0 +1,5 @@
+# db/assets/animations.txt -- the animations of the fights, rebuilt by tools/formats/animations/cli.py from assets/animations/ (docs/formats/animations.md).
+!build {python} tools/formats/animations/cli.py build --build-dir {build}
+
+95:8000  +$200  {build}/assets/animations/table.bin  label=Anim_Scripts
+95:8200  +$6FEF  {build}/assets/animations/scripts.bin  label=Anim_DigitScripts

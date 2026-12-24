@@ -1,0 +1,11 @@
+# Widths that the paths do not settle
+setmx 80:C431 m16 x16       # behind 80:C42F with 16-bit A. 80:C33C joins with 8-bit A when $125D is not 0, and then runs lda #$FC / sbc $059E8D,x
+                            # instead of the store to $059E, and both meet again at the sep #$20 (a fault of the original)
+
+# Left over from another version of the program: these bytes decode as code, but nothing here leads to them, and their calls
+# (82:F5EE, 81:FB55, 83:FEC4 ...) go into the middle of instructions or into filler of this ROM
+notcode 85:FAEF-85:FE24
+
+# The free end of a bank: what an erased chip holds, bytes of ones and zeros with no pattern the tools could see
+filler 85:FEB2-86:0000
+filler 8E:FD2E-8F:0000

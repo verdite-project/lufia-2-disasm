@@ -178,6 +178,7 @@
 93:FBB8 data Record_C7
 93:FD64 data Record_6D
 93:FF0F data Record_EA
+93:FFFF data Unused_LastByte93
 94:8000 data Record_21
 94:81A9 data Record_7B
 94:834F data Record_DE
@@ -234,6 +235,7 @@
 94:C6B9 data Record_DC
 94:C7AF data Record_71
 94:C8A4 data Record_BF
+94:C998 table MapPlaces
 94:CA8A data Record_85
 94:CB7C data Record_15
 94:CC6B data Record_55
@@ -290,6 +292,7 @@
 94:F079 data Record_AE
 94:F0BD data Record_D1
 94:F0FD data Record_ED
+94:F17B data Unused_Packed2
 9B:BC08 data Palette_01
 9B:BCD8 data Palette_02
 9B:BDA8 data Palette_03

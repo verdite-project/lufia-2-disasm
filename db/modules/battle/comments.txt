@@ -21,6 +21,16 @@
 81:876B head The end of the screen: the enemies fade or the picture goes dark, by the result; then the NMI and HDMA are off
 81:876B head and the picture blank. In: battleResult. Called with jsr. Needs 8-bit A; returns with 16-bit index. Clobbers A,
 81:876B head X, Y, $6A and in what it calls more of the direct page.
+81:87B7 head Tiles of a frame for Frame_DrawByTable, words as they stand in the map: left, middle and right of the upper
+81:87B7 head line, left and right of the lines between, left, middle and right of the lower line.
+81:87C7 head The same for the window of the hero whose orders are asked for.
+81:87D7 head Six words between the tables of the frames; nothing reads them.
+81:87E3 head The frame of the lists of spells and items, as Frame_Plain.
+81:87F3 head Three words between the tables of the frames; nothing reads them.
+81:87F9 head The frame of the window with a description, as Frame_Plain.
+81:8809 head Place of the window of each of the party in the map (7E:2C00 on), words.
+81:8811 head Where its first line of text begins, words; the name stands a line above.
+81:8819 head The same for the short form of the windows, a line each, while a round goes on.
 81:8821 head A whole fight. Called with jsl from the map and the world map. In: battleKind, battleNumber, backgroundAsked,
 81:8821 head touchSide. Out: battleResult: 0 won, 1 lost, 2 escaped. All registers are kept, and so is the stack pointer, so
 81:8821 head that an escape can end the fight from any depth. Any widths. Clobbers $40 and in what it calls more of the
@@ -204,7 +214,7 @@
 81:9E13 head b: a sound. Reached through a table. Needs 8-bit A. Clobbers A, $C3-$C4; keeps X, Y.
 81:9E22 head A sprite for each digit or word of every entry in the list of results. Reached through a table. Needs 8-bit A
 81:9E22 head and 16-bit index. Clobbers A, X, DB, $02-$05, $11-$14; keeps Y.
-81:9F39 head Starts the sprite of a digit. In: $12 = its number (0-9, from 10 on those in the other color and the words), $04
+81:9F39 head Starts the sprite of a digit. In: $12 = its number (10-19 a digit, 20-24 a word), $04
 81:9F39 head and $05 = x, y, $13 = frames until it moves, $14 = colors. Needs DB = $7E. Called with jsr. Needs 8-bit A and
 81:9F39 head 16-bit index. Clobbers A, Y; keeps X.
 81:9F8B head b: a sound, but only when the first two tracks are both in use and no enemy is drawn as the background. Reached
@@ -239,6 +249,8 @@
 81:A1FF head b, b: which of the four places (x, y from the track, x, y of the track: table 81:A25F), and how far: sets it to
 81:A1FF head a random number around 0. Reached through a table. Needs 8-bit A and 16-bit index. Clobbers A, X, DB, $00,
 81:A1FF head $02-$05, $C3-$C4; keeps Y.
+81:A25F head Offset in the record of a track (struct AnimThread) for each of the four values that a script can scatter:
+81:A25F head xOffset, yOffset, xBase, yBase. Bit 7 would be for a value of one byte; none has it.
 81:A263 head BRK. Reached through a table. Any widths.
 81:A264 head b, w: puts x, y at this angle and distance around the place of the track. Reached through a table. Needs 8-bit A
 81:A264 head and 16-bit index. Clobbers A, X, Y, DB, $4E-$5B, $63-$64, $C3-$C4.
@@ -708,6 +720,8 @@
 81:EB62 head and 16-bit index. Clobbers A, X; keeps Y.
 81:EB93 head The poses of the party while the orders are given, and where they stand then. All registers are kept. Called
 81:EB93 head with jsl. Any widths. Clobbers $00-$01, $11-$16.
+81:EBE0 head How far the party and the capsule monster stand from their places while the orders are given: x, y, words, five
+81:EBE0 head times.
 81:EBF4 head The poses of the round, back in their places. All registers are kept. Called with jsl. Any widths. Clobbers
 81:EBF4 head $00-$01, $11-$16.
 84:9B3E head A tool of the makers: goes through the backgrounds and the enemies, colors of the background, and can break off
@@ -722,6 +736,7 @@
 84:9D2C head Clobbers A, X, Y, $B2-$B3, $CA and in what it calls more of the direct page.
 84:9E1C head One line of 32 tiles. In: A (16 bits) = the tile, X = place in the map (DB = $7E). Called with jsr. Needs 16-bit
 84:9E1C head A. Keeps A, X, Y.
+84:9E4D head For the numbers that the picture viewer counts through: the enemy whose picture is shown.
 85:8850 head Called every frame in a fight: when the sign over a hero has run through its pictures, the sign of the next
 85:8850 head status the hero has comes up. In: the marks at 7E:1479. Out: the sprite records of the signs (7E:1434). Called
 85:8850 head with jsl. Needs 8-bit A and 16-bit index. Clobbers A, X, Y.
@@ -910,6 +925,75 @@
 85:9DBD head 7E:7400, $C00 bytes to video $4A00. Called with jsl. Needs 16-bit A and index. Clobbers A, X, Y.
 85:9DD4 head 7E:2C00, $300 bytes to video $5E00, and 7E:3400, $400 bytes to video $A00: the values of the party. Called with
 85:9DD4 head jsl. Needs 16-bit index; returns with 8-bit A. Clobbers A, X, Y.
+85:9E05 head The 16 routines that an effect of the screen can name as its step (Effect::routine). Nmi_RunEffects calls them.
+85:9E25 head Behind the 16 routines of the effects: $FF.
+85:9E37 head Heights of an enemy that moves up and down, eight words with sign. Battle_Nmi also takes its jumps from here by
+85:9E37 head the numbers in 7E:12E3, but they are $FF in every fight: a number that is not negative would jump into nowhere.
+85:9E47 head Place of each value that a fight script can name in the record of a fighter, 21 words.
+85:9E71 head For the values $80 to $83 that `Target_GetValue` knows, two bytes each: the number of the greatest value (2 HP,
+85:9E71 head 3 MP), then that of the present one (0, 1) with bit 7 for what is missing of it and bit 6 for a share in 1/256.
+85:9E79 head While a description is shown: for the line of the pointer ($14, 0 to 5) the line of dots of the list, 1 + 12
+85:9E79 head times 1, 2, 3, 0, 1, 2, from which OrderEffect_Step moves the text away.
+85:9E7F head First tile of the word below the bars, by the kind of the order (Order::kind).
+85:9E8F head Tile of the sign in front of an IP skill, words, by the place where the thing is worn.
+85:9E9B head Factors in 1/256 for damage that is split among several targets: 1 / sqrt(n) for 2 to 6 targets, from place 1
+85:9E9B head on. The game reads them by the number of targets, one too far (docs/battle.md, "Faults").
+85:9EA1 head For 0 to 4 heroes: n, from which the number of enemies is drawn (docs/battle.md, "Who comes").
+85:9EA6 head The status bit of each of the ten pictures of the sign over a hero; two pictures for each status.
+85:9EB0 head And the tile of each.
+85:9EBA head Address of the record of each hero in bank $7E (struct Hero), seven words.
+85:9EC8 head Address of the record of each of the six enemies in bank $7E (struct Fighter), and of that of the capsule
+85:9EC8 head monster, words.
+85:9ED6 head Address of the results of each fighter in bank $7F, 30 bytes each: the party, then the enemies, words.
+85:9EEC head Address of the order of each fighter in bank $7F, 12 bytes each: the party, then the enemies, words.
+85:9F04 head Offset in the action (struct Action) for each value that a script changes with `change` and `percent`.
+85:9F0F head Offset in the action for each status that `cure` and `inflict` name, four bytes each.
+85:9F17 head HDMA table, indirect, both scroll values of layer 1: 14 times 16 lines from the same 32 bytes at 7E:4400.
+85:9F42 head A wave of one dot to add to a scroll value: 31 words.
+85:9F80 head HDMA table for layer 1 (copied to 7E:4408, where the first and the last number of lines follow the scroll): what
+85:9F80 head is above the horizon stands still, four strips behind it move at speeds of their own.
+85:9F97 head A second table of the same form that nothing reads.
+85:9FAE head A wave of two dots, 30 words; nothing reads it.
+85:9FEA head HDMA table, indirect, scroll values of layer 3 while orders are given: strips for the windows of the party,
+85:9FEA head whose text stands closer than eight dots.
+85:9FFA head How far each line of text in the windows is moved, nine words with sign.
+85:A00C head HDMA table for one register, with the values of TS in Hdma_OrderScreens; nothing reads it.
+85:A013 head HDMA table: which layers are mixed (CGWSEL, CGADSUB), above, at and below the windows of the party.
+85:A024 head HDMA table, indirect: the window registers WH2 and WH3, off outside the windows of the party.
+85:A034 head HDMA table: which layers are on the main and on the sub screen (TM, TS).
+85:A03E head The same as Hdma_OrderScroll for the lists of items and spells.
+85:A04B head How far each line of text in a list is moved, nine words with sign.
+85:A05D head HDMA table: layers on the sub screen (TS) while a list is open.
+85:A062 head HDMA table: CGWSEL and CGADSUB while a list is open.
+85:A069 head HDMA table: layers on the main screen (TM) while a list is open.
+85:A06E head HDMA table, indirect: WH2 and WH3 for the frame of a list.
+85:A081 head HDMA table: OBSEL, other tiles for the sprites below the picture of the fight.
+85:A088 head HDMA table with three scroll values, 0, 0 and -4; nothing reads it. Hdma_BackScroll has taken its place.
+85:A092 head HDMA table, indirect: the scroll of layer 2 (7E:0598) for the picture, and -4 for the lines below it.
+85:A09C head The value for the lines below, $30 of them.
+85:A09E head HDMA table, indirect: TM and TS during an animation. The values lie in 7E:1245 to 7E:1251, so that a script can
+85:A09E head change them.
+85:A0AE head The same for CGWSEL and CGADSUB, from 7E:1249 on.
+85:A0BE head A third table of this form, for 7E:1254; nothing uses it.
+85:A0CE head HDMA table, indirect: the scroll values of layer 2 from 7E:1256 while a line of text is shown.
+85:A0DE head First value of 7E:1254 for the lines of text.
+85:A0DF head HDMA table, indirect: two parts of 112 lines, both scroll values of layer 3 to the side from 7E:4000.
+85:A0E6 head And up and down, from 7E:4200.
+85:A0ED head What a step of the ripple adds to the scroll of the lines, 16 words with sign.
+85:A10D head HDMA table, indirect: 129 lines with values of their own from 7E:4200 on.
+85:A114 head HDMA table, indirect: 14 times 16 lines from the same 32 bytes at 7E:4000.
+85:A13F head Waves of two dots, then of growing height; nothing reads them.
+85:A295 head HDMA table, indirect: twice 88 lines from 7E:4000 on.
+85:A29C head A wave of four dots with a length of 32 lines, twice, words with sign.
+85:A31C head A wave of four dots with a length of 16 lines, words with sign.
+85:A39C head HDMA table, indirect: seven times 32 lines from the same 64 bytes at 7E:4000.
+85:A3B2 head Six waves of 32 words, each higher than the one before.
+85:A532 head A wave of three dots with a length of 32 lines, words with sign.
+85:A572 head HDMA table, indirect: left and right edge of the round window (WH2, WH3) for 224 lines. The upper half reads the
+85:A572 head 112 lines from 7E:4200 backwards, the lower half forwards.
+85:A6C6 head For each message about a result (HitResult::message) the number of the change (HitResult::changes, words) that
+85:A6C6 head is shown with it.
+85:A6ED head For each kind of result a menu asks for: offset of its value in the result record.
 85:A701 head HDMA channel 0 moves the background to and fro in waves. Called with jsl. Needs 8-bit A and 16-bit index.
 85:A701 head Clobbers A, X, Y, $33, $DA-$DB.
 85:A736 head A step of the waves, every 4 frames. Reached through a table. Needs 8-bit A and 16-bit index. Clobbers A, Y,
@@ -1437,3 +1521,53 @@
 85:EE9B head In: X = record, and the zero flag set for nobody. Called with jsr. Needs 8-bit A. Keeps A, X, Y.
 85:EEA1 head After a fight with the enemies of a map: those who live are written back to their record, so they are there
 85:EEA1 head again after an escape. Called with jsl. Needs 8-bit A and 16-bit index. Clobbers A, X, Y, $00.
+85:EF20 head Fight script (docs/formats/stats.md) of an enemy or capsule monster without one for its turn: it attacks.
+85:EF24 head Fight script of the blow of an enemy, and of a weapon that has none for the turn: the command `weapon` alone.
+85:EF26 head Fight script of the blow of a hero whose weapon has none.
+85:EF53 head Packed block of each picture that the scripts of the animations can load, 64 words, 0 for none.
+95:8000 head Address of the script of each animation in this bank, 256 words (docs/formats/animations.md).
+95:8200 head Address of the script of each sprite that shows a digit (10 to 19) or a word (20 to 24) over a fighter, 25 words.
+95:FFEE head For the results of a round, from the last on: the fighter it belongs to, bit 7 for an enemy. The number in the
+95:FFEE head result loop begins with 1, so the code reads from the byte before.
+95:FFF9 head Seven bytes that nothing reads.
+96:FFEC head Bit of each number from 0 to 7. The 12 bytes behind them are 0.
+97:B126 head Angle for a tangent of 0 to 255/256, 32 being an eighth of a turn. For exactly 1 Math_AngleTo reads the byte
+97:B126 head behind the table, a 0: at 45 degrees the angle is wrong by an eighth of a turn.
+97:B226 head A quarter of a sine in 1/256: 65 words.
+97:B2A8 head 33 bytes, 0 to $6A, growing like 1 minus the cosine; nothing reads them.
+97:B2C9 head For each letter from $CD on, which takes two tiles: the letter below. Its mark is tile $CD or $CE.
+97:B2FC head First state of the shift register that gives random bits for the shaking of enemies (EnemySprite_Move): 11 bytes
+97:B2FC head for 7E:122F.
+97:B307 head 50 rows of five bytes: x, y, tile, attribute, 0, as in a list of sprites. Nothing reads them.
+97:B401 head Start values of the registers for windows, layers and color math in a fight: 16 bytes for 7E:123C.
+97:B411 head Palette of the sprite of each hero in a fight; the third has one of its own.
+97:B418 head How many bits are set in a byte, 256 bytes.
+97:B518 head Six words, then the bits 1 to $80; nothing reads them.
+97:B52C head Where the picture of each of the party lies in bank $7E, words.
+97:B534 head Distance of each pose in the picture of a hero, $200 bytes each, 16 words.
+97:B554 head Place in video memory for the map at 7E:3800, words, by the number of the command SendMap.
+97:B55E head The three pictures of the first choice, three bytes each: first place in the tiles, place in the map at 7E:2C00.
+97:B567 head The five pictures of the choice of an action, the same form.
+97:B576 head Offset in OrderPictures_Course for left and right on the pad (bits 2 and 3 of $4B).
+97:B57A head Offset in OrderPictures_Action for each direction of the pad.
+97:B58A head How far the pointer goes in a list of two columns for each direction of the pad.
+97:B59A head The same for the lists of kinds 0 and 2, whose pointer goes only up and down.
+97:B5AA head For each direction of the pad: 1 the next, -1 the one before, 2 down, -2 up.
+97:B5BA head Down: the next place in the party for each place, from which the choice goes on when nobody is there. Bit 7: to
+97:B5BA head the enemies.
+97:B5BF head Up, the same.
+97:B5C4 head Up, when the capsule monster cannot be chosen.
+97:B5C9 head Place of the pointer for each of the party and the capsule monster: x, y.
+97:B5D3 head Registers and their values at the start of a fight, two bytes each: the low byte of the register from $2100 on.
+97:B5D3 head The end is a byte from $80 on.
+97:CA1D head The records of the sprites of the party and the capsule monster at the start of a fight (struct HeroSprite),
+97:CA1D head five of 13 bytes.
+97:CA5E head Frames that a sign over a hero stays, by the number of its statuses: the more there are the shorter.
+97:CA64 head For each picture of an enemy two bytes, width and height in tiles in the lower five bits, six flags in the upper
+97:CA64 head ones. Pictures count from 1.
+97:FE26 head Number of the highest bit that is set, for 0 to 31.
+97:FE66 head Bytes that nothing reads. They look like the packed form of docs/formats/packing.md, but no block begins here:
+97:FE66 head the end of a block of an earlier state of the archive.
+A5:D700 head Height of the scroll mark by the first entry shown, for the lists of kinds 0 and 2. Two entries stand in a line;
+A5:D700 head only the first 181 bytes are used.
+A5:DB00 head The same for the list of kind 1, up to entry 25; behind that the bytes of the table above come again.

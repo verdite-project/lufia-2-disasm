@@ -9,10 +9,12 @@
     code      instructions found by the trace, and the tables of code addresses and typed pointers between them
     codec     ranges that a codec turns into files and back (db/assets/)
     tables    data behind a label with a name (db/modules/*/labels.txt)
+    unread    the same behind a name that begins with Unused_: known to be read by nothing
     free      `filler` lines, and runs of one byte at the end of a source file
     unknown   everything else: data behind an automatic label, or behind none
 
-A byte is counted once, in the first of these that fits."""
+A byte is counted once, in the first of these that fits. An automatic label inside a named table does not end it when every instruction that
+names it has an expression of its own (db/modules/*/operands.txt: Table+1), or when data.txt gives the table a type and a length."""
 import argparse
 import os
 import sys
@@ -22,8 +24,8 @@ sys.path[:0] = [os.path.join(ROOT, "tools")]
 import snesdis  # noqa: E402,F401  (finds the toolkit)
 
 BANK = 0x8000
-KINDS = "code codec tables free unknown".split()
-CODE, CODEC, TABLE, FREE, UNKNOWN = range(5)
+KINDS = "code codec tables unread free unknown".split()
+CODE, CODEC, TABLE, UNREAD, FREE, UNKNOWN = range(6)
 
 
 def load():
@@ -44,9 +46,27 @@ def named(label):
     return bool(label) and not label.name.startswith(("data_", "sub_", "loc_", "tbl_", "@"))
 
 
+def inside(p):
+    """Offsets of automatic labels that belong to the table in front of them."""
+    from snesdis.c816 import to_off
+    out = set()
+    for o, label in p.labels.items():
+        if not named(label) and p.kind[o] == 0:
+            refs = [site for site, _kind in p.refs.get(o, ())]
+            sites = [p.insn_start(site) if p.kind[site] in (1, 2) else None for site in refs]
+            if sites and all(s is not None and (0x80 | s // BANK) << 16 | 0x8000 | s % BANK in p.db.operands for s in sites):
+                out.add(o)
+    for d in p.db.data:
+        if d.type in ("bytes", "words", "longs", "struct"):
+            a = to_off(d.start)
+            out.update(o for o in range(a + 1, a + d.end - d.start) if o in p.labels and not named(p.labels[o]))
+    return out
+
+
 def kinds(p):
     """The kind of each byte, and for data the offset of the label it stands behind."""
     from snesdis.c816 import to_off
+    within = inside(p)
     out = bytearray([UNKNOWN]) * p.n
     owner = [None] * p.n
     covered = bytearray(p.n)
@@ -59,11 +79,11 @@ def kinds(p):
                 at = None                       # a label in front of code or a codec range says nothing about the bytes behind it
                 continue
             label = p.labels.get(o)
-            if label and not label.name.startswith("@"):
+            if label and not label.name.startswith("@") and o not in within:
                 at = o
             owner[o] = at
             if at is not None and named(p.labels[at]):
-                out[o] = TABLE
+                out[o] = UNREAD if p.labels[at].name.startswith("Unused_") else TABLE
     for reg in p.regions:                       # the free end of a file
         at = reg.offend
         value = p.img[reg.offend - 1]
@@ -119,9 +139,9 @@ def main(argv):
                 print("%s +$%-5X %-8s %s" % (address(o), e - o, KINDS[k], label.name if label else ""))
         return 0
     print("bank " + "".join("%9s" % k for k in KINDS))
-    total = [0] * 5
+    total = [0] * len(KINDS)
     for b in range(p.n // BANK):
-        row = [kind.count(k, b * BANK, (b + 1) * BANK) for k in range(5)]
+        row = [kind.count(k, b * BANK, (b + 1) * BANK) for k in range(len(KINDS))]
         total = [t + n for t, n in zip(total, row)]
         print("%02X   " % (0x80 | b) + "".join("%9d" % n for n in row))
     print("all  " + "".join("%9d" % n for n in total))

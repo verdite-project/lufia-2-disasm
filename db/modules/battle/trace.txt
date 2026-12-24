@@ -87,3 +87,61 @@ ptrfield 85:A099 ptr16 bank=85
 ptrfield 85:A0CB ptr16 bank=85
 # the names of actions (Message_SetSpecial)
 ptrfield 85:F2D7 ptr16 bank=85 stride=2 count=138
+
+# Widths that the paths do not settle
+setmx 81:CC07 m8 x16        # joined from 81:CBFB with 8-bit A; bit #$A0 / bne / bit #$40 / bne decodes only so
+
+# The script interpreter at 81:92BE: opcode * 3 is the offset of a far address; the pushed 81:92E6 is where its rtl goes
+codetable 81:8E5C-81:8E92 m8 x16 ptr24 site=81:92E4
+
+# 85:8E8B: 81:8606 fills $12E3-$12F2 with $FF, which ends the loop before the call, and nothing else writes there. No table is
+# left at 85:9E37: the bytes there are numbers
+tablelen 85:8E8B 0
+
+# 85:8F1B: each word is the address of a routine less one, pushed for the rts; $FFFF from 85:9E25 on
+codetable 85:9E05-85:9E25 m8 x16 minus1 site=85:8F3B
+
+# Code that nothing reaches: no call, jump, table or constant names it. It decodes cleanly from its first instruction to a return (or into
+# known code), with calls of known routines. Tier 2, because no path proves the widths where the code does not set them itself.
+seed 81:8AA9 m8 x16 t2 entry
+seed 81:8B1A m8 x16 t2 entry
+seed 81:9D75 m8 x16 t2
+seed 81:9FAB m8 x16 t2
+seed 81:AA73 m8 x16 t2
+seed 81:AD96 m8 x16 t2
+seed 81:AEEA m8 x16 t2
+seed 81:B1F7 m8 x16 t2
+seed 81:B308 m8 x16 t2
+seed 81:BACB m8 x16 t2
+seed 81:BC51 m8 x16 t2
+seed 81:C467 m8 x16 t2 entry
+seed 81:C586 m8 x16 t2
+seed 81:D081 m8 x16 t2
+seed 81:D129 m8 x16 t2 entry
+seed 81:D1E0 m8 x16 t2 entry
+seed 81:D3FE m8 x16 t2 entry
+seed 81:D938 m8 x16 t2 entry
+seed 81:E38F m8 x16 t2
+seed 81:E40A m8 x16 t2 entry
+seed 81:E7A6 m8 x16 t2
+seed 84:9C9B m8 x16 t2
+seed 85:8E8E m8 x16 t1 entry      # behind the call of 85:8E8B
+seed 85:969C m8 x16 t2 entry
+seed 85:972D m8 x16 t2
+seed 85:9905 m8 x16 t2
+seed 85:9D05 m16 x16 t2
+seed 85:AA7F m8 x16 t2
+seed 85:AAC3 m8 x16 t2
+seed 85:ABDF m8 x16 t2
+seed 85:AC16 m8 x16 t2
+seed 85:ACDF m8 x16 t2
+seed 85:B56E m8 x16 t2 entry
+seed 85:BEA6 m8 x16 t2 entry
+seed 85:C07C m8 x16 t2
+seed 85:CCE3 m8 x16 t2
+seed 85:CCF8 m8 x16 t2
+seed 85:D828 m8 x16 t2 entry
+seed 85:E0E1 m8 x16 t2 entry
+seed 85:E7C5 m8 x16 t2
+seed 85:E838 m8 x16 t2 entry      # behind the call of 85:E8E8, which runs on into 85:E91F and so never comes back here
+seed 85:EB5F m8 x16 t2

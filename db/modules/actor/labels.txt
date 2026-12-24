@@ -402,5 +402,7 @@
 91:8000 data MotionPrograms
 91:8EC7 data EffectPrograms
 91:A1D4 data BehaviourPrograms
+A5:FFFC data Unused_LastBytesA5
+CF:EF00 data Unused_PictureEnd
 CF:F000 table LookTable
 CF:F6B5 data LookBehaviours

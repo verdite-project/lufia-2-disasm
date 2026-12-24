@@ -601,6 +601,13 @@
 86:ECA5 head nextAnimation follows), then for each step the address of a SpriteFrame, x and y of the picture (signed), frames.
 86:F086 head Pictures of the sprites (struct SpriteFrame): size, bytes and number of the rows, address of the tiles.
 86:F34C head Rows of four bytes: tile and attribute, 1 for a large sprite, not used.
+86:F3A4 head A list of the places on the world map in an earlier form, which nothing reads; its first entry is cut. An entry
+86:F3A4 head has the number of its lines, $FE or a number, a map, more, the address and length of a list in
+86:F3A4 head Unused_PlaceLists, and lines of a number, a word and a byte. The words go up to $2D4, far beyond the 242 maps of
+86:F3A4 head the game.
+86:F90C head 48 bytes $B1 to $B8 and one $96, and 17 pairs of numbers; nothing reads them.
+86:F95F head The lists of words that Unused_Places points to, 12 bytes each up to 86:FBC7. Nothing reads them.
+86:FC17 head The free end of the bank. Nothing reads it.
 9A:8000 head Blocks of 2 x 2 squares of the world map: four words each, numbers of World_Squares. The map has them in the order
 9A:8000 head of their first use.
 9B:8000 head The same for the bottom of the sea.

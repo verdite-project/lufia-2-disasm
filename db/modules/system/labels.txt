@@ -112,3 +112,5 @@
 80:9357 routine Logos_SendMap
 80:9378 routine Unused_WaitFrame
 80:FFAA routine Vector_Cop
+80:FFAE data Header_Unused1
+80:FFB0 data Cartridge_Header

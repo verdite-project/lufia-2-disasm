@@ -228,3 +228,7 @@
 80:9357 head jsr. Needs 8-bit A and 16-bit index, DB with the registers. Clobbers A, X.
 80:9378 head Waits for the next NMI. Called by nothing.
 80:FFAA head COP, BRK and their emulation vectors: start the game anew.
+80:FFAE head Nothing: the two bytes before the header.
+80:FFB0 head The header of the cartridge: maker code, game code, title in 21 letters, map mode ($30: LoROM, fast), kind of
+80:FFB0 head the cartridge (ROM, RAM, battery), size of the ROM (4 MB) and of the save RAM (8 KB), country (USA), maker,
+80:FFB0 head version, checksum and its complement. The vectors follow.

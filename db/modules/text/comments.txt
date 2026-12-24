@@ -50,6 +50,8 @@
 80:C8D5 head $0A (copy from the names of the maps) only. Called with jsl; 8-bit A, 16-bit index, D = 0; clobbers A, X, Y, DB.
 80:C9C0 head Writes the name at 87:8000 + X with its copies out to 7E:Y, with a 0 behind it. A copy has 12 bits for its place in
 80:C9C0 head the file. Called with jsl; any widths, D = 0; keeps DB and the flags; clobbers A, X, Y, $54-$56.
+85:FAB6 head Rest of a program that was here once (menu code of another state of the game), and from 85:FEB2 on the
+85:FAB6 head free end of the bank. Nothing reads it.
 8E:B2EE head The credits: writes into the save RAM that the game was played to its end (rewardFlags), unpacks block $40 of
 8E:B2EE head the archive, the letters and pictures, sets the registers for lines of 512 dots, then reads Text_Credits and
 8E:B2EE head moves the picture up a dot in every fourth frame. At the end the last picture gets brighter, stays for 3600
@@ -68,3 +70,4 @@
 8E:B578 head On by two rows of the tile map, which are cleared. In and out: $60 = place of the row that is written. Called
 8E:B578 head with jsr. Needs 16-bit index, D = 0, DB = $7E; returns with 8-bit A. Clobbers A, Y, $56-$57.
 8E:B59B head Upper tile of each letter from the blank ($20) on; the lower one is 16 further.
+8E:FD2E head The free end of the bank. Nothing reads it.

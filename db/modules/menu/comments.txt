@@ -1100,6 +1100,7 @@
 82:F2FE head Name, play time, heroes and levels of a file. In: X = the file * 2, Y = its summary. Called with jsr. Needs
 82:F2FE head 16-bit index. Clobbers A, X, Y, DB, $11, $13-$15, $19-$1A, $1C-$1D, $5F and in what it calls more of the
 82:F2FE head direct page.
+82:F363 head Eight words in front of the places of the files; nothing reads them.
 82:F36B head First sprite of the heroes of each file, words. The eight bytes in front of it are read by nothing.
 82:F373 head Place of the heroes of each file, words: y * 256 + x.
 82:F37B head Place in the map for each file, words.
@@ -1257,6 +1258,7 @@
 82:FF3A head more of the direct page.
 82:FF99 head A hint if the item has an IP skill to be shown. In: X = place in the map. Called with jsr. Needs 8-bit A and
 82:FF99 head 16-bit index. Clobbers A, X, Y, DB, $5F and in what it calls more of the direct page.
+82:FFB7 head The free end of the bank: what an erased chip holds. Nothing reads it.
 86:8B1C head From dark to full brightness, while the sprites move. Any widths. Called with jsl. Any widths. Clobbers A
 86:8B1C head and in what it calls more of the direct page; keeps X, Y.
 86:8B32 head To dark, while the sprites move. Any widths. Called with jsl. Any widths. Clobbers A and in what it calls
@@ -1396,3 +1398,4 @@
 8E:E751 head Brings them back, or sets them to 0 if the setting says so (keepMenuPlaces). Does nothing if they are
 8E:E751 head already those of the slot. In: as for CursorPlaces_Keep. Called with jsl. Needs 8-bit A and 16-bit index.
 8E:E751 head Clobbers A, X, Y, $5D-$5F.
+8E:E7C0 head Free, not written with a value. Nothing reads it.

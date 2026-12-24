@@ -19,3 +19,21 @@ notcode 80:9A34-80:9C0F      # tables
 
 # A sample that lies over a bank edge: its two parts stay together (python tools/formats/sound/cli.py units)
 unit 98:FD22-99:80ED
+
+# Code that nothing reaches: no call, jump, table or constant names it. It decodes cleanly from its first instruction to a return (or into
+# known code), with calls of known routines. Tier 2, because no path proves the widths where the code does not set them itself.
+seed 80:9554 m8 x16 t2
+seed 80:956A m8 x16 t2
+seed 80:95DF m8 x16 t2
+seed 80:9601 m8 x16 t2
+seed 80:9612 m8 x16 t2
+seed 80:9644 m8 x16 t2
+seed 80:9655 m8 x16 t2
+seed 80:966F m8 x16 t2
+seed 80:9685 m8 x16 t2
+seed 80:96B9 m8 x16 t2
+seed 80:96DD m8 x16 t2
+seed 80:9786 m8 x16 t2
+seed 80:99CA m8 x16 t2
+seed 80:99D8 m8 x16 t2
+seed 80:99E6 m8 x16 t2

@@ -37,7 +37,7 @@ def verify(rom, build_dir):
     out, _refs = S.build(rom, folder)
     ranges = S.ranges(rom)
     bad = [n for n, a, z, _l in ranges if out[n] != S.take(rom, a, z - a)]
-    print("sprites: %d pictures with %d frames, %d looks, %d bytes: %s" % (len(ranges) - 4, sum(s.frames for s in S.own(S.sheets(rom))), S.COUNT, sum(z - a for _n, a, z, _l in ranges),
+    print("sprites: %d pictures with %d frames, %d looks, %d bytes: %s" % (len(ranges) - 4, sum(s.frames for s in S.sheets(rom)), S.COUNT, sum(z - a for _n, a, z, _l in ranges),
                                                                          "DIFFERENT: " + ", ".join(bad) if bad else "all as in the ROM"))
     return int(bool(bad))
 

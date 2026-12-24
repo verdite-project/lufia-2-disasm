@@ -7,3 +7,4 @@
 83:C613 .loword(RingToolKinds)
 83:C621 .loword(RingToolPictures)
 83:C628 .loword(RingToolFrames)
+83:C6CB RingChanges+1

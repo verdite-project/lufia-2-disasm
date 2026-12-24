@@ -266,3 +266,4 @@
 8E:C338 routine Chest_ReadBit
 8E:C34F routine Chest_GetBit
 8E:C36D routine Chest_ReadItem
+A6:FB2D data Unused_Packed4

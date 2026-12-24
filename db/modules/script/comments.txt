@@ -121,6 +121,7 @@
 80:A74D head Puts person slot $A7 at the tile $54, $56 (x, y), in front of nothing (bit 7 of 7F:E316 off), and stops it; from
 80:A74D head slot 8 on its behaviour is 9. Called with jsl; 8-bit A, 16-bit index, D = 0. Clobbers A, X; keeps Y.
 80:A794 head Script command $31 `face who:who dir:dir`, goes on. The person looks in a direction.
+80:A7B7 head The value for each of the four directions from 1 on; the code reads from the byte before.
 80:A7BB head Script command $32 `behave who:who n:x`, goes on. Give the person behaviour `n` (7E:070A) and let it move. `all`:
 80:A7BB head everybody who was stopped goes on, `n` counts for nothing.
 80:A80F head Script command $33 `walk path:path who:who`, waits. The person walks a path of the map. Waits for its end, unless
@@ -227,7 +228,9 @@
 80:B0EB head index; clobbers A, X, advances Y.
 80:B117 head Script command $C1 `party_bytes a:x b:x`, goes on. 7F:D4F3 and 7F:D4F4, which behaviour programs read (83:E445).
 80:B128 head Script command $6D `big_text ...`, goes on. Large letters on a cleared picture; see "Large letters".
+80:B15E head Tile of the large letters for each code from $20 to $7F; the code reads from $20 before it.
 80:B1BE head Script command $6E `tall_text ...`, goes on in the next frame. Letters of two tiles; see "Large letters".
+80:B1F7 head The same for the other large letters.
 80:B257 head Script command $73 `effect n:x place:place`, goes on. Start sprite effect n at a place.
 80:B269 head Script command $C6 `effect_person n:x who:who`, goes on. Start sprite effect n at a person.
 80:B28D pre Puts the sprite effect in slot $A9 to the tile in placeX, placeY, and goes on.
@@ -428,3 +431,4 @@
 80:C1C3 head Out: carry clear, $A7 = first slot without a figure; carry set: none. Nothing calls it. 8-bit A, 16-bit index, D =
 80:C1C3 head 0; clobbers A, X, $54.
 80:CA14 head The handlers of the 205 commands, $00 to $CC (docs/script-commands.md)
+8E:A89E head Free, not written with a value. Nothing reads it.

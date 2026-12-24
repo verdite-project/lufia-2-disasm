@@ -86,6 +86,7 @@
 80:A746 entry Script_PutPerson
 80:A74D routine Person_PutAtTile
 80:A794 routine ScriptCmd_Face
+80:A7B7 data Person_HeadingValues
 80:A7BB routine ScriptCmd_Behave
 80:A80F routine ScriptCmd_Walk
 80:A8F8 routine ScriptCmd_Look
@@ -159,7 +160,9 @@
 80:B0EB routine Person_Nudge
 80:B117 routine ScriptCmd_PartyBytes
 80:B128 routine ScriptCmd_BigText
+80:B15E data Letters_LargeTiles
 80:B1BE routine ScriptCmd_TallText
+80:B1F7 data Letters_LargeTiles2
 80:B257 routine ScriptCmd_Effect
 80:B269 routine ScriptCmd_EffectPerson
 80:B28D entry Effect_PutAtTile
@@ -308,3 +311,4 @@
 80:C1A7 routine Person_ShowAtPlace
 80:C1C3 routine Person_FindFree
 80:CA14 table ScriptCommandTable
+8E:A89E data Unused_AfterScripts8E

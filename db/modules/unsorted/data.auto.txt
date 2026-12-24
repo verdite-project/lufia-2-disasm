@@ -19,4 +19,3 @@
 84:FC87 +$2 ptr16 bank=84  # text: casino
 84:FC8F +$2 ptr16 bank=84  # text: casino
 84:FC97 +$2 ptr16 bank=84  # text: casino
-A7:8000 +$7FB ptr24 lin=27  # packed: directory

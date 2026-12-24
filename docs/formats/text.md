@@ -9,7 +9,7 @@ python tools/formats/text/cli.py extract        ROM -> assets/text/            t
 python tools/formats/text/cli.py verify         both ways, and the comparison with the ROM
 python tools/formats/text/cli.py errors         what is refused; every command of the menu texts written and read again
 python tools/formats/text/texttest.py play      a changed name, description and menu word in the running game
-python tools/formats/font/cli.py verify         the font, assets/font/font.png
+python tools/formats/font/cli.py verify         the fonts and the tiles of windows, assets/font/*.png
 ```
 
 ## Where the texts stand
@@ -66,14 +66,14 @@ up to 4,095 bytes further in front, the nearest one; else the letter. This rule 
 side the speaker looks to, with a tail that points there. If `windowPlace` is set, the window stands there instead. `Text_DrawLetter` (`80:C7C2`) draws a letter into the buffer at `7E:D000`; it goes to the
 picture memory in the next vertical blank. `textSpeed` (`7E:0B52`) is the number of frames between two letters.
 
-**The font**, `Text_Font`, `9A:F970`: 105 letters from code `$20` on, 8 x 16 dots, one bit for a dot, 16 bytes each. All letters are 8 dots wide. The second plane of a letter is empty or
+**The font**, `Text_Font`, `9A:F970`: 96 letters, codes `$20` to `$7F`, 8 x 16 dots, one bit for a dot, 16 bytes each. All letters are 8 dots wide. The second plane of a letter is empty or
 full, by `textColour`. The fights take their letters for some windows from the same font (`81:EB48`, `81:EB77`).
 
 **The names of the maps** have letters and copies only. Here a copy counts from the start of the file at `87:8000` and not back from its place.
 
 ## Texts of the menus
 
-`80:8878` prints the text at `$5F`:`Y` to the place `X` of a map of tiles in bank `$7E`. Bytes from `$10` on are the number of a tile, `$20` to `$7E` being ASCII; from `$CC` on they are pairs of tiles
+`80:8878` prints the text at `$5F`:`Y` to the place `X` of a map of tiles in bank `$7E`. Bytes from `$10` on are the number of a tile, `$20` to `$7E` being ASCII; from `$CD` on they are pairs of tiles
 (`80:8E16`, `80:8E49`). Below `$10` stand commands (`80:8E7C`):
 
 | Code | In a text file | |
@@ -108,4 +108,18 @@ Any other byte is `{$E0}`. Strings that follow each other are one text; a new li
   descriptions are packed with the new words.
 - **`items.txt`**: 12 letters for each name; the sign in front of it comes from the record of the item.
 - **`credits.txt`**: `centre "text"`, `left "text"`, `rows n` (empty rows), `picture $0000` (its first tile), `fade`, `end`.
-- **`font.png`**: 16 letters in a row, from `$20` on, two colours. The seven places behind the last letter stay empty.
+- **`font.png`**: 16 letters in a row, from `$20` on, two colours.
+
+## Letters as pictures
+
+Codec `tools/formats/font/`, files `assets/font/`. 16 letters or tiles stand in a row; the size of a picture is fixed. Index 0 is not drawn; the colours of the PNG are not read, only the indices.
+
+| File | Range | Dots | Sent by |
+|---|---|---|---|
+| `font.png` | 9A:F970 +$600 | 96 letters of 8 x 16, 2 colours | dialogues: `Text_DrawLetter` 80:C7C2 |
+| `small.png` | 9F:8500 +$1000 | 256 tiles of 8 x 8, 4 colours | fights: `Battle_SetupScreen` 81:867F; `Font_MixTile` 81:E8EE puts a letter over a tile of the window frame |
+| `tall.png` | 9F:BA80 +$1000 | 256 tiles of 8 x 8, 4 colours | large letters of two scenes: 84:82E7 |
+| `window.png` | A5:E2FC +$300 | 48 tiles, 4 colours | frame of the text window on maps: `Tiles_LoadWindows` 83:B007 |
+| `bars.png` | 96:FF3C +$B0 | 11 tiles, 4 colours | windows and bars of the fights: `Battle_SetupScreen` 81:86A5 |
+
+The picture of look $48 (9A:FF70) stands behind the last letter and is with the [sprites](sprites.md).

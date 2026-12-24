@@ -43,6 +43,7 @@
 81:FBDB routine Enemy_GetReward
 81:FC0B routine Enemy_MakeRecord
 81:FCE2 routine Enemy_FindRecord
+81:FD00 data Unused_BankEnd81
 85:C60E routine Save_UnpackParty
 85:C754 routine Save_UnpackHero
 85:C8CF routine Save_UnpackCapsules

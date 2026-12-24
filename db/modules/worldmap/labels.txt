@@ -773,6 +773,10 @@
 86:F32C data Title_Blocks
 86:F34C table Title_Letters
 86:F34E data Title_LettersLarge
+86:F3A4 data Unused_Places
+86:F90C data Unused_PlaceNumbers
+86:F95F data Unused_PlaceLists
+86:FC17 data Unused_BankEnd86
 9A:8000 table World_Blocks
 9B:8000 table World_SeaBlocks
 9E:B000 table World_Squares

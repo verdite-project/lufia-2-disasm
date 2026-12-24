@@ -87,6 +87,7 @@
 81:FC0B head becomes its level. Called with jsl. Needs 8-bit A and 16-bit index. Clobbers A, X, Y, $B4, $C1-$C2.
 81:FCE2 head In: A (8 bits) = monster. Out: X = address of its record in bank $96. Keeps Y. Called with jsl. Needs 16-bit
 81:FCE2 head index; returns with 8-bit A. Clobbers A, X.
+81:FD00 head A call into the free end of the bank and its return, then what an erased chip holds. Nothing reads or calls it.
 85:C60E head From the 1077 bytes of a saved game to the records: party, bag, heroes, capsule monsters. In: the bytes at
 85:C60E head 7E:3BC8. Values that grow are saved as what chance has added and get the sums of the growth tables back. Nothing
 85:C60E head is done if the check sum is wrong, except that the start values are there. Called with jsl. Any widths. Clobbers
