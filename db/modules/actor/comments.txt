@@ -80,7 +80,8 @@
 83:C86B head Behaviour command $01 `down`, ends the turn: a step down.
 83:C86F head Behaviour command $02 `left`, ends the turn: a step to the left.
 83:C873 head Behaviour command $03 `right`, ends the turn: a step to the right.
-83:C877 head Behaviour command $4F `motion m`, ends the turn: any motion.
+83:C877 head Behaviour command $4F `motion m`, ends the turn: any motion. No program has it, and its argument would run as
+83:C877 head the next command.
 83:C87C head Behaviour command $4A `back_up`, ends the turn: a step up with the back in front (motion $81).
 83:C880 head Behaviour command $4B `back_down`, ends the turn: the same down.
 83:C884 head Behaviour command $4C `back_left`, ends the turn: to the left.
@@ -220,8 +221,8 @@
 83:D210 head personAimY.
 83:D27F head In: Y at the command, whose first argument is the number of a row of 40 bytes. Out: X = place of the person's
 83:D27F head cell in this row, counted from personAimX. Called with jsr. Needs 16-bit A and index. Clobbers A, X.
-83:D293 head Behaviour command $21 `unless_bits n, to`, goes on: goes to the place if none of the bits is set in
-83:D293 head behaviourBits. No program has it; if a bit is set it goes on one byte too far in front.
+83:D293 head Behaviour command $21 `unless_bits n, to`, goes on: meant: goes to the place if none of the bits is set in
+83:D293 head behaviourBits. No program has it, and its steps are off by one byte.
 83:D2B4 head Behaviour command $22 `goto to`, the end: goes on there.
 83:D2C4 head Behaviour command $23 `set_bits n`, goes on: sets bits in behaviourBits. No program has it; its argument would
 83:D2C4 head run as a command.
@@ -256,10 +257,12 @@
 83:D508 head $4B and in what it calls more of the direct page.
 83:D5C3 head In: X = place of the next command. The handler gets Y = slot, DB = the bank of the program, 8-bit A and 16-bit
 83:D5C3 head index.
-83:D5D4 head Motion command $F0 `walk`, stays until it is done: a step in its direction, 16 pixels; ends at once if the way
-83:D5D4 head is closed. In: X at the command. Goes on in MotionCommandsF by its lower half.
-83:D5E0 head Motion command $E0 `ahead`, goes on: finds the square in front. The same with MotionCommandsE.
-83:D5EC head Motion command $D0 `nothing`, goes on: does nothing. The same with MotionCommandsD.
+83:D5D4 head In: X at the command. Goes on in MotionCommandsF by its lower half. Called through a table. Needs 8-bit A and
+83:D5D4 head 16-bit index. Clobbers A, X, Y and in what it calls more of the direct page.
+83:D5E0 head The same with MotionCommandsE. Called through a table. Needs 8-bit A and 16-bit index. Clobbers A, X, Y and in
+83:D5E0 head what it calls more of the direct page.
+83:D5EC head The same with MotionCommandsD. Called through a table. Needs 8-bit A and 16-bit index. Clobbers A, X, Y and in
+83:D5EC head what it calls more of the direct page.
 83:D5F8 head Goes on behind a command of one byte. Needs 8-bit A and 16-bit index. Clobbers A, X, Y and in what it calls more
 83:D5F8 head of the direct page.
 83:D5FD head Motion commands $00 `end` and $40 `end4` and $D3 `end_d3`, the end: the motion is over; of the party the map
@@ -426,8 +429,8 @@
 83:E589 head Effect command $1A `frame_own n`, goes on: the frame, if the tiles are its own.
 83:E59F head Effect command $8F `frame_given`, goes on: and the frame, if the tiles are its own.
 83:E5B5 head Effect command $1D `is_hook`, goes on: is the hook.
-83:E5BD head Effect command $1E `on_thread to`, goes on: its place on the thread, by effectMove in quarters; the argument is
-83:E5BD head not read.
+83:E5BD head Effect command $1E `on_thread w`, goes on: its place on the thread, by effectMove in quarters; the word is not
+83:E5BD head read.
 83:E60E head In: A = distance from the party to the hook, 16 bits, $56 = part in quarters, $58 = place of the hook. Out: A =
 83:E60E head the place on the way between. Called with jsr. Needs 16-bit A and index. Clobbers A, X, $54-$55.
 83:E651 head Effect command $8B `to_party_step to`, goes on: nearer to the party by its speed; goes to the place when it is
@@ -478,14 +481,16 @@
 83:ED32 head Effect command $D0 `goto to`, the end: goes on there.
 83:ED38 head In: Y one in front of a word. Out: Y = the place that it means. Called with jsr. Needs 8-bit index. Clobbers A,
 83:ED38 head Y.
-83:ED45 head Effect command $80 `next`, goes on: its end. Goes on in EffectCommands8 by the lower half of the command.
-83:ED4B head Effect command $10 `packed n, n`, goes on: takes a packed picture (0 to 3) and its shape. The same with
-83:ED4B head EffectCommands1.
-83:ED51 head Effect command $20 `slower n`, goes on: keeps the kept speed less n. The same with EffectCommands2.
-83:ED57 head Effect command $E0 `if_stopped to`, goes on: goes to the place if it cannot fly on: the edge of the map, a
-83:ED57 head higher floor, something that stops it. The same with EffectCommandsE.
-83:ED5D head Effect command $F0 `bomb_gone`, goes on: is no bomb any more; its square and the party are free. The same with
-83:ED5D head EffectCommandsF.
+83:ED45 head Goes on in EffectCommands8 by the lower half of the command. Called through a table. Needs 16-bit A and 8-bit
+83:ED45 head index. Clobbers A, X, Y and in what it calls more of the direct page.
+83:ED4B head The same with EffectCommands1. Called through a table. Needs 16-bit A and 8-bit index. Clobbers A, X, Y and in
+83:ED4B head what it calls more of the direct page.
+83:ED51 head The same with EffectCommands2. Called through a table. Needs 16-bit A and 8-bit index. Clobbers A, X, Y and in
+83:ED51 head what it calls more of the direct page.
+83:ED57 head The same with EffectCommandsE. Called through a table. Needs 16-bit A and 8-bit index. Clobbers A, X, Y and in
+83:ED57 head what it calls more of the direct page.
+83:ED5D head The same with EffectCommandsF. Called through a table. Needs 16-bit A and 8-bit index. Clobbers A, X, Y and in
+83:ED5D head what it calls more of the direct page.
 83:ED63 head Out: X = 2 * lower half of the command, Y behind it. Called with jsr. Needs 16-bit A and 8-bit index. Clobbers
 83:ED63 head A, X, Y.
 83:ED6D head Effect command $F0 `bomb_gone`, goes on: is no bomb any more; its square and the party are free.
@@ -555,9 +560,7 @@
 91:8000 head The motions of persons: words, where the program of each number begins, then the programs. Places count from
 91:8000 head here (docs/actor.md).
 91:8EC7 head The effects in the same way, places count from here.
-91:8F2B head The word of effect $32, the way back of the hook.
 91:A1D4 head The behaviours in the same way, places count from here.
-CF:F000 head The record of each look, words.
-CF:F1F6 head Records of the looks: byte 0 bits 0 to 2 shape, 3 and 4 kind of the frames, 5 to 7 voice; byte 1 palette; then
-CF:F1F6 head the far address of the pictures.
+CF:F000 head The record of each look, words, and behind them the records: byte 0 bits 0 to 2 shape, 3 and 4 kind of the
+CF:F000 head frames, 5 to 7 voice; byte 1 palette; then the far address of the pictures (docs/formats/sprites.md).
 CF:F6B5 head Behaviour of a monster by its look less $80.

@@ -22,7 +22,9 @@
 83:D336 .loword(BehaviourPrograms)
 83:D427 .loword(BehaviourPrograms)
 83:D430 ^BehaviourPrograms
-83:A9FD ^Looks
+83:A9FD ^LookTable
 # Columns of a table
 83:ECB4 EffectPictures+2
 83:ECBF EffectPictures+3
+# The way back of the hook, effect $32
+83:CA84 EffectPrograms+$64

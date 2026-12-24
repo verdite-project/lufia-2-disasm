@@ -102,8 +102,8 @@
 86:9118 data_9F8140,$000000  # mvn bank of 86:9118
 86:9147 .loword(data_97CCF8)  # mvn source of 86:9150
 86:9150 data_97CCF8,$000000  # mvn bank of 86:9150
-86:917F .loword(data_A6BF00)  # mvn source of 86:9188
-86:9188 data_A6BF00,$000000  # mvn bank of 86:9188
+86:917F .loword(SpritePalettes)  # mvn source of 86:9188
+86:9188 SpritePalettes,$000000  # mvn bank of 86:9188
 86:92FE .loword(data_86DC8F)  # xptr X holds the address, used as the index of 86:947A
 86:93C1 .loword(data_86F32C)  # xptr X holds the address, used as the index of 86:EA45
 86:9409 .loword(data_86DD07)  # xptr X holds the address, used as the index of 86:947A

@@ -398,8 +398,6 @@
 83:F408 table PackedPictureColors
 91:8000 data MotionPrograms
 91:8EC7 data EffectPrograms
-91:8F2B data EffectPrograms_HookBack
 91:A1D4 data BehaviourPrograms
 CF:F000 table LookTable
-CF:F1F6 data Looks
 CF:F6B5 data LookBehaviours
