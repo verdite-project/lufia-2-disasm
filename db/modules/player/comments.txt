@@ -121,8 +121,8 @@
 83:C6AA head Y, $5D-$5E, $60-$61.
 83:C6FB head Rows of five bytes: bits to set in ringFlags with bit 7 for "bit of $59", the bit, the address of the values of
 83:C6FB head the sprites, the cell with the new value; 0 ends it.
-83:C729 head Makes sprites that go round a point. In: $00 how many, $01 number of the ring, $02, $04 the centre in pixels,
-83:C729 head $06 twice the radius, $08 tilt, $09 turn, $0A effect, $0E, $0F its picture and frame. Out: ringStep = the angle
+83:C729 head Makes sprites that go round a point. In: $00 how many, $01 number of the ring, $02, $04 the centre in pixels, $06
+83:C729 head twice the radius, $08 tilt, $09 turn, $0A effect, $0E its frame, $0F its picture. Out: ringStep = the angle
 83:C729 head between two of them. Keeps the widths. Called with jsl. Any widths. Clobbers A, X, Y, $07, $54, $A7-$AD.
 83:C7C7 head The party has done something: everybody else and every effect may make one move (bit 6 of personFlags and
 83:C7C7 head effectMode). Keeps the widths. Called with jsr. Any widths. Clobbers A, X and the upper bytes of X and Y.
