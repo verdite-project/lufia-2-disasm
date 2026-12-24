@@ -88,3 +88,28 @@
 94:DDF6 head Look of each monster on a map.
 94:EEA0 head The 41 things that may be taken out of the cave, words.
 94:F13D head 31 things for a chest, words.
+84:878A head The way into the Ancient Cave: counts the visit, notes which things that may leave the cave (KeptThings) the
+84:878A head party takes in, from the bag and from what the heroes wear, keeps the state of Cave_KeptRanges in 7F:B000
+84:878A head and starts anew (Cave_StartAnew). Keeps the widths. Called with jsl. Needs 8-bit A. Clobbers A, X, Y, DB,
+84:878A head $58-$59, $5D-$61 and in what it calls more of the direct page.
+84:8862 head Adds a word to takenIn. In: A = the thing, bits 0 to 8, and its number from bit 9 on; $60 = place in
+84:8862 head takenIn. Out: $60 one further. Called with jsr. Needs 16-bit A and index. Clobbers X, $60-$61; keeps A, Y.
+84:886D head Out: carry set if A is one of the 41 KeptThings; $54 = its number. Called with jsr. Needs 16-bit A and
+84:886D head index. Clobbers A, X, $54-$55; keeps Y.
+84:8888 head Clears Cave_ClearedRanges and gives the party a new start: ten potions, what it had taken in unless it was
+84:8888 head beaten, the heroes at level 1 and the capsule monsters. Called with jsr. Needs 16-bit index. Clobbers A, X,
+84:8888 head Y, $30-$31, $58-$59, $8F-$90 and in what it calls more of the direct page.
+84:890B head The way out of the cave: adds the time and the fights of this visit to the sums, notes which of the
+84:890B head KeptThings the party has now and sets the story flags for the treasures of Iris, brings the kept state back
+84:890B head and adds the things. Beaten (caveLost) it gets back only what it had taken in. Keeps the widths. Called with
+84:890B head jsl. Needs 8-bit A and 16-bit index. Clobbers A, X, Y, DB, $30-$31, $58-$59, $5D-$5F, $AE and in what it
+84:890B head calls more of the direct page.
+84:8AF4 head Writes a thing to broughtThings, through the port of the work RAM, if it is one of the KeptThings. In: A =
+84:8AF4 head the thing with its number. Out: carry set and $58 one more if so. Called with jsr. Needs 16-bit A and index.
+84:8AF4 head Clobbers A, X, $54-$55, $58-$59; keeps Y.
+84:8B20 head What stays outside the cave: address, three bytes, and length, a word; $FFFF at the end: heroes, bag, party,
+84:8B20 head purse, capsule monster and some counters.
+84:8B59 head What is cleared for the cave, in the same form: seven heroes, capsule monster, bag, purse and counters.
+84:8B9C head The party was beaten in the cave: caveLost, a new start of the party (Cave_StartAnew), the defeat is
+84:8B9C head counted, and the map $F0, outside the cave, comes next. Called with jsl. Needs 8-bit A and 16-bit index.
+84:8B9C head Clobbers A, X, Y and in what it calls more of the direct page.

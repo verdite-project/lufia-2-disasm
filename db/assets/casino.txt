@@ -1,0 +1,43 @@
+# db/assets/casino.txt -- the tables and colours of the casino, rebuilt by tools/formats/casino/cli.py from assets/casino/ (docs/formats/casino.md).
+# Written by `python tools/formats/casino/cli.py manifest`. The packed blocks go through the hook packed_blocks.
+!build {python} tools/formats/casino/cli.py build --build-dir {build}
+
+84:A611  +$78  {build}/assets/casino/Casino_PileTiles.bin
+84:B603  +$30  {build}/assets/casino/Cards_FaceTiles.bin
+84:B633  +$30  {build}/assets/casino/Cards_BackTiles.bin
+84:B663  +$30  {build}/assets/casino/Cards_TurnTiles.bin
+84:B693  +$30  {build}/assets/casino/Cards_EdgeTiles.bin
+84:B6C3  +$8  {build}/assets/casino/Cards_SuitTiles.bin
+84:B6CB  +$1A  {build}/assets/casino/Cards_RankTiles.bin
+84:B6ED  +$F  {build}/assets/casino/Blackjack_OpenCardWays.bin
+84:B6FC  +$5  {build}/assets/casino/Blackjack_DealerWay.bin
+84:B701  +$78  {build}/assets/casino/Cards_DealWays.bin
+84:B779  +$C  {build}/assets/casino/Blackjack_PickWays.bin
+84:B785  +$C  {build}/assets/casino/Blackjack_PickWays1.bin
+84:B791  +$C  {build}/assets/casino/Blackjack_PickWays2.bin
+84:B79D  +$6  {build}/assets/casino/Cards_HandPlaces.bin
+84:B7D5  +$8  {build}/assets/casino/Cards_WindowPlaces.bin
+84:B7DD  +$8  {build}/assets/casino/Cards_ResultPlaces.bin
+84:D8ED  +$C  {build}/assets/casino/Bingo_RingWide.bin
+84:D8F9  +$10  {build}/assets/casino/Bingo_RingHigh.bin
+84:D909  +$8  {build}/assets/casino/Bingo_BlockCells.bin
+84:D911  +$48  {build}/assets/casino/Bingo_TurnWide.bin
+84:D959  +$48  {build}/assets/casino/Bingo_TurnWideBack.bin
+84:D9A1  +$48  {build}/assets/casino/Bingo_TurnHigh.bin
+84:D9E9  +$48  {build}/assets/casino/Bingo_TurnHighBack.bin
+84:DA31  +$8  {build}/assets/casino/Bingo_BlockPlaces.bin
+84:DA39  +$30  {build}/assets/casino/Bingo_BlockMembers.bin
+84:DA69  +$32  {build}/assets/casino/Bingo_NumberTiles.bin
+84:F19D  +$58  {build}/assets/casino/Slot_LineColours.bin
+84:F1F5  +$20  {build}/assets/casino/Slot_StartSteps.bin
+84:F215  +$57  {build}/assets/casino/Slot_ReelStrips.bin
+84:F26C  +$50  {build}/assets/casino/Slot_SymbolTiles.bin
+84:F2BC  +$20  {build}/assets/casino/Slot_LampPlaces.bin
+84:F2DC  +$14  {build}/assets/casino/Slot_CounterTiles.bin
+84:F2F0  +$C  {build}/assets/casino/Slot_BigOdds.bin
+84:F2FC  +$C  {build}/assets/casino/Slot_SmallOdds.bin
+84:F308  +$72  {build}/assets/casino/Slot_Codes.bin
+84:F37A  +$10  {build}/assets/casino/Slot_CodeEffects.bin
+84:F824  +$AE  {build}/assets/casino/AutoSlot_ReelStrips.bin
+84:F8D2  +$50  {build}/assets/casino/AutoSlot_SymbolTiles.bin
+A6:EC20  +$800  {build}/assets/casino/Casino_Colors.bin  label=Casino_Colors

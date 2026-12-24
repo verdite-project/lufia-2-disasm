@@ -8,6 +8,8 @@
 83:B077 SpritePalettes,$000000  # mvn bank of 83:B077
 83:B07A .loword(Field_WindowColors)  # mvn source of 83:B083
 83:B083 Field_WindowColors,$000000  # mvn bank of 83:B083
+84:82ED .loword(Font_Tall)  # ptr24 low word to 84:82ED, used by [$4302]
+84:82F3 ^Font_Tall  # ptr24 bank byte of the pointer at 84:82ED
 8E:B741 .loword(Text_Locked)  # ptrimm, trace.txt:4
 8E:B747 ^Text_Locked  # ptrimm bank, trace.txt:4
 8E:B764 .loword(Text_Used)  # ptrimm, trace.txt:5

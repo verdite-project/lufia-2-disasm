@@ -62,6 +62,8 @@ def parts(build):
     yield "animations-edits", [py, "tools/formats/animations/cli.py", "errors", "--build-dir", build + "-animations"]
     yield "cave", [py, "tools/formats/cave/cli.py", "verify", "--build-dir", build + "-cave"]
     yield "cave-edits", [py, "tools/formats/cave/cli.py", "errors", "--build-dir", build + "-cave"]
+    yield "casino", [py, "tools/formats/casino/cli.py", "verify", "--build-dir", build + "-casino"]
+    yield "casino-edits", [py, "tools/formats/casino/cli.py", "errors"]
     yield "menu", [py, "tools/formats/menu/cli.py", "verify", "--build-dir", build + "-menu"]
     yield "menu-edits", [py, "tools/formats/menu/menutest.py", "errors", "--build-dir", build + "-menu-errors"]
     yield "build", [py, "tools/build.py", "--build-dir", build]

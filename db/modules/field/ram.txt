@@ -173,9 +173,9 @@
 7E:00A0 1 boundTop           in=80:CBAE-80:EA5B,83:C7F8-83:D508
 7E:00A1 1 boundRight         in=80:CBAE-80:EA5B,83:C7F8-83:D508
 7E:00A2 1 boundBottom        in=80:CBAE-80:EA5B,83:C7F8-83:D508
-7E:00A7 2 slot               in=80:CBAE-80:EA5B,83:8000-84:0000 note=the thread, a person or an effect; slot2 and slot3 are its double and triple
-7E:00A9 2 slot2              in=80:CBAE-80:EA5B,83:8000-84:0000
-7E:00AB 2 slot3              in=80:CBAE-80:EA5B,83:8000-84:0000
+7E:00A7 2 slot               in=80:CBAE-80:EA5B,83:8000-84:0000,84:8204-84:82E7 note=the thread, a person or an effect; slot2 and slot3 are its double and triple
+7E:00A9 2 slot2              in=80:CBAE-80:EA5B,83:8000-84:0000,84:8204-84:82E7
+7E:00AB 2 slot3              in=80:CBAE-80:EA5B,83:8000-84:0000,84:8204-84:82E7
 # The makers' menu
 7E:0000 1 debugPage          in=85:8045-85:8850 note=first number of the page
 7E:0002 1 debugColumn        in=85:8045-85:8850
@@ -209,3 +209,5 @@
 7F:D4EF 2 chestThing         note=bits 0-8 the thing, bit 15 a spell
 7F:D4F1 1 chestBit           note=number of its bit in openChests
 7F:D4F2 1 chestBitHigh       note=1: $100 more
+7E:1284 1 paletteLight     note=128: the colours as they are
+7E:1285 1 paletteLightAim

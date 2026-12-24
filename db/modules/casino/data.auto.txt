@@ -1,6 +1,13 @@
 # Pointer fields derived by tools/dis/reloc.py (toolkit/snesdis/model/ptrs.py) -- do not edit.
 # Words/longs inside data or codec ranges that the generator writes as label references.
-84:8F10 +$150 ptr16 bank=84  # stats: table of the IP skills
+84:B7AF +$2 ptr16 bank=84  # ptrfield, trace.txt:52
+84:B7B5 +$2 ptr16 bank=84  # ptrfield, trace.txt:52
+84:B7BB +$2 ptr16 bank=84  # ptrfield, trace.txt:52
+84:B7C1 +$2 ptr16 bank=84  # ptrfield, trace.txt:52
+84:B7C7 +$2 ptr16 bank=84  # ptrfield, trace.txt:52
+84:B7CD +$2 ptr16 bank=84  # ptrfield, trace.txt:52
+84:B7D3 +$2 ptr16 bank=84  # ptrfield, trace.txt:52
+84:B807 +$3 ptr24  # ptrfield, trace.txt:53
 84:FBA6 +$2 ptr16 bank=84  # text: casino
 84:FBAE +$2 ptr16 bank=84  # text: casino
 84:FBB6 +$2 ptr16 bank=84  # text: casino

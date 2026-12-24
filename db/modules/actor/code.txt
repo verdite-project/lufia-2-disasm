@@ -141,3 +141,6 @@ jumptable 83:F308-83:F328 site=83:ED5A bank=83 m8 x16
 jumptable 83:F328-83:F348 site=83:ED54 bank=83 m8 x16
 jumptable 83:F348-83:F368 site=83:ED4E bank=83 m8 x16
 jumptable 83:F368-83:F388 site=83:ED48 bank=83 m8 x16
+code 84:8193-84:8204 m8 x16 t1
+code 84:8204-84:82D0 m8 x16 t1
+code 84:82D5-84:82E7 m8 x16 t1

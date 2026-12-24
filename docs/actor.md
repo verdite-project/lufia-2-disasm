@@ -98,7 +98,8 @@ Kinds of metatiles that this code knows: 1 edge that one can jump down from, 2 a
 
 **Followers.** Each step of the hero goes into `partyTrail` (7E:09A1), five places, the newest first (83:DA28). The others have behaviour 10, one command: `follow`
 (83:D14D) takes the entry at their own place in the row and starts that motion with the speed of the hero. So they walk the same way one, two and three squares
-behind, and never look for a way. Bit 0 of `partyFlags` turns this off. In a dungeon only the hero is on the map.
+behind, and never look for a way. Bit 0 of `partyFlags` turns this off. In a dungeon only the hero is on the map. `Party_PlaceOnMap` (84:8204) puts all of them on one square: when a map is
+entered, and when somebody comes to the party or leaves it.
 
 **Down an edge.** The hero stands on an edge (kind 1) and walks against its closed side for the second time: a jump, if the floor two or three squares further is lower
 and free (`Party_JumpDown` 83:BDFC). Not upwards.
@@ -127,7 +128,8 @@ the four squares beside the party, no wall between. In a map with scripts the pe
    to a side $C0, away 0) and one for how the party looks (`TouchSideParty`: at the monster $7F, to a side $3F, away 0) are added. So $7F is the party behind the monster's back,
    $80 the monster behind the party's. What the fight makes of it is in [battle.md](battle.md).
 2. `battleNumber` = number of the person less $50, `battleKind` = 0: the zone tables of the map give the group ([battle.md](battle.md)).
-3. `Field_StartBattle` (83:83EB) waits for the NMI, plays the music, blurs the picture and calls the fight.
+3. `Field_StartBattle` (83:83EB) waits for the NMI, plays the music, lets the picture wave (`Field_WaveIntoBattle` 84:8BC7: 32 frames in which columns and lines are moved by a growing sine, with mosaic, while it
+   gets dark) and calls the fight.
 4. Won: the person gets bit 5 of `personState` and goes (8E:BB17). Escaped: bit 4 of `personState`, and it waits for two acts of the party (8E:BAE7). Lost: the title, in the Ancient Cave the way out.
 5. The map is made anew, `Enemies_CheckTouch` asks at once for the next one, and event 6 of the map logic starts.
 
@@ -154,6 +156,19 @@ The hook, the hammer and the shots hold everything else (`all_wait`), and the pa
 The code tells the map logic of all this: `Logic_Start` gets the number of an event, and the programs of the map for it begin (`docs/map-logic.md` has the list):
 0 something was lifted, put down or pushed, or a tool was used; 1 a jump down; 4 a shot or the hook was stopped; 6 after a fight; 7 the sword; 8 an explosion; $0B the hook is used;
 $0C a thing was struck; $10 the map starts over.
+
+### The ring of tools
+
+Select opens a ring of sprites, one for each tool that the party has; the map gets dim meanwhile (`Colors_Dim` 84:8D54). `ToolRing_Run` (84:836A) runs once in a frame by `toolRingState` (7E:11D8):
+
+| Bit | |
+|---|---|
+| 0 | the ring opens; with a button at once |
+| 1 | left and right turn it, A takes the tool in front, B closes. Up and down go to "Reset" and back, if the party knows it: A asks once more, and then the room begins anew |
+| 2 | it closes, 60 frames after a tool was taken |
+| 3 | its sprites are removed |
+
+The tools in it are in `ringTools`; `ToolRing_GetTool` (84:86C0) gives the one in front.
 
 ## Pictures
 

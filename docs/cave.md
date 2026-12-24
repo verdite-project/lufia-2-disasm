@@ -22,12 +22,12 @@ python tools/game/actorproof.py                         changed tables, seen in 
 
 ## Going in and coming out
 
-**In** (84:878A, unnamed so far). The numbers of the visits and of the defeats are in 7E:0B6A and 7E:0B6C. The game keeps heroes, bag, gold and other state in 7F:B000, so nothing is lost. What
+**In** (`Cave_Enter` 84:878A). The numbers of the visits and of the defeats are in 7E:0B6A and 7E:0B6C. The game keeps heroes, bag, gold and other state in 7F:B000, so nothing is lost. What
 the party has of the 41 things in `KeptThings` (94:EEA0), in the bag or on the heroes, is taken out of the kept state and stays with them (list at 7F:BF00). Then the heroes begin anew at
 level 1 with the values of `Hero_SecondGame`, an empty bag but for ten potions, and no spells. `caveFloor`, `caveKeyGiven`, `irisGiven` are 0.
 
-**Out** (84:890B). The kept state comes back. If the party was not beaten, everything from `KeptThings` that it has now is added to the bag, and the story flags $C8 to $D0 are set for the treasures of
-Iris that it carries. Beaten (84:8B9C, `caveLost` = $FF) it gets back only what it had taken in.
+**Out** (`Cave_Leave` 84:890B). The kept state comes back. If the party was not beaten, everything from `KeptThings` that it has now is added to the bag, and the story flags $C8 to $D0 are set for the treasures of
+Iris that it carries. Beaten (`Cave_Lose` 84:8B9C, `caveLost` = $FF) it gets back only what it had taken in.
 
 ## The next floor
 

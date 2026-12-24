@@ -21,7 +21,7 @@
 7E:091E 8 keyItems             scope=menu note=a bit for each word of Item_KeyItems
 7E:097B 8 placesVisited        scope=menu
 7E:09BA 3 price                scope=menu
-7E:09BD 3 coinPrice            scope=menu note=coins counted in fives
+7E:09BD 3 coinPrice            scope=menu note=in coins: 200 times the price of the thing
 7E:09C0 1 fileRow              scope=menu
 7E:09C1 1 fileColumn           scope=menu
 7E:09C2 2 fileCursor           scope=menu note=the cursor of the page: 6 kinds of a new game, 7 files
@@ -41,7 +41,7 @@
 7E:0A10 1 spellCostHigh        scope=menu
 7E:0A11 2 descriptionPtr       scope=menu
 7E:0B54 1 monoSound            scope=menu
-7E:0B55 3 coins                scope=menu
+7E:0B55 3 coins                scope=menu,casino
 7E:0B76 1 keepMenuPlaces       scope=menu note=setting: the cursors stay where they were
 7E:0B77 13 thingName           scope=menu
 7E:0B80 1 spellFlags           scope=menu part

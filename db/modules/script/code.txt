@@ -48,3 +48,4 @@ code 80:C11C-80:C12E m8 x16 t1
 code 80:C12E-80:C1C3 m8 x16 t1
 code 80:C1C3-80:C1DF m8 x16 t2
 jumptable 80:CA14-80:CBAE site=80:9D3B bank=80 m8 x16
+code 84:8000-84:8193 m8 x16 t1

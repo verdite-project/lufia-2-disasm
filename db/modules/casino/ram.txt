@@ -1,0 +1,158 @@
+# The casino (docs/casino.md). The three groups of games use the cells from 7E:7000 on for different things.
+# Shared by all games
+7E:2000 $800 tableMap            scope=casino note=map of layer 1
+7E:2800 $800 tableBackground     scope=casino note=map of layer 2
+7E:3000 $800 tableTextMap        scope=casino note=map of layer 3
+7E:3800 $800 tableUnusedMap      scope=casino
+7E:4000 $2000 casinoBuffer       scope=casino note=a block of the archive is unpacked here; in the slot machines later the lines of the fixed colour
+7E:A000 $1000 screenBuffer       scope=casino note=the screens of the slot machines are unpacked here
+7E:6000 2 lineColourAsk          scope=casino note=for the NMI: 1 starts the shading of the reels, 2 ends it
+7E:6002 2 casinoUnused           scope=casino note=set to 0, never read
+7E:6008 2 casinoFactor           scope=casino
+7E:600A 2 casinoFactor2          scope=casino
+7E:600C 4 casinoProduct          scope=casino
+7E:6010 2 openWindows            scope=casino note=how many windows are open
+7E:6012 2 windowStyle            scope=casino note=always 0
+7E:6014 2 windowStyleTwice       scope=casino
+7E:6016 2 nextWindowLeft             scope=casino note=of the next window, in tiles
+7E:6018 2 nextWindowTop              scope=casino
+7E:601A 2 nextWindowWidth            scope=casino
+7E:601C 2 nextWindowHeight           scope=casino
+7E:601E 2 keptEnd                scope=casino note=end of what is kept in keptCells
+7E:6020 10 keptStart             scope=casino note=for each open window the place of what it covers, in keptCells
+7E:602A 10 keptLeft              scope=casino
+7E:6034 10 keptTop               scope=casino
+7E:603E 10 keptWidth             scope=casino
+7E:6048 10 keptHeight            scope=casino
+7E:6052 12 windowWork            scope=casino note=place in the map, width and height while a window is drawn
+7E:605E $800 keptCells           scope=casino note=what the open windows cover
+7E:685E 2 pickCount              scope=casino note=how many choices are open
+7E:6860 60 pickRecords           scope=casino of=PickRecord
+7E:689C 10 pickColumn            scope=casino note=for each open choice, words: where it stands
+7E:68A6 10 pickRow               scope=casino
+7E:68B0 10 pickColumns           scope=casino
+7E:68BA 10 pickRows              scope=casino
+7E:68C4 10 pickPosition          scope=casino note=x, y in pixels
+7E:68CE 10 pickStep              scope=casino note=pixels to the next column, to the next row
+7E:68D8 256 pickTemplate         scope=casino of=PickTemplate note=the choice that is opened next
+7E:69D8 2 nextSprite             scope=casino note=place in spriteTable for the next choice
+7E:69DA 2 nextSpriteCopy         scope=casino note=never read
+7E:69DC 2 casinoBet              scope=casino note=coins; in poker the raises of all rounds and at the end the pot, in tens of coins
+7E:69DE 2 greatestBet            scope=casino note=99
+7E:69E0 2 paidBet                scope=casino note=what of the bet is taken off the coins already
+7E:69E2 2 bingoFactor            scope=casino
+7E:69E4 2 payUnit                scope=casino note=coins that Casino_PayUnit gives
+# Blackjack and poker
+7E:7000 6 openCardFree           in=84:A705-84:C826 note=words: 1 if nobody has taken the open card
+7E:7006 48 cardTiles             in=84:A705-84:C826 note=4 x 6 words, the card that is drawn next
+7E:7036 104 cardDeck             in=84:A705-84:C826 note=52 words: rank 1 to 13, suit 0 to 3 in the high byte
+7E:709E 40 cardHands             in=84:A705-84:C826 note=four hands of five words; the player first, in blackjack the dealer last
+7E:70C6 8 handCounts             in=84:A705-84:C826 note=words
+7E:70CE 8 handScores             in=84:A705-84:C826 note=words
+7E:70D8 5 handValues             in=84:A705-84:C826 note=bytes: values of the cards of a hand, the highest first
+7E:70DD 10 sortedHand            in=84:A705-84:C826 note=words, the highest card first
+7E:70E7 8 handRanks              in=84:A705-84:C826 note=words; in poker plus $100 when the hand is complete; in blackjack the dealer comes first
+7E:70EF 8 handRankCards          in=84:A705-84:C826 note=words: decides between two hands of the same rank
+7E:70F7 8 handEquals             in=84:A705-84:C826 note=words: how many cards have an equal; then height of the window with the name of the rank
+7E:70FF 8 handSeen               in=84:A705-84:C826 note=words: how many cards are looked at
+7E:7107 8 playerState            in=84:A705-84:C826 note=words; blackjack: not 0 when the dealer is beaten; poker: 0 out of the game or lost, 1 in the game, 2 won
+7E:710F 8 playerStakes           in=84:A705-84:C826 note=words, as on the screen; in poker tens of coins
+7E:7117 8 opponentNumber         in=84:A705-84:C826 note=words, the first for the opponent whose turn it is; never used
+7E:711F 8 opponentNerve          in=84:A705-84:C826 note=words, the first for the opponent whose turn it is: 50, 40 and 30
+7E:7127 8 roundRaise             in=84:A705-84:C826 note=words: the highest raise of this round, then the one that each opponent has met
+7E:712F 2 goersOn                in=84:A705-84:C826 note=opponents that called or raised in this round
+7E:7131 2 pointerClock           in=84:A705-84:C826
+7E:7133 2 questionPosition       in=84:A705-84:C826
+7E:7135 2 questionStep           in=84:A705-84:C826
+7E:713D 2 roundsLeft             in=84:A705-84:C826
+7E:713F 2 foldedPlayers          in=84:A705-84:C826
+7E:7141 8 handOrder              in=84:A705-84:C826 note=words: players, the best hand first
+7E:7149 2 pilePosition          in=84:A705-84:C826
+7E:714B 2 pokerStock             in=84:A705-84:C826 note=tens of coins left by a draw
+7E:0015 2 deckPlace              in=84:A705-84:C826 note=twice the number of the next card
+7E:0017 2 dealtPlayer            in=84:A705-84:C826 note=0 the player; in blackjack 3 the dealer
+# Bingo
+7E:7000 60 ballPlaces            in=84:C826-84:DA9B note=25 words: x, y in the drum
+7E:703C 60 ballSpeeds            in=84:C826-84:DA9B note=25 words: pixels to the side in a frame
+7E:7078 60 ballFalls             in=84:C826-84:DA9B note=25 words: twice the pixels down in a frame
+7E:70B4 2 firstBall              in=84:C826-84:DA9B note=the ball that is drawn first in the next frame
+7E:70B6 2 ballSprites            in=84:C826-84:DA9B note=place of the balls in spriteTable
+7E:70B8 50 bingoBoard            in=84:C826-84:DA9B note=25 words: number 0 to 24; high byte: $08 open, $14 hit, $18 hit by a bonus ball
+7E:70EA 50 numberCells           in=84:C826-84:DA9B note=for each number twice its cell
+7E:711C 50 cellBlocks            in=84:C826-84:DA9B note=for each cell the block that can be turned, 1 to 4; 0: none
+7E:714E 100 ballOrder            in=84:C826-84:DA9B note=words: the balls of a game, drawn from place 13 down to 1; 14 the ball of chance
+7E:71B2 24 lineSums              in=84:C826-84:DA9B note=words: rows, columns, both diagonals; the high bytes of the cells
+7E:71CA 2 fullLines              in=84:C826-84:DA9B
+7E:71CC 2 nearLines              in=84:C826-84:DA9B note=lines with one open cell
+7E:71CE 2 turnedBlock            in=84:C826-84:DA9B note=0 to 3
+7E:71D2 8 movedTiles             in=84:C826-84:DA9B
+7E:71DA 12 turnedCells           in=84:C826-84:DA9B
+7E:71EA 2 flightPlace            in=84:C826-84:DA9B note=x, y of the point round which the ball swings; before and after it the pixels for each frame
+7E:71EC 2 flightClock            in=84:C826-84:DA9B
+7E:71EE 2 flightAngle            in=84:C826-84:DA9B
+7E:71F0 2 flightPhase            in=84:C826-84:DA9B note=1 the ball comes, 0 it jumps, -1 it goes
+7E:71F2 2 flightJumps            in=84:C826-84:DA9B
+7E:71F4 2 flightStop             in=84:C826-84:DA9B note=not 0: button A ends the jumping
+7E:71F6 2 flightRadius           in=84:C826-84:DA9B
+7E:71F8 2 ballNumber             in=84:C826-84:DA9B note=twice the number of the ball in the air
+7E:71FA 2 ballsLeft              in=84:C826-84:DA9B
+7E:71FE 4 bonusNumbers           in=84:C826-84:DA9B note=two words: a ball with this number counts more
+7E:7204 4 bonusBalls             in=84:C826-84:DA9B note=two words: places of the two coloured balls in spriteTable
+7E:0030 2 ballInAir              in=84:C826-84:DA9B
+# Both slot machines
+7E:7000 6 reelPlaces             in=84:DA9B-84:F922 note=words: for each strip; the symbol behind this place stands in the middle row
+7E:7006 174 reelStrips           in=84:DA9B-84:F922 note=three strips of 29 words
+7E:70B4 80 symbolTiles           in=84:DA9B-84:F922 note=ten symbols of four sprites
+7E:7104 32 lampPlaces            in=84:DA9B-84:F922 note=eight lamps: tiles, place in the map; five for the lines, three for the reels
+7E:7124 6 reelSpeeds             in=84:DA9B-84:F922 note=words: 256ths of a pixel line for each frame, $1C00 are a symbol
+7E:712A 6 reelOffsets            in=84:DA9B-84:F922
+7E:7130 6 reelClocks             in=84:DA9B-84:F922
+7E:7136 6 reelStartSteps         in=84:DA9B-84:F922 note=words: place in Slot_StartSteps
+7E:713C 2 stoppedReel            in=84:DA9B-84:F922 note=0 left, 1 middle, 2 right
+7E:713E 2 reelsStopped           in=84:DA9B-84:F922
+7E:7140 6 reelResults            in=84:DA9B-84:F922 note=words: places at which the reels stand; 0: it turns
+7E:7146 10 lineMatches           in=84:DA9B-84:F922 note=words: 1 two equal symbols on this line, 2 or more three
+7E:7150 18 shownSymbols          in=84:DA9B-84:F922 note=words: middle, upper, lower row of each reel; symbol + 1
+7E:7162 10 lineSymbols           in=84:DA9B-84:F922 note=words: the symbol that stands twice or three times
+7E:716C 2 aimedSymbol            in=84:DA9B-84:F922 note=the symbol that this game may win
+7E:716E 2 aimFlags               in=84:DA9B-84:F922 note=0: the reels slip past a win; $0100 aim at the small bonus, $0200 at the big one until it comes
+7E:7170 2 slotBonus              in=84:DA9B-84:F922 note=0 none, bit 0 a time of small wins, 1 the small bonus, 2 the big bonus, 3 its games between
+7E:7172 2 slotMood               in=84:DA9B-84:F922 note=0 to 5: row of the tables of odds
+7E:7174 2 bonusBefore            in=84:DA9B-84:F922 note=1 after the small bonus, 2 after the big one, until the next mood is drawn
+7E:7176 2 bonusClock             in=84:DA9B-84:F922 note=games until the bonus state changes
+7E:7178 2 bigGamesLeft           in=84:DA9B-84:F922
+7E:717A 2 bonusGamesLeft         in=84:DA9B-84:F922
+7E:717C 2 bonusesLeft            in=84:DA9B-84:F922
+7E:717E 6 testedPlaces           in=84:DA9B-84:F922 note=words: places for which Slot_FindLines looks
+7E:7184 2 paidSteps              in=84:DA9B-84:F922 note=how often the player has paid: in the skill slot 1, 3 or 5 lines
+7E:7188 10 wonLines              in=84:DA9B-84:F922
+7E:7192 2 lampClock              in=84:DA9B-84:F922
+7E:7194 2 counterValue           in=84:DA9B-84:F922
+7E:7196 2 counterNumber          in=84:DA9B-84:F922 note=0 games of a bonus, 1 credits, 2 last win
+7E:7198 2 counterChanged         in=84:DA9B-84:F922 note=bit 0 the tens, bit 1 the ones
+7E:719A 2 counterSprite          in=84:DA9B-84:F922
+7E:719C 2 counterPosition        in=84:DA9B-84:F922
+7E:719E 2 counterTens            in=84:DA9B-84:F922
+7E:71A0 6 counterRolls           in=84:DA9B-84:F922 note=words: not 0 when the counter rolls
+7E:71A6 6 counterRollDigits      in=84:DA9B-84:F922 note=words: which digits roll
+7E:71AC 2 slotSongAsked              in=84:DA9B-84:F922
+7E:71AE 2 slotCredits            in=84:DA9B-84:F922 note=up to 50, ten coins each
+7E:71B0 2 skillSlot              in=84:DA9B-84:F922 note=1 in the skill slot, 0 in the other
+7E:71B2 2 betLampColour          in=84:DA9B-84:F922
+7E:71B4 2 betLampClock           in=84:DA9B-84:F922
+7E:71B6 2 coinValue              in=84:DA9B-84:F922 note=coins for a line: 1, 10 or 100
+7E:71B8 2 signClock              in=84:DA9B-84:F922
+7E:71BA 2 signColour             in=84:DA9B-84:F922
+7E:71BC 2 signBonus              in=84:DA9B-84:F922
+7E:71BE 2 repeatClock            in=84:DA9B-84:F922
+7E:71C0 2 codeLength             in=84:DA9B-84:F922 note=twice the number of the buttons
+7E:71C2 28 codeButtons           in=84:DA9B-84:F922 note=the last buttons pressed on the help pages
+7E:71E0 2 helpButton             in=84:DA9B-84:F922
+7E:71E2 2 showsAim               in=84:DA9B-84:F922 note=not 0: slotMood and aimedSymbol are shown in the counter
+7E:000E 2 symbolMask             in=84:DA9B-84:F922 note=7; in the bonus games 8, which only the two bonus symbols have
+7E:001F 2 bonusTurn              in=84:DA9B-84:F38A note=8 the game that opens a bonus, 7 its last game
+# Arguments
+7E:0030 1 gameNumber             in=84:A689-84:A705
+7E:0054 2 casinoBlock            scope=casino note=argument of the unpacker 80:8E9D
+7E:0060 3 casinoUnpackTo         scope=casino note=the same
+7E:005F 1 casinoTextBank         scope=casino note=bank of the texts

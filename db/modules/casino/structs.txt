@@ -1,0 +1,23 @@
+# A choice of the casino: places in columns and rows and a pointer made of sprites
+struct PickTemplate size=18
+  $00 3 animation          note=tiles for the pointer, words, 0 at the end; far address
+  $03 2 animationPlace
+  $05 1 animationImages    note=never used
+  $06 1 clock
+  $07 1 frames             note=for each image; 0: the pointer stands still
+  $08 2 columns
+  $0A 2 rows
+  $0C 2 position           note=x, y in pixels
+  $0E 2 step               note=pixels to the next column, to the next row
+  $10 2 spriteCount        note=behind the record for each sprite its place, x and y, and its tile
+end
+
+struct PickRecord size=12
+  $00 2 firstSprite
+  $02 2 spriteCount
+  $04 3 animation
+  $07 2 animationPlace
+  $09 1 animationImages
+  $0A 1 clock
+  $0B 1 frames
+end

@@ -12,7 +12,7 @@ The bytes of each bank: instructions with their jump tables, data that a codec t
 | 81 | 31,870 |  | 112 | 22 | 764 |  | battle, stats, item, packing |
 | 82 | 32,313 | 100 | 274 | 8 | 73 |  | menu |
 | 83 | 31,363 | 154 | 474 | 707 | 70 |  | field, cave, actor, player |
-| 84 | 25,713 | 4,173 | 205 |  |  | 2,677 | unsorted, battle |
+| 84 | 25,713 | 5,894 | 458 |  | 703 |  | script, actor, field, player, cave, stats, battle, casino |
 | 85 | 24,857 | 4,088 | 1,993 | 1,496 | 334 |  | text, field, battle, stats, item |
 | 86 | 23,150 | 301 | 5,383 | 2,933 | 1,001 |  | title, menu, worldmap |
 | 87 |  | 32,768 |  |  |  |  | script |
@@ -46,7 +46,7 @@ The bytes of each bank: instructions with their jump tables, data that a codec t
 | A3 |  | 32,768 |  |  |  |  | actor |
 | A4 |  | 32,768 |  |  |  |  | actor |
 | A5 |  | 30,716 | 1,206 | 4 | 842 |  | actor, battle, text |
-| A6 |  | 29,485 |  | 1,235 |  | 2,048 | actor, title, worldmap, casino, stats, menu, field |
+| A6 |  | 31,533 |  | 1,235 |  |  | actor, title, worldmap, casino, stats, menu, field |
 | A7 |  | 32,768 |  |  |  |  | packed |
 | A8 |  | 32,768 |  |  |  |  | packed |
 | A9 |  | 32,768 |  |  |  |  | packed |
@@ -88,7 +88,7 @@ The bytes of each bank: instructions with their jump tables, data that a codec t
 | CD |  | 32,768 |  |  |  |  | packed |
 | CE |  | 32,768 |  |  |  |  | packed |
 | CF |  | 31,464 | 938 | 366 |  |  | packed, actor, map |
-| all | 204,837 | 2,380,182 | 15,113 | 11,922 | 4,661 | 4,725 | |
+| all | 204,837 | 2,383,951 | 15,366 | 11,922 | 5,364 | 0 | |
 
 ## Ranges
 
@@ -162,9 +162,24 @@ One line for each source file that the build writes (`build/x/src/`), in the ord
 | 83:DF87-83:F40F | actor | `actor/effect.s` | `Effect_Start` |
 | 83:F410-83:F983 | field | `field/thing.s` | `Thing_GetShape` |
 | 83:F984-83:FFFF | field | `field/square.s` | `Tile_GetHeightFar` |
-| 84:8000-84:9B3D | unsorted | `unsorted/bank_84.s` | `IpSkill_Table` |
+| 84:8000-84:8192 | script | `script/effects.s` | `Picture_RunEffects` |
+| 84:8193-84:8203 | actor | `actor/frames.s` | `Sprites_SendFrames` |
+| 84:8204-84:82E6 | actor | `actor/party.s` | `Party_PlaceOnMap` |
+| 84:82E7-84:8369 | field | `field/layertools.s` | `Layer_SendLetterTiles` |
+| 84:836A-84:8789 | player | `player/toolring.s` | `ToolRing_Run` |
+| 84:878A-84:8BC6 | cave | `cave/visit.s` | `Cave_Enter` |
+| 84:8BC7-84:8D53 | field | `field/battlewave.s` | `Field_WaveIntoBattle` |
+| 84:8D54-84:8F0F | field | `field/colors.s` | `Colors_Dim` |
+| 84:8F10-84:9B3D | stats | `stats/ipskills.s` | `IpSkill_Table` |
 | 84:9B3E-84:9F19 | battle | `battle/viewer.s` | `BattleViewer_Run` |
-| 84:9F1A-84:FFFF | unsorted | `unsorted/bank_84_9f1a.s` | `Text_Casino` |
+| 84:9F1A-84:A704 | casino | `casino/common.s` | `Casino_ReadPad` |
+| 84:A705-84:B22A | casino | `casino/blackjack.s` | `Blackjack_Play` |
+| 84:B22B-84:B826 | casino | `casino/cards.s` | `Cards_Turn` |
+| 84:B827-84:C825 | casino | `casino/poker.s` | `Poker_Play` |
+| 84:C826-84:DA9A | casino | `casino/bingo.s` | `Bingo_Play` |
+| 84:DA9B-84:F389 | casino | `casino/slot.s` | `Slot_Play` |
+| 84:F38A-84:F921 | casino | `casino/autoslot.s` | `AutoSlot_Play` |
+| 84:F922-84:FFFF | casino | `casino/texts.s` | `Text_Casino` |
 | 85:8000-85:8044 | text | `text/strings.s` | `Text_Found` |
 | 85:8045-85:884F | field | `field/debug.s` | `Debug_Menu` |
 | 85:8850-85:9AA9 | battle | `battle/fighters.s` | `StatusMark_Next` |
@@ -276,7 +291,7 @@ One line for each source file that the build writes (`build/x/src/`), in the ord
 | A6:C000-A6:C01F | worldmap | `worldmap/colors_ship.s` | `World_LastSpriteColors` |
 | A6:C020-A6:EA1F | actor | `actor/sheets_a6_c.s` | `Sheet_look_27` |
 | A6:EA20-A6:EC1F | worldmap | `worldmap/colors_scene.s` | `World_TitleColors` |
-| A6:EC20-A6:F41F | casino | `casino/colors.s` |  |
+| A6:EC20-A6:F41F | casino | `casino/colors.s` | `Casino_Colors` |
 | A6:F420-A6:F517 | stats | `stats/capsule_growth.s` | `Capsule_Growth` |
 | A6:F518-A6:F60C | menu | `menu/cursors.s` | `Cursor_Records` |
 | A6:F60D-A6:FA8C | actor | `actor/sheets_a6_d.s` | `Sheet_look_5F` |

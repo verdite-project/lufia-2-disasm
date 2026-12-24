@@ -1,0 +1,15 @@
+# Wins of the slot machines in units: a unit is coinValue in the machine that stops by itself, ten coins in the other
+AUTOSLOT_WIN_SEVENS   1000
+AUTOSLOT_WIN_BARS     300
+AUTOSLOT_WIN_PLAIN    10
+SLOT_WIN_CHERRY       2
+SLOT_WIN_PLAIN        8
+SLOT_WIN_SEVENS       15
+SLOT_WIN_BARS         15
+SLOT_WIN_BONUS        15
+# Games and bonuses of the skill slot
+SLOT_BIG_GAMES        30
+SLOT_BIG_BONUSES      3
+SLOT_SMALL_GAMES      6
+# Coins that a round of poker costs
+POKER_ANTE            10

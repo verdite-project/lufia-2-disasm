@@ -1,0 +1,2 @@
+# The direct page is at 0 everywhere in the casino.
+84:9F1A-85:0000 D=$0000 scope=casino

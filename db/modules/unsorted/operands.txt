@@ -1,3 +1,0 @@
-# Sizes, not addresses
-84:DADB $8000
-84:F3CA $8000

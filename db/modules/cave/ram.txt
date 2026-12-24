@@ -42,3 +42,21 @@
 7E:0521 55 randomNumbers    note=taken one after the other and mixed when all are used up
 7E:0559 1 randomPlace       note=which of them was taken last
 7E:F800 34 floorChestRows    in=8E:B847-8E:B993 note=table `chests` of the record: number, x, y, 1 red or 2 blue
+7E:0B68 1 caveHours        note=time of all visits
+7E:0B69 1 caveMinutes
+7E:0B6A 2 caveVisits
+7E:0B6C 2 caveDefeats
+7E:0B72 2 caveBattles      note=fights of all visits
+7E:0B4D 1 visitHours       in=84:878A-84:8BC7 note=the clock of the game, which starts at 0 in the cave
+7E:0B4E 1 visitMinutes     in=84:878A-84:8BC7
+7E:0B50 1 visitClockStop   in=84:878A-84:8BC7 note=bit 7: the time stands still
+7E:E200 2 broughtCount     in=84:878A-84:8BC7 note=things that come out of the cave
+7E:E202 142 broughtThings  in=84:878A-84:8BC7 note=words
+7F:B000 $800 keptState     in=84:878A-84:8BC7 note=the state from before the visit
+7F:BF00 $100 takenIn       note=words: which of the KeptThings the party took into the cave; 0 at the end
+7F:E756 1 visitHoursKept   note=time of this visit, which is added to the clock again
+7F:E757 1 visitMinutesKept
+7E:09CD 2 givenCount       in=84:878A-84:8BC7
+7E:09CF 2 givenThing       in=84:878A-84:8BC7 note=arguments of Menu_Service for a thing that the party gets
+7E:0030 1 caveService      in=84:878A-84:8BC7 note=number for Menu_Service
+7E:0031 1 caveServiceMode  in=84:878A-84:8BC7
