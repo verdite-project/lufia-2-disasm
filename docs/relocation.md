@@ -5,7 +5,7 @@ What a moved ROM is, how it is checked and what a check is worth: `toolkit/docs/
 ```
 python tools/build.py --build-dir build/x --moved rot=rotate shuf=shuffle=1 lab=shuffle=1,labels r256=rotate=256
 python tools/emu/compare.py --a baserom.sfc --b build/x-lab/lufia2.sfc --inputs inputs/power_on.inp --channels video,apu,spc
-python tools/game/saveslot.py example build/example.srm            # once; for load.inp and tour.inp: --sram build/example.srm
+python tools/game/saveslot.py example build/example.srm            # once; for load.inp, menus.inp and tour.inp: --sram build/example.srm
 python tools/game/rooms.py build/x-lab                             # every room
 python tools/emu/movedcheck.py build/y --list inputs/fights.jsonl --layout rot=rotate --layout shuf=shuffle=1 --layout lab=shuffle=1,labels
 python tools/emu/audit.py --inputs inputs/power_on.inp --moved build/x-lab
@@ -22,8 +22,9 @@ python tools/emu/audit.py --inputs inputs/power_on.inp --moved build/x-lab
 
 | Played | Frames | Layouts | Result |
 |---|---|---|---|
-| `power_on.inp`, `menus.inp`, `save.inp` | 4,084, 6,436, 3,900 | all four | picture, commands to the sound CPU and its memory equal |
+| `power_on.inp`, `menus_first_day.inp`, `save.inp` | 4,084, 6,436, 3,900 | all four | picture, commands to the sound CPU and its memory equal |
 | `load.inp`, `tour.inp` (walks and fights with random keys) | 1,222, 13,174 | all four | the same |
+| `menus.inp` | 6,258 | all four | equal up to frame 5,903; then A is pressed on the line MUSIC, see below. On `rot` the game **hangs** there |
 | `fights.jsonl`, six fights | 6,000 each | `rot`, `shuf`, `lab` | picture and commands equal in every frame, every value the sound CPU read as well; its memory at the end of 2-15 frames is another (`timing`). `movedcheck.py` says `NOT OK` for that, because no results are recorded for these jobs |
 | `rooms.py`, 242 rooms | 1,772 each | `lab` | 138 `same`, 86 `timing`, 18 `DIFFERS`, all below |
 
@@ -34,6 +35,7 @@ python tools/emu/audit.py --inputs inputs/power_on.inp --moved build/x-lab
 | Where | What |
 |---|---|
 | start of the program, channel `ppu` only | 80:81A0 sends 512 bytes of the program itself to the palette, and these are others when the program has moved. The screen is black, and the palette is written before it is lit: `ppu` differs in the frames 2-33 (2-8 with a saved game) and in no later one of the inputs |
+| page CONFIG of the menu, A on the line MUSIC | a fault of the original. 82:BF4F takes the fourth entry of a table of three (82:BF52), so the next instruction, `lda $14B3` at 82:BF58, is read as the address 82:B3AD. In the original that is by chance a routine, one that sorts the spells, and the list of items opens. In a moved ROM something else lies there: on `shuf`, `lab` and `r256` 77 frames differ and the list opens as well; on `rot` the game stops |
 | the names of the maps `$D2-$D7`, `$D9`, `$EF` | they are packed wrongly in the ROM ([script.md](script.md)). One of the letters that come out is `$F2`; the font ends at `$88`, so 80:C7F8 takes its picture from behind the end of the bank, in work RAM. Where the font has moved it lies elsewhere |
 | room `$F0` | the table of palettes CF:FAFA has 86 entries and this room asks for number 86 (80:F2DB): the word behind it is taken for an address |
 | rooms `$00`, `$26`, `$9E`, `$A7`, `$B6`, `$D9`, `$E8` in `rooms.py` | the place in the saved game is outside of the map. In the original too the pass over the tiles at 80:FB44 then runs on into the table of the figures (7F:E52F becomes `$B1` from `$91`), and the game takes scripts from bank `$B1` |
