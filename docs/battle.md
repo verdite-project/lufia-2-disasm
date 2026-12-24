@@ -183,7 +183,7 @@ draining and the chance of a drop.
 `inputs/fights.jsonl` holds six fights for moved ROMs:
 
 ```
-python tools/emu/movedcheck.py build/x --list inputs/fights.jsonl --layout a="shuffle=1,areas=BANK_81" --layout b="shuffle=1,areas=BANK_85"
+python tools/emu/movedcheck.py build/x --list inputs/fights.jsonl --layout x81="shuffle=1,areas=BANK_81" --layout x85="shuffle=1,areas=BANK_85" --layout x95="shuffle=3,areas=BANK_95"
 ```
 
 ## Faults of the original
