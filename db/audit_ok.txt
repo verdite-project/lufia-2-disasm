@@ -1,0 +1,17 @@
+# Findings of tools/emu/audit.py that were looked at and need nothing: <address> <reason>
+# 80:81A0 starts DMA channel 2 with a source that counts on: it fills the palette with 512 bytes of the program from 80:8211. The screen is black, and the palette is written again before it is shown
+80:81BB sends 512 bytes of the program to the palette at the start, see above
+# The next bank starts at $8000, in every layout
+80:8F09 $8000 is the start of the next bank
+80:8F2B $8000 is the start of the next bank
+80:97DA $8000 is the start of the next bank
+80:98C7 $8000 is the start of the next bank
+# A fault of the game: 80:C33C calls 80:C41F with an 8-bit accumulator when $125D is not 0
+80:C431 runs with an 8-bit accumulator then: the constant is one byte short
+80:C433 the instruction that comes of it; its result is not used
+80:C434 operand of that instruction, an address by accident
+80:86BF returns to the instruction the interrupt broke in on
+# $8000 added to a number of a table that counts from the start of the bank; the table and what it names stay there (align in seeds.txt)
+80:C89F the number is made an address of bank 87
+80:9D0E address made of the script distance from 87:8010
+80:9DFA the same
