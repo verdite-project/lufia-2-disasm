@@ -9,12 +9,12 @@
 7E:06E2 40 personY
 7E:070A 40 personBehaviour
 7E:077E 32 flags         note=256 flags of the story, bit n % 8 of byte n / 8
-7E:079E 16 scriptVariables   note=14 of them are used
+7E:079E 16 eventVariables   note=14 of them are used
 7E:099B 1 scriptState    note=bit 0 in a text, 1 waits for a button, 3 waits for the button that closes the last window, 4 hero's name, 5 waits for time, 7 runs
 7E:099C 1 textState      note=bit 0 window open, 1 lines to choose from, 2 the text is a choice, 3 delay runs, 4 line not sent yet, 5 window with a time, 6 enter script, 7 next text needs no button
 7E:099D 1 songPlaying
-7E:099E 2 scriptBase     note=address of the scripts of the map, from which their words count
-7E:09A0 1 scriptBank
+7E:099E 2 eventBase     note=address of the scripts of the map, from which their words count
+7E:09A0 1 eventBank
 7E:09A6 1 partyFlags     note=bit 0: the party does not follow
 7E:09A7 1 textStyle      note=bit 1: page over the whole picture
 7E:09AB 1 speaker        note=number of a person, $FF: nobody

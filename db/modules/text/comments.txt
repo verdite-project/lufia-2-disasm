@@ -1,6 +1,6 @@
 80:BCE4 head Shows letter letterCode and leaves for the next frame. In: Y = place of the letter. The first letter of a line sends
 80:BCE4 head the line in front of it. With bit 4 of scriptState, a letter of the hero's name, Y only goes one on; otherwise by
-80:BCE4 head Script_ReadByte. Sets the time to the next letter (textSpeed), and lets every second letter sound with textVoice,
+80:BCE4 head Script_NextByte. Sets the time to the next letter (textSpeed), and lets every second letter sound with textVoice,
 80:BCE4 head unless that is 0 or frameStyle is $10. 8-bit A, 16-bit index, D = 0.
 80:BD38 head Draws letter letterCode and has the 32 bytes of its two tiles sent to the picture memory in the next vertical blank
 80:BD38 head (channel 0). 8-bit A, 16-bit index, D = 0; clobbers A, X, Y.

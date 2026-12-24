@@ -2,7 +2,7 @@
 80:9C72 head closes by itself, then: a script that waits for a button (bits 1 and 3 of scriptState) looks for button A or L
 80:9C72 head (Pad_TakeLow), or, when autoPageTime is not 0, counts it up and goes on by itself; for bit 3, the text behind which
 80:9C72 head the script ended, the window closes and all persons may move again. Any other script goes on if bit 7 of scriptState
-80:9C72 head is set. Clobbers A, X, Y; Script_Run puts DB and the flags back.
+80:9C72 head is set. Clobbers A, X, Y; Script_Main puts DB and the flags back.
 80:9CB8 head Runs the script from scriptPos on until a command leaves for the frame. Called with jsl; 8-bit A, 16-bit index, D =
 80:9CB8 head 0. While textDelay (7F:D0FF) is 1 or 2 it only counts it down; 3 and more count as 0. The next text gets its place
 80:9CB8 head from its speaker (windowPlace = 0). Keeps DB and the flags; clobbers A, X, Y.
@@ -20,7 +20,7 @@
 80:9D4C head pressed and closes, then the script ends. It also is the end of a word of the dictionary, where the text goes on
 80:9D4C head behind the word.
 80:9DA6 head End of a script, reached by bra and brl: all persons may move, scriptState = 0, and 80:EF2F. Runs on into the end of
-80:9DA6 head a script's frame, which takes back the DB and the flags of Script_Run.
+80:9DA6 head a script's frame, which takes back the DB and the flags of Script_Main.
 80:9DB0 head Script command $84 `stand_still`, waits. Never goes on; another script takes over.
 80:9DB3 head Script command $01 `wait`, waits. In a text: wait for a button; then commands follow again, and the speaker set for
 80:9DB3 head the next text takes over. The window stays open.
@@ -380,7 +380,7 @@
 80:BE89 head In: A = number in the table `ready`. If the map has it, the script runs once, up to the first command that leaves
 80:BE89 head for the frame; scriptState and textState are 0 then. 8-bit A, 16-bit index. Sets DB to $80; clobbers A, X, Y.
 80:BEAF head Runs the enter script of map 7E:05AC once, up to the first command that leaves for the frame. Its places count from
-80:BEAF head the start of the file, not from the map: scriptBase is $8000 meanwhile, but its bank stays that of the map. A jump
+80:BEAF head the start of the file, not from the map: eventBase is $8000 meanwhile, but its bank stays that of the map. A jump
 80:BEAF head puts that bank into scriptPos and still reads on in bank $87, because DB is not touched. Called with jsl; any
 80:BEAF head widths; leaves 8-bit A, 16-bit index; keeps DB, clobbers A, X, Y.
 80:BF08 head Script command $5C `trap_5c`, ends the script. Stops the machine (`brk`); no script uses it.
@@ -418,7 +418,7 @@
 80:C102 head the widths.
 80:C11C head Bit 0 of all 40 personFlags off: they move again. 8-bit A; clobbers A.
 80:C12E head Looks for a number in one of the six tables of the map's scripts. In: X = 2 * table + 2 (ready, story, person, zone,
-80:C12E head table5, table6), A = number. Out: carry clear, Y = address of its script and scriptBank set; carry set, Y = $FFFF:
+80:C12E head table5, table6), A = number. Out: carry clear, Y = address of its script and eventBank set; carry set, Y = $FFFF:
 80:C12E head not there. Called with jsl; 8-bit A, 16-bit index, D = 0. Keeps DB; clobbers A, $54-$57. When the edge of a bank
 80:C12E head lies in front of the word in the header, the bank comes out one too high.
 80:C195 head Bit 0 of personFlags on for all slots from 5 on. Called with jsl; 8-bit A, 16-bit index; clobbers A, X.

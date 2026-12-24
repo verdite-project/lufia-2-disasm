@@ -1,9 +1,9 @@
 # <address> <kind> <name>
 # The handlers of the commands carry the names of tools/formats/script/commands.txt
 80:9C72 routine Script_RunFrame
-80:9CB8 routine Script_Run
+80:9CB8 routine Script_Main
 80:9CD9 entry Script_Resume
-80:9D00 routine Script_Next
+80:9D00 routine Script_NextCommand
 80:9D3E routine ScriptCmd_Say
 80:9D4C routine ScriptCmd_End
 80:9DA6 routine Script_Finish
@@ -286,8 +286,8 @@
 80:BF09 routine ScriptCmd_Trap5d
 80:BF0A routine ScriptCmd_Trap11
 80:BF0B routine Script_WaitFrame
-80:BF12 routine Gold_Add
-80:BF43 routine Gold_Subtract
+80:BF12 routine Script_AddGold
+80:BF43 routine Script_TakeGold
 80:BF6F routine Person_FindShown
 80:BF92 routine Person_Find
 80:BFAA routine MapTable_Find
@@ -297,8 +297,8 @@
 80:C01D routine MapTable_GetPersonPlace
 80:C05C routine MapTable_GetPlace
 80:C093 routine MapTable_GetArea
-80:C0B7 routine Script_ReadByte
-80:C0D0 routine Script_ReadWord
+80:C0B7 routine Script_NextByte
+80:C0D0 routine Script_NextWord
 80:C0DA routine Script_ExtendSign
 80:C0EC routine Script_StepBack
 80:C102 routine Script_ToAddress
