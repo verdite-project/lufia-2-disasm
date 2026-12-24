@@ -74,12 +74,12 @@ that loads the blocks:
 | 439-572 | enemies | `85:EB91`, `$1B7` + `$1303,x`, to `7E:DF00` |
 | 575 | 256 bytes, probably a part of a tile map | `81:E792` to `7E:3000` |
 | 401, 576-640 | effects of the fight: 4 bpp tiles and 32 x 32 tile maps | commands `81:958F`, `81:9664`, `81:99D0`, `81:9A12` of the fight's scripts, through the 64 words at `85:EF53` |
-| 586, 588, 592, 595 | the same tiles outside of a fight | `83:E487`, four words at `83:F400` |
+| 586, 588, 592, 595 | the same tiles outside of a fight | `83:E487`, four words at `83:F400`; `82:D55B`, 586 |
 | 641-650 | title and menus: 641, 642 and 643-645 4 bpp tiles, 646-648 tile maps, 649 and 650 2 bpp tiles | `86:8EB0`, `86:8EF1`, `86:8F1B`, `86:8F45`, `86:80DB`, `86:817A` |
 | 651, 654 | world map: 256 Mode 7 tiles, a byte for each pixel | `86:CCFC` through the entries of 18 bytes at `86:CE32`, to `7F:0000` |
 | 652, 655 | world map: a head, and 128 x 128 numbers of blocks | the same, to `7F:4000` |
 | 653 | 4 bpp tiles of the name of the game | `86:CE68` |
-| 656-660 | 4 bpp tiles of effects | `86:B6AC`, `86:BBE6`, `86:B19A`, `86:BFA2`, `86:C08C`, to `7E:86E0` and `7E:86F0` |
+| 656-660 | 4 bpp tiles of effects | `86:B6AC`, `86:BBE6`, `86:B19A`, `86:BFA2`, `86:C08C`, to `7E:E000`, the last to `7E:F000` |
 | 661-669 | casino: 4 bpp tiles, two blocks for a game; codec `casino` ([casino.md](casino.md)) | `Casino_SendBlock`, number from the caller |
 | 670-679 | casino: screens, 32 x 29 words; the same codec | `Cards_LoadTable`, `Bingo_LoadScreens`, `Slot_LoadScreens`, `Slot_UnpackScreen`, `AutoSlot_LoadScreens` |
 
