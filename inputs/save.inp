@@ -1,0 +1,3 @@
+# The first save of a new game, with the pad only: slot 1.
+include start.inp
+include to_save.inp

@@ -26,6 +26,8 @@ Parts of an action; they are done in this order, each when the player has contro
     {"group": 12}                    a battle against a group of monsters (table 97:BE93), as on the world map: command $53 is given, and while the
                                      battle is made ready its kind ($7FF8A3) is changed to the one that takes a group
 
+**Input profiles**: `walk` (see profile_walk). It reads work RAM and presses buttons, nothing else.
+
 **Requirements** beside the generic ones:
 
     {"map": "25"}                    the map is there with the picture on
@@ -38,6 +40,7 @@ Parts of an action; they are done in this order, each when the player has contro
     {"has": "1A9"}                   the thing is in the bag
     {"runs": true}                   the game did not come to a BRK or start anew
 """
+import collections
 import json
 
 from snesdis.emu.game import EmuGame, Requirement
@@ -52,6 +55,7 @@ NMI_HOOK = 0x006A                     # bank of the program the NMI calls; 0: no
 IN_BATTLE = 0x0A13                    # not 0 from the start of a battle to its end
 SCRIPT, SCRIPT_STATE = 0x09B7, 0x099B        # address of the next command (3 bytes); bit 7: a script runs
 SCRIPT_START = ((0x1254, 0), (0x1255, 0), (0x1256, 0), (0x1259, 0), (0x1D0C1, 0xFF), (0x1D0FF, 0), (SCRIPT_STATE, 0x80))
+ENTITIES = 40
 SCRIPTS, SPEAKER = 0x099E, 0x09AB      # address of the scripts of the map (3 bytes)
 ENTITY_FLAGS, ENTITY_X, ENTITY_Y = 0x0622, 0x06BA, 0x06E2      # a byte for each; the first is the party
 FLAGS = 0x077E
@@ -141,6 +145,133 @@ def monsters(w):
     return [n for n in w[MONSTERS:MONSTERS + 6] if n != 0xFF] if w[IN_BATTLE] else []
 
 
+# ---- walking, by the pad only
+WALLS, WIDTH = 0x4000, 0x05B9         # a byte for each square (bit 0: somebody or something stands there; $10: closed on top; $20: closed on the left), squares in a row
+MAP_TABLES = 0xF000                   # the unpacked map; words from +2 on give its tables, from there: +6 exits (9 bytes: number, x1, y1, x2, y2,
+#                                       way in, x, y, map (FF: this one)), +$0E places (number, x, y)
+STEPS = {"Up": (0, -1), "Down": (0, 1), "Left": (-1, 0), "Right": (1, 0)}
+
+
+def way(w, goals, shut=()):
+    """The buttons for the squares from the party to the nearest of goals {(x, y)}; None when there is no way."""
+    width = w[WIDTH] or 1
+    start = (w[ENTITY_X], w[ENTITY_Y])
+    before, todo = {start: None}, collections.deque([start])
+    while todo:
+        at = todo.popleft()
+        if at in goals and at != start:
+            out = []
+            while before[at]:
+                at, b = before[at]
+                out.append(b)
+            return out[::-1]
+        for b, (dx, dy) in STEPS.items():
+            x, y = at[0] + dx, at[1] + dy
+            if (x, y) in before or not 0 <= x < width or not 0 <= y < 256 or (x, y) in shut:
+                continue
+            a = WALLS + y * width + x                                # 83:FBC6: the side between two squares belongs to the right or lower one
+            if a >= 0x7000 or w[a] & 1 and (x, y) not in goals or w[WALLS + max(y, at[1]) * width + max(x, at[0])] & (0x10 if dy else 0x20):
+                continue
+            before[x, y] = (at, b)
+            todo.append((x, y))
+    return None
+
+
+def exits(w):
+    """[(number, x1, y1, x2, y2, map)] of the map that is there; x2 and y2 are one more than the last."""
+    a, out = MAP_TABLES + word(w, MAP_TABLES + 6), []
+    while w[a] != 0xFF and len(out) < 64:
+        out.append((w[a], *w[a + 1:a + 5], w[a + 8] if w[a + 8] != 0xFF else w[MAP]))
+        a += 9
+    return out
+
+
+def people(w):
+    """[(number, x, y)] of all figures and things on the map but the party."""
+    return [(w[0x05FA + i], w[ENTITY_X + i], w[ENTITY_Y + i]) for i in range(8, ENTITIES) if not w[ENTITY_FLAGS + i] & 4]
+
+
+def walk_to(m, goals, tries=4):
+    """Walks to one of the squares, with the pad; ends when it stands there, when there is no way, or when the player has no control."""
+    from snesdis.emu.inputs import BIT
+    shut, map_was = set(), m.wram()[MAP]
+    for _ in range(400):
+        for _ in range(40):                                          # the last step ends
+            w = m.wram()
+            if GAME.ready(w):
+                break
+            yield 0
+        else:
+            return
+        if w[MAP] != map_was or tries < 0 or (w[ENTITY_X], w[ENTITY_Y]) in goals:
+            return
+        doors = {(x, y) for _, x1, y1, x2, y2, _ in exits(w) for x in range(x1, x2) for y in range(y1, y2)}
+        path = way(w, goals, shut | doors - goals)
+        if not path:
+            return
+        x, y = w[ENTITY_X], w[ENTITY_Y]
+        for n in range(24):
+            yield BIT[path[0]]
+            w = m.wram()
+            if (w[ENTITY_X], w[ENTITY_Y]) != (x, y):
+                break
+        else:
+            dx, dy = STEPS[path[0]]
+            shut.add((x + dx, y + dy))
+            tries -= 1
+
+
+def profile_walk(rng, ctx, opt):
+    """opt["to"]: squares [x, y] to go to one after the other; a text on the way is gone through with A. ["person", n]: to the side of figure n, looks at it and
+    presses A; ["exit", n]: into exit n; ["press", buttons, frames]: buttons in turn ("A A B"), each with
+    this pause behind it, whatever the game does. Then nothing (opt["stop"]: the profile ends)."""
+    from snesdis.emu.inputs import _hold, _press, parse_buttons
+    m = ctx.m
+    for goal in opt["to"]:
+        if goal[0] == "press":
+            for b in goal[1].split():
+                yield from _press(parse_buttons(b), 4, int(goal[2]))
+            continue
+        while not GAME.ready(m.wram()):
+            yield from _press(parse_buttons("A"), 3, 9)
+        w = m.wram()
+        if goal[0] == "exit":
+            x1, y1, x2, y2 = next(e[1:5] for e in exits(w) if e[0] == goal[1])
+            yield from walk_to(m, {(x, y) for x in range(x1, x2) for y in range(y1, y2)})
+            for _ in range(120):
+                if not GAME.ready(m.wram()):
+                    break
+                yield 0
+        elif goal[0] == "person":
+            yield from talk(m, goal[1])
+        else:
+            yield from walk_to(m, {tuple(goal)})
+    while not opt.get("stop"):
+        yield from _hold(0, 60)
+
+
+def talk(m, number):
+    """To the side of a figure, a look at it, A."""
+    from snesdis.emu.inputs import _press, parse_buttons
+    for _ in range(3):
+        here = [(x, y) for n, x, y in people(m.wram()) if n == number]
+        if not here:
+            return
+        x, y = here[0]
+        w = m.wram()
+        beside = {(x - dx * k, y - dy * k): b for k in (2, 1) for b, (dx, dy) in STEPS.items()}
+        if (w[ENTITY_X], w[ENTITY_Y]) not in beside:
+            yield from walk_to(m, set(beside))
+            w = m.wram()
+        b = beside.get((w[ENTITY_X], w[ENTITY_Y]))
+        if b is None:
+            return
+        yield from _press(parse_buttons(b), 2, 14)
+        yield from _press(parse_buttons("A"), 4, 20)
+        if not GAME.ready(m.wram()):
+            return
+
+
 class InMap(Requirement):
     def prepare(self, v, rom, image):
         return {"map": int(v, 16)}
@@ -216,6 +347,8 @@ class Runs(Requirement):
 
 
 class Lufia2(EmuGame):
+    profiles = {"walk": profile_walk}
+    reactive = ("walk",)
     moved = None                      # shift map of the ROM that runs
 
     boot = (("inputs/start.inp", ("control",)),)
