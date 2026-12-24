@@ -23,7 +23,7 @@ A script calls each command by its name, followed by its values: `walk $03, tia`
 | hero | 1 | the same names, for a record of a hero |
 | place, area, path | 1 | a number of the map's table of places (3 bytes: number, x, y), areas (5 bytes: number, x1, y1, x2, y2) or paths |
 | map, song | 1 | number of a map or of a song |
-| dir | 1 | `down`, `up`, `right`, `left` |
+| dir | 1 | `up`, `down`, `left`, `right` (1 to 4) |
 | flag | 1 | a flag, 7E:077E, bit n of 256 |
 | var | 1 | a variable of one byte, 7E:079E + n |
 | item, itemh | 1 | an item, $000 to $0FF, or $100 to $1FF |
@@ -35,7 +35,7 @@ A script calls each command by its name, followed by its values: `walk $03, tia`
 | 01 | `wait` |  | waits | In a text: wait for a button; then commands follow again, and the speaker set for the next text takes over. The window stays open |
 | 02 | `trap` |  | ends | Stops the machine (`brk`); no script uses it |
 | 03 | newline (new line of the file) |  | next | In a text: next line |
-| 04 | delay ({pause n}, {voice n}) | n:x | waits | In a text. n below $80: voice $45 + n from here on; otherwise wait 10 * (n - $80) frames |
+| 04 | delay ({pause n}, {voice n}) | n:x | waits | In a text. n below $80: voice $45 + n from here on; otherwise wait 10 * (n - $80) frames; the product has 8 bits, so $99 waits longest |
 | 05 | word_a (made by the packer) | n:n | next | In a text: word n of the dictionary |
 | 06 | word_b (made by the packer) | n:n | next | In a text: word 256 + n of the dictionary |
 | 07 | glyph ({glyph n}) | n:x | next frame | In a text: the glyph with the code $300 + n |

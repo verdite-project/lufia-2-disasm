@@ -43,7 +43,7 @@ A script calls each command by its name, followed by its values: `walk $03, tia`
 | hero | 1 | the same names, for a record of a hero |
 | place, area, path | 1 | a number of the map's table of places (3 bytes: number, x, y), areas (5 bytes: number, x1, y1, x2, y2) or paths |
 | map, song | 1 | number of a map or of a song |
-| dir | 1 | `down`, `up`, `right`, `left` |
+| dir | 1 | `up`, `down`, `left`, `right` (1 to 4) |
 | flag | 1 | a flag, 7E:077E, bit n of 256 |
 | var | 1 | a variable of one byte, 7E:079E + n |
 | item, itemh | 1 | an item, $000 to $0FF, or $100 to $1FF |

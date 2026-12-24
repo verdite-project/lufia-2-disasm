@@ -29,7 +29,7 @@
 80:C61D head Empties $144 bytes of 7E:X and has the first $100 of them sent to word Y of the picture memory. Any widths; keeps
 80:C61D head the flags; clobbers A, X, Y.
 80:C652 head Reads the text at Y up to its end. Out: textWidth = letters of the longest line, textLines = lines; scriptPos = Y as
-80:C652 head it was. Y and DB as they were. 8-bit A, 16-bit index, D = 0; clobbers A, X, $54-$57.
+80:C652 head it was. Y and DB as they were. 8-bit A, 16-bit index, D = 0; clobbers A, X, $54-$57, letterCode.
 80:C744 head For the commands $00 to $0F of a text: how many bytes follow
 80:C764 head ... by how much the line gets wider
 80:C765 head ... and whether the line ends

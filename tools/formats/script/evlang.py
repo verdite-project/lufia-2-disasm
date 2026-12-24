@@ -13,7 +13,7 @@ import evtext as X
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 HEROES = ("maxim", "selan", "guy", "artea", "tia", "dekar", "lexis")        # numbers 0 to 6 of a person and of a speaker
-DIRS = ("down", "up", "right", "left")                                      # 80:A7B6
+DIRS = {1: "up", 2: "down", 3: "left", 4: "right"}                          # 80:A7B7: facing 4, 0, 2, 6
 PAN = {"up": 1, "down": 2, "left": 3, "right": 4}                           # 80:B5BE
 COMPARE = ("==", "!=", ">=", "<=", ">", "<")                                # 80:A20C
 SIZE = {"w": 2, "a": 2, "to": 2, "colour": 2}
@@ -373,7 +373,7 @@ def number(v, t):
     if t == "who" and v == 0xFF:
         return "all"
     if t == "dir":
-        return DIRS[v] if v < len(DIRS) else "$%02X" % v
+        return DIRS.get(v, "$%02X" % v)
     if t in HEX:
         return "$%0*X" % (3 if t in ("item", "itemh") else 4 if SIZE.get(t) == 2 else 2, v)
     return str(v)
@@ -384,8 +384,8 @@ def value(s, t=""):
         return HEROES.index(s)
     if t == "who" and s == "all":
         return 0xFF
-    if t == "dir" and s in DIRS:
-        return DIRS.index(s)
+    if t == "dir" and s in DIRS.values():
+        return next(n for n, name in DIRS.items() if name == s)
     m = re.fullmatch(r"\$([0-9A-Fa-f]+)|(-?\d+)", s)
     if not m:
         raise ScriptError("%s is no number" % (s or "nothing"))

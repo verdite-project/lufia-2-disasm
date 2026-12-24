@@ -29,7 +29,7 @@
 80:9DDB head The letters go into the next line of the buffer: lineTiles and letterTiles = lineTiles + $400; the line is copied to
 80:9DDB head the screen with its first letter. 8-bit A, D = 0. Clobbers A; leaves 8-bit A.
 80:9DFA head Script command $04 `delay n:x`, waits. In a text. n below $80: voice $45 + n from here on; otherwise wait 10 * (n -
-80:9DFA head $80) frames.
+80:9DFA head $80) frames; the product has 8 bits, so $99 waits longest.
 80:9E45 head Script command $05 `word_a n:n`, goes on. In a text: word n of the dictionary.
 80:9E4E head Script command $06 `word_b n:n`, goes on. In a text: word 256 + n of the dictionary.
 80:9E54 pre In: Y = place behind the word, A = upper byte of its number, B = lower byte. Keeps the place in wordReturn and goes
@@ -76,7 +76,7 @@
 80:A32B head Script command $18 `shop shop:x`, waits. Open shop `shop` (82:D69C); the script goes on when it is closed.
 80:A350 head Builds the map with its picture anew after a page of its own, and makes the script fresh (Script_ClearState). 8-bit
 80:A350 head A, 16-bit index. Sets DB to $80; clobbers A, X, Y.
-80:A368 head Out of words and copies of a text, scriptState = 0. 8-bit A not needed; clobbers nothing.
+80:A368 head Out of words and copies of a text, scriptState = 0. Needs 8-bit A; clobbers nothing.
 80:A372 head Script command $19 `save_menu`, waits. The page to save the game.
 80:A392 head Script command $1A `set flag:flag`, goes on. Set the flag.
 80:A3AC head Script command $1B `clear flag:flag`, goes on. Clear the flag.
@@ -159,7 +159,7 @@
 80:AAE6 head Script command $A1 `wait_ring_value id:x n:n`, waits. Wait until value n of the ring changes no more: 0 radius, 1
 80:AAE6 head turning, 2 the third.
 80:AB1D head Script command $A2 `wait_ring id:x`, waits. Wait until there is no ring with this number.
-80:AB33 head In: number of a ring in $54. Out: Z set and X = its slot, 0 to 31, or Z and carry clear when there is none. 8-bit A,
+80:AB33 head In: number of a ring in $54. Out: carry set and X = its slot, 0 to 31; carry clear when there is none. 8-bit A,
 80:AB33 head 16-bit index; clobbers A.
 80:AB45 head Script command $A5 `restart`, ends the script. Back to the start of the game program (83:ACEF).
 80:AB51 head Script command $A6 `cave_enemies`, ends the script. Ancient Cave: put the enemies of this floor on the map. Does
@@ -201,7 +201,7 @@
 80:AEF2 head Script command $9B `tint_from from:colour to:colour n:x`, goes on. Colour effect from one value to another; `n`
 80:AEF2 head counts for nothing.
 80:AF33 head Reads a colour (word). Out: $56 its red, $58 its green, A its blue, each in its place. Leaves 16-bit A; needs 8-bit
-80:AF33 head A, 16-bit index; advances Y.
+80:AF33 head A, 16-bit index; clobbers $54; advances Y.
 80:AF53 head Script command $95 `light_add colour:x amount:n frames:n`, goes on. Add a fixed colour and halve the sum ($53).
 80:AF5B head Script command $94 `light_sub colour:x amount:n frames:n`, goes on. Subtract a fixed colour from the picture step by
 80:AF5B head step (register CGADSUB = $93).
@@ -254,7 +254,8 @@
 80:B49B head Script command $75 `camera_party`, goes on. Aim the camera at the party.
 80:B4AD head Script command $C4 `camera_to x:n y:n`, goes on. Aim the camera at a tile, speed 2.
 80:B4C4 head Script command $41 `camera_move ...`, waits. Move the camera; see "Camera".
-80:B592 head In: $54 = speed in bits 0-3, $56 and $57 = tile. Aims the camera there and lets it go. 8-bit A, D = 0; clobbers A.
+80:B592 head In: $54 = speed in bits 0-3, $56 and $57 = tile. Aims the camera at the tile to the right of it and lets it go.
+80:B592 head 8-bit A, D = 0; clobbers A.
 80:B5BA pre In: A = bits to set in effectFlags. 8-bit A.
 80:B5BE head By the direction 1 to 4 in the upper half of the first byte of `camera_move`, less 1
 80:B5C6 head The aim $5A less $63. 16-bit A.
@@ -372,8 +373,8 @@
 80:BDF1 head entering.
 80:BE1A head Script_TestFlag for jsl.
 80:BE1E head In: A = number of a flag. Out: Z clear when it is set. 8-bit A; any index width; clobbers A, X, $54-$57; keeps Y.
-80:BE30 head In: A = number of a flag. Out: $56 = its byte in flags, $57 = its bit. D = 0. Leaves 8-bit A and 8-bit index;
-80:BE30 head clobbers A, X, $54.
+80:BE30 head In: A = number of a flag. Out: $56 = its byte in flags, $57 = its bit. D = 0. Leaves 8-bit A and 8-bit index, so Y
+80:BE30 head loses its upper byte; clobbers A, X, $54.
 80:BE4D head Runs script 0 of the table `ready` of this map: every time the map is there. Called with jsl; keeps everything.
 80:BE61 head Script 2 of the table `ready`. Called with jsl; keeps everything.
 80:BE75 head Script 1 of the table `ready`. Called with jsl; keeps everything.
@@ -416,7 +417,7 @@
 80:C102 head In: 16-bit A = an address, or what is left of a sum that went over the end of the bank. Out: Y = the address; below
 80:C102 head $8000 it becomes one of the next bank, in scriptPos and in DB. When it does not, DB is not set. Clobbers A; keeps
 80:C102 head the widths.
-80:C11C head Bit 0 of all 40 personFlags off: they move again. 8-bit A; clobbers A.
+80:C11C head Bit 0 of all 40 personFlags off: they move again. 8-bit A; clobbers A, X.
 80:C12E head Looks for a number in one of the six tables of the map's scripts. In: X = 2 * table + 2 (ready, story, person, zone,
 80:C12E head table5, table6), A = number. Out: carry clear, Y = address of its script and eventBank set; carry set, Y = $FFFF:
 80:C12E head not there. Called with jsl; 8-bit A, 16-bit index, D = 0. Keeps DB; clobbers A, $54-$57. When the edge of a bank
