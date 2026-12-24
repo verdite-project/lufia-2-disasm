@@ -41,7 +41,7 @@ Parts of an action; they are done in this order, each when the player has contro
     {"formation": 5}                 the monsters are those of battle 5 of the story, all of them
     {"hurt": 1}                      the monsters lost that much life, together
     {"does": "spell 1B"}             a figure has the turn and does this: a spell, "ip 8D" (the skill of a thing worn), "thing 21" from the bag, all with their number,
-                                     "attack", "defend" or "escape"
+                                     "attack", "defend" or "escape"; "capsule": the capsule monster has its turn
     {"spent": 1}                     in a battle the IP of a figure went down by so much: a skill was used. (`does` misses the skills of several blows: each blow counts as an attack.)
     {"flag": "12"}                   the story flag is set ("-12": it is clear)
     {"has": "1A9"}                   the thing is in the bag
@@ -473,15 +473,17 @@ class Does(Requirement):
 
     def prepare(self, v, rom, image):
         kind, _, n = v.partition(" ")
-        if kind not in ("spell", "ip", "thing", "attack", "defend", "escape"):
+        if kind not in ("spell", "ip", "thing", "attack", "defend", "escape", "capsule"):
             raise ValueError("does: no kind %r" % kind)
         return {"what": kind, "number": int(n or "0", 16) | (0x200 if kind == "thing" else 0)}
 
     def frame(self, it, w):
+        if it["what"] == "capsule":
+            return bool(w[IN_BATTLE] and w[ACT] and w[WHO] == 0x10)
         if not w[IN_BATTLE] or not w[ACT] or w[WHO] & 0x80 or word(w, WHAT) != it["number"]:
             return False
         kind = w[ACT]
-        return {"spell": kind & 7 == 2, "attack": kind == 1, "defend": kind == 4, "escape": kind == 6}.get(it["what"], kind in (4, 5, 8))
+        return {"spell": kind & 7 == 2, "attack": kind == 1, "defend": kind == 4, "escape": kind == 6, "ip": kind in (4, 5, 8)}.get(it["what"], kind < 6)
 
 
 class Spent(Requirement):

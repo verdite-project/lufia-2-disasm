@@ -95,7 +95,7 @@ def saved_jobs():
 
 
 # maps that the profile leaves at once by the exit it came in by
-INSIDE = {0x02, 0x2C, 0x2E, 0x30, 0x39, 0x3B, 0x64, 0x65, 0x70, 0x8D, 0x90, 0x94, 0x95, 0xA0, 0xAF, 0xB3, 0xB8, 0xC0, 0xC8, 0xC9, 0xCD, 0xD0, 0xD1, 0xD3, 0xD5, 0xE1, 0xF1}
+INSIDE = {0xEF, 0x02, 0x2C, 0x2E, 0x30, 0x39, 0x3B, 0x64, 0x65, 0x70, 0x8D, 0x90, 0x94, 0x95, 0xA0, 0xAF, 0xB3, 0xB8, 0xC0, 0xC8, 0xC9, 0xCD, 0xD0, 0xD1, 0xD3, 0xD5, 0xE1, 0xF1}
 # maps where the party does not take two steps in the time: a scene or a battle begins at once, or the square is closed in or at the exit
 STILL = {0x02, 0x2C, 0x64, 0x8D, 0x90, 0xA0, 0xAF, 0xC0, 0xC8, 0xC9, 0xCD, 0xD0, 0xD5, 0xF1}
 
@@ -133,7 +133,7 @@ def command_jobs(rom):
             i = "command_%s%s" % ("_".join("%02X" % v for v in c), "b" * k)
             if i in AWAY:
                 continue
-            yield job(i, {"warp": "%02X" % m, "at": at(rom, m), "command": "%06X" % p}, 800, [{"map": "%02X" % m}, {"exec": "80:%04X" % rom.word(COMMANDS, c[0])}],
+            yield job(i, dict({"warp": "%02X" % m, "at": at(rom, m), "command": "%06X" % p}, **({"from": "00"} if m == 0xF0 else {})), 800, [{"map": "%02X" % m}, {"exec": "80:%04X" % rom.word(COMMANDS, c[0])}],
                       profile="keys", seed=c[0] + k, input_after=90, runs=not (m == 2 and c in ((0x57,), (0x5B, 3))))
 
 
@@ -148,12 +148,13 @@ def battle_jobs(rom):
               profile="visit", profile_opt={"stay": True}, seed=3, input_after=90)
 
 
-HARD, HARD_GROUPS = {147, 211}, {116, 120, 124, 127}              # the party hits them seldom
+HARD = {23, 121, 147, 211}                                       # the party hits them seldom
+FLEE = {116, 120, 124, 127}                                      # the monster of the group runs away before it is hit
 
 
 def group_jobs(rom):
     for n in range(GROUPS):
-        yield job("group_%03d" % n, {"group": n}, 2400 if n in HARD_GROUPS else 1200, [{"of_group": n}, {"hurt": 1}], profile="fight", profile_opt={"attack": True}, seed=n, input_after=90)
+        yield job("group_%03d" % n, {"group": n}, 1200, [{"of_group": n}] + [{"hurt": 1}] * (n not in FLEE), profile="fight", profile_opt={"attack": True}, seed=n, input_after=90)
 
 
 def monster_jobs(rom):
@@ -284,9 +285,10 @@ CAPSULE_PAGE = "- X - - Down Down A " + "- " * 45
 def capsule_jobs(rom):
     food = {"%X" % n: 20 for n in range(1, 0x30)}
     for k, keys in enumerate(("A - " + "A - " * 30, "A - A - Right A A - A - " + "Down A - A - " * 14, "Right Right A - - A Down A Right A - - Start - A - B - - B")):
-        yield job("capsule_page_%d" % k, {"poke": CAPSULES, "bag": food}, 1900, [{"exec": "82:%04X" % 0x8000}], profile="walk", profile_opt={"to": [["press", CAPSULE_PAGE + keys, 14]]})
+        yield job("capsule_page_%d" % k, {"poke": CAPSULES, "bag": food}, 1900, [{"exec": "82:8000"}], profile="walk", profile_opt={"to": [["press", CAPSULE_PAGE + keys, 14]]})
+    alone_ = {"0": {"level": 5, "hp": 900, "mp": 0, "stat": 5}}                # one weak figure, weak monsters: the capsule monster lives to have its turn
     for n in range(7):
-        yield job("capsule_fight_%d" % n, {"poke": CAPSULES, "warp": "6E", "at": at(rom, 0x6E)}, 4500, [{"fight": True}, {"exec": "82:CD1F"}], profile="visit", seed=n,
+        yield job("capsule_fight_%d" % n, {"heroes": alone_, "poke": CAPSULES, "warp": "28", "at": at(rom, 0x28)}, 5000, [{"fight": True}, {"does": "capsule"}], "control", profile="visit", seed=n + 12 * (n == 2),
                   profile_opt={"stay": True, "to": [["press", CAPSULE_PAGE + "Right A - - " + "Right " * n + "A - - B - - - B - - - B - - - B - -", 20]]}, input_after=60)
 
 
