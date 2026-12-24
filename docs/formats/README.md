@@ -1,0 +1,49 @@
+# Formats of the game's data
+
+Each kind of data has a **codec**: a directory in `tools/formats/` that turns it into files a person can edit, and turns these files
+back into the bytes of the ROM. The build uses the files; without a change it gives the original.
+
+| Codec | Files in `assets/` | Page |
+|---|---|---|
+| `packed` | the 680 packed blocks: pictures and tiles as PNG, everything else unpacked | [packing.md](packing.md) |
+| `script` | the event scripts of every map with their dialogues, names of the maps, the words the dialogues are packed with | [../script.md](../script.md) |
+| `text` | texts of menus and fights, names, descriptions, credits | [text.md](text.md) |
+| `font` | the font of the dialogues as PNG | [text.md](text.md) |
+| `stats` | enemies, groups, items, spells, IP skills, capsule monsters, growth, shops, and the scripts of the fights | [stats.md](stats.md) |
+
+```
+python tools/formats/<codec>/cli.py extract     ROM -> assets/<codec>/
+python tools/formats/<codec>/cli.py build       assets/<codec>/ -> build/<codec>/assets/<codec>/*.bin
+python tools/formats/<codec>/cli.py verify      both, in a fresh directory, and the comparison with the ROM
+python tools/build.py --build-dir build/x --strict-assets             the ROM from the files alone; an error if one is missing
+python tools/build.py --build-dir build/x --mod --assets DIR          the ROM from changed files
+```
+
+For changes copy `assets/` with its hidden files (`cp -r assets DIR`): they record what was extracted, and by that the build knows what
+was edited.
+
+## A new codec
+
+`tools/formats/plugin.py` finds every directory in `tools/formats/` that has a `cli.py`; there is no list to change.
+
+| File | |
+|---|---|
+| `tools/formats/<codec>/cli.py` | `extract` and `build` as above, with `--assets` and `--build-dir` |
+| `tools/formats/<codec>/hooks.py` | optional: any of the functions below |
+| `db/assets/<codec>.txt` | the ranges of the ROM it covers, each with the file that is built for it |
+
+| In `hooks.py` | |
+|---|---|
+| `pointer_fields(rom)` | every address inside the ranges, so that data may move |
+| `edited_fields(address, data, tree)` | the same for a range whose files were changed |
+| `text_labels(rom, tree)`, `label_file(rom)` | the places inside the ranges that others point to |
+| `install()` | called once when the tools start |
+| `padding` | byte that may follow a file which is shorter than its range |
+| `whole` | `True`: each range is one object |
+
+- The default of `--assets` must follow the environment variable `LUFIA2_ASSETS`, the directory above that of the codec. `build.py --assets`
+  and `--mod` set it; a codec that ignores it builds from the unchanged files.
+- Modules of a codec need names that no other codec has: the hooks of all codecs are loaded into one process.
+- A codec for what is inside a packed block (songs, maps) works on the files of `packed`, not on the ROM: a block is not at an address
+  anybody can look up, and only `packed` can lay the archive out.
+- The files in `assets/` hold the game's content and are not tracked. `db/` and `docs/` hold none.

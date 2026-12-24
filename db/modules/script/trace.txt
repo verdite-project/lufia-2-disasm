@@ -1,0 +1,6 @@
+# The scripts of all maps are one file: its words count from 87:8000 or from the start of a map, and maps lie over the bank edges.
+unit 87:8000-8E:B000
+# Texts at the start of bank $85: the reader (8E:B607) adds the 16-bit address to $850000.
+ptrimm 8E:B741 bank=@8E:B747
+ptrimm 8E:B764 bank=85
+ptrimm 8E:C1EF bank=85

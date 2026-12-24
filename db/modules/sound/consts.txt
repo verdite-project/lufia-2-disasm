@@ -1,0 +1,49 @@
+# Commands of the sound driver: A of Sound_SendCommand. What each does with ports 0 and 1: docs/formats/sound.md.
+SND_UPLOAD            $01  SoundCommand
+SND_PLAY_SONG         $02  SoundCommand
+SND_STOP_SONG         $03  SoundCommand
+SND_PLAY_EFFECT       $04  SoundCommand
+SND_STOP_EFFECTS      $05  SoundCommand
+SND_FADE_OUT          $06  SoundCommand
+SND_PLAY_SONG_FADE_IN $07  SoundCommand
+SND_READ_POSITION     $08  SoundCommand
+SND_MASTER_VOLUME     $09  SoundCommand
+SND_FADE_TIME         $0A  SoundCommand
+SND_SONG_VOLUME       $0B  SoundCommand
+SND_EFFECT_VOLUME     $0C  SoundCommand
+SND_MONO              $0D  SoundCommand
+SND_RESET_DSP         $0E  SoundCommand
+SND_READ_STATE        $0F  SoundCommand
+SND_KEY_MASK          $10  SoundCommand
+SND_SAMPLE_ADDRESS    $11  SoundCommand
+SND_READ_ADDRESS      $12  SoundCommand
+SND_SAMPLE_SLOT       $13  SoundCommand
+SND_LOAD_SAMPLE       $14  SoundCommand
+SND_DOUBLE_SPEED      $15  SoundCommand
+SND_STREAM_ADDRESS    $16  SoundCommand
+SND_STREAM_CHUNK      $17  SoundCommand
+SND_READ_MONO         $18  SoundCommand
+SND_STOP_EFFECT       $19  SoundCommand
+SND_TRACK_VOLUME      $1A  SoundCommand
+SND_EFFECT_TRACK_VOLUME $1B  SoundCommand
+SND_STREAM_WORD       $1C  SoundCommand
+SND_DECLARE_SAMPLE    $1D  SoundCommand
+SND_READ_KEYED        $1E  SoundCommand
+SND_ECHO_FILTER       $1F  SoundCommand
+SND_ECHO_FEEDBACK     $20  SoundCommand
+SND_ECHO_VOLUME       $21  SoundCommand
+# Places in sound memory
+SOUND_SONG            $4400  SoundMemory
+SOUND_SAMPLES         $5800  SoundMemory
+# Counts and numbers
+SONG_FILES            100    SoundCount
+EFFECT_COUNT          143    SoundCount
+COMMON_SAMPLES        32     SoundCount
+SONG_SAMPLES          32     SoundCount
+FIRST_SONG_SLOT       $20    SoundCount
+SONG_MAGIC            $3253  SoundCount
+# Sound_ReadState
+SOUND_SONG_PLAYS      $01    SoundState
+SOUND_EFFECT_PLAYS    $02    SoundState
+SOUND_FADES_OUT       $04    SoundState
+SOUND_FADES_IN        $08    SoundState

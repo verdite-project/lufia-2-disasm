@@ -1,23 +1,66 @@
 # <range, end exclusive>  <module>  <source file>  [run=BB] [fixed]     (docs/database.md of the toolkit)
 # A first cut: split and name the files as the subsystems become known.
-80:8000-80:FFAA  system  system/bank_80.s  run=80
+80:8000-80:8E9D  system  system/bank_80.s  run=80
+80:8E9D-80:9037  packing  packing/unpack.s  run=80
+80:9037-80:9383  system  system/bank_80_9037.s  run=80
+80:9383-80:9C72  sound  sound/sound.s  run=80
+80:9C72-80:BCE4  script  script/commands.s  run=80
+80:BCE4-80:BD6C  text  text/letter.s  run=80
+80:BD6C-80:C1DF  script  script/commands_2.s  run=80
+80:C1DF-80:CA14  text  text/window.s  run=80
+80:CA14-80:CBAE  script  script/command_table.s  run=80
+80:CBAE-80:FFAA  system  system/bank_80_cbae.s  run=80
 80:FFAA-81:0000  system  system/header.s  run=00  fixed
-81:8000-82:0000  unsorted  unsorted/bank_81.s
+81:8000-81:895E  battle  battle/flow.s
+81:895E-81:A79A  battle  battle/animation.s
+81:A79A-81:B308  battle  battle/action.s
+81:B308-81:C240  battle  battle/screen.s
+81:C240-81:C739  battle  battle/turns.s
+81:C739-81:D9E1  battle  battle/orders.s
+81:D9E1-81:DEA9  battle  battle/results.s
+81:DEA9-81:EC35  battle  battle/windows.s
+81:EC35-81:EF93  stats  stats/newgame.s
+81:EF93-81:F194  item  item/item.s
+81:F194-81:F2E7  packing  packing/record.s
+81:F2E7-81:F481  item  item/spell.s
+81:F481-81:FAC9  stats  stats/hero.s
+81:FAC9-81:FD04  stats  stats/enemy.s
+81:FD04-82:0000  unsorted  unsorted/bank_81_rest.s
 82:8000-83:0000  unsorted  unsorted/bank_82.s
 83:8000-84:0000  unsorted  unsorted/bank_83.s
-84:8000-85:0000  unsorted  unsorted/bank_84.s
-85:8000-86:0000  unsorted  unsorted/bank_85.s
+84:8000-84:9B3E  unsorted  unsorted/bank_84.s
+84:9B3E-84:9F1A  battle  battle/viewer.s
+84:9F1A-85:0000  unsorted  unsorted/bank_84_9f1a.s
+85:8000-85:8045  text  text/strings.s
+85:8045-85:8850  unsorted  unsorted/bank_85.s
+85:8850-85:9AAA  battle  battle/fighters.s
+85:9AAA-85:9E05  battle  battle/transfers.s
+85:9E05-85:A701  battle  battle/tables.s
+85:A701-85:B2A1  battle  battle/effects.s
+85:B2A1-85:B452  stats  stats/start.s
+85:B452-85:C4F1  battle  battle/script.s
+85:C4F1-85:C60E  item  item/description.s
+85:C60E-85:CCCE  stats  stats/save.s
+85:CCCE-85:DAC7  battle  battle/damage.s
+85:DAC7-85:DE8E  battle  battle/math.s
+85:DE8E-85:EC81  battle  battle/enemies.s
+85:EC81-85:F2D7  battle  battle/round.s
+85:F2D7-86:0000  unsorted  unsorted/bank_85_rest.s
 86:8000-87:0000  unsorted  unsorted/bank_86.s
-87:8000-88:0000  unsorted  unsorted/bank_87.s
-88:8000-89:0000  unsorted  unsorted/bank_88.s
-89:8000-8A:0000  unsorted  unsorted/bank_89.s
-8A:8000-8B:0000  unsorted  unsorted/bank_8a.s
-8B:8000-8C:0000  unsorted  unsorted/bank_8b.s
-8C:8000-8D:0000  unsorted  unsorted/bank_8c.s
-8D:8000-8E:0000  unsorted  unsorted/bank_8d.s
-8E:8000-8F:0000  unsorted  unsorted/bank_8e.s
+87:8000-88:0000  script  script/maps_87.s
+88:8000-89:0000  script  script/maps_88.s
+89:8000-8A:0000  script  script/maps_89.s
+8A:8000-8B:0000  script  script/maps_8a.s
+8B:8000-8C:0000  script  script/maps_8b.s
+8C:8000-8D:0000  script  script/maps_8c.s
+8D:8000-8E:0000  script  script/maps_8d.s
+8E:8000-8E:B000  script  script/maps_8e.s
+8E:B000-8E:EA00  unsorted  unsorted/bank_8e.s
+8E:EA00-8F:0000  text  text/dictionary.s
 8F:8000-90:0000  unsorted  unsorted/bank_8f.s
-90:8000-91:0000  unsorted  unsorted/bank_90.s
+90:8000-90:C000  unsorted  unsorted/bank_90.s
+90:C000-90:FD37  sound  sound/driver.s
+90:FD37-91:0000  unsorted  unsorted/bank_90_fd37.s
 91:8000-92:0000  unsorted  unsorted/bank_91.s
 92:8000-93:0000  unsorted  unsorted/bank_92.s
 93:8000-94:0000  unsorted  unsorted/bank_93.s
@@ -25,9 +68,11 @@
 95:8000-96:0000  unsorted  unsorted/bank_95.s
 96:8000-97:0000  unsorted  unsorted/bank_96.s
 97:8000-98:0000  unsorted  unsorted/bank_97.s
-98:8000-99:0000  unsorted  unsorted/bank_98.s
-99:8000-9A:0000  unsorted  unsorted/bank_99.s
-9A:8000-9B:0000  unsorted  unsorted/bank_9a.s
+98:8000-99:0000  sound  sound/samples_98.s
+99:8000-99:DE6C  sound  sound/samples_99.s
+99:DE6C-9A:0000  unsorted  unsorted/bank_99.s
+9A:8000-9A:F970  unsorted  unsorted/bank_9a.s
+9A:F970-9B:0000  text  text/font.s
 9B:8000-9C:0000  unsorted  unsorted/bank_9b.s
 9C:8000-9D:0000  unsorted  unsorted/bank_9c.s
 9D:8000-9E:0000  unsorted  unsorted/bank_9d.s

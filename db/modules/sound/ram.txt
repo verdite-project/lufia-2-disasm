@@ -1,0 +1,26 @@
+# RAM of module sound.
+7E:0584 2 commonSampleEnd      note=sound memory behind the common samples
+7E:0586 2 songSampleEnd        note=sound memory behind the samples of the song
+7E:0588 1 commonSamplesLost    note=not 0: the song in sound memory has replaced the common samples
+7E:0589 2 streamAddress        note=next byte of the sample that Sound_StepStream sends
+7E:058B 1 streamBank
+7E:058C 2 streamLength         note=bytes left
+7E:058E 1 streamState          note=0: nothing to send; bit 7: a sample is being sent; $7F: its last bytes are out
+7E:058F 1 streamEffect         note=effect to play when all samples are sent; nothing sets it, so it stays $FF
+7E:0590 4 streamQueue          note=samples to send; $FF: none
+# Cells of the direct page and buffers; other code has other things there while none of these routines runs.
+7E:0054 2 unpackFile           in=80:941A-80:947F note=argument of the unpacker 80:8E9D
+7E:0054 1 sampleSlot           in=80:947F-80:9528
+7E:0055 1 drumNote             in=80:947F-80:9528
+7E:0054 1 streamSample         in=80:9747-80:9786
+7E:0056 2 blockTarget          in=80:9506-80:9528,80:9911-80:9945 note=address in sound memory
+7E:0056 2 sampleNumber         in=80:98A5-80:9911
+7E:0058 2 drumsSent            in=80:947F-80:9528
+7E:005D 3 soundSource          in=80:9383-80:9C72 note=address and bank in the ROM or in RAM; Y is the offset
+7E:0060 3 unpackTarget         in=80:941A-80:947F note=argument of the unpacker 80:8E9D
+7E:0060 1 pairFirst            in=80:9747-80:9C72
+7E:0061 1 pairSecond           in=80:9747-80:9C72
+7E:0062 1 pairCounter          in=80:9747-80:9C72
+7E:2000 32 sentDrums           in=80:941A-80:9528 note=samples that a drum note of this song has sent already
+7E:2020 2 songLength           in=80:941A-80:9528 note=unpacked song file; Sound_SendBlock takes it as a block
+7E:2022 $50 songHeader         in=80:941A-80:9528 of=SongHeader
