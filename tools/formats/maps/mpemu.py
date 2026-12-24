@@ -262,6 +262,7 @@ def _some(job):
             continue
         count, wrong = compare(t, number, got)
         out.append((number, count, wrong, screen(t, number, got)[:2] if picture else None))
+    m.close()
     return out
 
 

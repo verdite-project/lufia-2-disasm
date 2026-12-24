@@ -181,7 +181,7 @@ def _deal(function, top, others):
 
 def extract(top):
     os.makedirs(top, exist_ok=True)
-    _deal(_extract_some, top, given(top))
+    _deal(_extract_some, top, given(os.path.join(top, "none", "none")))      # only the numbers: the other codecs may be writing their files just now
 
 
 def unchanged(path, i, archive):

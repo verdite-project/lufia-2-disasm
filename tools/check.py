@@ -42,6 +42,10 @@ def parts(build):
     yield "logic-edits", [py, "tools/formats/logic/cli.py", "errors"]
     yield "maps", [py, "tools/formats/maps/cli.py", "verify", "--build-dir", build + "-maps"]
     yield "maps-edits", [py, "tools/formats/maps/cli.py", "errors"]
+    yield "world", [py, "tools/formats/world/cli.py", "verify", "--build-dir", build + "-world"]
+    yield "world-edits", [py, "tools/formats/world/cli.py", "errors"]
+    yield "backdrops", [py, "tools/formats/backdrops/cli.py", "verify", "--build-dir", build + "-backdrops"]
+    yield "backdrops-edits", [py, "tools/formats/backdrops/cli.py", "errors"]
     yield "build", [py, "tools/build.py", "--build-dir", build]
     for name in test_classes():
         yield "unit-" + name.split(".tests.")[-1], [py, "-m", "unittest", name]

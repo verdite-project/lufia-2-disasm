@@ -105,19 +105,18 @@ def files(top):
     return {os.path.relpath(os.path.join(d, f), top): os.stat(os.path.join(d, f)).st_mtime_ns for d, _dirs, names in os.walk(top) for f in names}
 
 
-def errors(rom):
-    bad, cache = 0, {}
+def run_cases(title, cases, save, read, built):
+    """Each case edits a copy of what save(top) writes. want None: built(read(top)) must give something else than before; else the words of the message."""
+    bad = 0
     with tempfile.TemporaryDirectory() as tmp:
         base, top = os.path.join(tmp, "base"), os.path.join(tmp, "copy")
-        T.write(T.from_rom(rom), base, look=False)
+        save(base)
         shutil.copytree(base, top)
-        first = T.read(top, rom, cache)
-        want_blocks, want_parts, times = T.blocks(first), [p[4] for p in T.ranges(first, rom)], files(top)
-        for name, edit, want in CASES:
+        first, times = built(read(top)), files(top)
+        for name, edit, want in cases:
             edit(top)
             try:
-                t = T.read(top, rom, cache)
-                got = None if T.blocks(t) != want_blocks or [p[4] for p in T.ranges(t, rom)] != want_parts else "the same bytes as before"
+                got = None if built(read(top)) != first else "the same bytes as before"
             except B.MapError as e:
                 got = str(e)
             ok = got is None if want is None else got is not None and re.search(want, got) is not None
@@ -129,5 +128,11 @@ def errors(rom):
             for f in times:
                 if now.get(f) != times[f]:
                     shutil.copy2(os.path.join(base, f), os.path.join(top, f))
-    print("maps self-test: %d case(s), %d failure(s)" % (len(CASES), bad))
+    print("%s self-test: %d case(s), %d failure(s)" % (title, len(cases), bad))
     return int(bool(bad))
+
+
+def errors(rom):
+    cache = {}
+    return run_cases("maps", CASES, lambda top: T.write(T.from_rom(rom), top, look=False), lambda top: T.read(top, rom, cache),
+                     lambda t: (T.blocks(t), [p[4] for p in T.ranges(t, rom)]))

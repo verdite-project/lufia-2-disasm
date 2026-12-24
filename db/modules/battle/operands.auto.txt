@@ -31,7 +31,7 @@
 81:B1B9 .loword(data_85EF20)  # ptrimm, trace.txt:7
 81:B1EA .loword(data_85EF20)  # ptrimm, trace.txt:8
 81:B213 .loword(data_85EF24)  # ptrimm, trace.txt:9
-81:BA39 .loword(data_97CD58)  # ptrimm, trace.txt:10
+81:BA39 .loword(Background_Palettes)  # ptrimm, trace.txt:10
 81:C625 .loword(Text_Battle+747)  # xptr X holds the address, used as the index of 85:94FE
 81:C77F .loword(data_97FE46)  # ptrimm, trace.txt:11
 81:CB7E .loword(data_97FDE6)  # ptrimm, trace.txt:12
