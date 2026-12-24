@@ -88,6 +88,7 @@ How they work together: [../menu.md](../menu.md).
 
 A light goes round `centre` on an ellipse: `angle` and `depthAngle` in 1/256 of 2 degrees, `radius` and `radiusStep` (each frame) in 1/256 of a point, `frames` until the next one, `flags` as in the struct `TitleLight`.
 `title_sizes.txt`: from which `distance` on a light has which size, and how fast it goes there. `title_bands.txt`: bands of each layer, `lines` and `speed` in 1/256 of a point.
+`title_pictures.txt`: records that follow each other and are alike share their bytes, and the file keeps its size, so change those that share together.
 
 The maps are words in hexadecimal, the first line of the file tells rows and columns. Their size stays, because the code copies them to fixed places (`Title_LoadMaps`, 86:817A).
 The codec gives them to the codec `packed` through its hook `packed_blocks`; `assets/packed/` must not have files 646 to 648 as well.

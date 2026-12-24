@@ -31,9 +31,9 @@
 84:B0E0 .loword(Blackjack_PickWays2)  # ptr24 low word to 84:B0E0, used by [$0008]
 84:B24A .loword(Cards_TurnTiles)  # ptrimm, trace.txt:9
 84:B25F .loword(Cards_EdgeTiles)  # ptrimm, trace.txt:10
-84:B2BF ^Cards_BackTiles  # ptr24 bank byte of the pointer at 84:B2CC
-84:B2C3 .loword(Cards_FaceTiles)  # ptrimm, trace.txt:11
-84:B2CC .loword(Cards_BackTiles)  # ptr24 low word to 84:B2CC, used by [$002A]
+84:B2BF ^Cards_FaceTiles  # ptr24 bank byte of the pointer at 84:B2CC
+84:B2C3 .loword(Cards_BackTiles)  # ptrimm, trace.txt:11
+84:B2CC .loword(Cards_FaceTiles)  # ptr24 low word to 84:B2CC, used by [$002A]
 84:B2F6 .loword(Cards_SuitTiles)  # ptrimm, trace.txt:12
 84:B583 .loword(Casino_Colors+256)  # mvn source of 84:B58C
 84:B58C Casino_Colors+256,$000000  # mvn bank of 84:B58C

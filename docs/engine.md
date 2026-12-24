@@ -110,7 +110,7 @@ Four of `$800` bytes at 70:0000 (`saveFiles`).
 |---|---|
 | 0 | state of the file; bits 0-3 are the same in all four |
 | 1 | start value of the random numbers, below `$70` |
-| 2-3 | sum of the words from byte 4 on, begun with `$6502`; each carry is added to the next one |
+| 2-3 | sum of the words from byte 4 on, begun with `$6502`; carries are lost |
 | 4-7FF | the data. To each byte a random number below `$FF` has been added |
 
 `SaveFile_Save` packs place and party into `saveBuffer` (7E:3800, `Save_PackPlace`, `Save_PackParty` in bank 8E) and writes it; `SaveFile_Load` does the reverse. A file with a wrong sum is cleared at power-on.

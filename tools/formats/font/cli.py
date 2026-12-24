@@ -19,6 +19,7 @@ import argparse
 import os
 import shutil
 import sys
+import zlib
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 if os.path.dirname(os.path.dirname(HERE)) not in sys.path:
@@ -81,6 +82,8 @@ def read(top, sheet):
     path = os.path.join(top, name + ".png")
     try:
         wide, tall, dots = png.read(path)[:3]
+    except zlib.error:
+        raise FontError("%s.png is cut off or damaged" % name) from None
     except (OSError, ValueError, IndexError, TypeError) as e:
         raise FontError("%s.png: %s" % (name, str(e).replace(path, "").lstrip(": ") or "not a PNG file")) from None
     if (wide, tall) != shape(sheet):
@@ -130,7 +133,13 @@ def errors(rom, build_dir):
         with open(path, "wb") as f:
             f.write(b"no picture")
 
-    cases = (("font", cut, "not 128 x 96"), ("small", colour, "more than 4 colours"), ("font", colour, "more than 2 colours"), ("bars", behind, "behind the last"),
+    def half(path):
+        with open(path, "rb") as f:
+            data = f.read()
+        with open(path, "wb") as f:
+            f.write(data[:len(data) // 2])
+
+    cases = (("font", half, "cut off"), ("font", cut, "not 128 x 96"), ("small", colour, "more than 4 colours"), ("font", colour, "more than 2 colours"), ("bars", behind, "behind the last"),
              ("window", os.remove, "window.png"), ("tall", spoil, "tall.png"))
     for name, how, want in cases:
         path = os.path.join(top, name + ".png")

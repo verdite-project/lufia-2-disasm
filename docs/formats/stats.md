@@ -51,6 +51,7 @@ is set: 0-3 the scripts `menu`, `fight`, `hit`, `struck`; 4-10 what is added to 
 |---|---|
 | $80 | can be used in a fight |
 | $40 | can be used in the menu |
+| $01 | can be used on the page of a found thing when the bag is full (82:ABCA); all 23 that have it have $40 too |
 | $20 | cannot be thrown away or sold |
 | $02 | can be worn |
 

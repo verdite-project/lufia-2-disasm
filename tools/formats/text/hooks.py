@@ -17,21 +17,26 @@ import texttree as D                                    # noqa: E402
 whole = True
 
 
+def area_of(address):
+    """The part whose texts have this address, or None"""
+    return next((p for _n, _l, p, _h in D.PARTS if isinstance(p, M.Area) and p.start <= address < p.end), None)
+
+
 def fields(part, b):
-    """[(offset, address the word holds)]"""
+    """[(offset, start of the part that the word points into, offset there)]"""
     if isinstance(part, M.Area):
-        return part.pointers(b)
+        return [(at, to.start, a - to.start) for at, a in part.addresses(b) for to in [area_of(a)] if to]
     if isinstance(part, T.Table) and part.base == part.start & 0xFFFF:
-        return [(2 * i, part.start + at) for i, at in enumerate(part.split(b)[0])]
+        return [(2 * i, part.start, at) for i, at in enumerate(part.split(b)[0])]
     return []
 
 
 def pointer_fields(rom):
-    return [(p.start + at, to, "text: %s" % n) for n, _l, p, _h in D.PARTS for at, to in fields(p, D.data(p, rom))]
+    return [(p.start + at, to + n, "text: %s" % name) for name, _l, p, _h in D.PARTS for at, to, n in fields(p, D.data(p, rom))]
 
 
 def edited_fields(address, data, _tree):
     for _n, _l, p, _h in D.PARTS:
         if p.start == address:
-            return [(at, (p.start, to - p.start)) for at, to in fields(p, data)]
+            return [(at, (to, n)) for at, to, n in fields(p, data)]
     return None

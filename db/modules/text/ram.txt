@@ -9,7 +9,7 @@
 7E:125C 1 textLines
 7E:125D 2 windowPlace    note=place in the map of the background; 0: at the speaker
 7F:D085 2 windowMapPlace
-7F:D087 2 textLine       note=number of the line that is written
+7F:D087 2 textLine       note=number of the line that is sent next
 7F:D089 2 windowWidth
 # Credits
 7E:0055 1 creditsMoves       in=8E:B2EE-8E:B5FB

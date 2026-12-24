@@ -231,7 +231,7 @@ The cells and tables with a name, from `db/modules/*/ram.txt`. A place may have 
 | 7F:D100 | $14 | `logicFlags` | field |  | flags $00 to $9F; the first 32 stay from map to map, until the party is on the world map |
 | 7F:D100 | $14 | `mapFlags` | menu | Debug_Change,Debug_ShowPage |  |
 | 7F:D114 | $20 | `logicVariables` | field |  | variables $A0 to $BF; LogicCmd_Kind, LogicCmd_SlideUp and others leave their answer in $BF |
-| 7F:D114 | $14 | `mapVariables` | menu | Debug_Change,Debug_ShowPage |  |
+| 7F:D114 | $20 | `mapVariables` | menu | Debug_Change,Debug_ShowPage |  |
 | 7F:D134 | $18 | `threadPlace` | logic |  | place of the next command, three bytes for each thread |
 | 7F:D164 | $18 | `threadArguments` | logic |  | arguments 1, 2, 3, eight bytes for each |
 | 7F:D1A3 | $40 | `areaLeft` | field |  | areas $E0 to $FA; right and bottom are the first column and row that do not belong to it |

@@ -43,7 +43,8 @@ def edit(path, old, new, count=1):
 
 
 def edit_persons(folder):
-    edit(os.path.join(folder, "moves", "behaviours.txt"), "  wait_long 50 4\n  step_random\n", "  right\n  wait 20\n  left\n  wait 20\n")
+    # the programs of the persons keep their size: the ranges behind them are addressed from the same start
+    edit(os.path.join(folder, "moves", "behaviours.txt"), "  wait_long 50 4\n  step_random\n", "  right\n  left\n  wait 20\n")
     edit(os.path.join(folder, "script", "maps", MAP + ".txt"), "new_person $%02X, $19" % WALKER, "new_person $%02X, $%02X" % (WALKER, NEW_LOOK))
     path = os.path.join(folder, "sprites", "sheets", "look_%02X.png" % TURNED)
     width, height, pixels, palette, _text = png.read(path)

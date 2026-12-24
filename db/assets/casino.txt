@@ -3,8 +3,8 @@
 !build {python} tools/formats/casino/cli.py build --build-dir {build}
 
 84:A611  +$78  {build}/assets/casino/Casino_PileTiles.bin
-84:B603  +$30  {build}/assets/casino/Cards_FaceTiles.bin
-84:B633  +$30  {build}/assets/casino/Cards_BackTiles.bin
+84:B603  +$30  {build}/assets/casino/Cards_BackTiles.bin
+84:B633  +$30  {build}/assets/casino/Cards_FaceTiles.bin
 84:B663  +$30  {build}/assets/casino/Cards_TurnTiles.bin
 84:B693  +$30  {build}/assets/casino/Cards_EdgeTiles.bin
 84:B6C3  +$8  {build}/assets/casino/Cards_SuitTiles.bin

@@ -33,9 +33,9 @@ struct FileSummary size=$12
 end
 
 struct Star size=4
-  $00 2 radius
+  $00 2 frames             note=how long it goes round already
   $02 1 angle              note=in steps of 2 degrees
-  $03 1 height             note=how far up and down it swings
+  $03 1 radius             note=distance from the monster
 end
 
 # The hero in a shop: a scratch cell of the record tells whether the ware fits
