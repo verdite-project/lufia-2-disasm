@@ -1,0 +1,27 @@
+# Pointer fields derived by tools/dis/reloc.py (toolkit/snesdis/model/ptrs.py) -- do not edit.
+# Words/longs inside data or codec ranges that the generator writes as label references.
+8F:800F +$9 ptr24 base=8F org=$8000  # ptrfield, seeds.txt:258
+8F:801E +$9 ptr24 base=8F org=$8000  # ptrfield, seeds.txt:259
+8F:8033 +$C ptr24 base=8F org=$8000  # ptrfield, seeds.txt:260
+8F:8048 +$C ptr24 base=8F org=$8000  # ptrfield, seeds.txt:261
+8F:805A +$15 ptr24 base=8F org=$8000  # ptrfield, seeds.txt:262
+8F:8075 +$C ptr24 base=8F org=$8000  # ptrfield, seeds.txt:263
+8F:8090 +$F ptr24 base=8F org=$8000  # ptrfield, seeds.txt:264
+8F:80A5 +$15 ptr24 base=8F org=$8000  # ptrfield, seeds.txt:265
+8F:80C0 +$F ptr24 base=8F org=$8000  # ptrfield, seeds.txt:266
+8F:80D5 +$2D ptr24 base=8F org=$8000  # ptrfield, seeds.txt:267
+8F:8105 +$15 ptr24 base=8F org=$8000  # ptrfield, seeds.txt:268
+8F:8120 +$18 ptr24 base=8F org=$8000  # ptrfield, seeds.txt:269
+8F:8144 +$15 ptr24 base=8F org=$8000  # ptrfield, seeds.txt:270
+8F:815F +$C ptr24 base=8F org=$8000  # ptrfield, seeds.txt:271
+8F:8174 +$3 ptr24 base=8F org=$8000  # ptrfield, seeds.txt:272
+8F:817A +$15 ptr24 base=8F org=$8000  # ptrfield, seeds.txt:273
+8F:81A4 +$F ptr24 base=8F org=$8000  # ptrfield, seeds.txt:274
+8F:81B9 +$12 ptr24 base=8F org=$8000  # ptrfield, seeds.txt:275
+8F:81E9 +$9 ptr24 base=8F org=$8000  # ptrfield, seeds.txt:276
+8F:81F8 +$C ptr24 base=8F org=$8000  # ptrfield, seeds.txt:277
+8F:820D +$12 ptr24 base=8F org=$8000  # ptrfield, seeds.txt:278
+8F:8225 +$15 ptr24 base=8F org=$8000  # ptrfield, seeds.txt:279
+8F:8240 +$18 ptr24 base=8F org=$8000  # ptrfield, seeds.txt:280
+8F:8276 +$C ptr24 base=8F org=$8000  # ptrfield, seeds.txt:281
+8F:828E +$24 ptr24 base=8F org=$8000  # ptrfield, seeds.txt:282

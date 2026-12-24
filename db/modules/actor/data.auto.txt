@@ -1,552 +1,552 @@
 # Pointer fields derived by tools/dis/reloc.py (toolkit/snesdis/model/ptrs.py) -- do not edit.
 # Words/longs inside data or codec ranges that the generator writes as label references.
-83:AC14 +$6 ptr16  # ptrfield, seeds.txt:309
+83:AC14 +$6 ptr16  # ptrfield, seeds.txt:328
 83:AC14 +$6 ptr16 bank=83  # ptrfield, trace.txt:2
 83:F388 +$3 ptr24  # loaded at 83:ECA7/83:ECB4 as address and bank
-83:F388 +$3 ptr24  # ptrfield, seeds.txt:308
+83:F388 +$3 ptr24  # ptrfield, seeds.txt:327
 83:F388 +$3 ptr24  # sprites: picture of an effect
-83:F38C +$3 ptr24  # ptrfield, seeds.txt:308
+83:F38C +$3 ptr24  # ptrfield, seeds.txt:327
 83:F38C +$3 ptr24  # sprites: picture of an effect
-83:F390 +$3 ptr24  # ptrfield, seeds.txt:308
+83:F390 +$3 ptr24  # ptrfield, seeds.txt:327
 83:F390 +$3 ptr24  # sprites: picture of an effect
-83:F394 +$3 ptr24  # ptrfield, seeds.txt:308
+83:F394 +$3 ptr24  # ptrfield, seeds.txt:327
 83:F394 +$3 ptr24  # sprites: picture of an effect
-83:F398 +$3 ptr24  # ptrfield, seeds.txt:308
+83:F398 +$3 ptr24  # ptrfield, seeds.txt:327
 83:F398 +$3 ptr24  # sprites: picture of an effect
-83:F39C +$3 ptr24  # ptrfield, seeds.txt:308
+83:F39C +$3 ptr24  # ptrfield, seeds.txt:327
 83:F39C +$3 ptr24  # sprites: picture of an effect
-83:F3A0 +$3 ptr24  # ptrfield, seeds.txt:308
+83:F3A0 +$3 ptr24  # ptrfield, seeds.txt:327
 83:F3A0 +$3 ptr24  # sprites: picture of an effect
-83:F3A4 +$3 ptr24  # ptrfield, seeds.txt:308
+83:F3A4 +$3 ptr24  # ptrfield, seeds.txt:327
 83:F3A4 +$3 ptr24  # sprites: picture of an effect
-83:F3A8 +$3 ptr24  # ptrfield, seeds.txt:308
+83:F3A8 +$3 ptr24  # ptrfield, seeds.txt:327
 83:F3A8 +$3 ptr24  # sprites: picture of an effect
-83:F3AC +$3 ptr24  # ptrfield, seeds.txt:308
+83:F3AC +$3 ptr24  # ptrfield, seeds.txt:327
 83:F3AC +$3 ptr24  # sprites: picture of an effect
-83:F3B0 +$3 ptr24  # ptrfield, seeds.txt:308
+83:F3B0 +$3 ptr24  # ptrfield, seeds.txt:327
 83:F3B0 +$3 ptr24  # sprites: picture of an effect
-83:F3B4 +$3 ptr24  # ptrfield, seeds.txt:308
+83:F3B4 +$3 ptr24  # ptrfield, seeds.txt:327
 83:F3B4 +$3 ptr24  # sprites: picture of an effect
-83:F3B8 +$3 ptr24  # ptrfield, seeds.txt:308
+83:F3B8 +$3 ptr24  # ptrfield, seeds.txt:327
 83:F3B8 +$3 ptr24  # sprites: picture of an effect
-83:F3BC +$3 ptr24  # ptrfield, seeds.txt:308
+83:F3BC +$3 ptr24  # ptrfield, seeds.txt:327
 83:F3BC +$3 ptr24  # sprites: picture of an effect
-83:F3C0 +$3 ptr24  # ptrfield, seeds.txt:308
+83:F3C0 +$3 ptr24  # ptrfield, seeds.txt:327
 83:F3C0 +$3 ptr24  # sprites: picture of an effect
-83:F3C4 +$3 ptr24  # ptrfield, seeds.txt:308
+83:F3C4 +$3 ptr24  # ptrfield, seeds.txt:327
 83:F3C4 +$3 ptr24  # sprites: picture of an effect
-83:F3C8 +$3 ptr24  # ptrfield, seeds.txt:308
+83:F3C8 +$3 ptr24  # ptrfield, seeds.txt:327
 83:F3C8 +$3 ptr24  # sprites: picture of an effect
-83:F3CC +$3 ptr24  # ptrfield, seeds.txt:308
+83:F3CC +$3 ptr24  # ptrfield, seeds.txt:327
 83:F3CC +$3 ptr24  # sprites: picture of an effect
-83:F3D0 +$3 ptr24  # ptrfield, seeds.txt:308
+83:F3D0 +$3 ptr24  # ptrfield, seeds.txt:327
 83:F3D0 +$3 ptr24  # sprites: picture of an effect
-83:F3D4 +$3 ptr24  # ptrfield, seeds.txt:308
+83:F3D4 +$3 ptr24  # ptrfield, seeds.txt:327
 83:F3D4 +$3 ptr24  # sprites: picture of an effect
-83:F3D8 +$3 ptr24  # ptrfield, seeds.txt:308
+83:F3D8 +$3 ptr24  # ptrfield, seeds.txt:327
 83:F3D8 +$3 ptr24  # sprites: picture of an effect
-83:F3DC +$3 ptr24  # ptrfield, seeds.txt:308
+83:F3DC +$3 ptr24  # ptrfield, seeds.txt:327
 83:F3DC +$3 ptr24  # sprites: picture of an effect
-83:F3E0 +$3 ptr24  # ptrfield, seeds.txt:308
+83:F3E0 +$3 ptr24  # ptrfield, seeds.txt:327
 83:F3E0 +$3 ptr24  # sprites: picture of an effect
-83:F3E4 +$3 ptr24  # ptrfield, seeds.txt:308
+83:F3E4 +$3 ptr24  # ptrfield, seeds.txt:327
 83:F3E4 +$3 ptr24  # sprites: picture of an effect
-83:F3E8 +$3 ptr24  # ptrfield, seeds.txt:308
+83:F3E8 +$3 ptr24  # ptrfield, seeds.txt:327
 83:F3E8 +$3 ptr24  # sprites: picture of an effect
-83:F3EC +$3 ptr24  # ptrfield, seeds.txt:308
+83:F3EC +$3 ptr24  # ptrfield, seeds.txt:327
 83:F3EC +$3 ptr24  # sprites: picture of an effect
-83:F3F0 +$3 ptr24  # ptrfield, seeds.txt:308
+83:F3F0 +$3 ptr24  # ptrfield, seeds.txt:327
 83:F3F0 +$3 ptr24  # sprites: picture of an effect
-83:F3F4 +$3 ptr24  # ptrfield, seeds.txt:308
+83:F3F4 +$3 ptr24  # ptrfield, seeds.txt:327
 83:F3F4 +$3 ptr24  # sprites: picture of an effect
-83:F3F8 +$3 ptr24  # ptrfield, seeds.txt:308
+83:F3F8 +$3 ptr24  # ptrfield, seeds.txt:327
 83:F3F8 +$3 ptr24  # sprites: picture of an effect
-83:F3FC +$3 ptr24  # ptrfield, seeds.txt:308
+83:F3FC +$3 ptr24  # ptrfield, seeds.txt:327
 83:F3FC +$3 ptr24  # sprites: picture of an effect
-83:F408 +$8 ptr16 bank=96  # ptrfield, seeds.txt:999
+83:F408 +$8 ptr16 bank=96  # ptrfield, seeds.txt:1018
 CF:F000 +$1F6 ptr16 bank=CF  # sprites: record of a look
-CF:F1F8 +$3 ptr24  # ptrfield, seeds.txt:306
+CF:F1F8 +$3 ptr24  # ptrfield, seeds.txt:325
 CF:F1F8 +$3 ptr24  # sprites: picture of a look
-CF:F1FD +$3 ptr24  # ptrfield, seeds.txt:306
+CF:F1FD +$3 ptr24  # ptrfield, seeds.txt:325
 CF:F1FD +$3 ptr24  # sprites: picture of a look
-CF:F202 +$3 ptr24  # ptrfield, seeds.txt:306
+CF:F202 +$3 ptr24  # ptrfield, seeds.txt:325
 CF:F202 +$3 ptr24  # sprites: picture of a look
-CF:F207 +$3 ptr24  # ptrfield, seeds.txt:306
+CF:F207 +$3 ptr24  # ptrfield, seeds.txt:325
 CF:F207 +$3 ptr24  # sprites: picture of a look
-CF:F20C +$3 ptr24  # ptrfield, seeds.txt:306
+CF:F20C +$3 ptr24  # ptrfield, seeds.txt:325
 CF:F20C +$3 ptr24  # sprites: picture of a look
-CF:F211 +$3 ptr24  # ptrfield, seeds.txt:306
+CF:F211 +$3 ptr24  # ptrfield, seeds.txt:325
 CF:F211 +$3 ptr24  # sprites: picture of a look
-CF:F216 +$3 ptr24  # ptrfield, seeds.txt:306
+CF:F216 +$3 ptr24  # ptrfield, seeds.txt:325
 CF:F216 +$3 ptr24  # sprites: picture of a look
-CF:F21B +$3 ptr24  # ptrfield, seeds.txt:306
+CF:F21B +$3 ptr24  # ptrfield, seeds.txt:325
 CF:F21B +$3 ptr24  # sprites: picture of a look
-CF:F220 +$3 ptr24  # ptrfield, seeds.txt:306
+CF:F220 +$3 ptr24  # ptrfield, seeds.txt:325
 CF:F220 +$3 ptr24  # sprites: picture of a look
-CF:F225 +$3 ptr24  # ptrfield, seeds.txt:306
+CF:F225 +$3 ptr24  # ptrfield, seeds.txt:325
 CF:F225 +$3 ptr24  # sprites: picture of a look
-CF:F22A +$3 ptr24  # ptrfield, seeds.txt:306
+CF:F22A +$3 ptr24  # ptrfield, seeds.txt:325
 CF:F22A +$3 ptr24  # sprites: picture of a look
-CF:F22F +$3 ptr24  # ptrfield, seeds.txt:306
+CF:F22F +$3 ptr24  # ptrfield, seeds.txt:325
 CF:F22F +$3 ptr24  # sprites: picture of a look
-CF:F234 +$3 ptr24  # ptrfield, seeds.txt:306
+CF:F234 +$3 ptr24  # ptrfield, seeds.txt:325
 CF:F234 +$3 ptr24  # sprites: picture of a look
-CF:F239 +$3 ptr24  # ptrfield, seeds.txt:306
+CF:F239 +$3 ptr24  # ptrfield, seeds.txt:325
 CF:F239 +$3 ptr24  # sprites: picture of a look
-CF:F23E +$3 ptr24  # ptrfield, seeds.txt:306
+CF:F23E +$3 ptr24  # ptrfield, seeds.txt:325
 CF:F23E +$3 ptr24  # sprites: picture of a look
-CF:F243 +$3 ptr24  # ptrfield, seeds.txt:306
+CF:F243 +$3 ptr24  # ptrfield, seeds.txt:325
 CF:F243 +$3 ptr24  # sprites: picture of a look
-CF:F248 +$3 ptr24  # ptrfield, seeds.txt:306
+CF:F248 +$3 ptr24  # ptrfield, seeds.txt:325
 CF:F248 +$3 ptr24  # sprites: picture of a look
-CF:F24D +$3 ptr24  # ptrfield, seeds.txt:306
+CF:F24D +$3 ptr24  # ptrfield, seeds.txt:325
 CF:F24D +$3 ptr24  # sprites: picture of a look
-CF:F252 +$3 ptr24  # ptrfield, seeds.txt:306
+CF:F252 +$3 ptr24  # ptrfield, seeds.txt:325
 CF:F252 +$3 ptr24  # sprites: picture of a look
-CF:F257 +$3 ptr24  # ptrfield, seeds.txt:306
+CF:F257 +$3 ptr24  # ptrfield, seeds.txt:325
 CF:F257 +$3 ptr24  # sprites: picture of a look
-CF:F25C +$3 ptr24  # ptrfield, seeds.txt:306
+CF:F25C +$3 ptr24  # ptrfield, seeds.txt:325
 CF:F25C +$3 ptr24  # sprites: picture of a look
-CF:F261 +$3 ptr24  # ptrfield, seeds.txt:306
+CF:F261 +$3 ptr24  # ptrfield, seeds.txt:325
 CF:F261 +$3 ptr24  # sprites: picture of a look
-CF:F266 +$3 ptr24  # ptrfield, seeds.txt:306
+CF:F266 +$3 ptr24  # ptrfield, seeds.txt:325
 CF:F266 +$3 ptr24  # sprites: picture of a look
-CF:F26B +$3 ptr24  # ptrfield, seeds.txt:306
+CF:F26B +$3 ptr24  # ptrfield, seeds.txt:325
 CF:F26B +$3 ptr24  # sprites: picture of a look
-CF:F270 +$3 ptr24  # ptrfield, seeds.txt:306
+CF:F270 +$3 ptr24  # ptrfield, seeds.txt:325
 CF:F270 +$3 ptr24  # sprites: picture of a look
-CF:F275 +$3 ptr24  # ptrfield, seeds.txt:306
+CF:F275 +$3 ptr24  # ptrfield, seeds.txt:325
 CF:F275 +$3 ptr24  # sprites: picture of a look
-CF:F27A +$3 ptr24  # ptrfield, seeds.txt:306
+CF:F27A +$3 ptr24  # ptrfield, seeds.txt:325
 CF:F27A +$3 ptr24  # sprites: picture of a look
-CF:F27F +$3 ptr24  # ptrfield, seeds.txt:306
+CF:F27F +$3 ptr24  # ptrfield, seeds.txt:325
 CF:F27F +$3 ptr24  # sprites: picture of a look
-CF:F284 +$3 ptr24  # ptrfield, seeds.txt:306
+CF:F284 +$3 ptr24  # ptrfield, seeds.txt:325
 CF:F284 +$3 ptr24  # sprites: picture of a look
-CF:F289 +$3 ptr24  # ptrfield, seeds.txt:306
+CF:F289 +$3 ptr24  # ptrfield, seeds.txt:325
 CF:F289 +$3 ptr24  # sprites: picture of a look
-CF:F28E +$3 ptr24  # ptrfield, seeds.txt:306
+CF:F28E +$3 ptr24  # ptrfield, seeds.txt:325
 CF:F28E +$3 ptr24  # sprites: picture of a look
-CF:F293 +$3 ptr24  # ptrfield, seeds.txt:306
+CF:F293 +$3 ptr24  # ptrfield, seeds.txt:325
 CF:F293 +$3 ptr24  # sprites: picture of a look
-CF:F298 +$3 ptr24  # ptrfield, seeds.txt:306
+CF:F298 +$3 ptr24  # ptrfield, seeds.txt:325
 CF:F298 +$3 ptr24  # sprites: picture of a look
-CF:F29D +$3 ptr24  # ptrfield, seeds.txt:306
+CF:F29D +$3 ptr24  # ptrfield, seeds.txt:325
 CF:F29D +$3 ptr24  # sprites: picture of a look
-CF:F2A2 +$3 ptr24  # ptrfield, seeds.txt:306
+CF:F2A2 +$3 ptr24  # ptrfield, seeds.txt:325
 CF:F2A2 +$3 ptr24  # sprites: picture of a look
-CF:F2A7 +$3 ptr24  # ptrfield, seeds.txt:306
+CF:F2A7 +$3 ptr24  # ptrfield, seeds.txt:325
 CF:F2A7 +$3 ptr24  # sprites: picture of a look
-CF:F2AC +$3 ptr24  # ptrfield, seeds.txt:306
+CF:F2AC +$3 ptr24  # ptrfield, seeds.txt:325
 CF:F2AC +$3 ptr24  # sprites: picture of a look
-CF:F2B1 +$3 ptr24  # ptrfield, seeds.txt:306
+CF:F2B1 +$3 ptr24  # ptrfield, seeds.txt:325
 CF:F2B1 +$3 ptr24  # sprites: picture of a look
-CF:F2B6 +$3 ptr24  # ptrfield, seeds.txt:306
+CF:F2B6 +$3 ptr24  # ptrfield, seeds.txt:325
 CF:F2B6 +$3 ptr24  # sprites: picture of a look
-CF:F2BB +$3 ptr24  # ptrfield, seeds.txt:306
+CF:F2BB +$3 ptr24  # ptrfield, seeds.txt:325
 CF:F2BB +$3 ptr24  # sprites: picture of a look
-CF:F2C0 +$3 ptr24  # ptrfield, seeds.txt:306
+CF:F2C0 +$3 ptr24  # ptrfield, seeds.txt:325
 CF:F2C0 +$3 ptr24  # sprites: picture of a look
-CF:F2C5 +$3 ptr24  # ptrfield, seeds.txt:306
+CF:F2C5 +$3 ptr24  # ptrfield, seeds.txt:325
 CF:F2C5 +$3 ptr24  # sprites: picture of a look
-CF:F2CA +$3 ptr24  # ptrfield, seeds.txt:306
+CF:F2CA +$3 ptr24  # ptrfield, seeds.txt:325
 CF:F2CA +$3 ptr24  # sprites: picture of a look
-CF:F2CF +$3 ptr24  # ptrfield, seeds.txt:306
+CF:F2CF +$3 ptr24  # ptrfield, seeds.txt:325
 CF:F2CF +$3 ptr24  # sprites: picture of a look
-CF:F2D4 +$3 ptr24  # ptrfield, seeds.txt:306
+CF:F2D4 +$3 ptr24  # ptrfield, seeds.txt:325
 CF:F2D4 +$3 ptr24  # sprites: picture of a look
-CF:F2D9 +$3 ptr24  # ptrfield, seeds.txt:306
+CF:F2D9 +$3 ptr24  # ptrfield, seeds.txt:325
 CF:F2D9 +$3 ptr24  # sprites: picture of a look
-CF:F2DE +$3 ptr24  # ptrfield, seeds.txt:306
+CF:F2DE +$3 ptr24  # ptrfield, seeds.txt:325
 CF:F2DE +$3 ptr24  # sprites: picture of a look
-CF:F2E3 +$3 ptr24  # ptrfield, seeds.txt:306
+CF:F2E3 +$3 ptr24  # ptrfield, seeds.txt:325
 CF:F2E3 +$3 ptr24  # sprites: picture of a look
-CF:F2E8 +$3 ptr24  # ptrfield, seeds.txt:306
+CF:F2E8 +$3 ptr24  # ptrfield, seeds.txt:325
 CF:F2E8 +$3 ptr24  # sprites: picture of a look
-CF:F2ED +$3 ptr24  # ptrfield, seeds.txt:306
+CF:F2ED +$3 ptr24  # ptrfield, seeds.txt:325
 CF:F2ED +$3 ptr24  # sprites: picture of a look
-CF:F2F2 +$3 ptr24  # ptrfield, seeds.txt:306
+CF:F2F2 +$3 ptr24  # ptrfield, seeds.txt:325
 CF:F2F2 +$3 ptr24  # sprites: picture of a look
-CF:F2F7 +$3 ptr24  # ptrfield, seeds.txt:306
+CF:F2F7 +$3 ptr24  # ptrfield, seeds.txt:325
 CF:F2F7 +$3 ptr24  # sprites: picture of a look
-CF:F2FC +$3 ptr24  # ptrfield, seeds.txt:306
+CF:F2FC +$3 ptr24  # ptrfield, seeds.txt:325
 CF:F2FC +$3 ptr24  # sprites: picture of a look
-CF:F301 +$3 ptr24  # ptrfield, seeds.txt:306
+CF:F301 +$3 ptr24  # ptrfield, seeds.txt:325
 CF:F301 +$3 ptr24  # sprites: picture of a look
-CF:F306 +$3 ptr24  # ptrfield, seeds.txt:306
+CF:F306 +$3 ptr24  # ptrfield, seeds.txt:325
 CF:F306 +$3 ptr24  # sprites: picture of a look
-CF:F30B +$3 ptr24  # ptrfield, seeds.txt:306
+CF:F30B +$3 ptr24  # ptrfield, seeds.txt:325
 CF:F30B +$3 ptr24  # sprites: picture of a look
-CF:F310 +$3 ptr24  # ptrfield, seeds.txt:306
+CF:F310 +$3 ptr24  # ptrfield, seeds.txt:325
 CF:F310 +$3 ptr24  # sprites: picture of a look
-CF:F315 +$3 ptr24  # ptrfield, seeds.txt:306
+CF:F315 +$3 ptr24  # ptrfield, seeds.txt:325
 CF:F315 +$3 ptr24  # sprites: picture of a look
-CF:F31A +$3 ptr24  # ptrfield, seeds.txt:306
+CF:F31A +$3 ptr24  # ptrfield, seeds.txt:325
 CF:F31A +$3 ptr24  # sprites: picture of a look
-CF:F31F +$3 ptr24  # ptrfield, seeds.txt:306
+CF:F31F +$3 ptr24  # ptrfield, seeds.txt:325
 CF:F31F +$3 ptr24  # sprites: picture of a look
-CF:F324 +$3 ptr24  # ptrfield, seeds.txt:306
+CF:F324 +$3 ptr24  # ptrfield, seeds.txt:325
 CF:F324 +$3 ptr24  # sprites: picture of a look
-CF:F329 +$3 ptr24  # ptrfield, seeds.txt:306
+CF:F329 +$3 ptr24  # ptrfield, seeds.txt:325
 CF:F329 +$3 ptr24  # sprites: picture of a look
-CF:F32E +$3 ptr24  # ptrfield, seeds.txt:306
+CF:F32E +$3 ptr24  # ptrfield, seeds.txt:325
 CF:F32E +$3 ptr24  # sprites: picture of a look
-CF:F333 +$3 ptr24  # ptrfield, seeds.txt:306
+CF:F333 +$3 ptr24  # ptrfield, seeds.txt:325
 CF:F333 +$3 ptr24  # sprites: picture of a look
-CF:F338 +$3 ptr24  # ptrfield, seeds.txt:306
+CF:F338 +$3 ptr24  # ptrfield, seeds.txt:325
 CF:F338 +$3 ptr24  # sprites: picture of a look
-CF:F33D +$3 ptr24  # ptrfield, seeds.txt:306
+CF:F33D +$3 ptr24  # ptrfield, seeds.txt:325
 CF:F33D +$3 ptr24  # sprites: picture of a look
-CF:F342 +$3 ptr24  # ptrfield, seeds.txt:306
+CF:F342 +$3 ptr24  # ptrfield, seeds.txt:325
 CF:F342 +$3 ptr24  # sprites: picture of a look
-CF:F347 +$3 ptr24  # ptrfield, seeds.txt:306
+CF:F347 +$3 ptr24  # ptrfield, seeds.txt:325
 CF:F347 +$3 ptr24  # sprites: picture of a look
-CF:F34C +$3 ptr24  # ptrfield, seeds.txt:306
+CF:F34C +$3 ptr24  # ptrfield, seeds.txt:325
 CF:F34C +$3 ptr24  # sprites: picture of a look
-CF:F351 +$3 ptr24  # ptrfield, seeds.txt:306
+CF:F351 +$3 ptr24  # ptrfield, seeds.txt:325
 CF:F351 +$3 ptr24  # sprites: picture of a look
-CF:F356 +$3 ptr24  # ptrfield, seeds.txt:306
+CF:F356 +$3 ptr24  # ptrfield, seeds.txt:325
 CF:F356 +$3 ptr24  # sprites: picture of a look
-CF:F35B +$3 ptr24  # ptrfield, seeds.txt:306
+CF:F35B +$3 ptr24  # ptrfield, seeds.txt:325
 CF:F35B +$3 ptr24  # sprites: picture of a look
-CF:F360 +$3 ptr24  # ptrfield, seeds.txt:306
+CF:F360 +$3 ptr24  # ptrfield, seeds.txt:325
 CF:F360 +$3 ptr24  # sprites: picture of a look
-CF:F365 +$3 ptr24  # ptrfield, seeds.txt:306
+CF:F365 +$3 ptr24  # ptrfield, seeds.txt:325
 CF:F365 +$3 ptr24  # sprites: picture of a look
-CF:F36A +$3 ptr24  # ptrfield, seeds.txt:306
+CF:F36A +$3 ptr24  # ptrfield, seeds.txt:325
 CF:F36A +$3 ptr24  # sprites: picture of a look
-CF:F36F +$3 ptr24  # ptrfield, seeds.txt:306
+CF:F36F +$3 ptr24  # ptrfield, seeds.txt:325
 CF:F36F +$3 ptr24  # sprites: picture of a look
-CF:F374 +$3 ptr24  # ptrfield, seeds.txt:306
+CF:F374 +$3 ptr24  # ptrfield, seeds.txt:325
 CF:F374 +$3 ptr24  # sprites: picture of a look
-CF:F379 +$3 ptr24  # ptrfield, seeds.txt:306
+CF:F379 +$3 ptr24  # ptrfield, seeds.txt:325
 CF:F379 +$3 ptr24  # sprites: picture of a look
-CF:F37E +$3 ptr24  # ptrfield, seeds.txt:306
+CF:F37E +$3 ptr24  # ptrfield, seeds.txt:325
 CF:F37E +$3 ptr24  # sprites: picture of a look
-CF:F383 +$3 ptr24  # ptrfield, seeds.txt:306
+CF:F383 +$3 ptr24  # ptrfield, seeds.txt:325
 CF:F383 +$3 ptr24  # sprites: picture of a look
-CF:F388 +$3 ptr24  # ptrfield, seeds.txt:306
+CF:F388 +$3 ptr24  # ptrfield, seeds.txt:325
 CF:F388 +$3 ptr24  # sprites: picture of a look
-CF:F38D +$3 ptr24  # ptrfield, seeds.txt:306
+CF:F38D +$3 ptr24  # ptrfield, seeds.txt:325
 CF:F38D +$3 ptr24  # sprites: picture of a look
-CF:F392 +$3 ptr24  # ptrfield, seeds.txt:306
+CF:F392 +$3 ptr24  # ptrfield, seeds.txt:325
 CF:F392 +$3 ptr24  # sprites: picture of a look
-CF:F397 +$3 ptr24  # ptrfield, seeds.txt:306
+CF:F397 +$3 ptr24  # ptrfield, seeds.txt:325
 CF:F397 +$3 ptr24  # sprites: picture of a look
-CF:F39C +$3 ptr24  # ptrfield, seeds.txt:306
+CF:F39C +$3 ptr24  # ptrfield, seeds.txt:325
 CF:F39C +$3 ptr24  # sprites: picture of a look
-CF:F3A1 +$3 ptr24  # ptrfield, seeds.txt:306
+CF:F3A1 +$3 ptr24  # ptrfield, seeds.txt:325
 CF:F3A1 +$3 ptr24  # sprites: picture of a look
-CF:F3A6 +$3 ptr24  # ptrfield, seeds.txt:306
+CF:F3A6 +$3 ptr24  # ptrfield, seeds.txt:325
 CF:F3A6 +$3 ptr24  # sprites: picture of a look
-CF:F3AB +$3 ptr24  # ptrfield, seeds.txt:306
+CF:F3AB +$3 ptr24  # ptrfield, seeds.txt:325
 CF:F3AB +$3 ptr24  # sprites: picture of a look
-CF:F3B0 +$3 ptr24  # ptrfield, seeds.txt:306
+CF:F3B0 +$3 ptr24  # ptrfield, seeds.txt:325
 CF:F3B0 +$3 ptr24  # sprites: picture of a look
-CF:F3B5 +$3 ptr24  # ptrfield, seeds.txt:306
+CF:F3B5 +$3 ptr24  # ptrfield, seeds.txt:325
 CF:F3B5 +$3 ptr24  # sprites: picture of a look
-CF:F3BA +$3 ptr24  # ptrfield, seeds.txt:306
+CF:F3BA +$3 ptr24  # ptrfield, seeds.txt:325
 CF:F3BA +$3 ptr24  # sprites: picture of a look
-CF:F3BF +$3 ptr24  # ptrfield, seeds.txt:306
+CF:F3BF +$3 ptr24  # ptrfield, seeds.txt:325
 CF:F3BF +$3 ptr24  # sprites: picture of a look
-CF:F3C4 +$3 ptr24  # ptrfield, seeds.txt:306
+CF:F3C4 +$3 ptr24  # ptrfield, seeds.txt:325
 CF:F3C4 +$3 ptr24  # sprites: picture of a look
-CF:F3C9 +$3 ptr24  # ptrfield, seeds.txt:306
+CF:F3C9 +$3 ptr24  # ptrfield, seeds.txt:325
 CF:F3C9 +$3 ptr24  # sprites: picture of a look
-CF:F3CE +$3 ptr24  # ptrfield, seeds.txt:306
+CF:F3CE +$3 ptr24  # ptrfield, seeds.txt:325
 CF:F3CE +$3 ptr24  # sprites: picture of a look
-CF:F3D3 +$3 ptr24  # ptrfield, seeds.txt:306
+CF:F3D3 +$3 ptr24  # ptrfield, seeds.txt:325
 CF:F3D3 +$3 ptr24  # sprites: picture of a look
-CF:F3D8 +$3 ptr24  # ptrfield, seeds.txt:306
+CF:F3D8 +$3 ptr24  # ptrfield, seeds.txt:325
 CF:F3D8 +$3 ptr24  # sprites: picture of a look
-CF:F3DD +$3 ptr24  # ptrfield, seeds.txt:306
+CF:F3DD +$3 ptr24  # ptrfield, seeds.txt:325
 CF:F3DD +$3 ptr24  # sprites: picture of a look
-CF:F3E2 +$3 ptr24  # ptrfield, seeds.txt:306
+CF:F3E2 +$3 ptr24  # ptrfield, seeds.txt:325
 CF:F3E2 +$3 ptr24  # sprites: picture of a look
-CF:F3E7 +$3 ptr24  # ptrfield, seeds.txt:306
+CF:F3E7 +$3 ptr24  # ptrfield, seeds.txt:325
 CF:F3E7 +$3 ptr24  # sprites: picture of a look
-CF:F3EC +$3 ptr24  # ptrfield, seeds.txt:306
+CF:F3EC +$3 ptr24  # ptrfield, seeds.txt:325
 CF:F3EC +$3 ptr24  # sprites: picture of a look
-CF:F3F1 +$3 ptr24  # ptrfield, seeds.txt:306
+CF:F3F1 +$3 ptr24  # ptrfield, seeds.txt:325
 CF:F3F1 +$3 ptr24  # sprites: picture of a look
-CF:F3F6 +$3 ptr24  # ptrfield, seeds.txt:306
+CF:F3F6 +$3 ptr24  # ptrfield, seeds.txt:325
 CF:F3F6 +$3 ptr24  # sprites: picture of a look
-CF:F3FB +$3 ptr24  # ptrfield, seeds.txt:306
+CF:F3FB +$3 ptr24  # ptrfield, seeds.txt:325
 CF:F3FB +$3 ptr24  # sprites: picture of a look
-CF:F400 +$3 ptr24  # ptrfield, seeds.txt:306
+CF:F400 +$3 ptr24  # ptrfield, seeds.txt:325
 CF:F400 +$3 ptr24  # sprites: picture of a look
-CF:F405 +$3 ptr24  # ptrfield, seeds.txt:306
+CF:F405 +$3 ptr24  # ptrfield, seeds.txt:325
 CF:F405 +$3 ptr24  # sprites: picture of a look
-CF:F40A +$3 ptr24  # ptrfield, seeds.txt:306
+CF:F40A +$3 ptr24  # ptrfield, seeds.txt:325
 CF:F40A +$3 ptr24  # sprites: picture of a look
-CF:F40F +$3 ptr24  # ptrfield, seeds.txt:306
+CF:F40F +$3 ptr24  # ptrfield, seeds.txt:325
 CF:F40F +$3 ptr24  # sprites: picture of a look
-CF:F414 +$3 ptr24  # ptrfield, seeds.txt:306
+CF:F414 +$3 ptr24  # ptrfield, seeds.txt:325
 CF:F414 +$3 ptr24  # sprites: picture of a look
-CF:F419 +$3 ptr24  # ptrfield, seeds.txt:306
+CF:F419 +$3 ptr24  # ptrfield, seeds.txt:325
 CF:F419 +$3 ptr24  # sprites: picture of a look
-CF:F41E +$3 ptr24  # ptrfield, seeds.txt:306
+CF:F41E +$3 ptr24  # ptrfield, seeds.txt:325
 CF:F41E +$3 ptr24  # sprites: picture of a look
-CF:F423 +$3 ptr24  # ptrfield, seeds.txt:306
+CF:F423 +$3 ptr24  # ptrfield, seeds.txt:325
 CF:F423 +$3 ptr24  # sprites: picture of a look
-CF:F428 +$3 ptr24  # ptrfield, seeds.txt:306
+CF:F428 +$3 ptr24  # ptrfield, seeds.txt:325
 CF:F428 +$3 ptr24  # sprites: picture of a look
-CF:F42D +$3 ptr24  # ptrfield, seeds.txt:306
+CF:F42D +$3 ptr24  # ptrfield, seeds.txt:325
 CF:F42D +$3 ptr24  # sprites: picture of a look
-CF:F432 +$3 ptr24  # ptrfield, seeds.txt:306
+CF:F432 +$3 ptr24  # ptrfield, seeds.txt:325
 CF:F432 +$3 ptr24  # sprites: picture of a look
-CF:F437 +$3 ptr24  # ptrfield, seeds.txt:306
+CF:F437 +$3 ptr24  # ptrfield, seeds.txt:325
 CF:F437 +$3 ptr24  # sprites: picture of a look
-CF:F43C +$3 ptr24  # ptrfield, seeds.txt:306
+CF:F43C +$3 ptr24  # ptrfield, seeds.txt:325
 CF:F43C +$3 ptr24  # sprites: picture of a look
-CF:F441 +$3 ptr24  # ptrfield, seeds.txt:306
+CF:F441 +$3 ptr24  # ptrfield, seeds.txt:325
 CF:F441 +$3 ptr24  # sprites: picture of a look
-CF:F446 +$3 ptr24  # ptrfield, seeds.txt:306
+CF:F446 +$3 ptr24  # ptrfield, seeds.txt:325
 CF:F446 +$3 ptr24  # sprites: picture of a look
-CF:F44B +$3 ptr24  # ptrfield, seeds.txt:306
+CF:F44B +$3 ptr24  # ptrfield, seeds.txt:325
 CF:F44B +$3 ptr24  # sprites: picture of a look
-CF:F450 +$3 ptr24  # ptrfield, seeds.txt:306
+CF:F450 +$3 ptr24  # ptrfield, seeds.txt:325
 CF:F450 +$3 ptr24  # sprites: picture of a look
-CF:F455 +$3 ptr24  # ptrfield, seeds.txt:306
+CF:F455 +$3 ptr24  # ptrfield, seeds.txt:325
 CF:F455 +$3 ptr24  # sprites: picture of a look
-CF:F45A +$3 ptr24  # ptrfield, seeds.txt:306
+CF:F45A +$3 ptr24  # ptrfield, seeds.txt:325
 CF:F45A +$3 ptr24  # sprites: picture of a look
-CF:F45F +$3 ptr24  # ptrfield, seeds.txt:306
+CF:F45F +$3 ptr24  # ptrfield, seeds.txt:325
 CF:F45F +$3 ptr24  # sprites: picture of a look
-CF:F464 +$3 ptr24  # ptrfield, seeds.txt:306
+CF:F464 +$3 ptr24  # ptrfield, seeds.txt:325
 CF:F464 +$3 ptr24  # sprites: picture of a look
-CF:F469 +$3 ptr24  # ptrfield, seeds.txt:306
+CF:F469 +$3 ptr24  # ptrfield, seeds.txt:325
 CF:F469 +$3 ptr24  # sprites: picture of a look
-CF:F46E +$3 ptr24  # ptrfield, seeds.txt:306
+CF:F46E +$3 ptr24  # ptrfield, seeds.txt:325
 CF:F46E +$3 ptr24  # sprites: picture of a look
-CF:F473 +$3 ptr24  # ptrfield, seeds.txt:306
+CF:F473 +$3 ptr24  # ptrfield, seeds.txt:325
 CF:F473 +$3 ptr24  # sprites: picture of a look
-CF:F478 +$3 ptr24  # ptrfield, seeds.txt:306
+CF:F478 +$3 ptr24  # ptrfield, seeds.txt:325
 CF:F478 +$3 ptr24  # sprites: picture of a look
-CF:F47D +$3 ptr24  # ptrfield, seeds.txt:306
+CF:F47D +$3 ptr24  # ptrfield, seeds.txt:325
 CF:F47D +$3 ptr24  # sprites: picture of a look
-CF:F482 +$3 ptr24  # ptrfield, seeds.txt:306
+CF:F482 +$3 ptr24  # ptrfield, seeds.txt:325
 CF:F482 +$3 ptr24  # sprites: picture of a look
-CF:F487 +$3 ptr24  # ptrfield, seeds.txt:306
+CF:F487 +$3 ptr24  # ptrfield, seeds.txt:325
 CF:F487 +$3 ptr24  # sprites: picture of a look
-CF:F48C +$3 ptr24  # ptrfield, seeds.txt:306
+CF:F48C +$3 ptr24  # ptrfield, seeds.txt:325
 CF:F48C +$3 ptr24  # sprites: picture of a look
-CF:F491 +$3 ptr24  # ptrfield, seeds.txt:306
+CF:F491 +$3 ptr24  # ptrfield, seeds.txt:325
 CF:F491 +$3 ptr24  # sprites: picture of a look
-CF:F496 +$3 ptr24  # ptrfield, seeds.txt:306
+CF:F496 +$3 ptr24  # ptrfield, seeds.txt:325
 CF:F496 +$3 ptr24  # sprites: picture of a look
-CF:F49B +$3 ptr24  # ptrfield, seeds.txt:306
+CF:F49B +$3 ptr24  # ptrfield, seeds.txt:325
 CF:F49B +$3 ptr24  # sprites: picture of a look
-CF:F4A0 +$3 ptr24  # ptrfield, seeds.txt:306
+CF:F4A0 +$3 ptr24  # ptrfield, seeds.txt:325
 CF:F4A0 +$3 ptr24  # sprites: picture of a look
-CF:F4A5 +$3 ptr24  # ptrfield, seeds.txt:306
+CF:F4A5 +$3 ptr24  # ptrfield, seeds.txt:325
 CF:F4A5 +$3 ptr24  # sprites: picture of a look
-CF:F4AA +$3 ptr24  # ptrfield, seeds.txt:306
+CF:F4AA +$3 ptr24  # ptrfield, seeds.txt:325
 CF:F4AA +$3 ptr24  # sprites: picture of a look
-CF:F4AF +$3 ptr24  # ptrfield, seeds.txt:306
+CF:F4AF +$3 ptr24  # ptrfield, seeds.txt:325
 CF:F4AF +$3 ptr24  # sprites: picture of a look
-CF:F4B4 +$3 ptr24  # ptrfield, seeds.txt:306
+CF:F4B4 +$3 ptr24  # ptrfield, seeds.txt:325
 CF:F4B4 +$3 ptr24  # sprites: picture of a look
-CF:F4B9 +$3 ptr24  # ptrfield, seeds.txt:306
+CF:F4B9 +$3 ptr24  # ptrfield, seeds.txt:325
 CF:F4B9 +$3 ptr24  # sprites: picture of a look
-CF:F4BE +$3 ptr24  # ptrfield, seeds.txt:306
+CF:F4BE +$3 ptr24  # ptrfield, seeds.txt:325
 CF:F4BE +$3 ptr24  # sprites: picture of a look
-CF:F4C3 +$3 ptr24  # ptrfield, seeds.txt:306
+CF:F4C3 +$3 ptr24  # ptrfield, seeds.txt:325
 CF:F4C3 +$3 ptr24  # sprites: picture of a look
-CF:F4C8 +$3 ptr24  # ptrfield, seeds.txt:306
+CF:F4C8 +$3 ptr24  # ptrfield, seeds.txt:325
 CF:F4C8 +$3 ptr24  # sprites: picture of a look
-CF:F4CD +$3 ptr24  # ptrfield, seeds.txt:306
+CF:F4CD +$3 ptr24  # ptrfield, seeds.txt:325
 CF:F4CD +$3 ptr24  # sprites: picture of a look
-CF:F4D2 +$3 ptr24  # ptrfield, seeds.txt:306
+CF:F4D2 +$3 ptr24  # ptrfield, seeds.txt:325
 CF:F4D2 +$3 ptr24  # sprites: picture of a look
-CF:F4D7 +$3 ptr24  # ptrfield, seeds.txt:306
+CF:F4D7 +$3 ptr24  # ptrfield, seeds.txt:325
 CF:F4D7 +$3 ptr24  # sprites: picture of a look
-CF:F4DC +$3 ptr24  # ptrfield, seeds.txt:306
+CF:F4DC +$3 ptr24  # ptrfield, seeds.txt:325
 CF:F4DC +$3 ptr24  # sprites: picture of a look
-CF:F4E1 +$3 ptr24  # ptrfield, seeds.txt:306
+CF:F4E1 +$3 ptr24  # ptrfield, seeds.txt:325
 CF:F4E1 +$3 ptr24  # sprites: picture of a look
-CF:F4E6 +$3 ptr24  # ptrfield, seeds.txt:306
+CF:F4E6 +$3 ptr24  # ptrfield, seeds.txt:325
 CF:F4E6 +$3 ptr24  # sprites: picture of a look
-CF:F4EB +$3 ptr24  # ptrfield, seeds.txt:306
+CF:F4EB +$3 ptr24  # ptrfield, seeds.txt:325
 CF:F4EB +$3 ptr24  # sprites: picture of a look
-CF:F4F0 +$3 ptr24  # ptrfield, seeds.txt:306
+CF:F4F0 +$3 ptr24  # ptrfield, seeds.txt:325
 CF:F4F0 +$3 ptr24  # sprites: picture of a look
-CF:F4F5 +$3 ptr24  # ptrfield, seeds.txt:306
+CF:F4F5 +$3 ptr24  # ptrfield, seeds.txt:325
 CF:F4F5 +$3 ptr24  # sprites: picture of a look
-CF:F4FA +$3 ptr24  # ptrfield, seeds.txt:306
+CF:F4FA +$3 ptr24  # ptrfield, seeds.txt:325
 CF:F4FA +$3 ptr24  # sprites: picture of a look
-CF:F4FF +$3 ptr24  # ptrfield, seeds.txt:306
+CF:F4FF +$3 ptr24  # ptrfield, seeds.txt:325
 CF:F4FF +$3 ptr24  # sprites: picture of a look
-CF:F504 +$3 ptr24  # ptrfield, seeds.txt:306
+CF:F504 +$3 ptr24  # ptrfield, seeds.txt:325
 CF:F504 +$3 ptr24  # sprites: picture of a look
-CF:F509 +$3 ptr24  # ptrfield, seeds.txt:306
+CF:F509 +$3 ptr24  # ptrfield, seeds.txt:325
 CF:F509 +$3 ptr24  # sprites: picture of a look
-CF:F50E +$3 ptr24  # ptrfield, seeds.txt:306
+CF:F50E +$3 ptr24  # ptrfield, seeds.txt:325
 CF:F50E +$3 ptr24  # sprites: picture of a look
-CF:F513 +$3 ptr24  # ptrfield, seeds.txt:306
+CF:F513 +$3 ptr24  # ptrfield, seeds.txt:325
 CF:F513 +$3 ptr24  # sprites: picture of a look
-CF:F518 +$3 ptr24  # ptrfield, seeds.txt:306
+CF:F518 +$3 ptr24  # ptrfield, seeds.txt:325
 CF:F518 +$3 ptr24  # sprites: picture of a look
-CF:F51D +$3 ptr24  # ptrfield, seeds.txt:306
+CF:F51D +$3 ptr24  # ptrfield, seeds.txt:325
 CF:F51D +$3 ptr24  # sprites: picture of a look
-CF:F522 +$3 ptr24  # ptrfield, seeds.txt:306
+CF:F522 +$3 ptr24  # ptrfield, seeds.txt:325
 CF:F522 +$3 ptr24  # sprites: picture of a look
-CF:F527 +$3 ptr24  # ptrfield, seeds.txt:306
+CF:F527 +$3 ptr24  # ptrfield, seeds.txt:325
 CF:F527 +$3 ptr24  # sprites: picture of a look
-CF:F52C +$3 ptr24  # ptrfield, seeds.txt:306
+CF:F52C +$3 ptr24  # ptrfield, seeds.txt:325
 CF:F52C +$3 ptr24  # sprites: picture of a look
-CF:F531 +$3 ptr24  # ptrfield, seeds.txt:306
+CF:F531 +$3 ptr24  # ptrfield, seeds.txt:325
 CF:F531 +$3 ptr24  # sprites: picture of a look
-CF:F536 +$3 ptr24  # ptrfield, seeds.txt:306
+CF:F536 +$3 ptr24  # ptrfield, seeds.txt:325
 CF:F536 +$3 ptr24  # sprites: picture of a look
-CF:F53B +$3 ptr24  # ptrfield, seeds.txt:306
+CF:F53B +$3 ptr24  # ptrfield, seeds.txt:325
 CF:F53B +$3 ptr24  # sprites: picture of a look
-CF:F540 +$3 ptr24  # ptrfield, seeds.txt:306
+CF:F540 +$3 ptr24  # ptrfield, seeds.txt:325
 CF:F540 +$3 ptr24  # sprites: picture of a look
-CF:F545 +$3 ptr24  # ptrfield, seeds.txt:306
+CF:F545 +$3 ptr24  # ptrfield, seeds.txt:325
 CF:F545 +$3 ptr24  # sprites: picture of a look
-CF:F54A +$3 ptr24  # ptrfield, seeds.txt:306
+CF:F54A +$3 ptr24  # ptrfield, seeds.txt:325
 CF:F54A +$3 ptr24  # sprites: picture of a look
-CF:F54F +$3 ptr24  # ptrfield, seeds.txt:306
+CF:F54F +$3 ptr24  # ptrfield, seeds.txt:325
 CF:F54F +$3 ptr24  # sprites: picture of a look
-CF:F554 +$3 ptr24  # ptrfield, seeds.txt:306
+CF:F554 +$3 ptr24  # ptrfield, seeds.txt:325
 CF:F554 +$3 ptr24  # sprites: picture of a look
-CF:F559 +$3 ptr24  # ptrfield, seeds.txt:306
+CF:F559 +$3 ptr24  # ptrfield, seeds.txt:325
 CF:F559 +$3 ptr24  # sprites: picture of a look
-CF:F55E +$3 ptr24  # ptrfield, seeds.txt:306
+CF:F55E +$3 ptr24  # ptrfield, seeds.txt:325
 CF:F55E +$3 ptr24  # sprites: picture of a look
-CF:F563 +$3 ptr24  # ptrfield, seeds.txt:306
+CF:F563 +$3 ptr24  # ptrfield, seeds.txt:325
 CF:F563 +$3 ptr24  # sprites: picture of a look
-CF:F568 +$3 ptr24  # ptrfield, seeds.txt:306
+CF:F568 +$3 ptr24  # ptrfield, seeds.txt:325
 CF:F568 +$3 ptr24  # sprites: picture of a look
-CF:F56D +$3 ptr24  # ptrfield, seeds.txt:306
+CF:F56D +$3 ptr24  # ptrfield, seeds.txt:325
 CF:F56D +$3 ptr24  # sprites: picture of a look
-CF:F572 +$3 ptr24  # ptrfield, seeds.txt:306
+CF:F572 +$3 ptr24  # ptrfield, seeds.txt:325
 CF:F572 +$3 ptr24  # sprites: picture of a look
-CF:F577 +$3 ptr24  # ptrfield, seeds.txt:306
+CF:F577 +$3 ptr24  # ptrfield, seeds.txt:325
 CF:F577 +$3 ptr24  # sprites: picture of a look
-CF:F57C +$3 ptr24  # ptrfield, seeds.txt:306
+CF:F57C +$3 ptr24  # ptrfield, seeds.txt:325
 CF:F57C +$3 ptr24  # sprites: picture of a look
-CF:F581 +$3 ptr24  # ptrfield, seeds.txt:306
+CF:F581 +$3 ptr24  # ptrfield, seeds.txt:325
 CF:F581 +$3 ptr24  # sprites: picture of a look
-CF:F586 +$3 ptr24  # ptrfield, seeds.txt:306
+CF:F586 +$3 ptr24  # ptrfield, seeds.txt:325
 CF:F586 +$3 ptr24  # sprites: picture of a look
-CF:F58B +$3 ptr24  # ptrfield, seeds.txt:306
+CF:F58B +$3 ptr24  # ptrfield, seeds.txt:325
 CF:F58B +$3 ptr24  # sprites: picture of a look
-CF:F590 +$3 ptr24  # ptrfield, seeds.txt:306
+CF:F590 +$3 ptr24  # ptrfield, seeds.txt:325
 CF:F590 +$3 ptr24  # sprites: picture of a look
-CF:F595 +$3 ptr24  # ptrfield, seeds.txt:306
+CF:F595 +$3 ptr24  # ptrfield, seeds.txt:325
 CF:F595 +$3 ptr24  # sprites: picture of a look
-CF:F59A +$3 ptr24  # ptrfield, seeds.txt:306
+CF:F59A +$3 ptr24  # ptrfield, seeds.txt:325
 CF:F59A +$3 ptr24  # sprites: picture of a look
-CF:F59F +$3 ptr24  # ptrfield, seeds.txt:306
+CF:F59F +$3 ptr24  # ptrfield, seeds.txt:325
 CF:F59F +$3 ptr24  # sprites: picture of a look
-CF:F5A4 +$3 ptr24  # ptrfield, seeds.txt:306
+CF:F5A4 +$3 ptr24  # ptrfield, seeds.txt:325
 CF:F5A4 +$3 ptr24  # sprites: picture of a look
-CF:F5A9 +$3 ptr24  # ptrfield, seeds.txt:306
+CF:F5A9 +$3 ptr24  # ptrfield, seeds.txt:325
 CF:F5A9 +$3 ptr24  # sprites: picture of a look
-CF:F5AE +$3 ptr24  # ptrfield, seeds.txt:306
+CF:F5AE +$3 ptr24  # ptrfield, seeds.txt:325
 CF:F5AE +$3 ptr24  # sprites: picture of a look
-CF:F5B3 +$3 ptr24  # ptrfield, seeds.txt:306
+CF:F5B3 +$3 ptr24  # ptrfield, seeds.txt:325
 CF:F5B3 +$3 ptr24  # sprites: picture of a look
-CF:F5B8 +$3 ptr24  # ptrfield, seeds.txt:306
+CF:F5B8 +$3 ptr24  # ptrfield, seeds.txt:325
 CF:F5B8 +$3 ptr24  # sprites: picture of a look
-CF:F5BD +$3 ptr24  # ptrfield, seeds.txt:306
+CF:F5BD +$3 ptr24  # ptrfield, seeds.txt:325
 CF:F5BD +$3 ptr24  # sprites: picture of a look
-CF:F5C2 +$3 ptr24  # ptrfield, seeds.txt:306
+CF:F5C2 +$3 ptr24  # ptrfield, seeds.txt:325
 CF:F5C2 +$3 ptr24  # sprites: picture of a look
-CF:F5C7 +$3 ptr24  # ptrfield, seeds.txt:306
+CF:F5C7 +$3 ptr24  # ptrfield, seeds.txt:325
 CF:F5C7 +$3 ptr24  # sprites: picture of a look
-CF:F5CC +$3 ptr24  # ptrfield, seeds.txt:306
+CF:F5CC +$3 ptr24  # ptrfield, seeds.txt:325
 CF:F5CC +$3 ptr24  # sprites: picture of a look
-CF:F5D1 +$3 ptr24  # ptrfield, seeds.txt:306
+CF:F5D1 +$3 ptr24  # ptrfield, seeds.txt:325
 CF:F5D1 +$3 ptr24  # sprites: picture of a look
-CF:F5D6 +$3 ptr24  # ptrfield, seeds.txt:306
+CF:F5D6 +$3 ptr24  # ptrfield, seeds.txt:325
 CF:F5D6 +$3 ptr24  # sprites: picture of a look
-CF:F5DB +$3 ptr24  # ptrfield, seeds.txt:306
+CF:F5DB +$3 ptr24  # ptrfield, seeds.txt:325
 CF:F5DB +$3 ptr24  # sprites: picture of a look
-CF:F5E0 +$3 ptr24  # ptrfield, seeds.txt:306
+CF:F5E0 +$3 ptr24  # ptrfield, seeds.txt:325
 CF:F5E0 +$3 ptr24  # sprites: picture of a look
-CF:F5E5 +$3 ptr24  # ptrfield, seeds.txt:306
+CF:F5E5 +$3 ptr24  # ptrfield, seeds.txt:325
 CF:F5E5 +$3 ptr24  # sprites: picture of a look
-CF:F5EA +$3 ptr24  # ptrfield, seeds.txt:306
+CF:F5EA +$3 ptr24  # ptrfield, seeds.txt:325
 CF:F5EA +$3 ptr24  # sprites: picture of a look
-CF:F5EF +$3 ptr24  # ptrfield, seeds.txt:306
+CF:F5EF +$3 ptr24  # ptrfield, seeds.txt:325
 CF:F5EF +$3 ptr24  # sprites: picture of a look
-CF:F5F4 +$3 ptr24  # ptrfield, seeds.txt:306
+CF:F5F4 +$3 ptr24  # ptrfield, seeds.txt:325
 CF:F5F4 +$3 ptr24  # sprites: picture of a look
-CF:F5F9 +$3 ptr24  # ptrfield, seeds.txt:306
+CF:F5F9 +$3 ptr24  # ptrfield, seeds.txt:325
 CF:F5F9 +$3 ptr24  # sprites: picture of a look
-CF:F5FE +$3 ptr24  # ptrfield, seeds.txt:306
+CF:F5FE +$3 ptr24  # ptrfield, seeds.txt:325
 CF:F5FE +$3 ptr24  # sprites: picture of a look
-CF:F603 +$3 ptr24  # ptrfield, seeds.txt:306
+CF:F603 +$3 ptr24  # ptrfield, seeds.txt:325
 CF:F603 +$3 ptr24  # sprites: picture of a look
-CF:F608 +$3 ptr24  # ptrfield, seeds.txt:306
+CF:F608 +$3 ptr24  # ptrfield, seeds.txt:325
 CF:F608 +$3 ptr24  # sprites: picture of a look
-CF:F60D +$3 ptr24  # ptrfield, seeds.txt:306
+CF:F60D +$3 ptr24  # ptrfield, seeds.txt:325
 CF:F60D +$3 ptr24  # sprites: picture of a look
-CF:F612 +$3 ptr24  # ptrfield, seeds.txt:306
+CF:F612 +$3 ptr24  # ptrfield, seeds.txt:325
 CF:F612 +$3 ptr24  # sprites: picture of a look
-CF:F617 +$3 ptr24  # ptrfield, seeds.txt:306
+CF:F617 +$3 ptr24  # ptrfield, seeds.txt:325
 CF:F617 +$3 ptr24  # sprites: picture of a look
-CF:F61C +$3 ptr24  # ptrfield, seeds.txt:306
+CF:F61C +$3 ptr24  # ptrfield, seeds.txt:325
 CF:F61C +$3 ptr24  # sprites: picture of a look
-CF:F621 +$3 ptr24  # ptrfield, seeds.txt:306
+CF:F621 +$3 ptr24  # ptrfield, seeds.txt:325
 CF:F621 +$3 ptr24  # sprites: picture of a look
-CF:F626 +$3 ptr24  # ptrfield, seeds.txt:306
+CF:F626 +$3 ptr24  # ptrfield, seeds.txt:325
 CF:F626 +$3 ptr24  # sprites: picture of a look
-CF:F62B +$3 ptr24  # ptrfield, seeds.txt:306
+CF:F62B +$3 ptr24  # ptrfield, seeds.txt:325
 CF:F62B +$3 ptr24  # sprites: picture of a look
-CF:F630 +$3 ptr24  # ptrfield, seeds.txt:306
+CF:F630 +$3 ptr24  # ptrfield, seeds.txt:325
 CF:F630 +$3 ptr24  # sprites: picture of a look
-CF:F635 +$3 ptr24  # ptrfield, seeds.txt:306
+CF:F635 +$3 ptr24  # ptrfield, seeds.txt:325
 CF:F635 +$3 ptr24  # sprites: picture of a look
-CF:F63A +$3 ptr24  # ptrfield, seeds.txt:306
+CF:F63A +$3 ptr24  # ptrfield, seeds.txt:325
 CF:F63A +$3 ptr24  # sprites: picture of a look
-CF:F63F +$3 ptr24  # ptrfield, seeds.txt:306
+CF:F63F +$3 ptr24  # ptrfield, seeds.txt:325
 CF:F63F +$3 ptr24  # sprites: picture of a look
-CF:F644 +$3 ptr24  # ptrfield, seeds.txt:306
+CF:F644 +$3 ptr24  # ptrfield, seeds.txt:325
 CF:F644 +$3 ptr24  # sprites: picture of a look
-CF:F649 +$3 ptr24  # ptrfield, seeds.txt:306
+CF:F649 +$3 ptr24  # ptrfield, seeds.txt:325
 CF:F649 +$3 ptr24  # sprites: picture of a look
-CF:F64E +$3 ptr24  # ptrfield, seeds.txt:306
+CF:F64E +$3 ptr24  # ptrfield, seeds.txt:325
 CF:F64E +$3 ptr24  # sprites: picture of a look
-CF:F653 +$3 ptr24  # ptrfield, seeds.txt:306
+CF:F653 +$3 ptr24  # ptrfield, seeds.txt:325
 CF:F653 +$3 ptr24  # sprites: picture of a look
-CF:F658 +$3 ptr24  # ptrfield, seeds.txt:306
+CF:F658 +$3 ptr24  # ptrfield, seeds.txt:325
 CF:F658 +$3 ptr24  # sprites: picture of a look
-CF:F65D +$3 ptr24  # ptrfield, seeds.txt:306
+CF:F65D +$3 ptr24  # ptrfield, seeds.txt:325
 CF:F65D +$3 ptr24  # sprites: picture of a look
-CF:F662 +$3 ptr24  # ptrfield, seeds.txt:306
+CF:F662 +$3 ptr24  # ptrfield, seeds.txt:325
 CF:F662 +$3 ptr24  # sprites: picture of a look
-CF:F667 +$3 ptr24  # ptrfield, seeds.txt:306
+CF:F667 +$3 ptr24  # ptrfield, seeds.txt:325
 CF:F667 +$3 ptr24  # sprites: picture of a look
-CF:F66C +$3 ptr24  # ptrfield, seeds.txt:306
+CF:F66C +$3 ptr24  # ptrfield, seeds.txt:325
 CF:F66C +$3 ptr24  # sprites: picture of a look
-CF:F671 +$3 ptr24  # ptrfield, seeds.txt:306
+CF:F671 +$3 ptr24  # ptrfield, seeds.txt:325
 CF:F671 +$3 ptr24  # sprites: picture of a look
-CF:F676 +$3 ptr24  # ptrfield, seeds.txt:306
+CF:F676 +$3 ptr24  # ptrfield, seeds.txt:325
 CF:F676 +$3 ptr24  # sprites: picture of a look
-CF:F67B +$3 ptr24  # ptrfield, seeds.txt:306
+CF:F67B +$3 ptr24  # ptrfield, seeds.txt:325
 CF:F67B +$3 ptr24  # sprites: picture of a look
-CF:F680 +$3 ptr24  # ptrfield, seeds.txt:306
+CF:F680 +$3 ptr24  # ptrfield, seeds.txt:325
 CF:F680 +$3 ptr24  # sprites: picture of a look
-CF:F685 +$3 ptr24  # ptrfield, seeds.txt:306
+CF:F685 +$3 ptr24  # ptrfield, seeds.txt:325
 CF:F685 +$3 ptr24  # sprites: picture of a look
-CF:F68A +$3 ptr24  # ptrfield, seeds.txt:306
+CF:F68A +$3 ptr24  # ptrfield, seeds.txt:325
 CF:F68A +$3 ptr24  # sprites: picture of a look
-CF:F68F +$3 ptr24  # ptrfield, seeds.txt:306
+CF:F68F +$3 ptr24  # ptrfield, seeds.txt:325
 CF:F68F +$3 ptr24  # sprites: picture of a look
-CF:F694 +$3 ptr24  # ptrfield, seeds.txt:306
+CF:F694 +$3 ptr24  # ptrfield, seeds.txt:325
 CF:F694 +$3 ptr24  # sprites: picture of a look
-CF:F699 +$3 ptr24  # ptrfield, seeds.txt:306
+CF:F699 +$3 ptr24  # ptrfield, seeds.txt:325
 CF:F699 +$3 ptr24  # sprites: picture of a look
-CF:F69E +$3 ptr24  # ptrfield, seeds.txt:306
+CF:F69E +$3 ptr24  # ptrfield, seeds.txt:325
 CF:F69E +$3 ptr24  # sprites: picture of a look
-CF:F6A3 +$3 ptr24  # ptrfield, seeds.txt:306
+CF:F6A3 +$3 ptr24  # ptrfield, seeds.txt:325
 CF:F6A3 +$3 ptr24  # sprites: picture of a look
-CF:F6A8 +$3 ptr24  # ptrfield, seeds.txt:306
+CF:F6A8 +$3 ptr24  # ptrfield, seeds.txt:325
 CF:F6A8 +$3 ptr24  # sprites: picture of a look
-CF:F6AD +$3 ptr24  # ptrfield, seeds.txt:306
+CF:F6AD +$3 ptr24  # ptrfield, seeds.txt:325
 CF:F6AD +$3 ptr24  # sprites: picture of a look
 CF:F6B2 +$3 ptr24  # sprites: picture of a look

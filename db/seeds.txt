@@ -23,64 +23,7 @@ setmx 80:C431 m16 x16       # behind 80:C42F with 16-bit A. 80:C33C joins with 8
 returns 82:859B m16 x16     # the path to the rts at 82:859A takes the return address off the stack first (plx at 82:85B0) and returns for the caller
 
 # 82:8028 takes its return address as the base of a table of words behind the call and jumps to entry A.
-# Each table ends where its first target or the code behind it begins.
-codetable 82:A0D4-82:A0DA m8 x16 site=82:8041
-codetable 82:A322-82:A32C m8 x16 site=82:8041
-codetable 82:A4C1-82:A4D1 m8 x16 site=82:8041
-codetable 82:B14E-82:B158 m8 x16 site=82:8041
-codetable 82:B80E-82:B818 m8 x16 site=82:8041
-codetable 82:BF52-82:BF58 m8 x16 site=82:8041
-codetable 82:BF5E-82:BF66 m8 x16 site=82:8041
-codetable 82:C047-82:C04D m8 x16 site=82:8041
-codetable 82:C107-82:C10D m8 x16 site=82:8041
-codetable 82:DBCC-82:DBD4 m8 x16 site=82:8041
-codetable 82:DC16-82:DC1E m8 x16 site=82:8041
-codetable 82:DC4C-82:DC54 m8 x16 site=82:8041
-codetable 82:DCA6-82:DCAE m8 x16 site=82:8041
-codetable 82:DD2A-82:DD32 m8 x16 site=82:8041
-codetable 82:DDC3-82:DDCB m8 x16 site=82:8041
-codetable 82:DFA8-82:DFAE m8 x16 site=82:8041
-codetable 82:E293-82:E297 m8 x16 site=82:8041
-codetable 82:E74B-82:E75D m8 x16 site=82:8041
-codetable 82:E8CE-82:E8DE m8 x16 site=82:8041
-codetable 82:FDF2-82:FDF6 m8 x16 site=82:8041
-# The entries return for the caller of the routine that calls 82:8028
-preserve 82:A0C7
-preserve 82:A318
-preserve 82:A4BE
-preserve 82:B14B
-preserve 82:B7E5
-preserve 82:BEF0
-preserve 82:C044
-preserve 82:C0AC
-preserve 82:DBC9
-preserve 82:DC10
-preserve 82:DC49
-preserve 82:DCA3
-preserve 82:DD18
-preserve 82:DDAE
-preserve 82:DFA5
-preserve 82:E290
-preserve 82:E746
-preserve 82:E8CB
-preserve 82:FDEC
-# 86:C246 pushes 86:C271 and 86:C282 before its jumps through $00: the handlers return to 86:C272 and 86:C283
-seed 86:C272 m8 x16 t1 entry
-seed 86:C283 m8 x16 t1 entry
-preserve 86:C246
-seed 86:B90A m8 x16 t1 entry      # 86:B903 pushes 86:B909 before the jump through $122E
-# Behind four calls after which the path leads to a table of 82:8028
-seed 82:BF26 m8 x16 t1 entry
-seed 82:BF2B m8 x16 t1 entry
-seed 82:BFB9 m8 x16 t1 entry
-seed 82:BFBE m8 x16 t1 entry
-# Positions of the cursor and the picture; the pushed return address of a jump through RAM
-ptrimm 82:9AE4 bank=8E
-ptrimm 82:9D66 bank=8E
-ptrimm 82:E931 bank=8E
-ptrimm 86:B903 bank=86 minus1
-ptrimm 86:C26B bank=86 minus1
-ptrimm 86:C27C bank=86 minus1
+inlinetable 82:8028 m8 x16 site=82:8041
 
 # Nmi calls $0067 when $6A is not 0, and $006C when $6F is not 0. 80:80E1 writes a jsl there and an rts behind it, so the cells
 # from $0068 and $006D are far addresses, with $6A and $6F as their banks. Nothing in the code map sets $6D-$6F to an address.
@@ -254,14 +197,90 @@ notcode 85:FAEF-85:FE24
 
 # ---------------------------------------------------------------- addresses in data
 # The archive of packed blocks (80:8E9D): 3 bytes for each block, the distance from A7:8000 in the file. 680 blocks, one behind
-# the other up to CF:E2FE; the last value is that end
-unit A7:8000-CF:E2FE
-# Rooms: 3-byte distances from 87:8000 (the bank of the sum is taken, 83:B5B0, 80:BEAF), names from the same base (80:C9C0), and
-# the scripts of the rooms, one behind the other through eight banks
-unit 87:8000-8E:A89E
-# The same with one 3-byte distance for each room, base 8F:8000 (80:E86A)
-unit 8F:8000-90:C000
+# the other up to CF:E2FE; the last value is that end. Blocks that go on in the next bank
+ptrfield A7:8000 ptr24 lin=A7 count=680
+unit A7:8000-A7:87FB
+unit A7:FD78-A8:8378
+unit A8:FA87-A9:8976
+unit A9:F6C7-AA:81F3
+unit AA:F9FD-AB:8211
+unit AB:FFB3-AC:84F2
+unit AC:FBE7-AD:84EC
+unit AD:FD9A-AE:874C
+unit AE:FF3D-AF:8814
+unit AF:FC03-B0:8525
+unit B0:FB7F-B1:8518
+unit B1:FD96-B2:81EF
+unit B2:FDEB-B3:84B6
+unit B3:FAD5-B4:8630
+unit B4:FC5D-B5:821B
+unit B5:F71A-B6:8668
+unit B6:FB79-B7:9090
+unit B7:F819-B8:8E7A
+unit B8:F9D8-B9:A74A
+unit B9:FA6C-BA:BB98
+unit BA:BB98-BB:8BC9
+unit BB:EEF2-BC:B5FE
+unit BC:F5F9-BD:B34C
+unit BD:CDB1-BE:97B1
+unit BE:DF0E-BF:899B
+unit BF:D24C-C0:901D
+unit C0:D8A4-C1:A69A
+unit C1:DB88-C2:8E7F
+unit C2:FB9F-C3:8D8B
+unit C3:F46B-C4:8417
+unit C4:FF36-C5:8100
+unit C5:FF2C-C6:81FF
+unit C6:FEA5-C7:8442
+unit C7:FC23-C8:80F6
+unit C8:FC84-C9:8D9D
+unit C9:FA59-CA:8C65
+unit CA:FC3C-CB:8436
+unit CB:FB65-CC:A426
+unit CC:DBC2-CD:80C9
+unit CD:E7F3-CE:A8D9
+unit CE:F316-CF:80B6
+# Rooms: distances from 87:8000, bank and low word added apart. First the scripts of each room (83:B5B0), one behind the other
+# through eight banks; then two fields into what lies in front of them (80:BEAF, 80:C89A), which the texts of 80:C9C0 share as
+# their dictionary with 12-bit distances from 87:8000
+ptrfield 87:8010 ptr24 base=87 org=$8000 stride=8 count=242
+unit 87:8000-87:AF4E
 align 87:8000-87:AF4E $8000      # stays at the start of the bank: the code adds $8000 itself (80:C89E)
+unit 87:FF3C-88:80F0
+unit 88:F52C-89:95DD
+unit 89:FDA0-8A:9299
+unit 8A:FF9F-8B:8230
+unit 8B:FD97-8C:854C
+unit 8C:F9C3-8D:8101
+unit 8D:F912-8E:8198
+# One more distance for each room, from 8F:8000 (80:E86A); a room without has $FFFFFF
+unit 8F:8000-8F:82D6
+ptrfield 8F:800F ptr24 base=8F org=$8000 count=3
+ptrfield 8F:801E ptr24 base=8F org=$8000 count=3
+ptrfield 8F:8033 ptr24 base=8F org=$8000 count=4
+ptrfield 8F:8048 ptr24 base=8F org=$8000 count=4
+ptrfield 8F:805A ptr24 base=8F org=$8000 count=7
+ptrfield 8F:8075 ptr24 base=8F org=$8000 count=4
+ptrfield 8F:8090 ptr24 base=8F org=$8000 count=5
+ptrfield 8F:80A5 ptr24 base=8F org=$8000 count=7
+ptrfield 8F:80C0 ptr24 base=8F org=$8000 count=5
+ptrfield 8F:80D5 ptr24 base=8F org=$8000 count=15
+ptrfield 8F:8105 ptr24 base=8F org=$8000 count=7
+ptrfield 8F:8120 ptr24 base=8F org=$8000 count=8
+ptrfield 8F:8144 ptr24 base=8F org=$8000 count=7
+ptrfield 8F:815F ptr24 base=8F org=$8000 count=4
+ptrfield 8F:8174 ptr24 base=8F org=$8000
+ptrfield 8F:817A ptr24 base=8F org=$8000 count=7
+ptrfield 8F:81A4 ptr24 base=8F org=$8000 count=5
+ptrfield 8F:81B9 ptr24 base=8F org=$8000 count=6
+ptrfield 8F:81E9 ptr24 base=8F org=$8000 count=3
+ptrfield 8F:81F8 ptr24 base=8F org=$8000 count=4
+ptrfield 8F:820D ptr24 base=8F org=$8000 count=6
+ptrfield 8F:8225 ptr24 base=8F org=$8000 count=7
+ptrfield 8F:8240 ptr24 base=8F org=$8000 count=8
+ptrfield 8F:8276 ptr24 base=8F org=$8000 count=4
+ptrfield 8F:828E ptr24 base=8F org=$8000 count=12
+unit 8F:FFEC-90:80AF
 # Sound: distances from 98:8000 in the file (80:98C0); the last block ends in 99
 ptrfield 98:8000 ptr24 lin=98 count=57
 # Tables of words that count from their own base: the reader adds the base, table and blocks stay one piece

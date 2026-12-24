@@ -1,163 +1,164 @@
 # Pointer fields derived by tools/dis/reloc.py (toolkit/snesdis/model/ptrs.py) -- do not edit.
 # Words/longs inside data or codec ranges that the generator writes as label references.
-82:827E +$14 ptr16  # ptrfield, seeds.txt:317
+82:827E +$14 ptr16  # ptrfield, seeds.txt:336
 82:827E +$14 ptr16 bank=82  # menu: frame
 82:827E +$14 ptr16 bank=82  # ptrfield, trace.txt:13
-86:90AB +$15 ptr24  # ptrfield, seeds.txt:310
+82:BB66 +$8 ptr16 bank=82  # loaded at 82:BAD8 into pointer $0008
+86:90AB +$15 ptr24  # ptrfield, seeds.txt:329
 86:90AB +$15 ptr24  # ptrfield, trace.txt:14
-8E:CBF1 +$2 ptr16  # ptrfield, seeds.txt:423
+8E:CBF1 +$2 ptr16  # ptrfield, seeds.txt:442
 8E:CBF1 +$2 ptr16 bank=8E  # text: menu_shop
-8E:CBF9 +$2 ptr16  # ptrfield, seeds.txt:423
+8E:CBF9 +$2 ptr16  # ptrfield, seeds.txt:442
 8E:CBF9 +$2 ptr16 bank=8E  # text: menu_shop
-8E:CC01 +$2 ptr16  # ptrfield, seeds.txt:423
+8E:CC01 +$2 ptr16  # ptrfield, seeds.txt:442
 8E:CC01 +$2 ptr16 bank=8E  # text: menu_shop
-8E:CC09 +$2 ptr16  # ptrfield, seeds.txt:423
+8E:CC09 +$2 ptr16  # ptrfield, seeds.txt:442
 8E:CC09 +$2 ptr16 bank=8E  # text: menu_shop
-8E:CC42 +$2 ptr16  # ptrfield, seeds.txt:424
+8E:CC42 +$2 ptr16  # ptrfield, seeds.txt:443
 8E:CC42 +$2 ptr16 bank=8E  # text: menu_shop
-8E:CC4E +$2 ptr16  # ptrfield, seeds.txt:425
+8E:CC4E +$2 ptr16  # ptrfield, seeds.txt:444
 8E:CC4E +$2 ptr16 bank=8E  # text: menu_shop
-8E:CC8D +$2 ptr16  # ptrfield, seeds.txt:426
+8E:CC8D +$2 ptr16  # ptrfield, seeds.txt:445
 8E:CC8D +$2 ptr16 bank=8E  # text: menu_shop
-8E:CD17 +$2 ptr16  # ptrfield, seeds.txt:427
+8E:CD17 +$2 ptr16  # ptrfield, seeds.txt:446
 8E:CD17 +$2 ptr16 bank=8E  # text: menu_shop
-8E:CD24 +$2 ptr16  # ptrfield, seeds.txt:428
+8E:CD24 +$2 ptr16  # ptrfield, seeds.txt:447
 8E:CD24 +$2 ptr16 bank=8E  # text: menu_shop
-8E:CD7F +$2 ptr16  # ptrfield, seeds.txt:429
+8E:CD7F +$2 ptr16  # ptrfield, seeds.txt:448
 8E:CD7F +$2 ptr16 bank=8E  # text: menu_shop
-8E:CD83 +$2 ptr16  # ptrfield, seeds.txt:430
+8E:CD83 +$2 ptr16  # ptrfield, seeds.txt:449
 8E:CD83 +$2 ptr16 bank=8E  # text: menu_shop
-8E:CD9C +$2 ptr16  # ptrfield, seeds.txt:431
+8E:CD9C +$2 ptr16  # ptrfield, seeds.txt:450
 8E:CD9C +$2 ptr16 bank=8E  # text: menu_shop
-8E:CDBD +$2 ptr16  # ptrfield, seeds.txt:432
+8E:CDBD +$2 ptr16  # ptrfield, seeds.txt:451
 8E:CDBD +$2 ptr16 bank=8E  # text: menu_shop
-8E:CE05 +$2 ptr16  # ptrfield, seeds.txt:433
+8E:CE05 +$2 ptr16  # ptrfield, seeds.txt:452
 8E:CE05 +$2 ptr16 bank=8E  # text: menu_shop
-8E:CE31 +$2 ptr16  # ptrfield, seeds.txt:434
+8E:CE31 +$2 ptr16  # ptrfield, seeds.txt:453
 8E:CE31 +$2 ptr16 bank=8E  # text: menu_shop
-8E:CE39 +$2 ptr16  # ptrfield, seeds.txt:434
+8E:CE39 +$2 ptr16  # ptrfield, seeds.txt:453
 8E:CE39 +$2 ptr16 bank=8E  # text: menu_shop
-8E:CE41 +$2 ptr16  # ptrfield, seeds.txt:434
+8E:CE41 +$2 ptr16  # ptrfield, seeds.txt:453
 8E:CE41 +$2 ptr16 bank=8E  # text: menu_shop
-8E:CE49 +$2 ptr16  # ptrfield, seeds.txt:434
+8E:CE49 +$2 ptr16  # ptrfield, seeds.txt:453
 8E:CE49 +$2 ptr16 bank=8E  # text: menu_shop
-8E:CE51 +$2 ptr16  # ptrfield, seeds.txt:434
+8E:CE51 +$2 ptr16  # ptrfield, seeds.txt:453
 8E:CE51 +$2 ptr16 bank=8E  # text: menu_shop
-8E:CE59 +$2 ptr16  # ptrfield, seeds.txt:434
+8E:CE59 +$2 ptr16  # ptrfield, seeds.txt:453
 8E:CE59 +$2 ptr16 bank=8E  # text: menu_shop
-8E:CE61 +$2 ptr16  # ptrfield, seeds.txt:434
+8E:CE61 +$2 ptr16  # ptrfield, seeds.txt:453
 8E:CE61 +$2 ptr16 bank=8E  # text: menu_shop
-8E:CE69 +$2 ptr16  # ptrfield, seeds.txt:434
+8E:CE69 +$2 ptr16  # ptrfield, seeds.txt:453
 8E:CE69 +$2 ptr16 bank=8E  # text: menu_shop
-8E:CE71 +$2 ptr16  # ptrfield, seeds.txt:434
+8E:CE71 +$2 ptr16  # ptrfield, seeds.txt:453
 8E:CE71 +$2 ptr16 bank=8E  # text: menu_shop
-8E:CE79 +$2 ptr16  # ptrfield, seeds.txt:434
+8E:CE79 +$2 ptr16  # ptrfield, seeds.txt:453
 8E:CE79 +$2 ptr16 bank=8E  # text: menu_shop
-8E:CE81 +$2 ptr16  # ptrfield, seeds.txt:434
+8E:CE81 +$2 ptr16  # ptrfield, seeds.txt:453
 8E:CE81 +$2 ptr16 bank=8E  # text: menu_shop
-8E:CE89 +$2 ptr16  # ptrfield, seeds.txt:434
+8E:CE89 +$2 ptr16  # ptrfield, seeds.txt:453
 8E:CE89 +$2 ptr16 bank=8E  # text: menu_shop
-8E:CE91 +$2 ptr16  # ptrfield, seeds.txt:434
+8E:CE91 +$2 ptr16  # ptrfield, seeds.txt:453
 8E:CE91 +$2 ptr16 bank=8E  # text: menu_shop
-8E:CE99 +$2 ptr16  # ptrfield, seeds.txt:434
+8E:CE99 +$2 ptr16  # ptrfield, seeds.txt:453
 8E:CE99 +$2 ptr16 bank=8E  # text: menu_shop
-8E:CEA1 +$2 ptr16  # ptrfield, seeds.txt:434
+8E:CEA1 +$2 ptr16  # ptrfield, seeds.txt:453
 8E:CEA1 +$2 ptr16 bank=8E  # text: menu_shop
-8E:CEA9 +$2 ptr16  # ptrfield, seeds.txt:434
+8E:CEA9 +$2 ptr16  # ptrfield, seeds.txt:453
 8E:CEA9 +$2 ptr16 bank=8E  # text: menu_shop
-8E:CEB1 +$2 ptr16  # ptrfield, seeds.txt:434
+8E:CEB1 +$2 ptr16  # ptrfield, seeds.txt:453
 8E:CEB1 +$2 ptr16 bank=8E  # text: menu_shop
-8E:CEB9 +$2 ptr16  # ptrfield, seeds.txt:434
+8E:CEB9 +$2 ptr16  # ptrfield, seeds.txt:453
 8E:CEB9 +$2 ptr16 bank=8E  # text: menu_shop
-8E:CEC1 +$2 ptr16  # ptrfield, seeds.txt:434
+8E:CEC1 +$2 ptr16  # ptrfield, seeds.txt:453
 8E:CEC1 +$2 ptr16 bank=8E  # text: menu_shop
 8E:D06E +$38 ptr16 bank=8E  # text: places
-8E:D22E +$2 ptr16  # ptrfield, seeds.txt:435
+8E:D22E +$2 ptr16  # ptrfield, seeds.txt:454
 8E:D22E +$2 ptr16 bank=8E  # text: menu_main
-8E:D245 +$2 ptr16  # ptrfield, seeds.txt:436
+8E:D245 +$2 ptr16  # ptrfield, seeds.txt:455
 8E:D245 +$2 ptr16 bank=8E  # text: menu_main
-8E:D24D +$2 ptr16  # ptrfield, seeds.txt:437
+8E:D24D +$2 ptr16  # ptrfield, seeds.txt:456
 8E:D24D +$2 ptr16 bank=8E  # text: menu_main
-8E:D36C +$2 ptr16  # ptrfield, seeds.txt:438
+8E:D36C +$2 ptr16  # ptrfield, seeds.txt:457
 8E:D36C +$2 ptr16 bank=8E  # text: menu_main
-8E:D374 +$2 ptr16  # ptrfield, seeds.txt:438
+8E:D374 +$2 ptr16  # ptrfield, seeds.txt:457
 8E:D374 +$2 ptr16 bank=8E  # text: menu_main
-8E:D37C +$2 ptr16  # ptrfield, seeds.txt:438
+8E:D37C +$2 ptr16  # ptrfield, seeds.txt:457
 8E:D37C +$2 ptr16 bank=8E  # text: menu_main
-8E:D384 +$2 ptr16  # ptrfield, seeds.txt:438
+8E:D384 +$2 ptr16  # ptrfield, seeds.txt:457
 8E:D384 +$2 ptr16 bank=8E  # text: menu_main
-8E:D38C +$2 ptr16  # ptrfield, seeds.txt:438
+8E:D38C +$2 ptr16  # ptrfield, seeds.txt:457
 8E:D38C +$2 ptr16 bank=8E  # text: menu_main
-8E:D394 +$2 ptr16  # ptrfield, seeds.txt:438
+8E:D394 +$2 ptr16  # ptrfield, seeds.txt:457
 8E:D394 +$2 ptr16 bank=8E  # text: menu_main
-8E:D39C +$2 ptr16  # ptrfield, seeds.txt:438
+8E:D39C +$2 ptr16  # ptrfield, seeds.txt:457
 8E:D39C +$2 ptr16 bank=8E  # text: menu_main
-8E:D3A7 +$2 ptr16  # ptrfield, seeds.txt:439
+8E:D3A7 +$2 ptr16  # ptrfield, seeds.txt:458
 8E:D3A7 +$2 ptr16 bank=8E  # text: menu_main
-8E:D3B1 +$2 ptr16  # ptrfield, seeds.txt:439
+8E:D3B1 +$2 ptr16  # ptrfield, seeds.txt:458
 8E:D3B1 +$2 ptr16 bank=8E  # text: menu_main
-8E:D3BB +$2 ptr16  # ptrfield, seeds.txt:439
+8E:D3BB +$2 ptr16  # ptrfield, seeds.txt:458
 8E:D3BB +$2 ptr16 bank=8E  # text: menu_main
-8E:D3C7 +$2 ptr16  # ptrfield, seeds.txt:440
+8E:D3C7 +$2 ptr16  # ptrfield, seeds.txt:459
 8E:D3C7 +$2 ptr16 bank=8E  # text: menu_main
-8E:D3D2 +$2 ptr16  # ptrfield, seeds.txt:440
+8E:D3D2 +$2 ptr16  # ptrfield, seeds.txt:459
 8E:D3D2 +$2 ptr16 bank=8E  # text: menu_main
-8E:D3DD +$2 ptr16  # ptrfield, seeds.txt:440
+8E:D3DD +$2 ptr16  # ptrfield, seeds.txt:459
 8E:D3DD +$2 ptr16 bank=8E  # text: menu_main
-8E:D3E7 +$2 ptr16  # ptrfield, seeds.txt:441
+8E:D3E7 +$2 ptr16  # ptrfield, seeds.txt:460
 8E:D3E7 +$2 ptr16 bank=8E  # text: menu_main
-8E:D3F1 +$2 ptr16  # ptrfield, seeds.txt:442
+8E:D3F1 +$2 ptr16  # ptrfield, seeds.txt:461
 8E:D3F1 +$2 ptr16 bank=8E  # text: menu_main
-8E:D409 +$2 ptr16  # ptrfield, seeds.txt:443
+8E:D409 +$2 ptr16  # ptrfield, seeds.txt:462
 8E:D409 +$2 ptr16 bank=8E  # text: menu_main
-8E:D419 +$2 ptr16  # ptrfield, seeds.txt:444
+8E:D419 +$2 ptr16  # ptrfield, seeds.txt:463
 8E:D419 +$2 ptr16 bank=8E  # text: menu_main
-8E:D473 +$2 ptr16  # ptrfield, seeds.txt:445
+8E:D473 +$2 ptr16  # ptrfield, seeds.txt:464
 8E:D473 +$2 ptr16 bank=8E  # text: menu_main
-8E:D477 +$2 ptr16  # ptrfield, seeds.txt:445
+8E:D477 +$2 ptr16  # ptrfield, seeds.txt:464
 8E:D477 +$2 ptr16 bank=8E  # text: menu_main
-8E:D47B +$2 ptr16  # ptrfield, seeds.txt:445
+8E:D47B +$2 ptr16  # ptrfield, seeds.txt:464
 8E:D47B +$2 ptr16 bank=8E  # text: menu_main
-8E:D47F +$2 ptr16  # ptrfield, seeds.txt:445
+8E:D47F +$2 ptr16  # ptrfield, seeds.txt:464
 8E:D47F +$2 ptr16 bank=8E  # text: menu_main
-8E:D48F +$2 ptr16  # ptrfield, seeds.txt:446
+8E:D48F +$2 ptr16  # ptrfield, seeds.txt:465
 8E:D48F +$2 ptr16 bank=8E  # text: menu_main
-8E:D4A5 +$2 ptr16  # ptrfield, seeds.txt:446
+8E:D4A5 +$2 ptr16  # ptrfield, seeds.txt:465
 8E:D4A5 +$2 ptr16 bank=8E  # text: menu_main
-8E:D4BB +$2 ptr16  # ptrfield, seeds.txt:446
+8E:D4BB +$2 ptr16  # ptrfield, seeds.txt:465
 8E:D4BB +$2 ptr16 bank=8E  # text: menu_main
-8E:D4D1 +$2 ptr16  # ptrfield, seeds.txt:446
+8E:D4D1 +$2 ptr16  # ptrfield, seeds.txt:465
 8E:D4D1 +$2 ptr16 bank=8E  # text: menu_main
-8E:D4E4 +$2 ptr16  # ptrfield, seeds.txt:447
+8E:D4E4 +$2 ptr16  # ptrfield, seeds.txt:466
 8E:D4E4 +$2 ptr16 bank=8E  # text: menu_main
-8E:D4EC +$2 ptr16  # ptrfield, seeds.txt:447
+8E:D4EC +$2 ptr16  # ptrfield, seeds.txt:466
 8E:D4EC +$2 ptr16 bank=8E  # text: menu_main
-8E:D4F4 +$2 ptr16  # ptrfield, seeds.txt:447
+8E:D4F4 +$2 ptr16  # ptrfield, seeds.txt:466
 8E:D4F4 +$2 ptr16 bank=8E  # text: menu_main
-8E:D4FC +$2 ptr16  # ptrfield, seeds.txt:447
+8E:D4FC +$2 ptr16  # ptrfield, seeds.txt:466
 8E:D4FC +$2 ptr16 bank=8E  # text: menu_main
-8E:D526 +$2 ptr16  # ptrfield, seeds.txt:448
+8E:D526 +$2 ptr16  # ptrfield, seeds.txt:467
 8E:D526 +$2 ptr16 bank=8E  # text: menu_main
-8E:D531 +$2 ptr16  # ptrfield, seeds.txt:449
+8E:D531 +$2 ptr16  # ptrfield, seeds.txt:468
 8E:D531 +$2 ptr16 bank=8E  # text: menu_main
-8E:D542 +$2 ptr16  # ptrfield, seeds.txt:450
+8E:D542 +$2 ptr16  # ptrfield, seeds.txt:469
 8E:D542 +$2 ptr16 bank=8E  # text: menu_main
-8E:D597 +$2 ptr16  # ptrfield, seeds.txt:451
+8E:D597 +$2 ptr16  # ptrfield, seeds.txt:470
 8E:D597 +$2 ptr16 bank=8E  # text: menu_save
-8E:D5B1 +$2 ptr16  # ptrfield, seeds.txt:452
+8E:D5B1 +$2 ptr16  # ptrfield, seeds.txt:471
 8E:D5B1 +$2 ptr16 bank=8E  # text: menu_save
-8E:D5D2 +$2 ptr16  # ptrfield, seeds.txt:453
+8E:D5D2 +$2 ptr16  # ptrfield, seeds.txt:472
 8E:D5D2 +$2 ptr16 bank=8E  # text: menu_save
-8E:D5DA +$2 ptr16  # ptrfield, seeds.txt:454
+8E:D5DA +$2 ptr16  # ptrfield, seeds.txt:473
 8E:D5DA +$2 ptr16 bank=8E  # text: menu_save
-8E:D647 +$2 ptr16  # ptrfield, seeds.txt:455
+8E:D647 +$2 ptr16  # ptrfield, seeds.txt:474
 8E:D647 +$2 ptr16 bank=8E  # text: menu_save
-8E:D64F +$2 ptr16  # ptrfield, seeds.txt:456
+8E:D64F +$2 ptr16  # ptrfield, seeds.txt:475
 8E:D64F +$2 ptr16 bank=8E  # text: menu_save
-8E:D9A9 +$2F4 ptr16  # ptrfield, seeds.txt:315
+8E:D9A9 +$2F4 ptr16  # ptrfield, seeds.txt:334
 8E:D9A9 +$2F4 ptr16 bank=8E  # menu: sprites
-8E:E5A0 +$22 ptr16  # ptrfield, seeds.txt:318
+8E:E5A0 +$22 ptr16  # ptrfield, seeds.txt:337
 8E:E5A0 +$22 ptr16 bank=8E  # menu: layouts of the text rows
 8E:E5A0 +$22 ptr16 bank=8E  # ptrfield, trace.txt:16
-8E:E5C2 +$15 ptr24  # ptrfield, seeds.txt:338
+8E:E5C2 +$15 ptr24  # ptrfield, seeds.txt:357
 8E:E5C2 +$15 ptr24  # ptrfield, trace.txt:15
