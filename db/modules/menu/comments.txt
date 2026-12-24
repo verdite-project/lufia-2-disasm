@@ -936,8 +936,9 @@
 82:E0E2 head In: foundItem, $18A to $18D. Out: A = how many coins it stands for. Called with jsr. Needs 16-bit A and
 82:E0E2 head index. Clobbers A, X; keeps Y.
 82:E0F0 head Coins of the four items, words.
-82:E0F8 head The hero of $2A puts the thing on, pays, and the values are drawn anew. Called with jsr. Needs 16-bit index;
-82:E0F8 head returns with 8-bit A. Clobbers A, X, Y and in what it calls more of the direct page.
+82:E0F8 head The hero of $2A puts the thing on, pays, and the values are drawn anew; only a message if what is worn there
+82:E0F8 head finds no room in the bag. In: foundItem, Y = the offset in the record, shopCurrency. Called with jsr. Needs
+82:E0F8 head 16-bit index; returns with 8-bit A. Clobbers A, X, Y and in what it calls more of the direct page.
 82:E140 head In: foundItem, tradeCount. Adds to the same thing or takes a free place. Called with jsr. Needs 16-bit
 82:E140 head index; returns with 8-bit A. Clobbers A, X, Y, $54-$57.
 82:E167 head Heroes learn the spell at markedPlace, until B is pressed, one has learned it, or the gold is too little. Those
@@ -1189,8 +1190,9 @@
 82:F925 head Puts on a thing of the bag; what was worn goes into the bag. In: $2A the hero, X = the place in the bag, Y =
 82:F925 head the offset in the record, thingCount. Out: carry set if there is no room. Called with jsr. Needs 16-bit A
 82:F925 head and index. Clobbers A, X, $11-$14, $54-$57; keeps Y.
-82:F97D head The same for foundItem, which is not in the bag. Called with jsr. Needs 16-bit A and index. Clobbers A, X,
-82:F97D head $54-$57; keeps Y.
+82:F97D head The same for foundItem, which is not in the bag. In: $2A the hero, Y = the offset in the record, foundItem,
+82:F97D head thingCount = places of the bag that are taken. Out: carry set if there is no room. Called with jsr. Needs
+82:F97D head 16-bit A and index. Clobbers A, X, $54-$57; keeps Y.
 82:F9B6 head Changes a worn thing with the only one of its kind in a full bag. In: X = the place in the bag, Y = the
 82:F9B6 head offset in the record. Called with jsr. Needs 16-bit A and index. Clobbers A; keeps X, Y.
 82:F9C9 head Out: wornColours, for each place of the equipment 5 if the thing is cursed, else 7. Called with jsr. Needs
