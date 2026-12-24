@@ -192,9 +192,9 @@
 80:90C9 head $00, $54, $56-$57, $5D-$62 and what Save_PackPlace and Save_PackParty use.
 80:90E5 head Compares the sum of a saved game with the one that is kept in it. In: A = 0 to 3. Out: carry set if they differ,
 80:90E5 head X = its place. Called with jsr. Needs 8-bit A and 16-bit index, D = 0. Clobbers A, Y, $56-$57, $5D-$5F.
-80:90FC head Sum of the words of a saved game from its fifth byte on, begun with $6502, and each carry is added to the next
-80:90FC head one. In: A = 0 to 3. Out: $56, X = its place. Called with jsr. Needs 8-bit A and 16-bit index, D = 0. Clobbers
-80:90FC head A, Y, $5D-$5F.
+80:90FC head Sum of the words of a saved game from its fifth byte on, begun with $6502. The carries are lost, as the `cpy`
+80:90FC head behind each word clears them. In: A = 0 to 3. Out: $56, X = its place. Called with jsr. Needs 8-bit A and
+80:90FC head 16-bit index, D = 0. Clobbers A, Y, $5D-$5F.
 80:911C head Makes a saved game an empty one with a right sum. In: A = 0 to 3. It clears $800 bytes of work RAM at saveBuffer
 80:911C head plus the place of the file, so for the files 1 to 3 not those that are written then; as the file is marked empty
 80:911C head this has no effect. Called with jsr. Needs 8-bit A and 16-bit index, D = 0. Clobbers A, X, Y, $00, $54, $56-$57,

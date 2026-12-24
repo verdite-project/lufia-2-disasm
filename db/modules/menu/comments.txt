@@ -621,8 +621,9 @@
 82:BED9 head Called with jsr. Needs 16-bit index; returns with 8-bit A. Clobbers A, X, Y.
 82:BF13 head The page of the settings until B is pressed. Left and right change the setting at the cursor. Left on the
 82:BF13 head last one is a fault of the original: the table for left has three cases only, and the fourth word is code,
-82:BF13 head the number of SpellList_Sort. A case of Menu_Switch. Needs 8-bit A and 16-bit index. Clobbers A, X, Y, DB,
-82:BF13 head $5D-$61, $74 and in what it calls more of the direct page.
+82:BF13 head the number of SpellList_Sort, which then sorts the start of the record of the last hero of the party, where
+82:BF13 head heroPtr is from the main page; name and level can change. A case of Menu_Switch. Needs 8-bit A and 16-bit
+82:BF13 head index. Clobbers A, X, Y, DB, $5D-$61, $74 and in what it calls more of the direct page.
 82:BFC5 head The page of the capsule monster until B is pressed: food, form, name. A case of Menu_Switch. Needs 8-bit A
 82:BFC5 head and 16-bit index. Clobbers A, X, Y, DB and in what it calls more of the direct page.
 82:C044 head In: A = the choice: 0 food, 1 form, 2 name. Called with jsr. Needs 8-bit A and 16-bit index. Clobbers A, X,
