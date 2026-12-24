@@ -1,0 +1,6 @@
+# What the index registers point at (structs.txt of module battle), read from the code.
+81:EF93-81:F194 scope=battle
+81:F2E7-81:F481 scope=battle
+85:C4F1-85:C60E scope=battle
+81:F34D-81:F3BC X=Fighter
+81:F3BC-81:F3E4 X=Fighter

@@ -1,0 +1,2 @@
+7E:0A08 1 bagPlace             in=81:EF93-81:F194
+7E:0A37 12 menuResults         in=85:CD10-85:CD8C,82:AE6F-82:B500 note=3 bytes for each of the party: kind and value

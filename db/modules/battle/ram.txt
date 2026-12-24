@@ -1,0 +1,149 @@
+# Lists and records that hold through the whole game
+7E:0A64 8 battleParty          note=records of the party during a fight, 0 for nobody
+7E:0A6C 2 battleCapsule
+7E:0A6E 12 battleEnemies
+7E:0A7A 1 partyCount
+7E:0A7B 4 partyHeroes          note=numbers of the heroes, bit 7: nobody
+7E:0A7F 1 partyCapsule         note=$FF: no capsule monster
+7E:0A80 8 partyRecords         note=the same as battleParty outside of fights
+7E:0A88 2 capsuleRecord
+7E:0A8A 3 gold
+7E:0A8D 192 bag                note=96 words: the item in bits 0-8, how many in bits 9-15
+7E:0B51 1 rewardFlags          note=bit 0 or 1: exp and gold four times
+7E:0B53 1 keepListPlaces       note=0: the lists of the orders open at their start
+7E:0B59 2 nightsRested
+7E:0B5B 2 battleCount
+7E:0B5D 2 escapeCount
+7E:0B74 1 victories
+7E:0BAD $532 heroes            of=Fighter
+7E:10DF $BE capsuleFighter     of=Fighter
+7E:161B $474 enemies           of=Fighter scope=battle
+
+# The scripts and the action
+7E:00B5 3 actionCopyPtr        scope=battle
+7E:00B8 3 actionPtr            scope=battle
+7E:00BB 3 scriptAt             scope=battle
+7E:00BE 3 scriptActor          scope=battle note=record of the actor
+7E:00C1 3 scriptTarget         scope=battle note=record of the target; also the record Fighter_AddUp works on
+7E:0A03 1 menuUser             note=bit mask of who casts in the menu
+7E:0A04 2 menuTargets
+7E:0A0B 2 spellNumber          note=the upper byte is not used
+7E:0A0D 2 spellRecord
+7E:0A0F 1 spellCost
+7E:0A13 1 inBattle             note=$FF during a fight
+7E:0A42 3 scriptBase
+7E:0A4B 2 scriptStackTop       scope=battle
+7E:0A52 1 scriptOfTarget       note=not 0: own variables are those of the target
+7E:0A5B 1 scriptResult
+7E:0A5C 1 messageShown         scope=battle
+7E:0A5D 2 targetsAsked
+7E:0A62 1 actionMessage
+7F:F40E 64 scriptVariables     scope=battle note=words; the scripts name them by their number
+7F:F42E 2 scriptOutcome        scope=battle part note=variable 16: 0 done, 2 not possible, $FF nobody
+7F:F44E $88 action             of=Action scope=battle
+7F:F4D6 $88 actionCopy         of=Action scope=battle
+7F:F55E $84 orders             of=Order scope=battle
+7F:F60C $14A hitResults        of=HitResult scope=battle
+7F:F986 $120 scriptStack       scope=battle
+7F:FAA6 2 scriptValue          scope=battle
+7F:FAA8 2 scriptAttribute      scope=battle
+7F:FAAA 2 scriptMask           scope=battle
+7F:FAB6 1 actsWhenDead         scope=battle note=the command lastBreath has been given
+7F:FAB7 1 criticalCount        scope=battle
+
+# What a fight is asked for and what comes out
+7F:F756 $14A mapGroups         scope=battle note=10 bytes for each zone of the map: six enemies, who is in front
+7F:F8A0 1 backgroundAsked
+7F:F8A1 1 touchSide            scope=battle note=who strikes first: $7F the party, $80 the enemies, $3F and $BF the same by chance
+7F:F8A2 1 battleResult         scope=battle note=0 won, 1 lost, 2 escaped
+7F:F8A3 1 battleKind           scope=battle note=0 enemies of the map, $FF a formation of the story, else a group
+7F:F8A4 1 battleNumber         scope=battle
+7F:F8A5 1 victoryCount         scope=battle
+7F:F8A6 192 bagKept            scope=battle
+7F:F966 32 caveGroups          scope=battle
+7E:1605 3 expWon               scope=battle
+7E:1608 3 goldWon              scope=battle
+7E:160B 2 itemWon              scope=battle
+
+# The round
+7E:11D8 1 viewerColor1         scope=battle
+7E:11D9 1 viewerColor2         scope=battle
+7E:11DA 1 viewerColor3         scope=battle
+7E:11DB 1 viewerBackground     scope=battle
+7E:11DC 1 viewerEnemy          scope=battle
+7E:11DD 1 noEscape             scope=battle
+7E:11DE 1 onBackground         scope=battle note=not 0: the only enemy is drawn as the background
+7E:11E0 1 specialParty         scope=battle
+7E:11E1 1 background           scope=battle
+7E:11E7 1 roundSides           scope=battle note=bit 0 the party acts, bit 1 the enemies, bit 7 the fight is decided
+7E:11E8 2 roundNumber          scope=battle
+7E:1395 2 battleStack          scope=battle
+7E:1397 2 roundStack           scope=battle
+7E:14E6 $24 enemyTimers        scope=battle note=6 for each enemy
+7E:153C 1 membersHere          scope=battle
+7E:153D 4 memberHeroes         scope=battle
+7E:154C 1 capsuleHere          scope=battle
+7E:154D 1 capsulePicture       scope=battle
+7E:154E 1 enemiesHere          scope=battle
+7E:15FE 1 enemyCount           scope=battle
+7E:1B7F 2 orderActor           scope=battle
+7E:1B81 2 orderTargets         scope=battle
+7E:1B83 2 orderKind            scope=battle
+7E:1B85 2 orderArgument        scope=battle
+7E:1B87 2 orderSpeed           scope=battle
+7E:1B8C 36 turnList            scope=battle note=12 times bit mask and speed; $FF for one who has died
+7E:1BE8 2 orderHero            scope=battle note=place in the party of who gets the order
+7E:1C01 11 statusList          scope=battle
+7E:1363 $32 listPlaces         scope=battle note=7 bytes for each of the party: top and pointer of the three lists, the last target
+
+# Places and pictures of the fighters
+7E:1300 3 kindMonster          scope=battle note=the three pictures of enemies that are there
+7E:1303 3 kindPicture          scope=battle
+7E:1306 3 kindPalette          scope=battle
+7E:1309 3 kindColors           scope=battle
+7E:130F 3 kindTile             scope=battle
+7E:1312 3 kindTiles            scope=battle
+7E:1315 3 kindWidth            scope=battle
+7E:1318 3 kindHeight           scope=battle
+7E:131B 3 kindMotion           scope=battle
+7E:1327 6 enemyPlace           scope=battle
+7E:132D 6 enemyX               scope=battle
+7E:1333 6 enemyY               scope=battle
+7E:1339 6 enemyWidth           scope=battle
+7E:133F 6 enemyHeight          scope=battle
+7E:1345 6 enemyMonster         scope=battle note=$FF for nobody
+7E:134B 6 enemyInFront         scope=battle
+7E:1399 $41 heroSprites        of=HeroSprite scope=battle
+7E:13DA $5A enemySprites       of=EnemySprite scope=battle
+7E:1434 $41 markSprites        of=HeroSprite scope=battle
+7E:1479 20 marks               scope=battle note=4 bytes for each of the party and the capsule monster: shown, statuses, clock, picture
+7E:15AB 1 enemyMode            scope=battle note=1 enemies in the map of layer 3, 2 as sprites
+7E:12F3 1 spritesDirty         scope=battle
+7E:129A 1 enemiesMove          scope=battle note=bit 7
+
+# The line of the message
+7E:1262 1 actionPicture        scope=battle
+7E:1264 2 messageTime          scope=battle note=frames; $FFFF: until it is taken off
+7E:1266 2 messageLength        scope=battle
+7E:1268 1 messageBusy          scope=battle
+7E:1269 $2F message            scope=battle
+7E:129E 1 targetPicture        scope=battle
+
+# Animations
+7E:00C3 3 animAt               in=81:895E-81:A79A
+7E:1494 2 animScript           scope=battle
+7E:1496 1 animX                scope=battle
+7E:1497 1 animY                scope=battle
+7E:1498 1 animAngle            scope=battle
+7E:15EB 1 animLeft             scope=battle
+7E:1BEC 1 animCount            scope=battle
+7E:4F0A 1 shownCount           scope=battle
+7E:4F0B $84 shownResults       of=ShownResult scope=battle
+7E:4F8F $528 animTracks        scope=battle note=30 times the first $2C bytes of AnimThread
+7E:54B7 $B40 animSprites       of=AnimThread scope=battle
+
+# The screen
+7E:1A8F $60 transfers          of=Transfer scope=battle
+7E:1AEF $28 hdmaSetups         of=HdmaSetup scope=battle
+7E:1B17 $40 effects            of=Effect scope=battle
+7E:1B4A 1 irisRadius           scope=battle part

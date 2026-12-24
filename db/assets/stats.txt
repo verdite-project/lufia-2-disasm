@@ -1,0 +1,23 @@
+# db/assets/stats.txt -- the numbers of the fights, rebuilt by tools/formats/stats/cli.py from assets/stats/ (docs/formats/stats.md).
+!build {python} tools/formats/stats/cli.py build --build-dir {build}
+
+84:8F10  +$C2E  {build}/assets/stats/ip_skills.bin  label=IpSkill_Table
+85:B2A1  +$F4  {build}/assets/stats/new_game.bin  label=Hero_NewGame
+85:B395  +$BD  {build}/assets/stats/second_game.bin  label=Hero_SecondGame
+95:F1EF  +$86C  {build}/assets/stats/ip_effects.bin  label=IpSkill_Effects
+95:FA5B  +$4BB  {build}/assets/stats/spells.bin  label=Spell_Records
+96:85C0  +$49A9  {build}/assets/stats/enemies.bin  label=Enemy_Records
+96:CF69  +$2B74  {build}/assets/stats/items.bin
+96:FADD  +$35F  {build}/assets/stats/library.bin  label=Script_Library
+97:B62C  +$310  {build}/assets/stats/hero_growth.bin  label=Hero_Growth
+97:B93C  +$62  {build}/assets/stats/hero_base.bin  label=Hero_Base
+97:B99E  +$E  {build}/assets/stats/hero_exp.bin  label=Hero_FirstExp
+97:B9AC  +$4E7  {build}/assets/stats/map_groups.bin  label=Map_Groups
+97:BE93  +$600  {build}/assets/stats/groups.bin  label=Enemy_Groups
+97:C493  +$AA  {build}/assets/stats/world_groups.bin  label=World_Groups
+97:C53D  +$4E0  {build}/assets/stats/formations.bin  label=Enemy_Formations
+97:DCB8  +$11E7  {build}/assets/stats/capsules.bin  label=Capsule_Records
+97:EE9F  +$79C  {build}/assets/stats/shops.bin  label=Shop_Records
+97:F63B  +$605  {build}/assets/stats/capsule_skills.bin  label=Capsule_Skills
+A6:F420  +$F8  {build}/assets/stats/capsule_growth.bin  label=Capsule_Growth
+8E:E4CB  +$D  {build}/assets/stats/capsule_exp.bin  label=Capsule_ExpFactors

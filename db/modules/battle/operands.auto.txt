@@ -1,0 +1,111 @@
+# Operand expressions derived by tools/dis/reloc.py (toolkit/snesdis/model/ptrs.py) -- do not edit.
+# A hand-written operands.txt line for the same address always wins. After `#`: the evidence.
+81:867F .loword(data_9F8500)  # ptr24 low word to 81:867F, used by [$4302]
+81:8685 ^data_9F8500  # ptr24 bank byte of the pointer at 81:867F
+81:86A5 .loword(data_96FF3C)  # ptr24 low word to 81:86A5, used by [$4302]
+81:86AB ^data_96FF3C  # ptr24 bank byte of the pointer at 81:86A5
+81:86C8 .loword(data_97FDE6)  # ptrimm, trace.txt:2
+81:86D3 .loword(data_97CD38)  # ptrimm, trace.txt:3
+81:8754 .loword(Text_Battle+688)  # xptr X holds the address, used as the index of 85:94FE
+81:8759 .loword(Text_Battle+674)  # xptr X holds the address, used as the index of 85:94FE
+81:8A92 .loword(Anim_TrackDone-1)  # retaddr pushed for RTS/RTL, $8AA8+1 is a labelled instruction
+81:8B05 .loword(Anim_SpriteDone-1)  # retaddr pushed for RTS/RTL, $8B19+1 is a labelled instruction
+81:8C0E .loword(data_97CD38)  # ptrimm, trace.txt:4
+81:92E1 .loword(Anim_EffectDone-1)  # retaddr pushed for RTS/RTL, $92E6+1 is the instruction after the jump
+81:A915 .loword(data_85EF26)  # ptrimm, trace.txt:5
+81:A925 .loword(data_85EF24)  # ptrimm, trace.txt:6
+81:A9ED .loword(Text_Battle+541)  # xptr X holds the address, used as the index of 85:94FE
+81:A9F4 .loword(Text_Battle+555)  # xptr X holds the address, used as the index of 85:94FE
+81:AB6D .loword(Text_Battle+570)  # xptr X holds the address, used as the index of 85:94FE
+81:AC0A .loword(Text_Battle+527)  # xptr X holds the address, used as the index of 85:94FE
+81:AC37 .loword(Text_Battle+518)  # xptr X holds the address, used as the index of 85:94FE
+81:AC7C .loword(Text_Battle+612)  # xptr X holds the address, used as the index of 85:94FE
+81:AC9F .loword(Text_Battle+649)  # xptr X holds the address, used as the index of 85:94FE
+81:ACC0 .loword(Text_Battle+612)  # xptr X holds the address, used as the index of 85:94FE
+81:AD14 .loword(Text_Battle+630)  # xptr X holds the address, used as the index of 85:94FE
+81:AD96 .loword(Text_Battle+727)  # xptr X holds the address, used as the index of 85:94FE
+81:ADE8 .loword(Text_Battle+727)  # xptr X holds the address, used as the index of 85:94FE
+81:AEEA .loword(Text_Battle+727)  # xptr X holds the address, used as the index of 85:94FE
+81:B0D1 .loword(Text_Battle+527)  # xptr X holds the address, used as the index of 85:94FE
+81:B0FE .loword(Text_Battle+518)  # xptr X holds the address, used as the index of 85:94FE
+81:B1B9 .loword(data_85EF20)  # ptrimm, trace.txt:7
+81:B1EA .loword(data_85EF20)  # ptrimm, trace.txt:8
+81:B213 .loword(data_85EF24)  # ptrimm, trace.txt:9
+81:BA39 .loword(data_97CD58)  # ptrimm, trace.txt:10
+81:C625 .loword(Text_Battle+747)  # xptr X holds the address, used as the index of 85:94FE
+81:C77F .loword(data_97FE46)  # ptrimm, trace.txt:11
+81:CB7E .loword(data_97FDE6)  # ptrimm, trace.txt:12
+81:CC5D .loword(data_8187C7)  # ptrimm, trace.txt:13
+81:CC88 .loword(data_97FE06)  # ptrimm, trace.txt:14
+81:CD17 .loword(data_8187B7)  # ptrimm, trace.txt:15
+81:CDF2 .loword(data_8187B7)  # ptrimm, trace.txt:16
+81:CECC .loword(data_8187B7)  # ptrimm, trace.txt:17
+81:CFA2 .loword(data_8187B7)  # ptrimm, trace.txt:18
+81:D065 .loword(data_8187B7)  # ptrimm, trace.txt:19
+81:D0BB .loword(data_8187B7)  # ptrimm, trace.txt:20
+81:D10E .loword(data_8187B7)  # ptrimm, trace.txt:21
+81:D138 .loword(Text_Battle+79)  # ptrimm, trace.txt:22
+81:D144 .loword(Text_Battle+102)  # ptrimm, trace.txt:23
+81:D14C .loword(Text_Battle+125)  # ptrimm, trace.txt:24
+81:D97C .loword(Text_Battle+150)  # ptrimm, trace.txt:25
+81:DA8E .loword(Text_Battle+177)  # ptrimm, trace.txt:26
+81:DA97 .loword(Text_Battle+193)  # ptrimm, trace.txt:27
+81:DAB2 .loword(Text_Battle+166)  # ptrimm, trace.txt:28
+81:DABD .loword(Text_Battle+164)  # ptrimm, trace.txt:29
+81:DB4D .loword(Text_Battle+290)  # ptrimm, trace.txt:30
+81:DB5B .loword(Text_Battle+311)  # ptrimm, trace.txt:31
+81:DB69 .loword(Text_Battle+339)  # ptrimm, trace.txt:32
+81:DB77 .loword(Text_Battle+367)  # ptrimm, trace.txt:33
+81:DB85 .loword(Text_Battle+392)  # ptrimm, trace.txt:34
+81:DB93 .loword(Text_Battle+417)  # ptrimm, trace.txt:35
+81:DBA1 .loword(Text_Battle+442)  # ptrimm, trace.txt:36
+81:DBAF .loword(Text_Battle+467)  # ptrimm, trace.txt:37
+81:DBE3 .loword(Text_Battle+210)  # ptrimm, trace.txt:38
+81:DC5F .loword(Text_Battle+290)  # ptrimm, trace.txt:39
+81:DC6D .loword(Text_Battle+311)  # ptrimm, trace.txt:40
+81:DC7B .loword(Text_Battle+367)  # ptrimm, trace.txt:41
+81:DC89 .loword(Text_Battle+392)  # ptrimm, trace.txt:42
+81:DC97 .loword(Text_Battle+417)  # ptrimm, trace.txt:43
+81:DCA5 .loword(Text_Battle+442)  # ptrimm, trace.txt:44
+81:DCB3 .loword(Text_Battle+467)  # ptrimm, trace.txt:45
+81:DCCC .loword(Text_Battle+492)  # ptrimm, trace.txt:46
+81:DD08 .loword(Text_Battle+210)  # ptrimm, trace.txt:47
+81:DD54 .loword(Text_Battle+164)  # ptrimm, trace.txt:48
+81:DD5A .loword(Text_Battle+266)  # ptrimm, trace.txt:49
+81:DF7F .loword(data_8187B7)  # ptrimm, trace.txt:50
+81:E3A3 .loword(data_8187B7)  # ptrimm, trace.txt:51
+81:E3C2 .loword(data_8187E3)  # ptrimm, trace.txt:52
+81:E3E1 .loword(data_8187F9)  # ptrimm, trace.txt:53
+85:8F33 .loword(Nmi_EffectDone-1)  # retaddr pushed for RTS/RTL, $8F3B+1 is a labelled instruction
+85:A715 .loword(data_859F17)  # ptrimm, trace.txt:54
+85:A86C .loword(data_859FEA)  # ptrimm, trace.txt:55
+85:A886 .loword(data_85A024)  # ptrimm, trace.txt:56
+85:A8B1 .loword(data_85A013)  # ptrimm, trace.txt:57
+85:A8C6 .loword(data_85A034)  # ptrimm, trace.txt:58
+85:A9DD .loword(data_85A03E)  # ptrimm, trace.txt:59
+85:A9F6 .loword(data_85A05D)  # ptrimm, trace.txt:60
+85:AA0B .loword(data_85A062)  # ptrimm, trace.txt:61
+85:AA1F .loword(data_85A069)  # ptrimm, trace.txt:62
+85:AA89 .loword(data_85A06E)  # ptrimm, trace.txt:63
+85:AAFF .loword(data_85A0CE)  # ptrimm, trace.txt:64
+85:AB64 .loword(data_85A081)  # ptrimm, trace.txt:65
+85:AB82 .loword(data_85A092)  # ptrimm, trace.txt:66
+85:ABAE .loword(data_85A09E)  # ptrimm, trace.txt:67
+85:ABC9 .loword(data_85A0AE)  # ptrimm, trace.txt:68
+85:AC00 .loword(data_85A10D)  # ptrimm, trace.txt:69
+85:AC3A .loword(data_85A0DF)  # ptrimm, trace.txt:70
+85:AC55 .loword(data_85A0E6)  # ptrimm, trace.txt:71
+85:AD03 .loword(data_85A10D)  # ptrimm, trace.txt:72
+85:AD1E .loword(data_85A10D)  # ptrimm, trace.txt:73
+85:ADBF .loword(data_85A295)  # ptrimm, trace.txt:74
+85:AE46 .loword(data_85A295)  # ptrimm, trace.txt:75
+85:AEC9 .loword(data_85A295)  # ptrimm, trace.txt:76
+85:AF3C .loword(data_85A114)  # ptrimm, trace.txt:77
+85:AFBE .loword(data_85A114)  # ptrimm, trace.txt:78
+85:B036 .loword(data_85A114)  # ptrimm, trace.txt:79
+85:B0A1 .loword(data_85A39C)  # ptrimm, trace.txt:80
+85:B119 .loword(data_85A39C)  # ptrimm, trace.txt:81
+85:B182 .loword(data_85A39C)  # ptrimm, trace.txt:82
+85:B1E6 .loword(data_85A572)  # ptrimm, trace.txt:83
+85:BDA7 .loword(Script_Library)  # ptrimm, trace.txt:84
+85:EAEF .loword(Text_Battle+585)  # xptr X holds the address, used as the index of 85:94FE
