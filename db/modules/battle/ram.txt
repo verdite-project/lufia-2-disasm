@@ -35,7 +35,7 @@
 7E:0A4B 2 scriptStackTop       scope=battle
 7E:0A52 1 scriptOfTarget       note=not 0: own variables are those of the target
 7E:0A5B 1 scriptResult
-7E:0A5C 1 messageShown         scope=battle
+7E:0A5C 1 actorMoves           scope=battle note=not 0: the actor has not made the movement of this turn yet
 7E:0A5D 2 targetsAsked
 7E:0A62 1 actionMessage
 7F:F40E 64 scriptVariables     scope=battle note=words; the scripts name them by their number
@@ -79,7 +79,8 @@
 7E:11E8 2 roundNumber          scope=battle
 7E:1395 2 battleStack          scope=battle
 7E:1397 2 roundStack           scope=battle
-7E:14E6 $24 enemyTimers        scope=battle note=6 for each enemy
+7E:1499 77 fighterClocks       scope=battle note=7 bytes for each of the party, the capsule monster and the enemies; the last counts the rounds of a mirror
+7E:14E6 66 partyTimers         scope=battle note=6 for each of the party and the capsule monster; those of the enemies behind them are counted down and not used
 7E:153C 1 membersHere          scope=battle
 7E:153D 4 memberHeroes         scope=battle
 7E:154C 1 capsuleHere          scope=battle
@@ -113,10 +114,38 @@
 7E:133F 6 enemyHeight          scope=battle
 7E:1345 6 enemyMonster         scope=battle note=$FF for nobody
 7E:134B 6 enemyInFront         scope=battle
+7E:1351 6 enemyPlaceUnread     scope=battle note=put in order with the others, never read
+7E:1324 1 kindColorRows        scope=battle note=rows of colors that are taken
+7E:1325 1 kindsCounted         scope=battle note=stays 0, so no picture is found again
+7E:1326 1 kindTilesUsed        scope=battle note=the next free place for a picture
+7E:1357 12 wornList            scope=battle note=words: weapon, armor, shield, helmet, ring, jewel of the hero in the list of IP skills
 7E:1399 $41 heroSprites        of=HeroSprite scope=battle
 7E:13DA $5A enemySprites       of=EnemySprite scope=battle
 7E:1434 $41 markSprites        of=HeroSprite scope=battle
 7E:1479 20 marks               scope=battle note=4 bytes for each of the party and the capsule monster: shown, statuses, clock, picture
+7E:148D 1 markStatuses        scope=battle
+7E:148E 1 markTimeOfOne       scope=battle note=frames that each sign stays
+7E:148F 1 markClock           scope=battle
+7E:1490 1 markShown           scope=battle note=place in StatusMark_Bits
+7E:1491 2 markAt              scope=battle note=place in markSprites
+7E:1475 1 heroPriority        scope=battle note=bits for the attributes of the sprites, as the next three
+7E:1476 1 capsulePriority     scope=battle
+7E:1477 1 enemyPriority       scope=battle
+7E:1478 1 markPriority        scope=battle
+7E:152A 6 enemyMoveClock      scope=battle
+7E:1534 6 enemyShifted        scope=battle note=always 0: the shift that follows is never used
+7E:158F 6 enemyShiftX         scope=battle
+7E:1597 6 enemyShiftY         scope=battle
+7E:1542 4 memberStatus        scope=battle note=statuses at the start
+7E:1547 4 memberPose          scope=battle note=the pose by the statuses
+7E:1577 7 enemySpritesUpTo    scope=battle note=0, then the sprites of the list up to the end of each enemy
+7E:157F 6 enemySpritesOf      scope=battle note=sprites of each enemy
+7E:15A7 1 enemyRowWidth       scope=battle
+7E:15B5 1 heroColorRow        scope=battle note=added to the palette of the sprite, as the next two
+7E:15B6 1 capsuleColorRow     scope=battle
+7E:15B7 1 enemyColorRow       scope=battle
+7E:12B3 48 colorsFrom         scope=battle note=3 bytes for each row: address and bank of its colors
+7E:12E3 16 bobPrograms        scope=battle note=numbers for the NMI; $FF: none
 7E:15AB 1 enemyMode            scope=battle note=1 enemies in the map of layer 2, 2 as sprites
 7E:12F3 1 spritesDirty         scope=battle
 7E:129A 1 enemiesMove          scope=battle note=bit 7
@@ -128,6 +157,13 @@
 7E:1268 1 messageBusy          scope=battle
 7E:1269 $2F message            scope=battle
 7E:129E 1 targetPicture        scope=battle
+7E:120F 32 letterDots         scope=battle note=a letter of the line, in two halves when it is moved by 4 dots
+7E:1250 2 lineLayers          scope=battle note=for TM and TS while a line of text is shown
+7E:1252 2 lineMath            scope=battle note=for CGWSEL and CGADSUB
+7E:1254 1 lineMode            scope=battle
+7E:1255 1 lineModeNow         scope=battle
+7E:1256 2 lineScrollAbove     scope=battle note=scroll of layer 2 above the line, as bgScroll
+7E:1258 6 lineScroll          scope=battle note=three words for the parts of the line; $FFFF: scrolled away
 
 # Animations
 7E:00C3 3 animAt               in=81:895E-81:A79A
@@ -137,6 +173,18 @@
 7E:1498 1 animAngle            scope=battle
 7E:15EB 1 animLeft             scope=battle
 7E:1BEC 1 animCount            scope=battle
+7E:129B 3 animRoutine         scope=battle note=address of the routine of the command
+7E:1493 1 animFrames          scope=battle note=frames since the start
+7E:15AC 1 enemyModeKept       scope=battle note=enemyMode before the animation
+7E:15AD 1 sendBackAsked       scope=battle note=not 0: at the end of the frame the map of layer 1 is sent, as the next three
+7E:15AE 1 sendTextAsked       scope=battle
+7E:15AF 1 sendEffectAsked     scope=battle
+7E:15B0 1 sendPosesAsked      scope=battle
+7E:15B4 1 effectTilesTo       scope=battle note=place in Anim_EffectTilePlaces to which 7E:3800 is sent; bit 7: nothing to send
+7E:1260 1 wavesAsked          scope=battle note=1 the waves of the background begin, bit 7 they end
+7E:15ED 2 animArgument        scope=battle
+7E:15EF 2 animMoveX           scope=battle
+7E:15F1 2 animMoveY           scope=battle
 7E:4F0A 1 shownCount           scope=battle
 7E:4F0B $84 shownResults       of=ShownResult scope=battle
 7E:4F8F $528 animTracks        scope=battle note=30 times the first $2C bytes of AnimThread
@@ -147,3 +195,38 @@
 7E:1AEF $28 hdmaSetups         of=HdmaSetup scope=battle
 7E:1B17 $40 effects            of=Effect scope=battle
 7E:1B4A 1 irisRadius           scope=battle part
+7E:15B3 1 battleScrollAsked          scope=battle note=not 0: the NMI takes over bgScroll
+7E:122F 1 shakeBit             scope=battle note=the last bit of Shake_NextBit
+7E:1230 10 shakeBits           scope=battle note=its shift register
+7E:123C 16 screenValues        scope=battle note=for W12SEL to WOBJLOG, TM to CGWSEL, CGADSUB and COLDATA
+7E:124C 2 frameLayers          scope=battle note=for TM and TS above and below the line, during an animation
+7E:124E 2 frameMath            scope=battle note=for CGWSEL and CGADSUB
+7E:15B9 1 heroFirst            scope=battle note=the first sprite of each list in spriteTable, as the next cells
+7E:15BA 1 capsuleFirst         scope=battle
+7E:15BB 6 enemyFirst           scope=battle
+7E:15C1 6 otherFirst           scope=battle
+7E:15C7 $24 spriteLists        of=SpriteList scope=battle note=heroes, capsule monster, signs, enemies, pointer, three of an animation, one that is not used
+7E:4000 $200 scrollLines       scope=battle note=for HDMA, a word for each line: scroll of a layer, or a window
+7E:4200 $200 windowLines       scope=battle note=for HDMA, two bytes for each line: left and right edge of a window, or a scroll
+7E:4400 $200 waveLines         scope=battle note=scroll of the waves of the background
+7E:4600 $200 circleLines       scope=battle note=half the width of the circle for each line
+7E:4800 32 capsuleColors       scope=battle
+7E:4820 $A0 enemyPictureColors scope=battle note=32 bytes for each kind
+7E:48C0 80 heroSpriteList      scope=battle note=5 bytes for each sprite, as the next
+7E:4910 45 capsuleSpriteList   scope=battle
+7E:493D 25 markSpriteList      scope=battle
+7E:4956 $168 enemySpriteList   scope=battle
+7E:4ABE 120 pointerSpriteList  scope=battle
+7E:4B36 20 emptySpriteList     scope=battle note=nothing writes it
+7E:4B4A $3C0 animSpriteLists   scope=battle note=three with 64 sprites each, for the layers
+
+# The window after a victory
+7E:15F3 1 resultsLeft          scope=battle
+7E:15F4 1 resultsTop           scope=battle
+7E:15F5 1 resultsWidth         scope=battle
+7E:15F6 1 resultsHeight        scope=battle
+7E:15F7 1 resultsColumn        scope=battle
+7E:15F8 1 resultsRow           scope=battle
+7E:15F9 2 resultsMap           scope=battle note=place of the first line in the map
+7E:15FB 2 resultsAt            scope=battle note=place of the next line
+7E:15FD 1 resultsTiles         scope=battle

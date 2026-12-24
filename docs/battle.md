@@ -18,7 +18,7 @@ python tools/game/fightlog.py mod        the same with a changed enemy and a cha
 1. **Set up** (81:8000). The list of the party (`battleParty`, 7E:0A64), the enemies and their places (81:81E6), their records (81:FC0B), the screen (81:851E): background by 97:FD40, pictures of at most
    three kinds of enemies (85:DF44, 85:EB91). A formation may name another party of its own.
 2. **Rounds** (81:886F), until bit 7 of `roundSides`:
-   - `Battle_StartRound` (85:ECF0): empty orders and list of turns, the round is counted, nobody defends any more, each of the enemies' timers loses 1.
+   - `Battle_StartRound` (85:ECF0): empty orders and list of turns, the round is counted, nobody defends any more, each of the six timers of everybody in the party loses 1.
    - The party gives its orders (81:C739), unless the enemies strike first or nobody can (85:9236: dead, asleep, confused). They are records of 12 bytes from 7F:F55E.
    - Who acts: heroes with their agility as it is, the confused (85:9275), the capsule monster and the enemies (81:C294, 81:C254) with their agility a little up or down. The list is 7E:1B8C, the
      fastest first; of two as fast the one who came into it first.
@@ -42,7 +42,7 @@ python tools/game/fightlog.py mod        the same with a changed enemy and a cha
 | $F | one who is confused: an attack on either side | 81:AF37 |
 
    Then `Action_Resolve` (81:B057): reckoned and applied (85:CE21, results in 7F:F60C), shown (81:B08A).
-4. **End.** `Battle_CheckEnd` (85:93B7): the party has lost when nobody of it lives, also when the enemies are dead as well. After a victory `Results_Show` (81:D9E1). After an escape from
+4. **End.** `Battle_CheckEnd` (85:93B7): the party has lost when nobody of it lives, but has won when the enemies are dead as well. After a victory `Results_Show` (81:D9E1). After an escape from
    enemies of the map those who live are written back to `mapGroups` (85:EEA1).
 
 **Escape** by the first choice of the orders is an order as well: its speed is min + rand(d) + rand(d), with d = half of the span between the lowest and the highest agility in the party (81:C826).
@@ -78,7 +78,7 @@ Enemies have attack and defence as fixed values. What changes during a fight sta
 2. **Chance to wake**: a target that is hurt loses sleep and confusion with 20 of 100 (100 if one of its own side did it) (85:D116).
 3. **Defence**: `magicResist` with flag 3, else `defence`, each with its change.
 4. **Scripts `struck`** of the enemy or capsule monster, or of all that a hero wears: ring, jewel, armor, shield, helmet, weapon (85:DA11). Everything about elements, weak points and a blow that misses is in them:
-   they double, halve or clear the damage, turn it into healing, or say `nullify`. Of the scripts in the library, number 40 lets an attack with a weapon miss by the agility of both.
+   they double, halve or clear the damage, turn it into healing, or say `throwBack`: then the blow, as they have changed it, hits the actor, as with a mirror. Of the scripts in the library, number 40 lets an attack with a weapon miss by the agility of both.
 5. **Critical**: rand(100) below `criticalChance`: the damage times `criticalFactor` / 16, and the defence counts as 0.
 6. **Life** (85:D20B). With v = the value of the action, m = the factor in sixteenths (16 if not critical):
 
@@ -99,18 +99,18 @@ damage:   d = max(0, d - defence / 2) / 2
 
    **Cover** (85:D025): 64 if the actor stands behind, 64 more if the target does (not with flag 6); $60 more if the target defends (not with flag 7). Of the party the third and the fourth stand behind;
    of the enemies those that are not in front, while one in front lives.
-7. **MP** (85:D2C5): as life, but damage is not halved, has no cover, and is counted from |v| - 1.
+7. **MP** (85:D2C5): as life, but the factor m does not count, damage is not halved, has no cover, and is counted from |v| - 1.
 8. **The other values** (85:D31B). `maxHp` and `maxMp`: the number and its range. `attack` to `magicResist`, only during the fight, as a percentage p of the value s that already has a change c:
-   p below $80: (s * p / 100 - c) / 2 more, at least 0. From $80 on 256 - p percent less: with t = s + max(0, c), it falls by ((s + c) - (t - t * (256 - p) / 100)) / 2, at least 0. So the same spell does less each time.
+   p below $80: (s * p / 100 - c) / 2 more, rounded up, at least 0. From $80 on 256 - p percent less: with t = s + max(0, c), it falls by ((s + c) - (t - t * (256 - p) / 100)) / 2, rounded up, at least 0. So the same spell does less each time.
 9. **Statuses**: for each the chance to cure, then the chance to inflict, rand(100) below it. Death: 0 HP, all other statuses gone, and IP 0.
 
 **Several targets.** With flag 8 the value is split before all this (85:CE6F): healing divided by the number of targets; damage times the factor
-number n of the table 85:9E9B, in 1/256: 1 / sqrt(n + 1), and 1 / 256 for six (see the faults).
+number n of the table 85:9E9B, in 1/256: 1 / sqrt(n + 1), and 1 / 256 for six (see the faults). The chances of the statuses are divided by the number as well.
 **Draining** (flag 1): what the targets have lost is what the actor gets (85:CF68).
 
 | Flag of the action | |
 |---|---|
-| 0 | cannot be thrown back or made nothing |
+| 0 | cannot be thrown back |
 | 1 | drains |
 | 3 | against magic resistance |
 | 4, 5 | the mirror for magic, for blows |
@@ -136,15 +136,16 @@ IP += 12 + 2 * (256 - 256 * cos q) * (g * 128 / 100) / 256         at most 255
 | $08 | paralysis | no turn |
 | $10 | confusion | no orders, strikes either side |
 | $20 | sleep | no turn |
-| $40, $80 | mirrors for blows, for magic | three rounds (85:9099) |
+| $40 | mirror for blows | without a clock; no script gives it |
+| $80 | mirror for magic | three rounds (85:9099) |
 
-Sleep, confusion and paralysis each end with a chance of 1/7 at the end of a round (85:8F67). After a fight poison and death stay (85:EDBB).
+Sleep, confusion and paralysis end with a chance of 1/7 at the end of a round; of several only the first in this order has its chance (85:8F67). After a fight poison and death stay (85:EDBB).
 
 **Speed** of enemies and the capsule monster (85:DD19): with v = agility, p = v * 13 / 256 + 2 (1 for v below 20): v - p + rand(p) + rand(p).
 
 ## Reward
 
-An enemy that dies gives its exp and gold (81:FBDB), and, if there is no item yet, for each `drop` of its record: rand(100) below the chance, and 1 of 4 (81:FB1A). A formation may add to both. If bit 0 or 1 of
+An enemy that dies gives its exp and gold (81:FBDB), and, if there is no item yet, for each `drop` of its record: rand(100) below the chance, and 1 of 4 (81:FB1A). One that dies of poison leaves no item (81:C652). A formation may add to exp and gold. If bit 0 or 1 of
 `rewardFlags` (7E:0B51) is set, exp and gold are four times as much. Everybody in the party who lives gets all the exp, so does the capsule monster; at most 9999999.
 
 **Levels of heroes** (81:F7CA, up to 99):
@@ -166,7 +167,7 @@ a chance of 1/8 one of three skills of its stage (82:CD1F).
 **Enemies** are drawn as sprites, or in the map of layer 2 while an effect needs the sprites (`enemyMode`, 7E:15AB); one kind may be drawn as the background (`onBackground`).
 
 **Animations** (`Animation_Play`, 81:895E): scripts of bank 95 in a byte code of its own. A script is a *track*; tracks start other tracks and *sprites*, each with a clock, a delay, four values, four loop
-counters, a place and an angle (`AnimThread`). `routine n` calls one of 18 effects of the table 81:8E5C: waves of layer 3 by HDMA. The commands are in [formats/animations.md](formats/animations.md).
+counters, a place and an angle (`AnimThread`). `routine n` calls one of 18 routines of the table 81:8E5C: nine kinds of waves of layer 3 by HDMA, each with a start and an end. The commands are in [formats/animations.md](formats/animations.md).
 
 ## What has been measured
 
@@ -191,9 +192,12 @@ python tools/emu/movedcheck.py build/x --list inputs/fights.jsonl --layout a="sh
 - An enemy that is called stands in front when rand(100) is **below** its `rowChance`; at the start it is the other way (85:E412, 81:839F).
 - The factors for damage that is split are 1 / sqrt(2) to 1 / sqrt(6), and begin at place 1 of their table, but are read by the number of targets (85:CE6F). So two targets get what was meant for three, and for
   six the byte behind the table is read, a 1: a spell on six enemies does nothing. Seen in the emulator, in a fight set up with six.
-- Lists by a value (`lowest`, `highest`) are sorted as many times over as the number of the value says, not as the list is long; for `mp`, `maxHp` and `maxMp` that is too few (85:C45E).
+- Lists by a value (`lowest`, `highest`) are sorted as many times over as the number of the value says, not as the list is long; for `mp`, `maxHp` and `maxMp` that is too few (85:C45E). And of the enemies the list has only the first; for the others it looks into the list of the party (85:C3AF). No script uses these two.
 - `target side` in the script of an enemy names the party, because it takes off the bit that says enemies (85:BC39).
 - MP damage is counted from one point less (85:D2C5).
-- `Hero_TakeHp` and `Hero_TakeMp` return with rts on one way and with rtl on the other; nothing calls them.
+- `Hero_TakeHp` and `Hero_TakeMp` return with rts on one way and with rtl on the other, and take the wrong amount when there is not enough; `Hero_AddHp` and `Hero_AddMp` test the maximum the wrong way round. Nothing calls the four.
+- `move` of the animations counts the x of a hero from y as well (81:9C14).
+- The recovery at the end of a round tests the second status in the number that chance has drawn for the first (85:8FE8).
+- When an enemy has died and another one is called, the clock of its mirror is not cleared: the address lacks its base, and a byte of the direct page is cleared instead (85:DFED).
 - The command `unpack` of the animations takes the bank from the cell $7E:007E.
 

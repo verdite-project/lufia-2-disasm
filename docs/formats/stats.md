@@ -68,7 +68,7 @@ second byte: the leader is always the first. First byte $FF: a fixed set, the se
 `onBackground` (the enemy is drawn as a background), `special` (another party: 81:8000), `firstStrike` (who acts in the first round), four bytes without a reader.
 One record has no number: nothing points at it.
 
-**Capsule monster** (82:D283, 85:DA11). Record number = 5 × kind + form - 1, with kind 0 to 6 and form 1 to 5 (82:C38B). A name, `stage`, `element`, three `skills` and three `bondSkills`, eight values at level 1, six rows of the
+**Capsule monster** (82:D283, 82:C261). Record number = 5 × kind + form - 1, with kind 0 to 6 and form 1 to 5 (82:C38B). A name, `stage`, `element`, three `skills` and three `bondSkills`, eight values at level 1, six rows of the
 growth table for `maxHp` and `strength` to `magicResistance`, and four words, of which the second (`turn`) and the third (`struck`) are scripts.
 **Its skill:** number of the name, picture, script.
 
@@ -104,9 +104,9 @@ one of these names may stand; which of the two is bit 15 of the word.
 | `kind`, `argument`, `special` | what is done (table in battle.md), number of the item or spell, number of its own name |
 | `flags`, `elements` | battle.md, "Damage" |
 | `criticalChance`, `criticalFactor` | in 100; in sixteenths |
-| `hp`, `hpRange`, `hpPercent`, the same for `mp`, `maxHp`, `maxMp`, `attack` ... `magicResistance` | what is added (below 0: damage), how much chance may add (in 256), or a change in percent |
+| `hp`, `hpRange`, `hpPercent`, the same for `mp`, `maxHp`, `maxMp`, `attack` ... `magicResistance` | what is added (below 0: damage), how much chance may add (in 256), or a change in percent (read from `attack` on) |
 | `inflict.X`, `cure.X` | the chance in 100 for each status |
-| `extraAttack`, `resistance`, `marks` | added to the attack; the defence that was used; bit 1: the blow was made nothing |
+| `extraAttack`, `resistance`, `marks` | added to the attack; the defence that was used; bit 1: the blow is thrown back |
 
 **Commands.** `v` a variable, `V` a number or a variable, `n` a number, `L` a label.
 
@@ -119,10 +119,10 @@ one of these names may stand; which of the two is bit 15 of the word.
 | `chance n, L` | jumps when a random number below 255 is below n |
 | `ifEqual v, V, L`, `ifNotEqual`, `ifGreater`, `ifLess`, `ifAtLeast`, `ifAtMost` | compares with sign |
 | `ifKnown n, L`, `getKnown v` | the skills (n from 1) that the capsule monster has learned in this stage |
-| `setTimer t, n`, `getTimer v, t`, `ifTimerOver t, L` | six clocks for each enemy; each round takes 1 off (85:ECF0) |
+| `setTimer t, n`, `getTimer v, t`, `ifTimerOver t, L` | six clocks for each of the party and the capsule monster; each round takes 1 off (85:ECF0). Of the target; in a script `struck` of an enemy or the capsule monster of the actor. An enemy there stops the game |
 | `library n`, `return` | a script of `library.txt`, one deep |
 | `set v, V`, `add`, `subtract`, `multiply`, `divide`, `divideUnsigned`, `and`, `or`, `xor` | v becomes v (command) V; the divisor is a byte |
-| `absolute v`, `negate v`, `sign v`, `random v` | `random`: a number from 0 up to v |
+| `absolute v`, `negate v`, `sign v`, `random v` | `random`: a number from 0 to v - 1 |
 | `quotient v, w` | v becomes the low byte of w / v; in no script |
 | `getRound v`, `countSide v`, `countDead v` | the round, from 0; the fighters on the side of the actor at the start; the dead of the party |
 | `getTarget v, A`, `getOwn v, A`, `getActor v, A`, `putTarget v, A` | a value A of the target (the mean of several), of the one whose script it is, of the actor |
@@ -136,14 +136,14 @@ one of these names may stand; which of the two is bit 15 of the word.
 | `inflict s, n`, `cure s, n` | the chance of a status |
 | `attack`, `defend`, `escape`, `useItem n`, `cast n`, `call n`, `capsuleSkill n`, `announce`, `kind0D` | chooses the action. `cast` answers 2 without the MP or when sealed; `call` answers 2 when there is no room |
 | `castFree n`, `castSilent n` | a spell that costs nothing; the second without its name on the screen |
-| `target t` | `same`; `self`; `oneOpponent`, `oneOwn`, `oneHero`: one of the living by chance; `allLiving`: of the side of the targets; `side`: the four places of the party, the dead as well, and the capsule monster if it lives; `lowest A, n, m`, `highest A, n, m`: those of the side of the targets in the order of A, from place n (0: the first) on, m of them |
+| `target t` | `same`; `self`; `oneOpponent`, `oneOwn`, `oneHero`: one of the living by chance; `allLiving`: of the side of the targets; `side`: the four places of the party, the dead as well, and the capsule monster if it lives; `lowest A, n, m`, `highest A, n, m`: those of the side of the targets in the order of A, from place n (0: the first) on, m of them (in no script, and wrong for enemies: ../battle.md, "Faults") |
 | `sameTargets` | only those that the caller chose |
 | `special n` | shows the name n of `text` table 85:9532 |
 | `message n`, `messageIfFailed n` | the message after the action |
 | `text V`, `endText`, `waitText`, `textTime V`, `wait n` | a line of text by its number, and how long |
 | `animation n`, `effect n` | an animation at once; the one that the action will show |
 | `results n`, `resultsDrained` | shows the numbers of one kind |
-| `nullify`, `mark52` | the blow is made nothing, unless flag 0 of the action is set; the second mark has no reader |
+| `throwBack`, `mark52` | the blow hits the actor instead, unless flag 0 of the action is set; the second mark has no reader |
 | `ifWearing n, f` | when the actor wears the ring n, `hp` and the percentages of `attack` and `agility` become f / 64 of what they were, the last two at most 100 |
 | `clearParty`, `clearEnemies` | the changes of values during the fight are taken back |
 | `noVictory` | the fight does not count among those won |

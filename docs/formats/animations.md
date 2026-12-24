@@ -90,7 +90,7 @@ The list is written by `cli.py docs` from `tools/formats/animations/commands.txt
 | 34 | `place_back s s` | 24 |  | puts the layer of the background at x, y |
 | 50 | `copy_rect n n n n n n` | 26 |  | copies a rectangle from the map of the picture (7E:3800) into the map that is shown (7E:3000): column and row there, column and row here, width, height |
 | 51 | `set_light n s` | 302 |  | row of colours, light from -$40 (black) over 0 to $40 (white) |
-| 52 | `copy_rect_here n n` | 72 |  | copies a rectangle of the map to the place of this track; its size is in the values of the track |
+| 52 | `copy_rect_here n n` | 72 |  | copies a rectangle of the map to the place of this track; its size is that of the fighter for whom the track was started |
 | 53 | `nothing2` | 0 |  | does nothing |
 | 54 | `add_light n s` | 622 |  | row of colours, added to its light, which stays between -$40 and $40 |
 | 55 | `show_state` | 3 |  | draws the values of the party anew |

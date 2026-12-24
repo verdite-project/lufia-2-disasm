@@ -18,9 +18,10 @@
 81:851E head The screen of a fight: clears the maps, unpacks the pictures, loads colors, letters and background, and shows
 81:851E head who strikes first if only one side does. Called with jsr. Needs 8-bit A and 16-bit index. Clobbers A, X, Y, $1B,
 81:851E head $24, $54-$55, $60-$62, $68-$6A, $71-$74, $D8-$D9, $DB and in what it calls more of the direct page.
-81:876B head The end of the screen: the enemies fade or the picture goes dark, by the result; then the NMI and HDMA are off
-81:876B head and the picture blank. In: battleResult. Called with jsr. Needs 8-bit A; returns with 16-bit index. Clobbers A,
-81:876B head X, Y, $6A and in what it calls more of the direct page.
+81:876B head The end of the screen: after a lost fight the defeat is shown (not in the formations $0B and $25 of the story,
+81:876B head which may be lost), else the picture goes dark; then the NMI and HDMA are off and the picture blank. In:
+81:876B head battleResult. Called with jsr. Needs 8-bit A; returns with 16-bit index. Clobbers A, X, Y, $6A and in what it
+81:876B head calls more of the direct page.
 81:87B7 head Tiles of a frame for Frame_DrawByTable, words as they stand in the map: left, middle and right of the upper
 81:87B7 head line, left and right of the lines between, left, middle and right of the lower line.
 81:87C7 head The same for the window of the hero whose orders are asked for.
@@ -166,9 +167,9 @@
 81:97D8 head index. Clobbers A, DB, $00-$02, $04-$05, $08-$09, $0B-$0C, $C3-$C4; keeps X, Y.
 81:9853 head b, b: row of colors, light from -$40 (black) over 0 to $40 (white). Reached through a table. Needs 8-bit A and
 81:9853 head 16-bit index. Clobbers A, X, $11, $13, $15-$18, $73, $C3-$C4; keeps Y.
-81:986E head b, b: copies a rectangle of the map to the place of this track; its size is in the values of the track. Reached
-81:986E head through a table. Needs 16-bit index; returns with 8-bit A. Clobbers A, X, DB, $00-$09, $0B-$0C, $C3-$C4; keeps
-81:986E head Y.
+81:986E head b, b: copies a rectangle of the map to the place of this track; its size is that of the fighter at whom the
+81:986E head track was started (angle and startAngle, from the commands that start a track at a fighter). Reached through a
+81:986E head table. Needs 16-bit index; returns with 8-bit A. Clobbers A, X, DB, $00-$09, $0B-$0C, $C3-$C4; keeps Y.
 81:9934 head Does nothing. Reached through a table. Any widths. Keeps A, X, Y.
 81:9935 head b, b: row of colors, added to its light, which stays between -$40 and $40. Reached through a table. Needs 8-bit
 81:9935 head A and 16-bit index. Clobbers A, X, $11, $13, $15-$18, $73, $C3-$C4; keeps Y.
@@ -534,7 +535,7 @@
 81:BF3F head The bag as a list for the orders, 16 letters and 16 more bytes for each of 96 places from 7E:DF00: usable or
 81:BF3F head not, number, cursor, name, how many, sign. Out: A = number of places. Called with jsr. Needs 8-bit A and 16-bit
 81:BF3F head index. Clobbers A, X, Y, $0D.
-81:C031 head The spells of a hero as a list, 24 bytes each from 7E:DF00. In: orderHero. Out: A = number of places, even. A
+81:C031 head The spells of a hero as a list, 16 bytes each from 7E:DF00. In: orderHero. Out: A = number of places, even. A
 81:C031 head spell that costs more than the MP is marked. Called with jsr. Needs 8-bit A and 16-bit index. Clobbers A, X, Y,
 81:C031 head $0D, $CA-$CB.
 81:C129 head What the hero wears with the IP skills as a list, 48 bytes each from 7E:DF00. In: orderHero. Out: A = 11. Called
@@ -648,9 +649,8 @@
 81:D9E1 head Y, $00-$01, $2A-$2F, $5F and in what it calls more of the direct page.
 81:DD7F head The empty window. Called with jsr. Needs 8-bit A and 16-bit index. Clobbers A, X, Y, $1E, $33, $4A-$4B, $54-$55,
 81:DD7F head $58-$5B, $5D-$5F, $72, $DA-$DB, $DD-$DE.
-81:DDE7 head A text as the next line; the window goes up when it is full. In: Y = the text (codes of Print_Text), bank $85 or
-81:DDE7 head $7E in $5F. Called with jsr. Needs 8-bit A and 16-bit index. Clobbers A, X, Y, $4A-$4B, $54-$5B, $5D-$64, $72,
-81:DDE7 head $DD-$DE.
+81:DDE7 head A text as the next line; the window goes up when it is full. In: Y = the text (codes of Print_Text) in bank $85.
+81:DDE7 head Called with jsr. Needs 8-bit A and 16-bit index. Clobbers A, X, Y, $4A-$4B, $54-$5B, $5D-$64, $72, $DD-$DE.
 81:DE55 head One line up, in four frames. Called with jsr. Needs 8-bit A and 16-bit index. Clobbers A, X, Y, DB, $4A-$4B,
 81:DE55 head $54-$55, $58-$5B, $5D-$5F, $63-$64, $72, $DD-$DE.
 81:DE9E head Waits for a button. Called with jsr. Needs 8-bit A and 16-bit index. Clobbers A, X, Y, $4A-$4B, $54-$55,
@@ -810,11 +810,12 @@
 85:8F4A head A random bit from a shift register of its own (7E:122F and 7E:1230-1239), so that the shaking does not use up
 85:8F4A head the random numbers of the fight. Out: A (8 bits) = 0 or 1. Called with jsr. Needs 8-bit A. Clobbers A; keeps X,
 85:8F4A head Y.
-85:8F67 head The end of a round: everybody asleep, confused or paralyzed wakes up with a chance of 1/7 for each status, and
-85:8F67 head it is said. Called with jsl. Needs 8-bit A and 16-bit index. Clobbers A, X, Y, $00-$02 and in what it calls more
-85:8F67 head of the direct page.
-85:8F8A head In: $00 the side, $01 the bit of the fighter. Called with jsr. Needs 8-bit A and 16-bit index. Clobbers A, X, Y,
-85:8F8A head $03 and in what it calls more of the direct page.
+85:8F67 head The end of a round: everybody asleep, confused or paralyzed gets rid of it with a chance of 1/7, and it is said;
+85:8F67 head of several statuses only the first in this order has its chance. Called with jsl. Needs 8-bit A and 16-bit
+85:8F67 head index. Clobbers A, X, Y, $00-$02 and in what it calls more of the direct page.
+85:8F8A head One fighter. The statuses are tested in A, which the first chance overwrites, so a second status is not looked
+85:8F8A head at. In: $00 the side, $01 the bit of the fighter. Called with jsr. Needs 8-bit A and 16-bit index. Clobbers A,
+85:8F8A head X, Y, $03 and in what it calls more of the direct page.
 85:903F head Shows the message, the new pose and the values, 45 frames long. Keeps X. Called with jsr. Needs 8-bit A and
 85:903F head 16-bit index. Clobbers A, Y and in what it calls more of the direct page.
 85:9099 head The end of a round: the mirror against magic of everybody lasts one round less; it is said when it is over.
@@ -854,7 +855,7 @@
 85:937D head Takes a fighter out of the list of turns. In: A (8 bits) = the bit mask. Called with jsl. Needs 8-bit A and
 85:937D head 16-bit index. Clobbers A, X; keeps Y.
 85:93B7 head Is a side down? Out: carry set, roundSides bit 7 and battleResult when it is: 1 the party, 0 the enemies. When
-85:93B7 head both are, the party has lost. Called with jsl. Needs 8-bit A and 16-bit index. Clobbers A, X, Y, $11-$12.
+85:93B7 head both are, the party has won. Called with jsl. Needs 8-bit A and 16-bit index. Clobbers A, X, Y, $11-$12.
 85:9419 head The party stands the other way round, because the enemies strike first: the front row is behind. Called with
 85:9419 head jsl. Needs 8-bit A and 16-bit index. Clobbers A, X, Y.
 85:9422 head The turn of the heroes round the middle, by the number of heroes.
@@ -896,8 +897,8 @@
 85:9884 head As Sprites_Make, one row of tiles further down. Called with jsl. Needs 8-bit A and 16-bit index. Clobbers A, X,
 85:9884 head Y, $03, $08-$09, $11, $13, $15-$18, $1C-$1D.
 85:9905 head Nothing. Nothing calls it. Any widths. Keeps A, X, Y.
-85:9906 head While the button is held: a window with the name and the description of the item, spell or IP skill under the
-85:9906 head pointer. In: $1B = which list, $12 = place in the list. Called with jsl. Needs 8-bit A and 16-bit index.
+85:9906 head Until B or X is pressed again: a window with the name and the description of the item, spell or IP skill under
+85:9906 head the pointer. In: $1B = which list, $12 = place in the list. Called with jsl. Needs 8-bit A and 16-bit index.
 85:9906 head Clobbers A, X, Y, $22, $4A-$4B, $54-$5B, $5D-$62, $72, $DD-$DE.
 85:9A71 head Clears 64 bytes of the window. In: X. Out: X further on. Needs DB = $7E. Called with jsr. Needs 16-bit A and
 85:9A71 head index. Clobbers X, Y; keeps A.
@@ -1152,7 +1153,7 @@
 85:B6D2 head Script_Next. Needs 8-bit A and 16-bit index. Clobbers A, X, Y, $54, $5D-$5F, $BB-$BC.
 85:B71D head 55 divideUnsigned v, V: the divisor is a byte. Reached through a table; ends with a jump to Script_Next. Needs
 85:B71D head 8-bit A and 16-bit index. Clobbers A, X, Y, $54, $5D-$5F, $BB-$BC.
-85:B73B head 11 random v: a random number from 0 up to v. Reached through a table; ends with a jump to Script_Next. Needs
+85:B73B head 11 random v: a random number from 0 to v - 1. Reached through a table; ends with a jump to Script_Next. Needs
 85:B73B head 8-bit A and 16-bit index. Clobbers A, X, $54-$57, $63-$67, $BB-$BC; keeps Y.
 85:B753 head 12 quotient v, w: v becomes the low byte of w / v. Reached through a table; ends with a jump to Script_Next.
 85:B753 head Needs 8-bit A and 16-bit index. Clobbers A, X, $58-$59, $63-$66, $BB-$BC; keeps Y.
@@ -1287,8 +1288,8 @@
 85:BE56 head 8-bit A and 16-bit index. Clobbers A, X, Y.
 85:BE68 head 50 sameTargets: only those of the targets that were asked for, if these are of the party. Reached through a
 85:BE68 head table; ends with a jump to Script_Next. Needs 8-bit A. Clobbers A; keeps X, Y.
-85:BE7D head 51 nullify: sets mark 1 of the action, unless its flag 0 is set. Reached through a table; ends with a jump to
-85:BE7D head Script_Next. Any widths. Clobbers A; keeps X, Y.
+85:BE7D head 51 throwBack: sets mark 1 of the action, unless its flag 0 is set: Action_Hit then throws it back on the actor,
+85:BE7D head as a mirror does. Reached through a table; ends with a jump to Script_Next. Any widths. Clobbers A; keeps X, Y.
 85:BE96 head 52 mark52: sets mark 2, which nothing reads. Reached through a table; ends with a jump to Script_Next. Any
 85:BE96 head widths. Clobbers A; keeps X, Y.
 85:BEA6 head Sets mark 5. No command has it. Any widths. Clobbers A; keeps X, Y.
@@ -1328,8 +1329,9 @@
 85:C0AA head index. Clobbers A; keeps Y.
 85:C0B3 head In: A (8 bits) = number of a clock, X = the value. Keeps X. Called with jsr. Needs 8-bit A and 16-bit index.
 85:C0B3 head Clobbers A; keeps Y.
-85:C0BE head The clock of the enemy whose script it is, 6 for each. In: A = number. Out: X = place from 7E:14E6. BRK for one
-85:C0BE head of the party. Called with jsr. Needs 16-bit index. Clobbers X; keeps A, Y.
+85:C0BE head The clock of one of the party, 6 for each: of the target, or while scriptOfTarget is set of the actor. In: A =
+85:C0BE head number. Out: X = place from 7E:14E6. BRK for an enemy. Called with jsr. Needs 16-bit index. Clobbers X; keeps A,
+85:C0BE head Y.
 85:C0F8 head In: A (8 bits), bit 7: the enemies. Out: A = the mask of all who are there; of the enemies the living. Called
 85:C0F8 head with jsr. Needs 8-bit A and 16-bit index. Clobbers A, X, Y.
 85:C117 head In: A (8 bits), bit 7: the enemies. Out: A = the mask of the living, with bit 7. Called with jsr. Needs 8-bit A
@@ -1350,9 +1352,10 @@
 85:C2C9 head $C1-$C2.
 85:C300 head A byte from it. In: X = place. Out: A, X. Called with jsr. Needs 16-bit A and index. Clobbers A, X; keeps Y.
 85:C306 head For `lowest` and `highest`: a list of 3 bytes for each on the side of the targets, the bit and the value
-85:C306 head (7E:11EB). Of the party the dead are in it as well. Reads the number of the value from the script. Out: $22 =
-85:C306 head the number of the value. Called with jsr. Needs 8-bit A and 16-bit index. Clobbers A, X, Y, $22-$27, $2A-$2B and
-85:C306 head in what it calls more of the direct page.
+85:C306 head (7E:11EB). Of the party the dead are in it as well. Of the enemies only the first is looked at as an enemy: the
+85:C306 head loop then goes on in that for the party, and the places of the party say who is there. No script of the game
+85:C306 head comes here. Reads the number of the value from the script. Out: $22 = the number of the value. Called with jsr.
+85:C306 head Needs 8-bit A and 16-bit index. Clobbers A, X, Y, $22-$27, $2A-$2B and in what it calls more of the direct page.
 85:C3B2 head One value for the list; $80 to $83 are what is missing of HP or MP, as a number or a share in 1/256 (table
 85:C3B2 head 85:9E71). In: $09F2 = number of the value, 7F:FAAA = the bit. Out: 7F:FAA6. Called with jsr. Needs 8-bit A and
 85:C3B2 head 16-bit index. Clobbers A, X, Y, $00-$07, $54, $58-$59, $5D-$5F, $63-$66.
@@ -1398,7 +1401,7 @@
 85:D080 head the enemies those without the mark in front, but only while one in front lives. Called with jsr. Needs 8-bit A
 85:D080 head and 16-bit index. Clobbers A, X, Y.
 85:D0CD head One target. A mirror throws the blow back; else the scripts `struck` of the target run, damage, healing, changes
-85:D0CD head and statuses are reckoned (docs/battle.md, "Damage") and applied. Out: carry set if a mirror or `nullify` has
+85:D0CD head and statuses are reckoned (docs/battle.md, "Damage") and applied. Out: carry set if a mirror or `throwBack` has
 85:D0CD head met it; the statuses that are new and gone in $0A35 and $0A36. Called with jsr. Needs 8-bit A and 16-bit index.
 85:D0CD head Clobbers A, X, Y, $4E-$5B, $5D-$5F, $63-$66, $CA-$CB and in what it calls more of the direct page.
 85:D711 head Would the action do anything for one of its targets? Nothing is applied. Out: carry set: yes. Called with jsl.
@@ -1458,8 +1461,9 @@
 85:DF35 head jsl. Needs 8-bit A and 16-bit index. Clobbers X; keeps A, Y.
 85:DF44 head Which pictures the enemies need, at most three, with colors, size and motion. BRK for a fourth. Called with jsl.
 85:DF44 head Needs 8-bit A and 16-bit index. Clobbers A, X, Y, $22, $CA.
-85:DFB9 head Empties the records of the enemies that are dead, their clocks and places, and forgets pictures that nobody
-85:DFB9 head needs any more. Called with jsl. Needs 16-bit index; returns with 8-bit A. Clobbers A, X, Y.
+85:DFB9 head Empties the records of the enemies that are dead, their places, and forgets pictures that nobody needs any more.
+85:DFB9 head The clock of the mirror should be cleared as well, but the address lacks its base: a byte of 7E:0006-0029 is
+85:DFB9 head cleared instead. Called with jsl. Needs 16-bit index; returns with 8-bit A. Clobbers A, X, Y.
 85:E02D head Looks for a gap in the row of enemies. In: A (8 bits) = number of a monster. Out: A = the place in units of 8
 85:E02D head pixels, $FF for none. Called with jsl. Needs 8-bit A and 16-bit index. Clobbers A, X, Y, $11, $13-$14.
 85:E0E1 head A = $FF: the way out of EnemyPlace_FindGap when there is no gap. Needs 8-bit A. Clobbers A; keeps X, Y.
@@ -1513,8 +1517,9 @@
 85:EB5F head Looks for a number among three. Nothing calls it. Needs 8-bit A and 16-bit index. Clobbers X, $00; keeps A, Y.
 85:EB91 head Unpacks the pictures of the (at most three) kinds of enemies and lays them out as sprites. Called with jsl.
 85:EB91 head Needs 8-bit A and 16-bit index. Clobbers A, X, Y, $54-$55, $60-$62 and in what it calls more of the direct page.
-85:EBE0 head In: A (8 bits) = number of the picture. Out: A = its first place in the tiles. Called with jsr. Needs 8-bit A
-85:EBE0 head and 16-bit index. Clobbers A, Y, $00-$04, $08-$09, $0B-$0C, $12-$17; keeps X.
+85:EBE0 head In: A (8 bits) = number of the picture. Out: A = its first place in the tiles. It looks for a picture that is
+85:EBE0 head there already, but kindsCounted stays 0 and none is found. Called with jsr. Needs 8-bit A and 16-bit index.
+85:EBE0 head Clobbers A, Y, $00-$04, $08-$09, $0B-$0C, $12-$17; keeps X.
 85:EC4D head In: A (8 bits) = the palette; the colors stand behind the picture. Out: A = number of the row. Called with jsr.
 85:EC4D head Needs 8-bit A and 16-bit index. Clobbers A, Y, $00-$01; keeps X.
 85:EC81 head Waits for the next frame: the signs of the statuses go on, the sprites are built if spritesDirty is set; Start
@@ -1524,8 +1529,8 @@
 85:ECDB head Looks for a free place in the list of transfers (16 of 6 bytes from 7E:1A8F). Out: Y. BRK when none is free.
 85:ECDB head Called with jsl. Needs 16-bit index. Clobbers X, Y; keeps A.
 85:ECF0 head A new round: values of the party, empty orders and list of turns, roundNumber + 1, nobody defends any more, each
-85:ECF0 head of the clocks of the scripts less 1. Called with jsl. Needs 16-bit index; returns with 8-bit A. Clobbers A, X,
-85:ECF0 head Y, $00, $02-$09, $0B-$0D, $11, $13-$1A, $1C-$1D.
+85:ECF0 head of partyTimers less 1. Called with jsl. Needs 16-bit index; returns with 8-bit A. Clobbers A, X, Y, $00,
+85:ECF0 head $02-$09, $0B-$0D, $11, $13-$1A, $1C-$1D.
 85:ED51 head The statuses of all eleven fighters in a row (7E:1C01). Called with jsl. Needs 8-bit A and 16-bit index.
 85:ED51 head Clobbers A, X; keeps Y.
 85:EDB2 head The changes of all values become 0. Called with jsl. Needs 16-bit index; returns with 8-bit A. Clobbers A, X, Y.
