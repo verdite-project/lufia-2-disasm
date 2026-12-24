@@ -21,7 +21,7 @@
 84:A2B3 head map are cleared. The maps are not sent. Called with jsr. Any widths. Clobbers A; keeps X, Y.
 84:A36A head One row of a window: the left corner, the same tile between, the right corner. In: A = tile of the left
 84:A36A head corner; windowWork = place in the map, windowWork+4 the width. Out: A as before, the place one row further.
-84:A36A head Called with jsr. Needs 16-bit A and index. Clobbers A, X, Y.
+84:A36A head Called with jsr. Needs 16-bit A and index. Clobbers X, Y; keeps A.
 84:A39B head Closes the window that was opened last: puts the kept cells back and clears the text map there. The maps are
 84:A39B head not sent. Called with jsr. Any widths. Clobbers A, X, Y.
 84:A3FC head payUnit becomes a tenth of it. Called with jsr. Any widths. Clobbers A; keeps X, Y.
@@ -54,7 +54,8 @@
 84:A689 head $F7 the skill slot, $F3, $F5 and $F6 the slot machine for 1, 10 and 100 coins, $F4 poker. The slot machines
 84:A689 head get the coins in the same cell; the skill slot gets 1 from both numbers, so both play the same. At the end
 84:A689 head maps and sprites are empty; Shop_Open jumps here and the caller builds the map again. Reached by a jump. Any
-84:A689 head widths. Clobbers A, X, Y, DB, $30, $71-$72, $74 and in what it calls more of the direct page.
+84:A689 head widths; returns with 8-bit A and 16-bit index. Clobbers A, X, Y, DB, $30, $71-$72, $74 and in what it calls
+84:A689 head more of the direct page.
 84:A705 head Blackjack until the player ends it or has no coins. A round: three open cards, of which the player and both
 84:A705 head opponents take one each; the bet; a second card for all. If the dealer has 21 the round ends. Then the
 84:A705 head player draws with A and stands with B, the opponents and the dealer draw, and the hands are compared: rank
@@ -90,8 +91,8 @@
 84:AE43 head In: A. Out: A = a tenth of it, 16-bit A. Called with jsr. Needs 16-bit A. Clobbers A; keeps X, Y.
 84:AE5E head Score of a hand. In: $02 = the player. Out: $00 = the score, high byte 0. Jack, queen and king count 10. The
 84:AE5E head aces come last, as 11 while the sum before them is at most 10, else as 1; if an ace comes when the sum is 21
-84:AE5E head and the card before it was an ace, 10 are taken off. handValues gets the values in order. Called with jsr.
-84:AE5E head Needs 16-bit A and index. Clobbers A, X, Y, $00-$01.
+84:AE5E head and the ace before it counted 11, 10 are taken off (so 9 and three aces are 22). handValues gets the values
+84:AE5E head in order. Called with jsr. Needs 16-bit A and index. Clobbers A, X, Y, $00-$01.
 84:AEE1 head Shows the bets: for the two opponents numbers below 99 drawn anew each round, which mean nothing, and the
 84:AEE1 head player's own. Goes on in Casino_ShowCoins. Called with jsr. Needs 8-bit A and 16-bit index. Clobbers A, X,
 84:AEE1 head Y, DB, $00 and in what it calls more of the direct page.
@@ -102,8 +103,9 @@
 84:AF1C head the number 104; no game deals so many cards. Called with jsr. Needs 16-bit A and index. Clobbers A, X, Y,
 84:AF1C head $15-$16, $22-$23.
 84:AF4B head Start of a round: three cards come, are turned and chosen (Blackjack_ChooseOpenCards), then the dealer gets
-84:AF4B head its first card, open. Shows the frame and the score. Called with jsr. Needs 16-bit index. Clobbers A, X, Y,
-84:AF4B head $02-$03, $13-$16, $19-$1C, $22-$25, $28-$29 and in what it calls more of the direct page.
+84:AF4B head its first card, open. Shows the frame and the score. Called with jsr. Needs 16-bit index; returns with
+84:AF4B head 16-bit A. Clobbers A, X, Y, $02-$03, $13-$16, $19-$1C, $22-$25, $28-$29 and in what it calls more of the
+84:AF4B head direct page.
 84:AFB8 head Lets a covered card glide in. In: $19-$1B = table of the ways, $13 = place in it, $02 = sprites of which
 84:AFB8 head card. Both go one further. Called with jsr. Needs 16-bit A and index. Clobbers A, X, Y, $00-$02, $06,
 84:AFB8 head $11-$14, $24-$25, $28-$2C, $72.
@@ -112,18 +114,19 @@
 84:AFFC head X, Y, $02-$03, $15-$16, $22-$25, $28-$29, $72-$73 and in what it calls more of the direct page.
 84:B027 head The player takes one of the three open cards; the first opponent one of the other two by chance, the second
 84:B027 head opponent the last. Each card glides to its hand. Out: cardHands, handCounts. Called with jsr. Needs 16-bit
-84:B027 head index. Clobbers A, X, Y, $00-$05, $08-$0A, $22-$23 and in what it calls more of the direct page.
+84:B027 head index; returns with 16-bit A. Clobbers A, X, Y, $00-$05, $08-$0A, $22-$23 and in what it calls more of the
+84:B027 head direct page.
 84:B11E head Changes a card made of sprites into one in the map. In: $02 = sprites of which card, $22 = the card. Called
 84:B11E head with jsr. Needs 16-bit A and index. Clobbers A, X, Y, $28-$29, $72, $74 and in what it calls more of the
 84:B11E head direct page.
 84:B13D head Moves a card with the sprites of place 0, so that it lies before the others. In: $02 = sprites of which
 84:B13D head card, $00 = pixels for each frame, $04 = frames less 1. Called with jsr. Needs 16-bit A and index. Clobbers
-84:B13D head A, X, Y, $00-$04, $06-$07, $0B-$0C, $72.
+84:B13D head A, X, Y, $02-$04, $06-$07, $0B-$0C, $72.
 84:B16D head Exchanges the 24 sprites at the start of spriteTable with those at X. Called with jsr. Needs 16-bit A and
 84:B16D head index. Clobbers A, X, Y, $02-$03, $06-$07.
 84:B18E head Gives a card to a hand: it glides from the deck, is turned if it is the player's, and lies down. In:
-84:B18E head dealtPlayer. Called with jsr. Needs 16-bit index. Clobbers A, X, Y, $00-$05, $0B-$0C, $11-$12, $19-$1B,
-84:B18E head $24-$25, $28-$29, $72, $74 and in what it calls more of the direct page.
+84:B18E head dealtPlayer. Called with jsr. Needs 16-bit index; returns with 16-bit A. Clobbers A, X, Y, $00-$05, $0B-$0C,
+84:B18E head $11-$12, $19-$1B, $24-$25, $28-$29, $72, $74 and in what it calls more of the direct page.
 84:B22B head A card made of sprites comes nearer in four frames and turns, with a sound. In: $02 = sprites of which card.
 84:B22B head 16-bit A at the end. Called with jsr. Needs 16-bit index. Clobbers A, X, Y, $00-$01, $04-$05, $08-$0A, $72.
 84:B274 head Takes the 24 sprites of a card out of the picture. In: $02 = sprites of which card. Called with jsr. Needs
@@ -140,15 +143,15 @@
 84:B429 head One sprite of a card. In: A = its place, X = place in spriteTable, Y = place in cardTiles, $28 = colours.
 84:B429 head Out: X, Y one further. Called with jsr. Needs 16-bit A and index. Clobbers A, X, Y.
 84:B43B head Moves the 24 sprites of a card. In: $00 = pixels to the side, $01 = down; $02 = sprites of which card.
-84:B43B head Called with jsr. Any widths. Clobbers A, X, Y, $00-$01.
+84:B43B head Called with jsr. Any widths. Clobbers A, X, Y.
 84:B45B head Moves one sprite. In: X = its place in spriteTable, $00 and $01 = pixels. Out: X at the next. Called with
 84:B45B head jsr. Needs 16-bit A and index. Clobbers A, X; keeps Y.
 84:B472 head Gives the 24 sprites of a card new tiles. In: $08-$09 = table of 24 words in bank $84, $02 = sprites of
 84:B472 head which card. Called with jsr. Needs 16-bit index. Clobbers A, X, Y, $04-$05, $0A.
 84:B49B head One tile of these. In: X, Y; both go one further. Called with jsr. Needs 16-bit A and index. Clobbers A, X,
 84:B49B head Y.
-84:B4A7 head Puts the 52 cards in order into cardDeck and sets the bet to 1. Called with jsr. Needs 16-bit index.
-84:B4A7 head Clobbers A, X, Y, $00-$01.
+84:B4A7 head Puts the 52 cards in order into cardDeck and sets the bet to 1. Called with jsr. Needs 16-bit index; returns
+84:B4A7 head with 16-bit A. Clobbers A, X, Y, $00-$01.
 84:B4D9 head Exchanges two cards by chance 513 times and clears the hands. The deck is not put in order before: each game
 84:B4D9 head goes on with the order of the last. Called with jsr. Needs 16-bit A and index. Clobbers A, X, Y, $00-$03.
 84:B523 head Unpacks block 670, the picture of the table, into the map of layer 2. Called with jsr. Needs 16-bit index.
@@ -158,8 +161,8 @@
 84:B57F head Start of both card games: colours A6:ED20, the tiles of the cards (block 662, backgrounds and sprites) and
 84:B57F head of the table (663), its picture, a new deck; then the picture comes. Called with jsr. Needs 16-bit index.
 84:B57F head Clobbers A, X, Y, DB, $00-$03, $54-$55, $5F, $72-$74 and in what it calls more of the direct page.
-84:B603 head Tiles of the face of a card without rank and suit, 4 x 6 words.
-84:B633 head The back of a card, 4 x 6 words.
+84:B603 head Tiles of the back of a card, 4 x 6 words.
+84:B633 head The face of a card without rank and suit, 4 x 6 words.
 84:B663 head Tiles of the sprites when a card is half turned, 4 x 6 words.
 84:B693 head Tiles of the sprites when a card shows its edge, 4 x 6 words.
 84:B6C3 head First of the four tiles of each suit, words.
@@ -291,8 +294,8 @@
 84:C826 head until button A stops them, a bet from 1 to 99, 13 balls, then the full lines are counted. A ball that falls
 84:C826 head on one of the four blocks of cells lets the player turn the block while it jumps. With a full line and
 84:C826 head another that lacks one cell the player may try the ball of chance. docs/casino.md has the rules and the
-84:C826 head payouts. Called with jsr. Needs 16-bit index. Clobbers A, X, Y, DB, $00-$05, $4A, $54-$55, $5F, $72-$74 and
-84:C826 head in what it calls more of the direct page.
+84:C826 head payouts. Called with jsr. Needs 16-bit index; returns with 8-bit A. Clobbers A, X, Y, DB, $00-$05, $4A,
+84:C826 head $54-$55, $5F, $72-$74 and in what it calls more of the direct page.
 84:CAF1 head A question with yes and no, while the balls go on. Out: $00 = 1 for yes, 0 for no or button B. Called with
 84:CAF1 head jsr. Needs 16-bit index. Clobbers A, X, $00, $02 and in what it calls more of the direct page; keeps Y.
 84:CB64 head The ball of chance: one more ball, ball 14 of ballOrder. Out: fullLines, 0 if there is no new full line.
@@ -499,10 +502,10 @@
 84:EF74 head Copies screenBuffer to the map of layer 2. Called with jsr. Needs 16-bit index; returns with 16-bit A.
 84:EF74 head Clobbers A, X, Y.
 84:EF88 head Notes a button of the help pages: the last 14 are kept, Start clears them. In: A = helpButton, as
-84:EF88 head Casino_ReadPad gives it. Called with jsr. Needs 16-bit index. Clobbers A, X, Y.
+84:EF88 head Casino_ReadPad gives it. Called with jsr. Needs 16-bit index; returns with 16-bit A. Clobbers A, X, Y.
 84:EFC4 head Compares the buttons with Slot_Codes. A code sets the mood 1 to 4, the fifth switches showsAim on, with a
 84:EFC4 head sound. Only the buttons since the last Start count, and the last of each code is the B that closes the page.
-84:EFC4 head Called with jsr. Needs 16-bit index. Clobbers A, X, Y, $00-$01.
+84:EFC4 head Called with jsr. Needs 16-bit index; returns with 16-bit A. Clobbers A, X, Y, $00-$01.
 84:F01A head Copies screenBuffer to the map of layer 1, which takes back what flashed. Called with jsr. Any widths.
 84:F01A head Clobbers A; keeps X, Y.
 84:F034 head Changes the colours of the sign every 20 frames, by signBonus. Only in the skill slot. Called with jsr.

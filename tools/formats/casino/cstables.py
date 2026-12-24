@@ -207,8 +207,8 @@ MACHINES = ("1 coin", "10 and 100 coins")
 CARD = ("first row", "second row", "third row", "fourth row", "fifth row", "last row")
 TABLES = [
     Rows(0x84A611, "Casino_PileTiles", "cards", "The piles of 0 to 9 coins that show a digit of a stake: two tiles wide, three high.", 10, Tile(), 6),
-    Rows(0x84B603, "Cards_FaceTiles", "cards", "An open card: six rows of four tiles; rank and suit are put on it.", 6, Tile(), 4, CARD),
-    Rows(0x84B633, "Cards_BackTiles", "cards", "The back of a card.", 6, Tile(), 4, CARD),
+    Rows(0x84B603, "Cards_BackTiles", "cards", "The back of a card: six rows of four tiles.", 6, Tile(), 4, CARD),
+    Rows(0x84B633, "Cards_FaceTiles", "cards", "An open card; rank and suit are put on it.", 6, Tile(), 4, CARD),
     Rows(0x84B663, "Cards_TurnTiles", "cards", "A card that is half turned.", 6, Tile(), 4, CARD),
     Rows(0x84B693, "Cards_EdgeTiles", "cards", "A card seen from its edge.", 6, Tile(), 4, CARD),
     Rows(0x84B6C3, "Cards_SuitTiles", "cards", "First of the four tiles of each suit.", 1, Tile(), 4),

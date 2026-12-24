@@ -64,7 +64,8 @@ a win of 42,768 to 65,535 pays nothing at all, and more than 65,535 loses its up
 All games draw from the generator of the whole game, 80:8299: 55 bytes at 7E:0521, taken in order, n * r / 256 for a number below n; when all are used up they are mixed (see [cave.md](cave.md)). Two
 of them matter for a player:
 
-- The slot machines draw one number for each frame in which they ask for a button, below whatever is in the register. The numbers that count thus depend on when a button is pressed.
+- The slot machines draw one number for each frame in which they ask for a bet, and one for every two frames while the reels turn, below whatever is in the register. The numbers that count thus
+  depend on when a button is pressed.
 - The balls in the drum of bingo draw all the time, and the board is mixed anew in every frame until A is pressed.
 
 The card games draw nothing while they wait: with the same start and the same choices the cards come the same.
@@ -118,7 +119,7 @@ straight or a flush is always written to the place of the player. A guest's stra
 grade of the hand, p the place in the order (0 the best), c the cards that are still to come (3, 2, 1), s what has been raised.
 
 - Somebody else is best with a sure hand: gives up if r(32 h of that hand) + 4 c >= N.
-- The best one raises, and so does one with any hand when nobody has spoken before; one without a hand then puts in 1. It raises by 2 (r(N) + h c), or by r(N) + 1 with a straight or more while two or more
+- The best one raises, and so does one with any hand when nobody before it has stayed in; one without a hand then puts in 1. It raises by 2 (r(N) + h c), or by r(N) + 1 with a straight or more while two or more
   cards are to come. If its hand is not sure, by a quarter of that and 1.
 - Else it stays if 2 (N - 4 p - 2 h) + r(N), and N more if it has a hand, is not below s, or if r(100) + 16 (5 - c) < N; if not, it gives up.
 - When others raised after it (`Poker_Answer` 84:BF67), the best one stays, and those with a hand by the first half of the rule before. One without a hand stays if r(100) < N; else the same rule is asked
@@ -158,7 +159,8 @@ credits up to 50, then coins; what is left is paid at the end.
 - A wanted seven or bar stays wanted until it has come; the player only has to press when it is near. When the machine is opened the seven is wanted already in one of five cases, the bar in one.
 - Else: sevens and bars are drawn by the **mood** (`Slot_BigOdds`, `Slot_SmallOdds`; `odds` prints both), and only with three lines at these odds: with two lines half as often, with one a third.
   Then a small win is drawn, 1 in 8, or a time of 10 or 30 games in which every game may win, 1 in 150.
-- The mood is 0 at first. After a big bonus it is drawn: 1 in 6 mood 5, 2 in 6 nothing, else 1, 2 or 3; after a small one 1 in 5: 1 to 4, where 4 wants the sevens at once. Most bonuses end it.
+- The mood is 0 at first. After a big bonus it is drawn: 1 in 6 mood 5, 2 in 6 nothing, else 1, 2 or 3; after a small one 1 in 5: 1 to 4, where 4 wants the sevens at once. When sevens or bars are drawn the mood may
+  end: with sevens mood 1 in two of three cases, moods 2 and 4 in three of five; with bars mood 2 in one of ten, mood 3 in two of three. In mood 5 only every second one that is drawn counts, and it ends the mood.
 
 **Codes.** Select opens two pages of help. Four rows of buttons pressed there, with B at the end, set mood 1 to 4; the fifth shows ten times the mood and the wanted symbol in the counter
 (`Slot_Codes`, in `assets/casino/slots.txt`).
