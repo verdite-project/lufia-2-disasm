@@ -1,0 +1,6 @@
+# db/assets/moves.txt -- motions, effects and behaviours, rebuilt by tools/formats/moves/cli.py from assets/moves/ (docs/formats/moves.md).
+!build {python} tools/formats/moves/cli.py build --build-dir {build}
+
+91:8000  +$EC7  {build}/assets/moves/motions.bin  label=MotionPrograms
+91:8EC7  +$C38  {build}/assets/moves/effects.bin  label=EffectPrograms
+91:A1D4  +$633  {build}/assets/moves/behaviours.bin  label=BehaviourPrograms

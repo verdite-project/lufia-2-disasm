@@ -15,7 +15,6 @@
 7E:09C9 1 travelKind         note=1: go to the exit travelPlace, 2: go to returnX, returnY
 7E:09CB 1 travelPlace
 7E:09CC 1 travelShipPlace
-7E:057C 1 developerMode
 # The picture of the world map
 7E:11D8 1 worldHdmaOn        in=86:919E-86:F3A4
 7E:11D9 1 worldFrameReady    in=86:919E-86:F3A4 note=not 0: the NMI may take over the registers

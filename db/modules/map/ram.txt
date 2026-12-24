@@ -21,7 +21,7 @@
 7E:1236 8 columnBuffer
 7E:123E 8 rowPlace2
 7E:1246 8 columnPlace
-7E:1273 2 dirtyLayers        note=bits 0 to 3: the tile map of the layer has changed; bits 4 to 7 come from the masks of the pieces
+7E:1273 1 dirtyLayers        note=bits 0 to 3: the tile map of the layer has changed; bits 4 to 7 come from the masks of the pieces
 7E:4000 $4000 attributeMap   note=one byte for each cell of the main layer (Map_BuildAttributes)
 7E:F000 $800 mapRecord       note=copy of the record of the map: a word, 21 offsets of tables, the tables (docs/map.md)
 7F:C000 $1000 roomBits       note=bits 12 and 13 of the cells of the main layer as the map has them
