@@ -19,6 +19,7 @@
 80:9926 $8000 is the start of the next bank
 80:992E $8000 is the start of the next bank
 80:C0CC $8000 is the start of the next bank
+80:C10B $8000 is the start of the next bank
 80:E8CC $8000 is the start of the next bank
 # A fault of the game: 80:C33C calls 80:C41F with an 8-bit accumulator when $125D is not 0
 80:C431 runs with an 8-bit accumulator then: the constant is one byte short

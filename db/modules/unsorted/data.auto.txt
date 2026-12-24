@@ -36,6 +36,7 @@
 83:F3F4 +$3 ptr24  # ptrfield, seeds.txt:308
 83:F3F8 +$3 ptr24  # ptrfield, seeds.txt:308
 83:F3FC +$3 ptr24  # ptrfield, seeds.txt:308
+83:F408 +$8 ptr16 bank=96  # ptrfield, seeds.txt:999
 84:8F10 +$150 ptr16  # ptrfield, seeds.txt:865
 84:8F10 +$150 ptr16 bank=84  # stats: table of the IP skills
 84:B7AF +$2 ptr16 bank=84  # ptrfield, seeds.txt:991

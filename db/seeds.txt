@@ -882,17 +882,17 @@ unit 86:8AC0-86:8ADA
 unit 86:8D93-86:8DBB
 unit 86:90AB-86:90C0
 unit 86:AE97-86:AEB1
-unit 86:B024-86:B039
-unit 86:B1B1-86:B1DE
+unit 86:B020-86:B039
+unit 86:B1AD-86:B1DE
 unit 86:B448-86:B450
-unit 86:B5D6-86:B5DF
-unit 86:B736-86:B748
-unit 86:B839-86:B857
-unit 86:BBFD-86:BC0F
-unit 86:BEDD-86:BEE6
-unit 86:BFE2-86:BFEB
-unit 86:C020-86:C02C
-unit 86:C0A3-86:C0AC
+unit 86:B5D2-86:B5DF
+unit 86:B732-86:B748
+unit 86:B835-86:B857
+unit 86:BBF9-86:BC0F
+unit 86:BED9-86:BEE6
+unit 86:BFDE-86:BFEB
+unit 86:C01C-86:C02C
+unit 86:C09F-86:C0AC
 unit 86:CE32-86:CE68
 unit 86:D26B-86:D271
 unit 86:D2D0-86:D2D6
@@ -992,3 +992,8 @@ ptrfield 84:B7AF ptr16 bank=84 stride=6 count=7
 ptrfield 84:B807 ptr24
 # The palettes of the party in a fight; a place without a hero has the number $FF and reads in the table behind (81:8570)
 unit 97:B411-97:B518
+unit 86:AF6D-86:AF71
+unit 86:AFDD-86:AFE1
+# Found with the job lists: an HDMA table with one address, and the palettes of four figures (83:E4B5)
+ptrfield 80:BB63 ptr16 bank=80
+ptrfield 83:F408 ptr16 bank=96 stride=2 count=4
