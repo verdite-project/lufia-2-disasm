@@ -116,24 +116,26 @@ def map_jobs(rom):
 
 
 COMMANDS = 0x80CA14
-# commands that stand in the middle of a text and cannot begin one: the interpreter is lost (BRK, then Reset)
-AWAY = {"command_02", "command_02b", "command_04b"}
 
 
 def command_jobs(rom):
+    """A command that stands inside of a text (a new line, `choose` ...) cannot begin a script: its job starts with the command that opens the text.
+    A text said by a person ($13) needs that person on the map, and many come only in the course of the scene. So such a text is taken only
+    if there is no other, and then once."""
     where = {}
     for m in range(MAPS):
         for t, n, a in rom.ev.entries(m):
-            if (m, t, n) in events.NO_SCRIPT:
-                continue
-            for p, (c, b) in rom.ev.walk(a, rom.ev.base(m)).items():
-                where.setdefault((c, b[1]) if c == 0x5B else (c,), {}).setdefault(m, p)
+            places = rom.ev.walk_texts(a, rom.ev.base(m))
+            for p, (c, b, first) in places.items():
+                said = p != first and places[first][0] == 0x13
+                found = where.setdefault((c, b[1]) if c == 0x5B else (c,), {})
+                if m not in found or found[m][0] > said:
+                    found[m] = said, first
     for c in sorted(where):
-        ms = sorted(where[c].items())
+        ms = sorted((m, first) for m, (said, first) in where[c].items() if not said)
+        ms = ms or sorted((m, first) for m, (said, first) in where[c].items())[:1]
         for k, (m, p) in enumerate(ms[:1] + ms[-1:] if len(ms) > 1 else ms):
             i = "command_%s%s" % ("_".join("%02X" % v for v in c), "b" * k)
-            if i in AWAY:
-                continue
             yield job(i, dict({"warp": "%02X" % m, "at": at(rom, m), "command": "%06X" % p}, **({"from": "00"} if m == 0xF0 else {})), 800, [{"map": "%02X" % m}, {"exec": "80:%04X" % rom.word(COMMANDS, c[0])}],
                       profile="keys", seed=c[0] + k, input_after=90, runs=not (m == 2 and c in ((0x57,), (0x5B, 3))))
 
@@ -231,8 +233,6 @@ def shop_jobs(rom):
     seen = set()
     for m in range(MAPS):
         for t, n, a in rom.ev.entries(m):
-            if (m, t, n) in events.NO_SCRIPT:
-                continue
             for p, (c, b) in sorted(rom.ev.walk(a, rom.ev.base(m)).items()):
                 if c == 0x18 and b[1] not in seen:
                     seen.add(b[1])
