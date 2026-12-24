@@ -36,6 +36,8 @@ def parts(build):
     yield "text", [py, "tools/formats/text/cli.py", "verify", "--build-dir", build + "-text"]
     yield "text-edits", [py, "tools/formats/text/cli.py", "errors"]
     yield "font", [py, "tools/formats/font/cli.py", "verify", "--build-dir", build + "-font"]
+    yield "menu", [py, "tools/formats/menu/cli.py", "verify", "--build-dir", build + "-menu"]
+    yield "menu-edits", [py, "tools/formats/menu/menutest.py", "errors", "--build-dir", build + "-menu-errors"]
     yield "build", [py, "tools/build.py", "--build-dir", build]
     for name in test_classes():
         yield "unit-" + name.split(".tests.")[-1], [py, "-m", "unittest", name]

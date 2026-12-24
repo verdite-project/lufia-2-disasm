@@ -1,0 +1,23 @@
+# db/assets/menu.txt -- the tables of the menus and the title, rebuilt by tools/formats/menu/cli.py from assets/menu/ (docs/formats/menu.md).
+!build {python} tools/formats/menu/cli.py build --build-dir {build}
+
+82:827E  +$64  {build}/assets/menu/frame.bin  label=Window_Shapes
+86:8726  +$1A  {build}/assets/menu/title_speeds.bin  label=Title_BandSpeeds
+86:8A17  +$2A  {build}/assets/menu/title_bands.bin  label=Title_Bands1
+86:8A5B  +$2C  {build}/assets/menu/title_sizes.bin  label=Title_SizeLimits
+86:8A87  +$95  {build}/assets/menu/title_pictures.bin  label=Title_TrailPictures
+86:8D93  +$28  {build}/assets/menu/lists.bin  label=List_Layouts
+8E:CB9F  +$47  {build}/assets/menu/letters.bin  label=Name_Letters
+8E:D8E3  +$2E  {build}/assets/menu/hero_places.bin  label=HeroPlaces_Main
+8E:D911  +$98  {build}/assets/menu/title_lights.bin  label=Title_Lights
+8E:D9A9  +$8E2  {build}/assets/menu/sprites.bin  label=Sprite_Kinds
+8E:E28B  +$1BC  {build}/assets/menu/text_rows.bin  label=TextRows_Main
+8E:E447  +$11  {build}/assets/menu/bands.bin  label=Hdma_InfoSprites
+8E:E458  +$73  {build}/assets/menu/capsule_rules.bin  label=Capsule_MarkPlaces
+8E:E4D8  +$56  {build}/assets/menu/popup.bin  label=Popup_Heights
+8E:E55E  +$20  {build}/assets/menu/sorting.bin  label=Bag_SortFlags
+8E:E57E  +$44  {build}/assets/menu/text_rows_index.bin  label=Menu_WindowScroll
+95:FF16  +$D8  {build}/assets/menu/wishes.bin  label=Capsule_WishLists
+97:FDA0  +$46  {build}/assets/menu/key_items.bin  label=Item_KeyItems
+A6:F518  +$F5  {build}/assets/menu/cursors.bin  label=Cursor_Records
+A6:FA8D  +$80  {build}/assets/menu/glow.bin  label=CapsuleChange_GlowMap

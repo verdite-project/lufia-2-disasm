@@ -1,0 +1,72 @@
+# A record of Cursor_Records: where a cursor stands and how far it goes
+struct CursorRecord size=7
+  $00 1 left
+  $01 1 top
+  $02 1 columns
+  $03 1 rows
+  $04 1 columnWidth
+  $05 1 rowHeight
+  $06 1 kind               note=cursorFlags; bit 0: a list that glides
+end
+
+# A record of List_Layouts: a list that glides in its window
+struct ListLayout size=8
+  $00 1 rows
+  $01 1 firstLine          note=line of the screen where the table is changed
+  $02 1 rowLine            note=line of the first row
+  $03 1 lastScroll
+  $04 1 tableStart         note=place in the table of the text rows
+  $05 1 tableEnd
+  $06 1 mapRow             note=first row in the map
+  $07 1 columns
+end
+
+# What the page of the files shows of one
+struct FileSummary size=$12
+  $00 1 count              note=heroes of the party, 0: no file
+  $01 6 name
+  $07 4 heroes
+  $0B 4 levels
+  $0F 1 minutes
+  $10 1 hours
+  $11 1 flags
+end
+
+struct Star size=4
+  $00 2 radius
+  $02 1 angle              note=in steps of 2 degrees
+  $03 1 height             note=how far up and down it swings
+end
+
+# The hero in a shop: a scratch cell of the record tells whether the ware fits
+struct ShopHero include=Fighter size=$BE
+  $48 1 wareSlot           note=shopSlotOffset
+  $49 1 wearsWare          note=0 cannot wear it, 1 can, 2 wears it
+end
+
+# A record of Capsule_Records (docs/formats/stats.md)
+struct CapsuleRecord size=$2B
+  $00 13 name
+  $0D 1 form
+  $0E 1 element
+  $0F 3 skills
+  $12 3 bondSkills
+  $15 1 maxHp              note=from here to magicResist: the value at level 1
+  $16 1 attack
+  $17 1 defence
+  $18 1 strength
+  $19 1 agility
+  $1A 1 intelligence
+  $1B 1 guts
+  $1C 1 magicResist
+  $1D 1 growMaxHp          note=from here to growMagicResist: row of Capsule_Growth
+  $1E 1 growStrength
+  $1F 1 growAgility
+  $20 1 growIntelligence
+  $21 1 growGuts
+  $22 1 growMagicResist
+  $23 2 script6
+  $25 2 turnScript
+  $27 2 struckScript
+  $29 2 script5
+end
