@@ -1,0 +1,79 @@
+# From the first moment of control: every line of the menu, with the party as it is on the first day; then the menu closed.
+include start.inp
+press X 4 80
+mark item               # ITEM: list, sorting, a look at the pages, away
+press A 4 60
+press Right 4 30
+press A 4 30
+press Right 4 30
+press A 4 40
+press Down 4 20
+press A 4 40
+press B 4 40
+press B 4 40
+press B 4 60
+mark spell              # SPELL
+press Down 4 20
+press A 4 60
+press A 4 60
+press B 4 60
+press B 4 40
+mark equip              # EQUIP
+press X 4 80
+press Down 4 20
+press Down 4 20
+press Down 4 20
+press A 4 80
+press A 4 40
+press A 4 40
+press B 4 40
+press Down 4 20
+press A 4 40
+press B 4 40
+press B 4 40
+press B 4 60
+press B 4 60
+mark status             # STATUS
+press X 4 80
+press Right 4 20
+press A 4 80
+press A 4 60
+press Right 4 40
+press B 4 60
+press B 4 60
+mark change             # CHANGE (the order of the party)
+press X 4 80
+press Right 4 20
+press Down 4 20
+press A 4 80
+press A 4 40
+press B 4 60
+press B 4 60
+mark config             # CONFIG
+press X 4 80
+press Right 4 20
+press Down 4 20
+press Down 4 20
+press A 4 80
+repeat 8
+press Right 4 20
+press Left 4 20
+press Down 4 20
+end
+press B 4 60
+press B 4 60
+mark scenario           # SCENARIO
+press X 4 80
+press Right 4 20
+press Down 4 20
+press Down 4 20
+press Down 4 20
+press A 4 80
+press Right 4 60
+press A 4 60
+press B 4 60
+press B 4 60
+press B 4 60
+mark done
+hold Left 30
+wait 20
