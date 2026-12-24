@@ -8,7 +8,7 @@ from snesdis.c816 import to_off
 TREASURES, COMMON, KEPT, RARE = 0x91FFCA, 0x91FFDC, 0x94EEA0, 0x94F13D
 CHESTS = (("treasure", TREASURES, 9, "The treasures that lie only in the cave: 5 of 256 floors have one of them, each comes once."),
           ("common", COMMON, 9, "58 of 256 chests: one of these, those in the middle more often; and every spell that the party knows already."),
-          ("kept", KEPT, 41, "5 of 256 chests, the blue ones: they may leave the cave. The party may also take them into it."),
+          ("kept", KEPT, 41, "5 of 256 chests, drawn with another picture: they may leave the cave. The party may also take them into it."),
           ("rare", RARE, 31, "36 of 256 chests: one of these."))
 PAIRS, PAIR_COUNT = 0x94D95C, 101
 LOOKS, MONSTERS = 0x94DDF6, 192

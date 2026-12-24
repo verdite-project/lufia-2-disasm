@@ -6,16 +6,17 @@
 83:99C8 head In: B = x, A = y. Out: tileX, tileY, Y = offset of the cell in the made map; A is 16 bits wide. Called with jsr.
 83:99C8 head Needs 8-bit A and 16-bit index. Clobbers A, Y, $54-$55, $8F, $91.
 83:99D3 head In: tileX, tileY. Out: carry set if it is one of the squares round the place of arrival or an enemy stands
-83:99D3 head there. Keeps X. Called with jsr. Needs 8-bit A and 16-bit index. Clobbers A.
+83:99D3 head there. (For the shapes 16x32 and 32x32 it also compares tileX with one more than the shape, not with one more
+83:99D3 head than the enemy's x.) Keeps X. Called with jsr. Needs 8-bit A and 16-bit index. Clobbers A.
 83:9A1C head Puts an enemy at tileX, tileY, 20 at most. Its kind is one of the six that CaveEnemySteps has for the floor, its
 83:9A1C head look comes from EnemyLooks. Keeps X. Called with jsr. Needs 8-bit A and 16-bit index. Clobbers A, Y, $54.
-83:9A6B head In: tileX, tileY. Out: carry set if a chest is there or beside, above or below. Called with jsr. Needs 8-bit A
-83:9A6B head and 16-bit index. Clobbers A, X, $54-$55.
+83:9A6B head In: tileX, tileY. Out: carry set if a chest is there, one square to the left or above, or two squares to the
+83:9A6B head right or below (meant: one). Called with jsr. Needs 8-bit A and 16-bit index. Clobbers A, X, $54-$55.
 83:9A9F head In: $54 = x, $55 = y. Out: carry set if a chest is there. Called with jsr. Needs 8-bit A and 16-bit index.
 83:9A9F head Clobbers A, X.
 83:9ABC head Puts a chest somewhere into a block of 2 * 2 cells, 8 at most. In: A = its upper left cell. Out: carry set if it
-83:9ABC head does not fit: too many, taken, the stairs, or beside another chest. Called with jsr. Needs 8-bit A and 16-bit
-83:9ABC head index. Clobbers A, X, Y, $54-$55, $8F, $91.
+83:9ABC head does not fit: too many, taken, the stairs, or near another chest (Floor_HasChestNear). Called with jsr. Needs
+83:9ABC head 8-bit A and 16-bit index. Clobbers A, X, Y, $54-$55, $8F, $91.
 83:9B18 head Clears bits 6 and 7 of all cells of roomGrid. Called with jsr. Needs 8-bit A and 16-bit index. Clobbers A, X.
 83:9B27 head Out: roomCellCount = cells that belong to a room. Called with jsr. Needs 8-bit A and 16-bit index. Clobbers A,
 83:9B27 head X.

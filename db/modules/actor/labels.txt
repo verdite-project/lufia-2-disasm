@@ -40,6 +40,9 @@
 83:AC0C data Unused_SpriteHighMasks
 83:AC10 data SpriteHighBits
 83:AC14 data FrameTables
+83:AC1A data FramesStill
+83:AC3A data FramesTwo
+83:AC5A data FramesSix
 83:AC7A routine Sprites_HideAll
 83:C7F8 routine Person_Behave
 83:C85A entry Behave_Next

@@ -384,7 +384,7 @@ class Floor:
             return True
         for i in range(max(self.enemies, 1)):
             ex, ey = self.bank[ENEMY_X + i], self.bank[ENEMY_Y + i]
-            wide = self.enemy_width.get(i, 0)                   # a fault of the game: it adds 1 to the width, not to the place
+            wide = self.enemy_width.get(i, 0)                   # as the game does it: one more than the shape, not than the place
             if ey == y and (ex == x or wide & 1 and wide + 1 == x):
                 return True
         return False

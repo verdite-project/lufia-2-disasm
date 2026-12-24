@@ -27,8 +27,8 @@ python tools/formats/sprites/cli.py errors        wrong files must give their me
 | 1 | palette, 0 to 7 |
 | 2-4 | address of the picture |
 
-`still` shows one frame. `two` has two frames that change while the person stands or walks. `six` has two frames each for down, up and to the
-side; the frames to the right are those to the left, mirrored. Poses add a multiple of six, so a figure with many gestures reads on behind its six frames;
+`still` shows one frame. `two` has two frames that change while the person stands or walks. `six` has two frames each for down, left and
+up; the frames to the right are those to the left, mirrored. Poses add a multiple of six, so a figure with many gestures reads on behind its six frames;
 in the ROM these frames are the next picture.
 
 A record of an effect (83:F388) has four bytes: the address of the picture, then the shape in the upper and the palette in the lower half of a byte.

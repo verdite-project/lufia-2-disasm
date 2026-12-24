@@ -69,6 +69,10 @@
 83:AC0C head All but the two bits of a sprite in a byte of spriteTableHigh; nothing reads them.
 83:AC10 head Bit 8 of x of the four sprites in a byte of spriteTableHigh.
 83:AC14 head Frame of a sheet by personHeading, for each kind of a look (bits 3 and 4 of its first byte).
+83:AC1A head One frame for everything.
+83:AC3A head Two frames in turn, whatever the direction.
+83:AC5A head Two frames each for down, left and up; for right those of left with bit 7, mirrored. Poses of 8 and more go on
+83:AC5A head behind them in the sheet.
 83:AC7A head Moves all sprites off the screen. All registers are kept. Called with jsl. Any widths.
 83:C7F8 head The next command of a person's behaviour, unless a motion still runs. A person of a dungeon waits here for the
 83:C7F8 head party: it goes on only when Persons_LetAct has set bit 6 of its flags. Free moves (bits 0 to 2 of personForm)
