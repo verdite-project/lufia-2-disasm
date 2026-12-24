@@ -47,7 +47,7 @@ CASES = [
     ("a broken screen", change(SCREEN, r"</map>", ""), "no TMX file"),
     ("another tileset", change(SCREEN, r'firstgid="1025"', 'firstgid="1000"'), "eight tilesets must stay"),
     ("no picture", lambda top: os.remove(os.path.join(top, "tiles", "slot.png")), "slot.png is missing"),
-    ("half a picture", half, "slot.png is cut off"),
+    ("half a picture", half, "slot.png: the PNG file is cut off or damaged"),
     ("a colour missing", change("palettes/slot.gpl", r"^ *\d+ +\d+ +\d+\t9,.*\n", ""), "must keep its 128 colours, not 127"),
     ("an unknown symbol", change(SLOTS, r"^(Slot_ReelStrips 0  )\w+", r"\1plum"), "'plum' is none of seven"),
     ("a reel too short", change(SLOTS, r"^(Slot_ReelStrips 0  )\w+ ", r"\1"), "28 values, not 29"),
