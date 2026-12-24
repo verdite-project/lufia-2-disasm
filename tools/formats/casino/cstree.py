@@ -10,7 +10,6 @@ The tables are in cstables.py.
 import collections
 import os
 import re
-import zlib
 import sys
 import xml.etree.ElementTree as ET
 
@@ -190,10 +189,7 @@ def load_screen(path, have):
 
 
 def load_tiles(path, top):
-    try:
-        return mptiles.load(path, "4", top=top)
-    except zlib.error:
-        raise MapError("%s is cut off or damaged" % path) from None
+    return mptiles.load(path, "4", top=top)
 
 
 def write_tree(t, top, look=True):

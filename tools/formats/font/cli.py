@@ -19,7 +19,6 @@ import argparse
 import os
 import shutil
 import sys
-import zlib
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 if os.path.dirname(os.path.dirname(HERE)) not in sys.path:
@@ -82,8 +81,6 @@ def read(top, sheet):
     path = os.path.join(top, name + ".png")
     try:
         wide, tall, dots = png.read(path)[:3]
-    except zlib.error:
-        raise FontError("%s.png is cut off or damaged" % name) from None
     except (OSError, ValueError, IndexError, TypeError) as e:
         raise FontError("%s.png: %s" % (name, str(e).replace(path, "").lstrip(": ") or "not a PNG file")) from None
     if (wide, tall) != shape(sheet):
