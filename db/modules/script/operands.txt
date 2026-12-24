@@ -1,0 +1,10 @@
+# The records of the maps count from the start of the file: word below $8000 and bank, to which these are added.
+80:BEBE .loword(Script_Maps)
+80:BECB ^Script_Maps
+80:BEDF .loword(Script_Maps)
+# The words of the dictionary count from its start.
+80:9E70 .loword(Text_Dictionary)
+80:9E79 ^Text_Dictionary
+# The first address of a bank, not a place in this one.
+80:C0CC $8000
+80:C10B $8000

@@ -1,0 +1,3 @@
+80:C89E .loword(Script_Maps)
+80:C8AD ^Script_Maps
+80:C950 .loword(Script_Maps)

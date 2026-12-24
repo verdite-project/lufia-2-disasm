@@ -1,0 +1,4 @@
+# db/assets/font.txt -- the font of the dialogue, rebuilt by tools/formats/font/cli.py from assets/font/font.png (docs/formats/text.md).
+!build {python} tools/formats/font/cli.py build --build-dir {build}
+
+9A:F970  +$690  {build}/assets/font/font.bin  label=Text_Font

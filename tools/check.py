@@ -29,6 +29,13 @@ def parts(build):
     yield "packing", [py, "tools/formats/packing.py", "verify"]
     yield "sound", [py, "tools/formats/sound/cli.py", "verify", "--build-dir", build + "-sound"]
     yield "sound-edits", [py, "tools/formats/sound/selftest.py", "errors"]
+    yield "script", [py, "tools/formats/script/cli.py", "verify", "--build-dir", build + "-script"]
+    yield "script-docs", [py, "tools/formats/script/cli.py", "docs", "--check"]
+    yield "script-handlers", [py, "tools/formats/script/cli.py", "handlers"]
+    yield "script-edits", [py, "tools/formats/script/scripttest.py", "errors"]
+    yield "text", [py, "tools/formats/text/cli.py", "verify", "--build-dir", build + "-text"]
+    yield "text-edits", [py, "tools/formats/text/cli.py", "errors"]
+    yield "font", [py, "tools/formats/font/cli.py", "verify", "--build-dir", build + "-font"]
     yield "build", [py, "tools/build.py", "--build-dir", build]
     for name in test_classes():
         yield "unit-" + name.split(".tests.")[-1], [py, "-m", "unittest", name]
