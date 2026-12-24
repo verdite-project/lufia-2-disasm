@@ -1,0 +1,52 @@
+80:BCE4 head Shows letter letterCode and leaves for the next frame. In: Y = place of the letter. The first letter of a line sends
+80:BCE4 head the line in front of it. With bit 4 of scriptState, a letter of the hero's name, Y only goes one on; otherwise by
+80:BCE4 head Script_ReadByte. Sets the time to the next letter (textSpeed), and lets every second letter sound with textVoice,
+80:BCE4 head unless that is 0 or frameStyle is $10. 8-bit A, 16-bit index, D = 0.
+80:BD38 head Draws letter letterCode and has the 32 bytes of its two tiles sent to the picture memory in the next vertical blank
+80:BD38 head (channel 0). 8-bit A, 16-bit index, D = 0; clobbers A, X, Y.
+80:C1DF head textVoice = $45 + bits 5-7 of 7E:1291 of the speaker, if speaker is not $FF and the person is there. Called with
+80:C1DF head jsl; 8-bit A, 16-bit index, D = 0; clobbers A, X, $54.
+80:C1FD head Closes the window of a dialogue, if one is open and the text is none over the whole picture. 8-bit A, 16-bit index,
+80:C1FD head D = 0; clobbers A, X.
+80:C21A head Counts 7F:D0C1 down, if it is not $FF; at 0 the window closes, and bits 5 and 7 of textState with it. 8-bit A, D =
+80:C21A head 0; clobbers A, X.
+80:C23D head Opens the window for the text that was measured, or, with bit 1 of textStyle, the page over the whole picture. 8-bit
+80:C23D head A, 16-bit index, D = 0. Keeps Y and DB; clobbers A, X.
+80:C2A1 head The page over the whole picture: lines of textWidth letters in the middle, two tiles for each letter from tile $100
+80:C2A1 head on. Waits two frames. 8-bit A, 16-bit index, D = 0; clobbers A, X, Y.
+80:C305 head Draws the frame with the size textWidth, textLines into the map of the text background at 7E:3000. With windowPlace
+80:C305 head = 0 it stands below or above the speaker, by the side it looks to and the room there is, and gets the tail that
+80:C305 head points at it. 8-bit A, 16-bit index, D = 0. Leaves DB = $7E; clobbers A, X, Y, $4E-$66.
+80:C514 head Four forms of the tail: six tiles each, in two columns
+80:C52C head Draws the upper or the lower edge. In: 16-bit A = tile of the corner with its bits, X = place in the map, $63 =
+80:C52C head width. Out: X = place of the next row. DB = $7E, D = 0; clobbers A, Y.
+80:C557 head In: 16-bit A = column, row in the upper byte. Out: A = their place in the map of a background, 2 * column + 64 *
+80:C557 head row. D = 0; clobbers $4E-$52.
+80:C56E head Puts the tiles of line textLine into the map and has them and the map of the line sent (channels 1 and 2); textLine
+80:C56E head + 1. Any widths, D = 0; clobbers A, X, $54-$57.
+80:C5DD head Writes the numbers of the tiles of line textLine into the map at 7E:3000. Out: $54 = first tile, $56 = place of the
+80:C5DD head line in the map. D = 0; leaves 8-bit A; clobbers A, X, Y.
+80:C61D head Empties $144 bytes of 7E:X and has the first $100 of them sent to word Y of the picture memory. Any widths; keeps
+80:C61D head the flags; clobbers A, X, Y.
+80:C652 head Reads the text at Y up to its end. Out: textWidth = letters of the longest line, textLines = lines; scriptPos = Y as
+80:C652 head it was. Y and DB as they were. 8-bit A, 16-bit index, D = 0; clobbers A, X, $54-$57.
+80:C744 head For the commands $00 to $0F of a text: how many bytes follow
+80:C764 head ... by how much the line gets wider
+80:C765 head ... and whether the line ends
+80:C784 head Fills the buffer of the tiles of a text at 7E:D000 with the empty letter of textColour and starts it anew. Called
+80:C784 head with jsl; any widths; keeps DB and the flags; clobbers A, X.
+80:C7BE head The two planes of an empty letter, by textColour
+80:C7C2 head Draws letter letterCode, 16 rows of 8 dots, to letterTiles in bank $7E; the second plane is full or empty by
+80:C7C2 head textColour. Code $10 is the blank, codes below $20 are not drawn. Out: sentTiles = where it begins, letterTiles
+80:C7C2 head behind it. Called with jsl; D = 0, 8-bit A, 16-bit index; keeps DB and the flags; clobbers A, X, Y, $57, $58.
+80:C815 head The second plane, by textColour
+80:C817 head In: A = buttons, as in the upper byte of the pad: B, Y, select, start, up, down, left, right. Out: those of them
+80:C817 head that are set in 7E:0047, which are taken out of 7E:004B; Z when none. 8-bit A, D = 0.
+80:C81E head The same for the lower byte (A, X, L, R) with 7E:0046 and 7E:004A.
+80:C825 head Shows the name of the map when one enters it, if it is another one than that of the map before; in the Ancient Cave
+80:C825 head the text at 85:8019 with the number of the floor. Called with jsl; any widths, D = 0; leaves 8-bit A, 16-bit index.
+80:C825 head Clobbers A, X, Y. The flags pushed at its start are taken back into DB, which is then no bank anybody chose.
+80:C8D5 head Shows the text at scriptPos in a window in the middle of the row that windowPlace gives, for $78 frames. Letters and
+80:C8D5 head $0A (copy from the names of the maps) only. Called with jsl; 8-bit A, 16-bit index, D = 0; clobbers A, X, Y, DB.
+80:C9C0 head Writes the name at 87:8000 + X with its copies out to 7E:Y, with a 0 behind it. A copy has 12 bits for its place in
+80:C9C0 head the file. Called with jsl; any widths, D = 0; keeps DB and the flags; clobbers A, X, Y, $54-$56.

@@ -1,0 +1,44 @@
+# The interpreter of the event scripts (docs/script.md)
+7E:05A8 1 cameraSpeed
+7E:05FA 40 personNumber  note=by slot; $FF: free. 0-6 heroes, 7 capsule monster, $10-$4F travelling persons, $50 and up the map's
+7E:0622 40 personFlags   note=bit 0 stopped, 1, 2 not to be seen, 3 walks, 7 on a path
+7E:05D2 40 personLook
+7E:066A 40 personHeading
+7E:0692 40 personFacing  note=0 down, 2, 4 up, 6
+7E:06BA 40 personX       note=in tiles
+7E:06E2 40 personY
+7E:070A 40 personBehaviour
+7E:077E 32 flags         note=256 flags of the story, bit n % 8 of byte n / 8
+7E:079E 16 scriptVariables   note=14 of them are used
+7E:099B 1 scriptState    note=bit 0 in a text, 1 waits for a button, 3 waits for the button that closes the last window, 4 hero's name, 5 waits for time, 7 runs
+7E:099C 1 textState      note=bit 0 window open, 1 lines to choose from, 2 the text is a choice, 3 delay runs, 4 line not sent yet, 5 window with a time, 6 enter script, 7 next text needs no button
+7E:099D 1 songPlaying
+7E:099E 2 scriptBase     note=address of the scripts of the map, from which their words count
+7E:09A0 1 scriptBank
+7E:09A6 1 partyFlags     note=bit 0: the party does not follow
+7E:09A7 1 textStyle      note=bit 1: page over the whole picture
+7E:09AB 1 speaker        note=number of a person, $FF: nobody
+7E:09AC 1 nextSpeaker    note=of the text behind a button
+7E:09B7 3 scriptPos      note=place of the command that runs or runs again
+7E:0A8A 3 gold
+7E:0B52 1 textSpeed      note=frames between two letters
+7E:0BAD 12 heroName      note=of the first hero, up to 0
+7E:120A 1 placeX         note=answer of the readers of the map's tables
+7E:120B 1 placeY
+7E:1252 3 wordReturn     note=place behind a word of the dictionary; bank 0: not in one
+7E:1257 3 copyReturn     note=place behind a copy; bank 0: not in one
+7E:125A 1 copyLettersLeft
+7E:1260 1 textVoice      note=sound of the letters; 0: none
+7E:1261 2 effectFlags    note=first byte: bit 3 camera goes to an aim, 6 stop it, 7 fixed colour runs; the others: docs/script-commands.md
+7E:1265 1 autoPageTime
+7E:1266 1 autoPageCount
+7E:1267 1 conditionResult
+7E:1269 1 waitedPerson
+7E:126A 1 choiceRow
+7E:126B 3 choiceTable    note=place of the first label of a choice
+7E:126E 1 choiceCount
+7E:126F 1 delayCount
+7F:D0FF 1 textDelay
+7F:D0C0 1 voiceToggle
+7F:D0C1 1 windowTime     note=frames until the window closes by itself; $FF: none
+7F:F8A0 1 battleGround
