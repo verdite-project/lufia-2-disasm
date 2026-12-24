@@ -1,298 +1,298 @@
 # Pointer fields derived by tools/dis/reloc.py (toolkit/snesdis/model/ptrs.py) -- do not edit.
 # Words/longs inside data or codec ranges that the generator writes as label references.
-86:CE38 +$3 ptr24  # ptrfield, trace.txt:271
-86:CE3B +$3 ptr24  # ptrfield, trace.txt:272
-86:CE3E +$3 ptr24  # ptrfield, trace.txt:273
-86:CE41 +$3 ptr24  # ptrfield, trace.txt:274
-86:CE4A +$3 ptr24  # ptrfield, trace.txt:275
-86:CE4D +$3 ptr24  # ptrfield, trace.txt:276
-86:CE50 +$3 ptr24  # ptrfield, trace.txt:277
-86:CE53 +$3 ptr24  # ptrfield, trace.txt:278
-86:CE5C +$3 ptr24  # ptrfield, trace.txt:279
-86:CE5F +$3 ptr24  # ptrfield, trace.txt:280
-86:CE62 +$3 ptr24  # ptrfield, trace.txt:281
-86:CE65 +$3 ptr24  # ptrfield, trace.txt:282
-86:DC59 +$A ptr16 bank=86  # ptrfield, trace.txt:89
-86:DC6D +$A ptr16 bank=86  # ptrfield, trace.txt:90
-86:DC8F +$A ptr16 bank=86  # ptrfield, trace.txt:91
-86:DD07 +$A ptr16 bank=86  # ptrfield, trace.txt:92
-86:DD31 +$A ptr16 bank=86  # ptrfield, trace.txt:93
-86:DD55 +$A ptr16 bank=86  # ptrfield, trace.txt:94
-86:DDA3 +$A ptr16 bank=86  # ptrfield, trace.txt:95
-86:DDE3 +$A ptr16 bank=86  # ptrfield, trace.txt:96
-86:DE39 +$A ptr16 bank=86  # ptrfield, trace.txt:97
-86:DE81 +$A ptr16 bank=86  # ptrfield, trace.txt:98
-86:DECF +$A ptr16 bank=86  # ptrfield, trace.txt:99
-86:DF1D +$A ptr16 bank=86  # ptrfield, trace.txt:100
-86:DF4F +$A ptr16 bank=86  # ptrfield, trace.txt:101
-86:DF71 +$A ptr16 bank=86  # ptrfield, trace.txt:102
-86:DF93 +$A ptr16 bank=86  # ptrfield, trace.txt:103
-86:DFDF +$A ptr16 bank=86  # ptrfield, trace.txt:104
-86:E001 +$A ptr16 bank=86  # ptrfield, trace.txt:105
-86:E01D +$A ptr16 bank=86  # ptrfield, trace.txt:106
-86:E04F +$A ptr16 bank=86  # ptrfield, trace.txt:107
-86:E0A3 +$A ptr16 bank=86  # ptrfield, trace.txt:108
+86:CE38 +$3 ptr24  # ptrfield, trace.txt:270
+86:CE3B +$3 ptr24  # ptrfield, trace.txt:271
+86:CE3E +$3 ptr24  # ptrfield, trace.txt:272
+86:CE41 +$3 ptr24  # ptrfield, trace.txt:273
+86:CE4A +$3 ptr24  # ptrfield, trace.txt:274
+86:CE4D +$3 ptr24  # ptrfield, trace.txt:275
+86:CE50 +$3 ptr24  # ptrfield, trace.txt:276
+86:CE53 +$3 ptr24  # ptrfield, trace.txt:277
+86:CE5C +$3 ptr24  # ptrfield, trace.txt:278
+86:CE5F +$3 ptr24  # ptrfield, trace.txt:279
+86:CE62 +$3 ptr24  # ptrfield, trace.txt:280
+86:CE65 +$3 ptr24  # ptrfield, trace.txt:281
+86:DC59 +$A ptr16 bank=86  # ptrfield, trace.txt:88
+86:DC6D +$A ptr16 bank=86  # ptrfield, trace.txt:89
+86:DC8F +$A ptr16 bank=86  # ptrfield, trace.txt:90
+86:DD07 +$A ptr16 bank=86  # ptrfield, trace.txt:91
+86:DD31 +$A ptr16 bank=86  # ptrfield, trace.txt:92
+86:DD55 +$A ptr16 bank=86  # ptrfield, trace.txt:93
+86:DDA3 +$A ptr16 bank=86  # ptrfield, trace.txt:94
+86:DDE3 +$A ptr16 bank=86  # ptrfield, trace.txt:95
+86:DE39 +$A ptr16 bank=86  # ptrfield, trace.txt:96
+86:DE81 +$A ptr16 bank=86  # ptrfield, trace.txt:97
+86:DECF +$A ptr16 bank=86  # ptrfield, trace.txt:98
+86:DF1D +$A ptr16 bank=86  # ptrfield, trace.txt:99
+86:DF4F +$A ptr16 bank=86  # ptrfield, trace.txt:100
+86:DF71 +$A ptr16 bank=86  # ptrfield, trace.txt:101
+86:DF93 +$A ptr16 bank=86  # ptrfield, trace.txt:102
+86:DFDF +$A ptr16 bank=86  # ptrfield, trace.txt:103
+86:E001 +$A ptr16 bank=86  # ptrfield, trace.txt:104
+86:E01D +$A ptr16 bank=86  # ptrfield, trace.txt:105
+86:E04F +$A ptr16 bank=86  # ptrfield, trace.txt:106
+86:E0A3 +$A ptr16 bank=86  # ptrfield, trace.txt:107
 86:EBA7 +$5E ptr16 bank=86  # loaded at 86:E18F into pointer $0000
-86:EBA7 +$5E ptr16 bank=86  # ptrfield, trace.txt:109
-86:EC05 +$8 ptr16 bank=86  # ptrfield, trace.txt:110
-86:EC0D +$8 ptr16 bank=86  # ptrfield, trace.txt:111
-86:EC15 +$8 ptr16 bank=86  # ptrfield, trace.txt:112
-86:EC1D +$8 ptr16 bank=86  # ptrfield, trace.txt:113
-86:EC25 +$8 ptr16 bank=86  # ptrfield, trace.txt:114
-86:EC2D +$8 ptr16 bank=86  # ptrfield, trace.txt:115
-86:EC35 +$8 ptr16 bank=86  # ptrfield, trace.txt:116
-86:EC3D +$8 ptr16 bank=86  # ptrfield, trace.txt:117
-86:EC45 +$2 ptr16 bank=86  # ptrfield, trace.txt:118
-86:EC47 +$2 ptr16 bank=86  # ptrfield, trace.txt:119
-86:EC49 +$2 ptr16 bank=86  # ptrfield, trace.txt:120
-86:EC4B +$2 ptr16 bank=86  # ptrfield, trace.txt:121
-86:EC4D +$2 ptr16 bank=86  # ptrfield, trace.txt:122
-86:EC4F +$2 ptr16 bank=86  # ptrfield, trace.txt:123
-86:EC51 +$2 ptr16 bank=86  # ptrfield, trace.txt:124
-86:EC53 +$2 ptr16 bank=86  # ptrfield, trace.txt:125
-86:EC55 +$2 ptr16 bank=86  # ptrfield, trace.txt:126
-86:EC57 +$2 ptr16 bank=86  # ptrfield, trace.txt:127
-86:EC59 +$2 ptr16 bank=86  # ptrfield, trace.txt:128
-86:EC5B +$2 ptr16 bank=86  # ptrfield, trace.txt:129
-86:EC5D +$2 ptr16 bank=86  # ptrfield, trace.txt:130
-86:EC5F +$2 ptr16 bank=86  # ptrfield, trace.txt:131
-86:EC61 +$2 ptr16 bank=86  # ptrfield, trace.txt:132
-86:EC63 +$2 ptr16 bank=86  # ptrfield, trace.txt:133
-86:EC65 +$2 ptr16 bank=86  # ptrfield, trace.txt:134
-86:EC67 +$2 ptr16 bank=86  # ptrfield, trace.txt:135
-86:EC69 +$2 ptr16 bank=86  # ptrfield, trace.txt:136
-86:EC6B +$2 ptr16 bank=86  # ptrfield, trace.txt:137
-86:EC6D +$8 ptr16 bank=86  # ptrfield, trace.txt:138
-86:EC75 +$2 ptr16 bank=86  # ptrfield, trace.txt:139
-86:EC77 +$2 ptr16 bank=86  # ptrfield, trace.txt:140
-86:EC79 +$2 ptr16 bank=86  # ptrfield, trace.txt:141
-86:EC7B +$2 ptr16 bank=86  # ptrfield, trace.txt:142
-86:EC7D +$2 ptr16 bank=86  # ptrfield, trace.txt:143
-86:EC7F +$2 ptr16 bank=86  # ptrfield, trace.txt:144
-86:EC81 +$2 ptr16 bank=86  # ptrfield, trace.txt:145
-86:EC83 +$2 ptr16 bank=86  # ptrfield, trace.txt:146
-86:EC85 +$2 ptr16 bank=86  # ptrfield, trace.txt:147
-86:EC87 +$2 ptr16 bank=86  # ptrfield, trace.txt:148
-86:EC89 +$2 ptr16 bank=86  # ptrfield, trace.txt:149
-86:EC8B +$2 ptr16 bank=86  # ptrfield, trace.txt:150
-86:EC8D +$2 ptr16 bank=86  # ptrfield, trace.txt:151
-86:EC8F +$2 ptr16 bank=86  # ptrfield, trace.txt:152
-86:EC91 +$2 ptr16 bank=86  # ptrfield, trace.txt:153
-86:EC93 +$2 ptr16 bank=86  # ptrfield, trace.txt:154
-86:EC95 +$8 ptr16 bank=86  # ptrfield, trace.txt:155
-86:EC9D +$8 ptr16 bank=86  # ptrfield, trace.txt:156
-86:ECA8 +$2 ptr16 bank=86  # ptrfield, trace.txt:157
-86:ECAD +$2 ptr16 bank=86  # ptrfield, trace.txt:157
-86:ECB5 +$2 ptr16 bank=86  # ptrfield, trace.txt:158
-86:ECBA +$2 ptr16 bank=86  # ptrfield, trace.txt:158
-86:ECC2 +$2 ptr16 bank=86  # ptrfield, trace.txt:159
-86:ECC7 +$2 ptr16 bank=86  # ptrfield, trace.txt:159
-86:ECCF +$2 ptr16 bank=86  # ptrfield, trace.txt:160
-86:ECD4 +$2 ptr16 bank=86  # ptrfield, trace.txt:160
-86:ECDC +$2 ptr16 bank=86  # ptrfield, trace.txt:161
-86:ECE1 +$2 ptr16 bank=86  # ptrfield, trace.txt:161
-86:ECE9 +$2 ptr16 bank=86  # ptrfield, trace.txt:162
-86:ECEE +$2 ptr16 bank=86  # ptrfield, trace.txt:162
-86:ECF6 +$2 ptr16 bank=86  # ptrfield, trace.txt:163
-86:ECFB +$2 ptr16 bank=86  # ptrfield, trace.txt:163
-86:ED03 +$2 ptr16 bank=86  # ptrfield, trace.txt:164
-86:ED08 +$2 ptr16 bank=86  # ptrfield, trace.txt:164
-86:ED10 +$2 ptr16 bank=86  # ptrfield, trace.txt:165
-86:ED15 +$2 ptr16 bank=86  # ptrfield, trace.txt:165
-86:ED1D +$2 ptr16 bank=86  # ptrfield, trace.txt:166
-86:ED22 +$2 ptr16 bank=86  # ptrfield, trace.txt:166
-86:ED2A +$2 ptr16 bank=86  # ptrfield, trace.txt:167
-86:ED2F +$2 ptr16 bank=86  # ptrfield, trace.txt:167
-86:ED37 +$2 ptr16 bank=86  # ptrfield, trace.txt:168
-86:ED3C +$2 ptr16 bank=86  # ptrfield, trace.txt:168
-86:ED44 +$2 ptr16 bank=86  # ptrfield, trace.txt:169
-86:ED49 +$2 ptr16 bank=86  # ptrfield, trace.txt:169
-86:ED4E +$2 ptr16 bank=86  # ptrfield, trace.txt:169
-86:ED53 +$2 ptr16 bank=86  # ptrfield, trace.txt:169
-86:ED5B +$2 ptr16 bank=86  # ptrfield, trace.txt:170
-86:ED60 +$2 ptr16 bank=86  # ptrfield, trace.txt:170
-86:ED65 +$2 ptr16 bank=86  # ptrfield, trace.txt:170
-86:ED6A +$2 ptr16 bank=86  # ptrfield, trace.txt:170
-86:ED6F +$2 ptr16 bank=86  # ptrfield, trace.txt:170
-86:ED77 +$2 ptr16 bank=86  # ptrfield, trace.txt:171
-86:ED7C +$2 ptr16 bank=86  # ptrfield, trace.txt:171
-86:ED81 +$2 ptr16 bank=86  # ptrfield, trace.txt:171
-86:ED86 +$2 ptr16 bank=86  # ptrfield, trace.txt:171
-86:ED8E +$2 ptr16 bank=86  # ptrfield, trace.txt:172
-86:ED93 +$2 ptr16 bank=86  # ptrfield, trace.txt:172
-86:ED98 +$2 ptr16 bank=86  # ptrfield, trace.txt:172
-86:ED9D +$2 ptr16 bank=86  # ptrfield, trace.txt:172
-86:EDA5 +$2 ptr16 bank=86  # ptrfield, trace.txt:173
-86:EDAD +$2 ptr16 bank=86  # ptrfield, trace.txt:174
-86:EDB5 +$2 ptr16 bank=86  # ptrfield, trace.txt:175
-86:EDBD +$2 ptr16 bank=86  # ptrfield, trace.txt:176
-86:EDC5 +$2 ptr16 bank=86  # ptrfield, trace.txt:177
-86:EDCD +$2 ptr16 bank=86  # ptrfield, trace.txt:178
-86:EDD5 +$2 ptr16 bank=86  # ptrfield, trace.txt:179
-86:EDDD +$2 ptr16 bank=86  # ptrfield, trace.txt:180
-86:EDE5 +$2 ptr16 bank=86  # ptrfield, trace.txt:181
-86:EDED +$2 ptr16 bank=86  # ptrfield, trace.txt:182
-86:EDF5 +$2 ptr16 bank=86  # ptrfield, trace.txt:183
-86:EDFA +$2 ptr16 bank=86  # ptrfield, trace.txt:183
-86:EDFF +$2 ptr16 bank=86  # ptrfield, trace.txt:183
-86:EE04 +$2 ptr16 bank=86  # ptrfield, trace.txt:183
-86:EE09 +$2 ptr16 bank=86  # ptrfield, trace.txt:183
-86:EE11 +$2 ptr16 bank=86  # ptrfield, trace.txt:184
-86:EE16 +$2 ptr16 bank=86  # ptrfield, trace.txt:184
-86:EE1E +$2 ptr16 bank=86  # ptrfield, trace.txt:185
-86:EE23 +$2 ptr16 bank=86  # ptrfield, trace.txt:185
-86:EE28 +$2 ptr16 bank=86  # ptrfield, trace.txt:185
-86:EE30 +$2 ptr16 bank=86  # ptrfield, trace.txt:186
-86:EE38 +$2 ptr16 bank=86  # ptrfield, trace.txt:187
-86:EE3D +$2 ptr16 bank=86  # ptrfield, trace.txt:187
-86:EE45 +$2 ptr16 bank=86  # ptrfield, trace.txt:188
-86:EE4A +$2 ptr16 bank=86  # ptrfield, trace.txt:188
-86:EE52 +$2 ptr16 bank=86  # ptrfield, trace.txt:189
-86:EE57 +$2 ptr16 bank=86  # ptrfield, trace.txt:189
-86:EE5F +$2 ptr16 bank=86  # ptrfield, trace.txt:190
-86:EE64 +$2 ptr16 bank=86  # ptrfield, trace.txt:190
-86:EE6C +$2 ptr16 bank=86  # ptrfield, trace.txt:191
-86:EE71 +$2 ptr16 bank=86  # ptrfield, trace.txt:191
-86:EE79 +$2 ptr16 bank=86  # ptrfield, trace.txt:192
-86:EE7E +$2 ptr16 bank=86  # ptrfield, trace.txt:192
-86:EE83 +$2 ptr16 bank=86  # ptrfield, trace.txt:192
-86:EE88 +$2 ptr16 bank=86  # ptrfield, trace.txt:192
-86:EE8D +$2 ptr16 bank=86  # ptrfield, trace.txt:192
-86:EE95 +$2 ptr16 bank=86  # ptrfield, trace.txt:193
-86:EE9A +$2 ptr16 bank=86  # ptrfield, trace.txt:193
-86:EEA2 +$2 ptr16 bank=86  # ptrfield, trace.txt:194
-86:EEA7 +$2 ptr16 bank=86  # ptrfield, trace.txt:194
-86:EEAF +$2 ptr16 bank=86  # ptrfield, trace.txt:195
-86:EEB4 +$2 ptr16 bank=86  # ptrfield, trace.txt:195
-86:EEBC +$2 ptr16 bank=86  # ptrfield, trace.txt:196
-86:EEC1 +$2 ptr16 bank=86  # ptrfield, trace.txt:196
-86:EEC6 +$2 ptr16 bank=86  # ptrfield, trace.txt:196
-86:EECB +$2 ptr16 bank=86  # ptrfield, trace.txt:196
-86:EED0 +$2 ptr16 bank=86  # ptrfield, trace.txt:196
-86:EED8 +$2 ptr16 bank=86  # ptrfield, trace.txt:197
-86:EEDD +$2 ptr16 bank=86  # ptrfield, trace.txt:197
-86:EEE2 +$2 ptr16 bank=86  # ptrfield, trace.txt:197
-86:EEE7 +$2 ptr16 bank=86  # ptrfield, trace.txt:197
-86:EEEC +$2 ptr16 bank=86  # ptrfield, trace.txt:197
-86:EEF4 +$2 ptr16 bank=86  # ptrfield, trace.txt:198
-86:EEF9 +$2 ptr16 bank=86  # ptrfield, trace.txt:198
-86:EEFE +$2 ptr16 bank=86  # ptrfield, trace.txt:198
-86:EF03 +$2 ptr16 bank=86  # ptrfield, trace.txt:198
-86:EF08 +$2 ptr16 bank=86  # ptrfield, trace.txt:198
-86:EF0D +$2 ptr16 bank=86  # ptrfield, trace.txt:198
-86:EF12 +$2 ptr16 bank=86  # ptrfield, trace.txt:198
-86:EF17 +$2 ptr16 bank=86  # ptrfield, trace.txt:198
-86:EF1C +$2 ptr16 bank=86  # ptrfield, trace.txt:198
-86:EF24 +$2 ptr16 bank=86  # ptrfield, trace.txt:199
-86:EF29 +$2 ptr16 bank=86  # ptrfield, trace.txt:199
-86:EF2E +$2 ptr16 bank=86  # ptrfield, trace.txt:199
-86:EF33 +$2 ptr16 bank=86  # ptrfield, trace.txt:199
-86:EF3B +$2 ptr16 bank=86  # ptrfield, trace.txt:200
-86:EF40 +$2 ptr16 bank=86  # ptrfield, trace.txt:200
-86:EF45 +$2 ptr16 bank=86  # ptrfield, trace.txt:200
-86:EF4A +$2 ptr16 bank=86  # ptrfield, trace.txt:200
-86:EF4F +$2 ptr16 bank=86  # ptrfield, trace.txt:200
-86:EF54 +$2 ptr16 bank=86  # ptrfield, trace.txt:200
-86:EF59 +$2 ptr16 bank=86  # ptrfield, trace.txt:200
-86:EF5E +$2 ptr16 bank=86  # ptrfield, trace.txt:200
-86:EF63 +$2 ptr16 bank=86  # ptrfield, trace.txt:200
-86:EF6B +$2 ptr16 bank=86  # ptrfield, trace.txt:201
-86:EF70 +$2 ptr16 bank=86  # ptrfield, trace.txt:201
-86:EF75 +$2 ptr16 bank=86  # ptrfield, trace.txt:201
-86:EF7A +$2 ptr16 bank=86  # ptrfield, trace.txt:201
-86:EF82 +$2 ptr16 bank=86  # ptrfield, trace.txt:202
-86:EF87 +$2 ptr16 bank=86  # ptrfield, trace.txt:202
-86:EF8C +$2 ptr16 bank=86  # ptrfield, trace.txt:202
-86:EF91 +$2 ptr16 bank=86  # ptrfield, trace.txt:202
-86:EF99 +$2 ptr16 bank=86  # ptrfield, trace.txt:203
-86:EF9E +$2 ptr16 bank=86  # ptrfield, trace.txt:203
-86:EFA3 +$2 ptr16 bank=86  # ptrfield, trace.txt:203
-86:EFA8 +$2 ptr16 bank=86  # ptrfield, trace.txt:203
-86:EFAD +$2 ptr16 bank=86  # ptrfield, trace.txt:203
-86:EFB2 +$2 ptr16 bank=86  # ptrfield, trace.txt:203
-86:EFB7 +$2 ptr16 bank=86  # ptrfield, trace.txt:203
-86:EFBF +$2 ptr16 bank=86  # ptrfield, trace.txt:204
-86:EFC4 +$2 ptr16 bank=86  # ptrfield, trace.txt:204
-86:EFCC +$2 ptr16 bank=86  # ptrfield, trace.txt:205
-86:EFD1 +$2 ptr16 bank=86  # ptrfield, trace.txt:205
-86:EFD9 +$2 ptr16 bank=86  # ptrfield, trace.txt:206
-86:EFDE +$2 ptr16 bank=86  # ptrfield, trace.txt:206
-86:EFE6 +$2 ptr16 bank=86  # ptrfield, trace.txt:207
-86:EFEE +$2 ptr16 bank=86  # ptrfield, trace.txt:208
-86:EFF3 +$2 ptr16 bank=86  # ptrfield, trace.txt:208
-86:EFFB +$2 ptr16 bank=86  # ptrfield, trace.txt:209
-86:F000 +$2 ptr16 bank=86  # ptrfield, trace.txt:209
-86:F008 +$2 ptr16 bank=86  # ptrfield, trace.txt:210
-86:F00D +$2 ptr16 bank=86  # ptrfield, trace.txt:210
-86:F015 +$2 ptr16 bank=86  # ptrfield, trace.txt:211
-86:F01D +$2 ptr16 bank=86  # ptrfield, trace.txt:212
-86:F022 +$2 ptr16 bank=86  # ptrfield, trace.txt:212
-86:F027 +$2 ptr16 bank=86  # ptrfield, trace.txt:212
-86:F02F +$2 ptr16 bank=86  # ptrfield, trace.txt:213
-86:F034 +$2 ptr16 bank=86  # ptrfield, trace.txt:213
-86:F039 +$2 ptr16 bank=86  # ptrfield, trace.txt:213
-86:F041 +$2 ptr16 bank=86  # ptrfield, trace.txt:214
-86:F046 +$2 ptr16 bank=86  # ptrfield, trace.txt:214
-86:F04B +$2 ptr16 bank=86  # ptrfield, trace.txt:214
-86:F053 +$2 ptr16 bank=86  # ptrfield, trace.txt:215
-86:F058 +$2 ptr16 bank=86  # ptrfield, trace.txt:215
-86:F05D +$2 ptr16 bank=86  # ptrfield, trace.txt:215
-86:F065 +$2 ptr16 bank=86  # ptrfield, trace.txt:216
-86:F06A +$2 ptr16 bank=86  # ptrfield, trace.txt:216
-86:F06F +$2 ptr16 bank=86  # ptrfield, trace.txt:216
-86:F077 +$2 ptr16 bank=86  # ptrfield, trace.txt:217
-86:F07C +$2 ptr16 bank=86  # ptrfield, trace.txt:217
-86:F081 +$2 ptr16 bank=86  # ptrfield, trace.txt:217
-86:F089 +$3 ptr24  # ptrfield, trace.txt:218
-86:F08F +$3 ptr24  # ptrfield, trace.txt:219
-86:F095 +$3 ptr24  # ptrfield, trace.txt:220
-86:F09B +$3 ptr24  # ptrfield, trace.txt:221
-86:F0A1 +$3 ptr24  # ptrfield, trace.txt:222
-86:F0A7 +$3 ptr24  # ptrfield, trace.txt:223
-86:F0AD +$3 ptr24  # ptrfield, trace.txt:224
-86:F0B3 +$3 ptr24  # ptrfield, trace.txt:225
-86:F0B9 +$3 ptr24  # ptrfield, trace.txt:226
-86:F0BF +$3 ptr24  # ptrfield, trace.txt:227
-86:F0C5 +$3 ptr24  # ptrfield, trace.txt:228
-86:F0CB +$3 ptr24  # ptrfield, trace.txt:229
-86:F0D1 +$3 ptr24  # ptrfield, trace.txt:230
-86:F0D7 +$3 ptr24  # ptrfield, trace.txt:231
-86:F0DD +$3 ptr24  # ptrfield, trace.txt:232
-86:F0E3 +$3 ptr24  # ptrfield, trace.txt:233
-86:F0E9 +$3 ptr24  # ptrfield, trace.txt:234
-86:F0EF +$3 ptr24  # ptrfield, trace.txt:235
-86:F0F5 +$3 ptr24  # ptrfield, trace.txt:236
-86:F0FB +$3 ptr24  # ptrfield, trace.txt:237
-86:F101 +$3 ptr24  # ptrfield, trace.txt:238
-86:F107 +$3 ptr24  # ptrfield, trace.txt:239
-86:F10D +$3 ptr24  # ptrfield, trace.txt:240
-86:F113 +$3 ptr24  # ptrfield, trace.txt:241
-86:F119 +$3 ptr24  # ptrfield, trace.txt:242
-86:F11F +$3 ptr24  # ptrfield, trace.txt:243
-86:F125 +$3 ptr24  # ptrfield, trace.txt:244
-86:F12B +$3 ptr24  # ptrfield, trace.txt:245
-86:F131 +$3 ptr24  # ptrfield, trace.txt:246
-86:F137 +$3 ptr24  # ptrfield, trace.txt:247
-86:F13D +$3 ptr24  # ptrfield, trace.txt:248
-86:F143 +$3 ptr24  # ptrfield, trace.txt:249
-86:F149 +$3 ptr24  # ptrfield, trace.txt:250
-86:F14F +$3 ptr24  # ptrfield, trace.txt:251
-86:F155 +$3 ptr24  # ptrfield, trace.txt:252
-86:F15B +$3 ptr24  # ptrfield, trace.txt:253
-86:F161 +$3 ptr24  # ptrfield, trace.txt:254
-86:F167 +$3 ptr24  # ptrfield, trace.txt:255
-86:F16D +$3 ptr24  # ptrfield, trace.txt:256
-86:F173 +$3 ptr24  # ptrfield, trace.txt:257
-86:F179 +$3 ptr24  # ptrfield, trace.txt:258
-86:F17F +$3 ptr24  # ptrfield, trace.txt:259
-86:F185 +$3 ptr24  # ptrfield, trace.txt:260
-86:F18B +$3 ptr24  # ptrfield, trace.txt:261
-86:F191 +$3 ptr24  # ptrfield, trace.txt:262
-86:F197 +$3 ptr24  # ptrfield, trace.txt:263
-86:F19D +$3 ptr24  # ptrfield, trace.txt:264
-86:F1A3 +$3 ptr24  # ptrfield, trace.txt:265
-86:F1A9 +$3 ptr24  # ptrfield, trace.txt:266
-86:F1AF +$3 ptr24  # ptrfield, trace.txt:267
-86:F1B5 +$3 ptr24  # ptrfield, trace.txt:268
-86:F1BB +$3 ptr24  # ptrfield, trace.txt:269
-86:F1C1 +$3 ptr24  # ptrfield, trace.txt:270
+86:EBA7 +$5E ptr16 bank=86  # ptrfield, trace.txt:108
+86:EC05 +$8 ptr16 bank=86  # ptrfield, trace.txt:109
+86:EC0D +$8 ptr16 bank=86  # ptrfield, trace.txt:110
+86:EC15 +$8 ptr16 bank=86  # ptrfield, trace.txt:111
+86:EC1D +$8 ptr16 bank=86  # ptrfield, trace.txt:112
+86:EC25 +$8 ptr16 bank=86  # ptrfield, trace.txt:113
+86:EC2D +$8 ptr16 bank=86  # ptrfield, trace.txt:114
+86:EC35 +$8 ptr16 bank=86  # ptrfield, trace.txt:115
+86:EC3D +$8 ptr16 bank=86  # ptrfield, trace.txt:116
+86:EC45 +$2 ptr16 bank=86  # ptrfield, trace.txt:117
+86:EC47 +$2 ptr16 bank=86  # ptrfield, trace.txt:118
+86:EC49 +$2 ptr16 bank=86  # ptrfield, trace.txt:119
+86:EC4B +$2 ptr16 bank=86  # ptrfield, trace.txt:120
+86:EC4D +$2 ptr16 bank=86  # ptrfield, trace.txt:121
+86:EC4F +$2 ptr16 bank=86  # ptrfield, trace.txt:122
+86:EC51 +$2 ptr16 bank=86  # ptrfield, trace.txt:123
+86:EC53 +$2 ptr16 bank=86  # ptrfield, trace.txt:124
+86:EC55 +$2 ptr16 bank=86  # ptrfield, trace.txt:125
+86:EC57 +$2 ptr16 bank=86  # ptrfield, trace.txt:126
+86:EC59 +$2 ptr16 bank=86  # ptrfield, trace.txt:127
+86:EC5B +$2 ptr16 bank=86  # ptrfield, trace.txt:128
+86:EC5D +$2 ptr16 bank=86  # ptrfield, trace.txt:129
+86:EC5F +$2 ptr16 bank=86  # ptrfield, trace.txt:130
+86:EC61 +$2 ptr16 bank=86  # ptrfield, trace.txt:131
+86:EC63 +$2 ptr16 bank=86  # ptrfield, trace.txt:132
+86:EC65 +$2 ptr16 bank=86  # ptrfield, trace.txt:133
+86:EC67 +$2 ptr16 bank=86  # ptrfield, trace.txt:134
+86:EC69 +$2 ptr16 bank=86  # ptrfield, trace.txt:135
+86:EC6B +$2 ptr16 bank=86  # ptrfield, trace.txt:136
+86:EC6D +$8 ptr16 bank=86  # ptrfield, trace.txt:137
+86:EC75 +$2 ptr16 bank=86  # ptrfield, trace.txt:138
+86:EC77 +$2 ptr16 bank=86  # ptrfield, trace.txt:139
+86:EC79 +$2 ptr16 bank=86  # ptrfield, trace.txt:140
+86:EC7B +$2 ptr16 bank=86  # ptrfield, trace.txt:141
+86:EC7D +$2 ptr16 bank=86  # ptrfield, trace.txt:142
+86:EC7F +$2 ptr16 bank=86  # ptrfield, trace.txt:143
+86:EC81 +$2 ptr16 bank=86  # ptrfield, trace.txt:144
+86:EC83 +$2 ptr16 bank=86  # ptrfield, trace.txt:145
+86:EC85 +$2 ptr16 bank=86  # ptrfield, trace.txt:146
+86:EC87 +$2 ptr16 bank=86  # ptrfield, trace.txt:147
+86:EC89 +$2 ptr16 bank=86  # ptrfield, trace.txt:148
+86:EC8B +$2 ptr16 bank=86  # ptrfield, trace.txt:149
+86:EC8D +$2 ptr16 bank=86  # ptrfield, trace.txt:150
+86:EC8F +$2 ptr16 bank=86  # ptrfield, trace.txt:151
+86:EC91 +$2 ptr16 bank=86  # ptrfield, trace.txt:152
+86:EC93 +$2 ptr16 bank=86  # ptrfield, trace.txt:153
+86:EC95 +$8 ptr16 bank=86  # ptrfield, trace.txt:154
+86:EC9D +$8 ptr16 bank=86  # ptrfield, trace.txt:155
+86:ECA8 +$2 ptr16 bank=86  # ptrfield, trace.txt:156
+86:ECAD +$2 ptr16 bank=86  # ptrfield, trace.txt:156
+86:ECB5 +$2 ptr16 bank=86  # ptrfield, trace.txt:157
+86:ECBA +$2 ptr16 bank=86  # ptrfield, trace.txt:157
+86:ECC2 +$2 ptr16 bank=86  # ptrfield, trace.txt:158
+86:ECC7 +$2 ptr16 bank=86  # ptrfield, trace.txt:158
+86:ECCF +$2 ptr16 bank=86  # ptrfield, trace.txt:159
+86:ECD4 +$2 ptr16 bank=86  # ptrfield, trace.txt:159
+86:ECDC +$2 ptr16 bank=86  # ptrfield, trace.txt:160
+86:ECE1 +$2 ptr16 bank=86  # ptrfield, trace.txt:160
+86:ECE9 +$2 ptr16 bank=86  # ptrfield, trace.txt:161
+86:ECEE +$2 ptr16 bank=86  # ptrfield, trace.txt:161
+86:ECF6 +$2 ptr16 bank=86  # ptrfield, trace.txt:162
+86:ECFB +$2 ptr16 bank=86  # ptrfield, trace.txt:162
+86:ED03 +$2 ptr16 bank=86  # ptrfield, trace.txt:163
+86:ED08 +$2 ptr16 bank=86  # ptrfield, trace.txt:163
+86:ED10 +$2 ptr16 bank=86  # ptrfield, trace.txt:164
+86:ED15 +$2 ptr16 bank=86  # ptrfield, trace.txt:164
+86:ED1D +$2 ptr16 bank=86  # ptrfield, trace.txt:165
+86:ED22 +$2 ptr16 bank=86  # ptrfield, trace.txt:165
+86:ED2A +$2 ptr16 bank=86  # ptrfield, trace.txt:166
+86:ED2F +$2 ptr16 bank=86  # ptrfield, trace.txt:166
+86:ED37 +$2 ptr16 bank=86  # ptrfield, trace.txt:167
+86:ED3C +$2 ptr16 bank=86  # ptrfield, trace.txt:167
+86:ED44 +$2 ptr16 bank=86  # ptrfield, trace.txt:168
+86:ED49 +$2 ptr16 bank=86  # ptrfield, trace.txt:168
+86:ED4E +$2 ptr16 bank=86  # ptrfield, trace.txt:168
+86:ED53 +$2 ptr16 bank=86  # ptrfield, trace.txt:168
+86:ED5B +$2 ptr16 bank=86  # ptrfield, trace.txt:169
+86:ED60 +$2 ptr16 bank=86  # ptrfield, trace.txt:169
+86:ED65 +$2 ptr16 bank=86  # ptrfield, trace.txt:169
+86:ED6A +$2 ptr16 bank=86  # ptrfield, trace.txt:169
+86:ED6F +$2 ptr16 bank=86  # ptrfield, trace.txt:169
+86:ED77 +$2 ptr16 bank=86  # ptrfield, trace.txt:170
+86:ED7C +$2 ptr16 bank=86  # ptrfield, trace.txt:170
+86:ED81 +$2 ptr16 bank=86  # ptrfield, trace.txt:170
+86:ED86 +$2 ptr16 bank=86  # ptrfield, trace.txt:170
+86:ED8E +$2 ptr16 bank=86  # ptrfield, trace.txt:171
+86:ED93 +$2 ptr16 bank=86  # ptrfield, trace.txt:171
+86:ED98 +$2 ptr16 bank=86  # ptrfield, trace.txt:171
+86:ED9D +$2 ptr16 bank=86  # ptrfield, trace.txt:171
+86:EDA5 +$2 ptr16 bank=86  # ptrfield, trace.txt:172
+86:EDAD +$2 ptr16 bank=86  # ptrfield, trace.txt:173
+86:EDB5 +$2 ptr16 bank=86  # ptrfield, trace.txt:174
+86:EDBD +$2 ptr16 bank=86  # ptrfield, trace.txt:175
+86:EDC5 +$2 ptr16 bank=86  # ptrfield, trace.txt:176
+86:EDCD +$2 ptr16 bank=86  # ptrfield, trace.txt:177
+86:EDD5 +$2 ptr16 bank=86  # ptrfield, trace.txt:178
+86:EDDD +$2 ptr16 bank=86  # ptrfield, trace.txt:179
+86:EDE5 +$2 ptr16 bank=86  # ptrfield, trace.txt:180
+86:EDED +$2 ptr16 bank=86  # ptrfield, trace.txt:181
+86:EDF5 +$2 ptr16 bank=86  # ptrfield, trace.txt:182
+86:EDFA +$2 ptr16 bank=86  # ptrfield, trace.txt:182
+86:EDFF +$2 ptr16 bank=86  # ptrfield, trace.txt:182
+86:EE04 +$2 ptr16 bank=86  # ptrfield, trace.txt:182
+86:EE09 +$2 ptr16 bank=86  # ptrfield, trace.txt:182
+86:EE11 +$2 ptr16 bank=86  # ptrfield, trace.txt:183
+86:EE16 +$2 ptr16 bank=86  # ptrfield, trace.txt:183
+86:EE1E +$2 ptr16 bank=86  # ptrfield, trace.txt:184
+86:EE23 +$2 ptr16 bank=86  # ptrfield, trace.txt:184
+86:EE28 +$2 ptr16 bank=86  # ptrfield, trace.txt:184
+86:EE30 +$2 ptr16 bank=86  # ptrfield, trace.txt:185
+86:EE38 +$2 ptr16 bank=86  # ptrfield, trace.txt:186
+86:EE3D +$2 ptr16 bank=86  # ptrfield, trace.txt:186
+86:EE45 +$2 ptr16 bank=86  # ptrfield, trace.txt:187
+86:EE4A +$2 ptr16 bank=86  # ptrfield, trace.txt:187
+86:EE52 +$2 ptr16 bank=86  # ptrfield, trace.txt:188
+86:EE57 +$2 ptr16 bank=86  # ptrfield, trace.txt:188
+86:EE5F +$2 ptr16 bank=86  # ptrfield, trace.txt:189
+86:EE64 +$2 ptr16 bank=86  # ptrfield, trace.txt:189
+86:EE6C +$2 ptr16 bank=86  # ptrfield, trace.txt:190
+86:EE71 +$2 ptr16 bank=86  # ptrfield, trace.txt:190
+86:EE79 +$2 ptr16 bank=86  # ptrfield, trace.txt:191
+86:EE7E +$2 ptr16 bank=86  # ptrfield, trace.txt:191
+86:EE83 +$2 ptr16 bank=86  # ptrfield, trace.txt:191
+86:EE88 +$2 ptr16 bank=86  # ptrfield, trace.txt:191
+86:EE8D +$2 ptr16 bank=86  # ptrfield, trace.txt:191
+86:EE95 +$2 ptr16 bank=86  # ptrfield, trace.txt:192
+86:EE9A +$2 ptr16 bank=86  # ptrfield, trace.txt:192
+86:EEA2 +$2 ptr16 bank=86  # ptrfield, trace.txt:193
+86:EEA7 +$2 ptr16 bank=86  # ptrfield, trace.txt:193
+86:EEAF +$2 ptr16 bank=86  # ptrfield, trace.txt:194
+86:EEB4 +$2 ptr16 bank=86  # ptrfield, trace.txt:194
+86:EEBC +$2 ptr16 bank=86  # ptrfield, trace.txt:195
+86:EEC1 +$2 ptr16 bank=86  # ptrfield, trace.txt:195
+86:EEC6 +$2 ptr16 bank=86  # ptrfield, trace.txt:195
+86:EECB +$2 ptr16 bank=86  # ptrfield, trace.txt:195
+86:EED0 +$2 ptr16 bank=86  # ptrfield, trace.txt:195
+86:EED8 +$2 ptr16 bank=86  # ptrfield, trace.txt:196
+86:EEDD +$2 ptr16 bank=86  # ptrfield, trace.txt:196
+86:EEE2 +$2 ptr16 bank=86  # ptrfield, trace.txt:196
+86:EEE7 +$2 ptr16 bank=86  # ptrfield, trace.txt:196
+86:EEEC +$2 ptr16 bank=86  # ptrfield, trace.txt:196
+86:EEF4 +$2 ptr16 bank=86  # ptrfield, trace.txt:197
+86:EEF9 +$2 ptr16 bank=86  # ptrfield, trace.txt:197
+86:EEFE +$2 ptr16 bank=86  # ptrfield, trace.txt:197
+86:EF03 +$2 ptr16 bank=86  # ptrfield, trace.txt:197
+86:EF08 +$2 ptr16 bank=86  # ptrfield, trace.txt:197
+86:EF0D +$2 ptr16 bank=86  # ptrfield, trace.txt:197
+86:EF12 +$2 ptr16 bank=86  # ptrfield, trace.txt:197
+86:EF17 +$2 ptr16 bank=86  # ptrfield, trace.txt:197
+86:EF1C +$2 ptr16 bank=86  # ptrfield, trace.txt:197
+86:EF24 +$2 ptr16 bank=86  # ptrfield, trace.txt:198
+86:EF29 +$2 ptr16 bank=86  # ptrfield, trace.txt:198
+86:EF2E +$2 ptr16 bank=86  # ptrfield, trace.txt:198
+86:EF33 +$2 ptr16 bank=86  # ptrfield, trace.txt:198
+86:EF3B +$2 ptr16 bank=86  # ptrfield, trace.txt:199
+86:EF40 +$2 ptr16 bank=86  # ptrfield, trace.txt:199
+86:EF45 +$2 ptr16 bank=86  # ptrfield, trace.txt:199
+86:EF4A +$2 ptr16 bank=86  # ptrfield, trace.txt:199
+86:EF4F +$2 ptr16 bank=86  # ptrfield, trace.txt:199
+86:EF54 +$2 ptr16 bank=86  # ptrfield, trace.txt:199
+86:EF59 +$2 ptr16 bank=86  # ptrfield, trace.txt:199
+86:EF5E +$2 ptr16 bank=86  # ptrfield, trace.txt:199
+86:EF63 +$2 ptr16 bank=86  # ptrfield, trace.txt:199
+86:EF6B +$2 ptr16 bank=86  # ptrfield, trace.txt:200
+86:EF70 +$2 ptr16 bank=86  # ptrfield, trace.txt:200
+86:EF75 +$2 ptr16 bank=86  # ptrfield, trace.txt:200
+86:EF7A +$2 ptr16 bank=86  # ptrfield, trace.txt:200
+86:EF82 +$2 ptr16 bank=86  # ptrfield, trace.txt:201
+86:EF87 +$2 ptr16 bank=86  # ptrfield, trace.txt:201
+86:EF8C +$2 ptr16 bank=86  # ptrfield, trace.txt:201
+86:EF91 +$2 ptr16 bank=86  # ptrfield, trace.txt:201
+86:EF99 +$2 ptr16 bank=86  # ptrfield, trace.txt:202
+86:EF9E +$2 ptr16 bank=86  # ptrfield, trace.txt:202
+86:EFA3 +$2 ptr16 bank=86  # ptrfield, trace.txt:202
+86:EFA8 +$2 ptr16 bank=86  # ptrfield, trace.txt:202
+86:EFAD +$2 ptr16 bank=86  # ptrfield, trace.txt:202
+86:EFB2 +$2 ptr16 bank=86  # ptrfield, trace.txt:202
+86:EFB7 +$2 ptr16 bank=86  # ptrfield, trace.txt:202
+86:EFBF +$2 ptr16 bank=86  # ptrfield, trace.txt:203
+86:EFC4 +$2 ptr16 bank=86  # ptrfield, trace.txt:203
+86:EFCC +$2 ptr16 bank=86  # ptrfield, trace.txt:204
+86:EFD1 +$2 ptr16 bank=86  # ptrfield, trace.txt:204
+86:EFD9 +$2 ptr16 bank=86  # ptrfield, trace.txt:205
+86:EFDE +$2 ptr16 bank=86  # ptrfield, trace.txt:205
+86:EFE6 +$2 ptr16 bank=86  # ptrfield, trace.txt:206
+86:EFEE +$2 ptr16 bank=86  # ptrfield, trace.txt:207
+86:EFF3 +$2 ptr16 bank=86  # ptrfield, trace.txt:207
+86:EFFB +$2 ptr16 bank=86  # ptrfield, trace.txt:208
+86:F000 +$2 ptr16 bank=86  # ptrfield, trace.txt:208
+86:F008 +$2 ptr16 bank=86  # ptrfield, trace.txt:209
+86:F00D +$2 ptr16 bank=86  # ptrfield, trace.txt:209
+86:F015 +$2 ptr16 bank=86  # ptrfield, trace.txt:210
+86:F01D +$2 ptr16 bank=86  # ptrfield, trace.txt:211
+86:F022 +$2 ptr16 bank=86  # ptrfield, trace.txt:211
+86:F027 +$2 ptr16 bank=86  # ptrfield, trace.txt:211
+86:F02F +$2 ptr16 bank=86  # ptrfield, trace.txt:212
+86:F034 +$2 ptr16 bank=86  # ptrfield, trace.txt:212
+86:F039 +$2 ptr16 bank=86  # ptrfield, trace.txt:212
+86:F041 +$2 ptr16 bank=86  # ptrfield, trace.txt:213
+86:F046 +$2 ptr16 bank=86  # ptrfield, trace.txt:213
+86:F04B +$2 ptr16 bank=86  # ptrfield, trace.txt:213
+86:F053 +$2 ptr16 bank=86  # ptrfield, trace.txt:214
+86:F058 +$2 ptr16 bank=86  # ptrfield, trace.txt:214
+86:F05D +$2 ptr16 bank=86  # ptrfield, trace.txt:214
+86:F065 +$2 ptr16 bank=86  # ptrfield, trace.txt:215
+86:F06A +$2 ptr16 bank=86  # ptrfield, trace.txt:215
+86:F06F +$2 ptr16 bank=86  # ptrfield, trace.txt:215
+86:F077 +$2 ptr16 bank=86  # ptrfield, trace.txt:216
+86:F07C +$2 ptr16 bank=86  # ptrfield, trace.txt:216
+86:F081 +$2 ptr16 bank=86  # ptrfield, trace.txt:216
+86:F089 +$3 ptr24  # ptrfield, trace.txt:217
+86:F08F +$3 ptr24  # ptrfield, trace.txt:218
+86:F095 +$3 ptr24  # ptrfield, trace.txt:219
+86:F09B +$3 ptr24  # ptrfield, trace.txt:220
+86:F0A1 +$3 ptr24  # ptrfield, trace.txt:221
+86:F0A7 +$3 ptr24  # ptrfield, trace.txt:222
+86:F0AD +$3 ptr24  # ptrfield, trace.txt:223
+86:F0B3 +$3 ptr24  # ptrfield, trace.txt:224
+86:F0B9 +$3 ptr24  # ptrfield, trace.txt:225
+86:F0BF +$3 ptr24  # ptrfield, trace.txt:226
+86:F0C5 +$3 ptr24  # ptrfield, trace.txt:227
+86:F0CB +$3 ptr24  # ptrfield, trace.txt:228
+86:F0D1 +$3 ptr24  # ptrfield, trace.txt:229
+86:F0D7 +$3 ptr24  # ptrfield, trace.txt:230
+86:F0DD +$3 ptr24  # ptrfield, trace.txt:231
+86:F0E3 +$3 ptr24  # ptrfield, trace.txt:232
+86:F0E9 +$3 ptr24  # ptrfield, trace.txt:233
+86:F0EF +$3 ptr24  # ptrfield, trace.txt:234
+86:F0F5 +$3 ptr24  # ptrfield, trace.txt:235
+86:F0FB +$3 ptr24  # ptrfield, trace.txt:236
+86:F101 +$3 ptr24  # ptrfield, trace.txt:237
+86:F107 +$3 ptr24  # ptrfield, trace.txt:238
+86:F10D +$3 ptr24  # ptrfield, trace.txt:239
+86:F113 +$3 ptr24  # ptrfield, trace.txt:240
+86:F119 +$3 ptr24  # ptrfield, trace.txt:241
+86:F11F +$3 ptr24  # ptrfield, trace.txt:242
+86:F125 +$3 ptr24  # ptrfield, trace.txt:243
+86:F12B +$3 ptr24  # ptrfield, trace.txt:244
+86:F131 +$3 ptr24  # ptrfield, trace.txt:245
+86:F137 +$3 ptr24  # ptrfield, trace.txt:246
+86:F13D +$3 ptr24  # ptrfield, trace.txt:247
+86:F143 +$3 ptr24  # ptrfield, trace.txt:248
+86:F149 +$3 ptr24  # ptrfield, trace.txt:249
+86:F14F +$3 ptr24  # ptrfield, trace.txt:250
+86:F155 +$3 ptr24  # ptrfield, trace.txt:251
+86:F15B +$3 ptr24  # ptrfield, trace.txt:252
+86:F161 +$3 ptr24  # ptrfield, trace.txt:253
+86:F167 +$3 ptr24  # ptrfield, trace.txt:254
+86:F16D +$3 ptr24  # ptrfield, trace.txt:255
+86:F173 +$3 ptr24  # ptrfield, trace.txt:256
+86:F179 +$3 ptr24  # ptrfield, trace.txt:257
+86:F17F +$3 ptr24  # ptrfield, trace.txt:258
+86:F185 +$3 ptr24  # ptrfield, trace.txt:259
+86:F18B +$3 ptr24  # ptrfield, trace.txt:260
+86:F191 +$3 ptr24  # ptrfield, trace.txt:261
+86:F197 +$3 ptr24  # ptrfield, trace.txt:262
+86:F19D +$3 ptr24  # ptrfield, trace.txt:263
+86:F1A3 +$3 ptr24  # ptrfield, trace.txt:264
+86:F1A9 +$3 ptr24  # ptrfield, trace.txt:265
+86:F1AF +$3 ptr24  # ptrfield, trace.txt:266
+86:F1B5 +$3 ptr24  # ptrfield, trace.txt:267
+86:F1BB +$3 ptr24  # ptrfield, trace.txt:268
+86:F1C1 +$3 ptr24  # ptrfield, trace.txt:269

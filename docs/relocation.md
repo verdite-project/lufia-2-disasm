@@ -14,9 +14,9 @@ python tools/emu/audit.py --inputs inputs/power_on.inp --moved build/x-lab
 
 | Layout | Bytes that moved |
 |---|---|
-| `rot` | 783,394 |
-| `shuf` | 1,917,003 |
-| `lab` | 1,928,127 |
+| `rot` | 816,162 |
+| `shuf` | 1,946,170 |
+| `lab` | 1,957,294 |
 | `r256` | 704,148 |
 
 `build.py` prints them. **The moved ROMs play like the original on everything tried, but for the differences explained below.**
@@ -26,9 +26,11 @@ python tools/emu/audit.py --inputs inputs/power_on.inp --moved build/x-lab
 | `power_on.inp`, `menus_first_day.inp`, `save.inp`, `explore.inp`, `boot_page.inp` | 4,084, 6,436, 3,900, 6,991, 1,720 | all four | picture, commands to the sound CPU and its memory equal |
 | `load.inp`, `tour.inp` (walks and fights with random keys) | 1,222, 13,174 | all four | the same |
 | `menus.inp` | 6,258 | all four | picture equal up to frame 5,903; then Left is pressed on the line MUSIC, see below. On `rot` the game can **hang** there |
-| about every tenth job of each list, 175 jobs, and all of `capsules.jsonl` | 240,000 together | `rot`, `shuf`, `lab` | the picture is equal in all but 4 on each: names of maps (2), the page CONFIG (1), a job that cannot run as written (1). Half are identical in every channel, the others differ in timing |
+| about every tenth job of each list, 175 jobs, and all of `capsules.jsonl` | 240,000 together | `rot`, `shuf`, `lab` | the picture is equal in all but 4 on each: names of maps (2), the page CONFIG (1), a job that could not run as it was (1; corrected since). Half are identical in every channel, the others differ in timing |
 | all lists but `saved.jsonl`: 1,958 jobs, with the packed blocks left in place (944,000 bytes moved) | 1,767,100 | `lab` | 1,021 identical in every channel; in 891 more the picture is equal in every frame; 46 differ in the picture, by names of maps (29), the page CONFIG (2), jobs that could not run as they were (12, the capsule monsters among them, which have a level now) and timing (3) |
 | `rooms.py`, 242 rooms | 1,772 each | `lab` | 126 `same`, 99 `timing`, 17 `DIFFERS`, all below |
+
+The lists have changed since these runs: they hold 1,951 jobs now, 1,949 without `saved.jsonl` ([emulator-runs.md](emulator-runs.md)).
 
 `lab` is the strictest layout: it cuts at every label, not only where a routine or a typed table begins.
 
@@ -42,7 +44,6 @@ python tools/emu/audit.py --inputs inputs/power_on.inp --moved build/x-lab
 | room `$F0`, channel `ppu` only | the last 8 bytes of its palette (9B:FF38, 208 bytes) lie behind the end of the bank, in work RAM (80:F338); no picture shows them |
 | the sound CPU, one byte | samples are sent in pairs of bytes (80:9971). One of odd length takes the byte behind it along, and that is another one when another block lies there. The next sample is written over it (`command_31`, `command_54`) |
 | the byte behind a map record | a record begins with its length, and `mvn` (83:B618) copies one byte more than that: the first one of the next record. It lies behind the tables in `mapRecord`, and nothing reads it. `audit.py` names it: `RAM 83:057D` |
-| jobs `command_0B`, `command_0Eb` | they begin with a command that cannot stand first: `choose` without its `choice`, and a sign of a text, behind which the letters are taken for commands |
 | rooms `$00`, `$26`, `$9E`, `$A7`, `$B6`, `$D9`, `$E8` in `rooms.py` | the place in the saved game is outside of the map. In the original too the pass over the tiles at 80:FB44 then runs on into the table of the figures (7F:E52F becomes `$B1` from `$91`), and the game takes scripts from bank `$B1` |
 | `timing`; the start of `group_084`, `monster_023`, `monster_093` | the main processor takes some clocks more or less for the same instructions, as an indexed read over a page costs one more. A loop that waits then goes round once more or less, and the memory of the sound CPU is looked at another moment. A fight can begin a frame earlier: its first 19-27 pictures are then those of the next frame |
 | rooms `$44` (all but `r256`), `$37` and `$DD` (`lab`) | the same: up to the difference both ROMs run the same instructions but for interrupts and waiting loops (`diverge.py`), and then the vertical blank comes before a read of the frame counter `$40` and not behind it (85:EC96), or the sound CPU is asked a round later |

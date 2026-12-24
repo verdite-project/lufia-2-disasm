@@ -60,7 +60,7 @@ CASES = [
     ("a cell for ever empty", change(MAP, r'(name="main"(?s:.*?)csv">\n)\d+,\d+', r"\g<1>5,0"), None),
     ("a metatile more", change("metatiles/01.txt", r"\Z", "0A8: 001:2 002:2h 003:2 004:2v!  $08\n"), None),
     ("a tile more", pixels("tiles/01.png", lambda w, h, p: (w, h + 8, p + bytes([33]) * 64 + bytes([255]) * (w * 8 - 64)) if 255 not in p else (w, h, p.replace(b"\xFF", b"\x21"))), None),
-    ("a row in a table", more("records/02.txt", "\ntable lift\n  $00  at=3,4\n"), None),
+    ("a row in a table", more("records/02.txt", "\ntable sword\n  $00  at=3,4\n"), None),
     ("a chest more", more("chests.txt", "map $03  chest=0 bit=200 item=$001\n"), None),
     ("another map file", change("maps.txt", r"^(map \$05  metatiles=\d+ .*)colours=\d+", r"\1colours=3"), None),
     ("a colour", change("palettes/03.gpl", r"^ *\d+ +\d+ +\d+\t30,", "248   0   0\t30,"), None),

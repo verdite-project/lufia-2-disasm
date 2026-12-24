@@ -107,8 +107,8 @@
 80:AA43 routine ScriptCmd_RingRadius
 80:AA49 routine ScriptCmd_RingClose
 80:AA67 routine Ring_ChangeRadius
-80:AA83 routine ScriptCmd_RingTurn
-80:AAA1 routine ScriptCmd_RingThird
+80:AA83 routine ScriptCmd_RingTilt
+80:AAA1 routine ScriptCmd_RingTurn
 80:AABF routine ScriptCmd_RingEnd
 80:AAE6 routine ScriptCmd_WaitRingValue
 80:AB1D routine ScriptCmd_WaitRing
@@ -136,7 +136,7 @@
 80:ADDC routine ScriptCmd_StayOpen
 80:ADEC routine ScriptCmd_Follow
 80:AE03 routine ScriptCmd_IfCoins
-80:AE24 routine ScriptCmd_IfSwitch
+80:AE24 routine ScriptCmd_IfDoor
 80:AE36 routine Script_SetResult
 80:AE3C routine Script_ClearResult
 80:AE42 routine ScriptCmd_Tint
@@ -154,7 +154,7 @@
 80:B021 routine ScriptCmd_LeapTo
 80:B054 routine ScriptCmd_Act61
 80:B066 routine ScriptCmd_Act63
-80:B078 routine ScriptCmd_Speed
+80:B078 routine ScriptCmd_Shift
 80:B0BD routine ScriptCmd_Nudge
 80:B0C3 routine ScriptCmd_NudgePlace
 80:B0EB routine Person_Nudge
@@ -249,7 +249,7 @@
 80:BAED routine Scene_Restart
 80:BAF1 routine Scene_Light
 80:BB5F data LightColourLines
-80:BB66 data LightColourLines_End
+80:BB66 data LightLowerColour
 80:BB67 data LightLayerLines
 80:BB70 routine Scene_White
 80:BB94 routine Scene_Special
@@ -274,8 +274,8 @@
 80:BD87 routine ScriptCmd_World4
 80:BD90 routine ScriptCmd_World5
 80:BD99 routine ScriptCmd_Capsule
-80:BDBB routine ScriptCmd_FindFaced
-80:BDCA routine ScriptCmd_Exit82
+80:BDBB routine ScriptCmd_ShowRoom
+80:BDCA routine ScriptCmd_ExitInstead
 80:BDF1 routine ScriptCmd_ReturnTo
 80:BE1A routine Script_TestFlagFar
 80:BE1E routine Script_TestFlag
@@ -312,7 +312,6 @@
 80:C1A7 routine Person_ShowAtPlace
 80:C1C3 routine Person_FindFree
 80:CA14 table ScriptCommandTable
-8E:A89E data Unused_AfterScripts8E
 84:8000 routine Picture_RunEffects
 84:800D local notShaking
 84:8017 local notComing
@@ -320,7 +319,7 @@
 84:8042 local whiter
 84:8045 local whiteDone
 84:8048 local fixedColour
-84:807D local falling
+84:807D local rising
 84:8087 local atEnd
 84:8091 local setColour
 84:809B local ramp

@@ -15,6 +15,7 @@ import sys
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 MAPS = 0xF2
 RECORDS = 0x878010
+KEYS = (1, 3)                       # this one is no script but the list of the doors that need a key (8E:B63B)
 TABLES = (1, 2, 3, 4, 5, 6)         # 1 when the map is made ready, 2 story (command $16 names one), 3 persons and things, 4 zones, 5 and 6 see main()
 # bytes behind each command, counted in its handler (calls of 80:C0B7 and 80:C0D0); the ones with a form of their own are in Events.step
 N0 = "00 01 02 03 08 09 0B 0C 0D 0E 0F 11 19 28 39 3C 3E 3F 40 42 4E 50 51 56 57 5C 5D 61 62 63 64 65 66 67 6B 70 71 72 75 76 78 79 82 84 88 8A 97 A4 A5 A6 AA AD B5 B8 BB BC C5 C7 CC"
@@ -62,7 +63,8 @@ class Events:
             a = self.add(b, self.word(self.add(b, 2 * t)))
             while self.byte(a) != 0xFF:
                 n, s = self.byte(a), self.word(self.add(a, 1))
-                out.append((t, n, self.add(b, s)))
+                if (t, n) != KEYS:
+                    out.append((t, n, self.add(b, s)))
                 a = self.add(a, 3)
         return out
 
@@ -123,21 +125,23 @@ class Events:
 
     def walk(self, start, base):
         """{address: (command, bytes)} of all that a script can reach."""
-        todo, seen, out = [(start, False)], set(), {}
+        return {a: (c, b) for a, (c, b, _first) in self.walk_texts(start, base).items()}
+
+    def walk_texts(self, start, base):
+        """The same with a third value: the address from which the command can be run by itself. Inside of a text that is the command that opens the text."""
+        todo, seen, out = [(start, False, None)], set(), {}
         while todo:
-            at = todo.pop()
-            if at in seen:
+            a, text, first = todo.pop()
+            if (a, text) in seen:
                 continue
-            seen.add(at)
-            c, b, go = self.step(*at, base)
+            seen.add((a, text))
+            c, b, go = self.step(a, text, base)
+            if not text:
+                first = a
             if c is not None:
-                out[at[0]] = (c, b)
-            todo += go
+                out[a] = (c, b, first)
+            todo += [(*g, first) for g in go]
         return out
-
-
-# scripts that the tables name and that are none: they begin in the last bytes of their map's record, before the record of the next map
-NO_SCRIPT = {(0x5C, 1, 3), (0xBC, 1, 3), (0xD2, 1, 3)}
 
 
 def main(argv):
@@ -151,8 +155,6 @@ def main(argv):
             try:
                 cs = ev.walk(a, ev.base(m))
             except ValueError as e:
-                if (m, t, n) in NO_SCRIPT:
-                    continue
                 bad += 1
                 print("map %02X table %d number %02X at %06X: %s" % (m, t, n, a, e))
                 continue

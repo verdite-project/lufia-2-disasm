@@ -3,7 +3,6 @@ ptrimm 86:92FE bank=86
 ptrimm 86:9301 bank=86
 ptrimm 86:93C1 bank=86
 ptrimm 86:9409 bank=86
-ptrimm 86:95B2 bank=86
 ptrimm 86:9DFE bank=86
 ptrimm 86:9FBA bank=86
 ptrimm 86:A126 bank=86

@@ -26,7 +26,7 @@ TABLES = {                              # offset of the word: name, fields behin
     0x16: ("pieces", (("layers", 1, X), ("from", 2, D), ("size", 2, D), ("effect", 1, X), ("flags", 2, X), ("becomes", 1, X))),
     0x18: ("table_18", (AT,)),
     0x1A: ("effect_1a", (AT,)),
-    0x1C: ("lift", (AT,)),
+    0x1C: ("sword", (AT,)),
     0x1E: ("effect_1e", (AT,)),
     0x20: ("ahead", (AT,)),
     0x22: ("logic_places", (AT,)),

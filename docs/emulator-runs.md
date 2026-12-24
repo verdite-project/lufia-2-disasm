@@ -37,15 +37,15 @@ Tables: maps 87:8010 (8 bytes each), exits, places and people of a map by CF:FCB
 monsters 96:85C0 (224), groups 97:BE93 (192 of 8 bytes: the game takes up to three kinds of them by chance), battles of the story 97:C53D (39), commands of
 the event scripts 80:CA14.
 
-`python tools/game/events.py check` reads every event script to its end: 242 maps, 1345 scripts, 70,153 commands of 165 kinds.
+`python tools/game/events.py check` reads every event script to its end: 242 maps, 1322 scripts, 69,360 commands of 162 kinds.
 `python tools/game/mapdata.py check` reads the records of the maps: 1543 exits, 473 places, 1648 people.
 
 `python tools/emu/joblists/make.py facts` prints the next three:
 
 - Maps F2-FF have no content: the 14 records begin with the same three addresses, which none of the 242 records before them has. There are no jobs for them.
 - No exit leads to the maps 02 (opening and end) and F1 (end of the Ancient Cave); a script or the program does.
-- The monsters 153, 206-210 and 222 are in no group and in no battle of the story. In a job they fight like the others. Whether the Ancient Cave, which
-  chooses its monsters by itself (85:DE8E), can bring them is not known.
+- The monsters 153, 206-210 and 222 are in no group and in no battle of the story. In a job they fight like the others. The Ancient Cave chooses its
+  monsters by itself (`CaveEnemySteps`, 94:D95C), but has none of these seven either.
 
 ## Input scripts
 
@@ -91,7 +91,7 @@ run count them. A requirement that is not met is a line with FAILED. `saved.json
 | `story.jsonl` | 3 | 13,900 | three input scripts from power-on: a new game, the walk, saving |
 | `saved.jsonl` | 2 | 7,650 | `load.inp` and `menus.inp` with the example save |
 | `maps.jsonl` | 702 | 491,400 | 242 maps; 218 of them from a second square; each once more with story flags by chance |
-| `commands.jsonl` | 320 | 256,000 | each kind of command that a map uses, twice where there are two places |
+| `commands.jsonl` | 311 | 248,800 | each kind of command that a map uses, twice where there are two places |
 | `bosses.jsonl` | 41 | 61,200 | 39 battles of the story; a defeat in the story, a defeat by an encounter |
 | `groups.jsonl` | 192 | 230,400 | 192 groups |
 | `monsters.jsonl` | 224 | 207,600 | 224 monsters, each alone |
@@ -105,7 +105,7 @@ run count them. A requirement that is not met is a line with FAILED. `saved.json
 | `casino.jsonl` | 24 | 72,000 | the games F0-F7 (84:A689), each played three ways |
 | `capsules.jsonl` | 10 | 40,700 | page of the capsule monsters, feeding; a fight with each of the seven |
 
-All 1,960 jobs (1,774,750 frames) do what they say. One full run takes about 35 minutes with 6 workers on a machine that has other work too.
+All 1,951 jobs (1,767,550 frames) do what they say. One full run takes about 35 minutes with 6 workers on a machine that has other work too.
 
 `python tools/game/casinoplay.py check` plays the games of the casino by rounds and reckons them again ([casino.md](casino.md)).
 
@@ -116,7 +116,8 @@ What the jobs met:
 
 - After a defeat in battle 0 of the story the game starts anew (`lost_story`). When the encounter of a map is lost, 83:ACEF opens the page with the saved games (`lost_encounter`).
 - The spells 24 and 25 (Warp, Escape) cannot be chosen in a battle: bit 7 of their first byte behind the name is 0. The other 36 can.
-- Three commands ($02 on two maps, $04 on another) stand in the middle of a text. A script cannot begin with them; no job does.
+- Some commands stand inside of a text: `new_line`, `choose` and others. A script cannot begin with them. Their jobs begin with the command that opens the text.
+- A text said by a person needs that person on the map. Where another text has the same command, the job takes that one.
 - The groups 116, 120, 124 and 127 have one monster that runs away at once; their jobs ask only that it was there.
 
 ## Which code runs
@@ -124,9 +125,10 @@ What the jobs met:
     python tools/emu/joblists/coderun.py build/cmp/LIST ...          share of the bytes in the code map; --missing: what ran and is not in the map; --routines FILE: what never ran
     python tools/emu/joblists/unmapped.py                             the same from traced runs (batch.py), with the instruction that led there
 
-All lists together run 157,440 of the 201,933 bytes in the code map (78.0 %): battle 81.1 %, script 88.9 %, stats 87.0 %, system 85.5 %, text 93.0 %, unsorted 74.5 %.
-Nothing ran that the code map does not have. 393 of 2,093 routines, 18,619 bytes, never ran; the longest are 82:D3AC, 86:B857, 85:8045, 86:BC4F, 85:E923 and 82:FDF6.
-What stands at 86:B1DE-BF50 and in the other places of that list is not known. The makers' viewer of enemies (84:9B3E) is among them.
+All lists together run 156,554 of the 201,933 bytes in the code map (77.5 %), the most of `map` (98.0 %) and `text` (94.7 %), the least of `worldmap` (55.2 %) and
+`item` (59.9 %). Nothing ran that the code map does not have. Of 1,004 routines, 33,372 bytes, nothing ran. The longest are the makers' menu (`Debug_Menu`, 85:8045),
+85:E923 (behind `Unused_DissolveCount`, 85:E8E8), the opening on the world map (`World_RunOpening`, 86:92DF; the lists press Start before it begins), `OrderList_Describe` (85:9906), the makers' viewer
+of enemies (`BattleViewer_Run`, 84:9B3E) and `Bag_Sort` (82:A9B5). `coderun.py` counts every label at the outer level as a routine.
 
 ## Proof that a changed file is seen
 
