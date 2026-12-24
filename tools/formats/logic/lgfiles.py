@@ -16,9 +16,9 @@ from snesdis.c816 import to_off
 
 START, END = to_off(0x8F8000), to_off(0x8FFFFF) + 1 + 0x4000
 MAPS, BANK, HEAD, NONE = 242, 0x8000, 32, 0xFFFF
-TABLES = {0: "events", 1: "ahead", 2: "lift", 3: "effect_1e", 4: "effect_1a", 5: "lists", 7: "effect_2a"}      # the others are empty in every map, and nothing reads them
+TABLES = {0: "events", 1: "ahead", 2: "sword", 3: "effect_1e", 4: "effect_1a", 5: "lists", 7: "effect_2a"}      # the others are empty in every map, and nothing reads them
 NUMBERS = {name: n for n, name in TABLES.items()}
-EVENTS = {0: "ready", 2: "loaded", 6: "won", 7: "action", 0x0E: "put", 0x0F: "record", 0x10: "restarted", 0x11: "menu"}
+EVENTS = {0: "ready", 2: "loaded", 6: "won", 7: "sword", 0x0E: "put", 0x0F: "record", 0x10: "restarted", 0x11: "menu"}
 LISTS = 5
 
 

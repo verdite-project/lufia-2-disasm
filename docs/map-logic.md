@@ -57,9 +57,9 @@ and a word, the offset of the program, up to `$FF`. The programs lie behind them
 |---|---|---|---|
 | `events` | 0 | an event, below | |
 | `ahead` | 1 | a row of table `ahead` of the map's record | when the party presses the button in front of the place (`Logic_StartAhead`, called at 83:BE90) |
-| `lift` | 2 | a row of `lift` | at the same place in 83:C375 as event 7 |
+| `sword` | 2 | a row of `sword` | when the party strikes with the sword in front of the place (83:C375), together with event 7 |
 | `effect_1e` | 3 | a row of `effect_1e` | when an effect of a tool comes there (83:F1BC) |
-| `effect_1a` | 4 | a row of `effect_1a` | when an effect of a tool ends there (83:EF22) |
+| `effect_1a` | 4 | a row of `effect_1a` | when something explodes there (83:EF22), together with event 8 |
 | `lists` | 5 | $80 + number of a list | never: these are lists of areas, for places from `$80` to `$9F` |
 | `effect_2a` | 7 | a row of `effect_2a` | when an effect of a tool strikes there (83:EC4F) |
 
@@ -67,14 +67,14 @@ The other nine tables are empty in every map, and no routine names them.
 
 | Event | Name | When |
 |---|---|---|
-| 0 | `ready` | the party gets the control: at the end of the arrival on the map, after a fight, after the start over (83:B4E7, 83:8587) and after `start` |
-| 1 | | the party goes down from a higher floor by itself (83:BDFC) |
+| 0 | `ready` | the party gets the control: at the end of the arrival on the map, after a fight, after the start over (83:B4E7, 83:8587), after `start`, and when the party has lifted, put down or pushed something or used a tool (83:81C6) |
+| 1 | | the party jumps down from an edge (83:BDFC) |
 | 2 | `loaded` | the things of the map have been put in their places; the picture is still off (`Map_PlaceThings`) |
 | 3 | | a person comes to a square with a metatile of kind 9 (83:D76E) |
 | 4, 5, 8, 9, $C, $D | | commands of the effects that tools make (83:F08E, 83:EAA3, 83:EF22, 83:E25E, 83:EC03, 83:EDA8). $D leaves a byte of the effect in variable `$BF` |
 | 6 | `won` | a fight was won (83:8450) |
-| 7 | `action` | the party presses the button to lift something (83:C375) |
-| $A | | 8E:B28F |
+| 7 | `sword` | the party strikes with the sword (83:C375) |
+| $A | | the party has come into another room (8E:B28F) |
 | $B | | the party uses a tool of kind 3 (83:C2A2) |
 | $E | `put` | a thing was put down (83:F7DF) |
 | $F | `record` | the record of the map has been copied to work RAM (83:B5D3) |
@@ -119,7 +119,8 @@ l3:
 ### Pieces
 
 `put` copies a **piece**: a rectangle of cells that lies somewhere else on the same map, mostly outside of the part that the party can reach (table `pieces` of the record). That is how a door gets another look or a bridge appears. `put` first takes the things
-away that lie there and puts them back behind it; `put_plain` does not. `slide_...`, `fly_...` and `carry_...` make a figure out of a piece, a sprite that moves one square; the cells of the map do not change by it.
+away that lie there and puts them back behind it; `put_plain` does not. `slide_...`, `fly_...` and `carry_...` make a figure out of a piece, a sprite that moves one square; the cells of the map do not change by it. They want an area
+in RAM: its left and upper edge move with the figure, the right and the lower one stay. With a plain place they would write beside the areas.
 
 ### What to look out for
 

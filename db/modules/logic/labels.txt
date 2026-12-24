@@ -84,8 +84,8 @@
 80:D516 routine LogicCmd_Effects
 80:D533 routine Effects_Scatter
 80:D583 routine Effects_ChancePixel
-80:D5A5 routine LogicCmd_PartyDelay
-80:D5AF routine LogicCmd_EffectsStep
+80:D5A5 routine LogicCmd_PartyHeight
+80:D5AF routine LogicCmd_LayersStep
 80:D5BC routine LogicCmd_PersonsStep
 80:D5E4 routine LogicCmd_HoldPicture
 80:D5EB routine LogicCmd_FreePicture

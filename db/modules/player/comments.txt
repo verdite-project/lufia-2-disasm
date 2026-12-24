@@ -86,7 +86,7 @@
 83:C32D head Called with jsr. Needs 8-bit A and 16-bit index. Clobbers A, X, $A7-$AD.
 83:C33D head Out: carry set if an effect is at tileX, tileY. Called with jsr. Needs 8-bit A and 16-bit index. Clobbers A, X,
 83:C33D head Y, $90, $92.
-83:C375 head B: strikes with the sword. Starts event 7 of the logic and the program of the place (table lift), then cuts what
+83:C375 head B: strikes with the sword. Starts event 7 of the logic and the program of the place (table sword), then cuts what
 83:C375 head lies ahead if it can be cut (bit 0 of its flags); else it strikes the air or something hard. Called with jsr.
 83:C375 head Needs 8-bit A and 16-bit index. Clobbers A, X, Y, $00-$01, $54-$5B, $5D-$66, $8F-$92, $94-$97, $9F-$A2, $A7-$AD.
 83:C3DC head Out: Z clear if what is ahead can be cut and the floor is as high, or the party looks up. A = its flags. patchX,

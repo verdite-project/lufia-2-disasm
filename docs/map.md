@@ -1,6 +1,6 @@
 # Maps
 
-How a map is stored, loaded and drawn, the files it becomes, and the world map. The code is in the modules `map` (`80:EA5B-80:FFB0`, tables in bank `$CF`) and `worldmap` (`86:919E-86:F3A4`);
+How a map is stored, loaded and drawn, the files it becomes, and the world map. The code is in the modules `map` (`80:EA5B-80:FFAA`, tables in bank `$CF`) and `worldmap` (`86:919E-86:F3A4`);
 the programs of the maps (switches, doors, riddles) have a page of their own, [map-logic.md](map-logic.md), and so have the event scripts, [script.md](script.md).
 
 ```
@@ -114,7 +114,7 @@ It has room for 16,384 cells, and so has `roomBits`: that is the largest map.
 | `$14` | `areas` | 256 | area that script commands name |
 | `$16` | `pieces` | 2,460 | a rectangle of cells to copy: its layers, where it lies, size, effect, flags, and the piece that takes its place |
 | `$18` | `table_18` | 1 | a place; no reader found |
-| `$1A`, `$1C`, `$1E`, `$20`, `$2A` | `effect_1a`, `lift`, `effect_1e`, `ahead`, `effect_2a` | 154, 42, 76, 61, 83 | places at which the map logic starts a program: where something was put down, a thing was lifted, and so on ([map-logic.md](map-logic.md)) |
+| `$1A`, `$1C`, `$1E`, `$20`, `$2A` | `effect_1a`, `sword`, `effect_1e`, `ahead`, `effect_2a` | 154, 42, 76, 61, 83 | places at which the map logic starts a program: where something was put down, a thing was lifted, and so on ([map-logic.md](map-logic.md)) |
 | `$22`, `$24` | `logic_places`, `logic_areas` | 1,350, 394 | places and areas that the programs of the map logic name |
 | `$26` | `chests` | 172 | place and piece of a treasure chest |
 | `$28` | `things` | 686 | places of things; what they are says the metatile under them |
