@@ -187,3 +187,7 @@
 86:CED4 ^data_A6EA20  # ptr24 bank byte of the pointer at 86:CECE
 86:D1B3 .loword(data_86D1E7)  # ptr24 low word to 86:D1B3, used by [$4372]
 86:D1B9 ^data_86D1E7  # ptr24 bank byte of the pointer at 86:D1B3
+8E:B741 .loword(Text_Locked)  # ptrimm, trace.txt:4
+8E:B747 ^Text_Locked  # ptrimm bank, trace.txt:4
+8E:B764 .loword(Text_Used)  # ptrimm, trace.txt:5
+8E:C1EF .loword(Text_Found)  # ptrimm, trace.txt:6

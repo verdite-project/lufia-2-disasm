@@ -1,0 +1,8 @@
+# Operand expressions derived by tools/dis/reloc.py (toolkit/snesdis/model/ptrs.py) -- do not edit.
+# A hand-written operands.txt line for the same address always wins. After `#`: the evidence.
+80:BAFE .loword(LightColourLines)  # ptr24 low word to 80:BAFE, used by [$4342]
+80:BB04 ^LightColourLines  # ptr24 bank byte of the pointer at 80:BAFE
+80:BB24 .loword(LightLayerLines)  # ptr24 low word to 80:BB24, used by [$4352]
+80:BB2A ^LightLayerLines  # ptr24 bank byte of the pointer at 80:BB24
+80:BCCA .loword(data_A6BFE0)  # mvn source of 80:BCD3
+80:BCD3 data_A6BFE0,$000000  # mvn bank of 80:BCD3

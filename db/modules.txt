@@ -4,7 +4,12 @@
 80:8E9D-80:9037  packing  packing/unpack.s  run=80
 80:9037-80:9383  system  system/bank_80_9037.s  run=80
 80:9383-80:9C72  sound  sound/sound.s  run=80
-80:9C72-80:FFAA  system  system/bank_80_9c72.s  run=80
+80:9C72-80:BCE4  script  script/commands.s  run=80
+80:BCE4-80:BD6C  text  text/letter.s  run=80
+80:BD6C-80:C1DF  script  script/commands_2.s  run=80
+80:C1DF-80:CA14  text  text/window.s  run=80
+80:CA14-80:CBAE  script  script/command_table.s  run=80
+80:CBAE-80:FFAA  system  system/bank_80_cbae.s  run=80
 80:FFAA-81:0000  system  system/header.s  run=00  fixed
 81:8000-81:F194  unsorted  unsorted/bank_81.s
 81:F194-81:F2E7  packing  packing/record.s
@@ -12,16 +17,19 @@
 82:8000-83:0000  unsorted  unsorted/bank_82.s
 83:8000-84:0000  unsorted  unsorted/bank_83.s
 84:8000-85:0000  unsorted  unsorted/bank_84.s
-85:8000-86:0000  unsorted  unsorted/bank_85.s
+85:8000-85:8045  text  text/strings.s
+85:8045-86:0000  unsorted  unsorted/bank_85.s
 86:8000-87:0000  unsorted  unsorted/bank_86.s
-87:8000-88:0000  unsorted  unsorted/bank_87.s
-88:8000-89:0000  unsorted  unsorted/bank_88.s
-89:8000-8A:0000  unsorted  unsorted/bank_89.s
-8A:8000-8B:0000  unsorted  unsorted/bank_8a.s
-8B:8000-8C:0000  unsorted  unsorted/bank_8b.s
-8C:8000-8D:0000  unsorted  unsorted/bank_8c.s
-8D:8000-8E:0000  unsorted  unsorted/bank_8d.s
-8E:8000-8F:0000  unsorted  unsorted/bank_8e.s
+87:8000-88:0000  script  script/maps_87.s
+88:8000-89:0000  script  script/maps_88.s
+89:8000-8A:0000  script  script/maps_89.s
+8A:8000-8B:0000  script  script/maps_8a.s
+8B:8000-8C:0000  script  script/maps_8b.s
+8C:8000-8D:0000  script  script/maps_8c.s
+8D:8000-8E:0000  script  script/maps_8d.s
+8E:8000-8E:B000  script  script/maps_8e.s
+8E:B000-8E:EA00  unsorted  unsorted/bank_8e.s
+8E:EA00-8F:0000  text  text/dictionary.s
 8F:8000-90:0000  unsorted  unsorted/bank_8f.s
 90:8000-90:C000  unsorted  unsorted/bank_90.s
 90:C000-90:FD37  sound  sound/driver.s
@@ -36,7 +44,8 @@
 98:8000-99:0000  sound  sound/samples_98.s
 99:8000-99:DE6C  sound  sound/samples_99.s
 99:DE6C-9A:0000  unsorted  unsorted/bank_99.s
-9A:8000-9B:0000  unsorted  unsorted/bank_9a.s
+9A:8000-9A:F970  unsorted  unsorted/bank_9a.s
+9A:F970-9B:0000  text  text/font.s
 9B:8000-9C:0000  unsorted  unsorted/bank_9b.s
 9C:8000-9D:0000  unsorted  unsorted/bank_9c.s
 9D:8000-9E:0000  unsorted  unsorted/bank_9d.s

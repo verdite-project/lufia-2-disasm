@@ -1,0 +1,13 @@
+# The windows and letters of the dialogues (docs/formats/text.md)
+7E:09AD 1 textColour
+7E:09AF 2 letterCode
+7E:09B1 2 letterTiles    note=place of the next letter in the buffer at 7E:D000
+7E:09B5 2 sentTiles      note=place of the last letter
+7E:1250 2 lineTiles      note=place of the first letter of the line
+7E:1255 2 frameStyle     note=added to the numbers of the frame's tiles
+7E:125B 1 textWidth
+7E:125C 1 textLines
+7E:125D 2 windowPlace    note=place in the map of the background; 0: at the speaker
+7F:D085 2 windowMapPlace
+7F:D087 2 textLine       note=number of the line that is written
+7F:D089 2 windowWidth
