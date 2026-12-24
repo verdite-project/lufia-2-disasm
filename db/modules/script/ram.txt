@@ -4,7 +4,7 @@
 7E:0622 40 personFlags   note=bit 0 stopped, 1, 2 not to be seen, 3 walks, 7 on a path
 7E:05D2 40 personLook
 7E:066A 40 personHeading
-7E:0692 40 personFacing  note=0 down, 2, 4 up, 6
+7E:0692 40 personFacing  note=0 down, 2 left, 4 up, 6 right
 7E:06BA 40 personX       note=in tiles
 7E:06E2 40 personY
 7E:070A 40 personBehaviour
@@ -24,6 +24,8 @@
 7E:0B52 1 textSpeed      note=frames between two letters
 7E:120A 1 placeX         note=answer of the readers of the map's tables
 7E:120B 1 placeY
+7E:1216 2 placePixelX    in=80:9C72-80:C1DF note=placeX in pixels (Place_ToPixels); the two words behind placePixelY are never read
+7E:1218 2 placePixelY    in=80:9C72-80:C1DF
 7E:1252 3 wordReturn     note=place behind a word of the dictionary; bank 0: not in one
 7E:1257 3 copyReturn     note=place behind a copy; bank 0: not in one
 7E:125A 1 copyLettersLeft
@@ -40,7 +42,7 @@
 7F:D0FF 1 textDelay
 7F:D0C0 1 voiceToggle
 7F:D0C1 1 windowTime     note=frames until the window closes by itself; $FF: none
-7E:1286 1 fixedColour      note=bits 5 to 7 the colours that take part, 0 to 4 where it starts
+7E:1286 1 fixedColour      note=bits 5 to 7 the colours that take part; 0 to 4 against the end tell whether it grows or falls
 7E:1287 1 fixedColourEnd
 7E:1288 1 fixedColourWay   note=steps so far, eighths; the ramp of the thunder counts here too
 7E:1289 1 fixedColourStep  note=eighths of a level for each frame

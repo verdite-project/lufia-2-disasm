@@ -1,7 +1,7 @@
 81:EC35 head Clears 7F:F000-FFFF, then Game_Start. Called with jsl. Any widths; returns with 8-bit A and 16-bit index.
 81:EC35 head Clobbers A, X, Y, DB and in what it calls more of the direct page.
 81:EC41 head Clears 7F:F000-FFFF. Called with jsr. Needs 8-bit A and 16-bit index. Clobbers A, X; keeps Y.
-81:EC56 head The start values of a new game: party, bag, gold, steps, the seven heroes, no capsule monster (Hero_NewGame,
+81:EC56 head The start values of a new game: party, bag, gold, coins, the seven heroes, no capsule monster (Hero_NewGame,
 81:EC56 head bank $85). Called with jsl. Needs 8-bit A and 16-bit index. Clobbers A, X, Y, DB, $B5-$BA and in what it calls
 81:EC56 head more of the direct page.
 81:ED35 head The heroes as Hero_SecondGame (bank $85) says: another start, with raised values. The party stays. Called with
@@ -12,8 +12,8 @@
 81:EE94 head The same without a name and with nine more words of changes (extraMaxHp on) in place of the equipment. Called
 81:EE94 head with jsr. Needs 16-bit index; returns with 16-bit A. Clobbers A, X, Y, $54-$5B, $63-$66, $B2-$B4, $C1-$C2.
 81:F481 head What the values of a hero would be: reckons them in a copy of the record and puts the seven results into the
-81:F481 head changes (+37 on) of the record itself. In: X = record. All registers are kept. Called with jsl. Any widths.
-81:F481 head Clobbers $C1-$C2.
+81:F481 head changes (+$37 on) of the record itself. In: X = record, whose changes hold the sums of the equipment to try. The
+81:F481 head copy is at 7E:3800. All registers are kept. Called with jsl. Any widths. Clobbers $C1-$C2.
 81:F4D5 head Reckons the values of a fighter anew. In: X = record. All registers are kept. Called with jsl. Any widths.
 81:F4D5 head Clobbers $C1-$C2.
 81:F4E9 head Fighter_AddUp for other banks. Called with jsl. Needs 16-bit index; returns with 8-bit A. Clobbers A, X; keeps
@@ -32,18 +32,22 @@
 81:F639 head X, Y.
 81:F647 head In: A (8 bits) = hero, X = status bits. Nothing calls it. Needs 8-bit A; returns with 16-bit index. Clobbers A,
 81:F647 head X, Y.
-81:F655 head In: X = record, A (8 bits) = status bits. Death counts and takes all HP. Called with jsr. Needs 8-bit A.
-81:F655 head Clobbers A; keeps X, Y.
-81:F66A head In: X = record, A (8 bits) = status bits. Who is not dead has at least 1 HP. Called with jsr. Needs 8-bit A.
-81:F66A head Clobbers A; keeps X, Y.
-81:F683 head In: A (8 bits) = hero, Y = how much. Out: Y = what fitted. Nothing calls it. Any widths; returns with 8-bit A
-81:F683 head and 16-bit index. Clobbers A, X, Y.
-81:F6A8 head In: A (8 bits) = hero, Y = how much. Returns with rts on one of its ways and with rtl on the other. Nothing
-81:F6A8 head calls it. Any widths; returns with 8-bit A and 16-bit index. Clobbers A, X, Y.
-81:F6D7 head In: A (8 bits) = hero, Y = how much. Out: Y = what fitted. Nothing calls it. Any widths; returns with 8-bit A
-81:F6D7 head and 16-bit index. Clobbers A, X, Y.
-81:F6FC head In: A (8 bits) = hero, Y = how much. Returns with rts on one of its ways and with rtl on the other. Nothing
-81:F6FC head calls it. Any widths; returns with 8-bit A and 16-bit index. Clobbers A, X, Y.
+81:F655 head In: X = record, A (8 bits) = status bits. Death counts and takes all HP. Called with jsr. Needs 8-bit A and
+81:F655 head 16-bit index. Clobbers A; keeps X, Y.
+81:F66A head In: X = record, A (8 bits) = status bits. Who is not dead has at least 1 HP. Called with jsr. Needs 8-bit A and
+81:F66A head 16-bit index. Clobbers A; keeps X, Y.
+81:F683 head In: A (8 bits) = hero, Y = how much. The test is turned round: below maxHp the hero is filled up to it, with Y =
+81:F683 head what was missing; from maxHp on the sum is stored without a limit and Y is kept. Nothing calls it. Any widths;
+81:F683 head returns with 8-bit A and 16-bit index. Clobbers A, X, Y.
+81:F6A8 head In: A (8 bits) = hero, Y = how much. With enough hp for it the result is wrong: how much - 2 * hp is stored,
+81:F6A8 head carry clear, and it returns with rts. Else hp = 0, death is set, Y = the hp there were, carry set, and it
+81:F6A8 head returns with rtl. Nothing calls it. Any widths; returns with 8-bit A and 16-bit index. Clobbers A, X, Y.
+81:F6D7 head In: A (8 bits) = hero, Y = how much. The test is turned round: below maxMp the hero is filled up to it, with Y =
+81:F6D7 head what was missing; from maxMp on the sum is stored without a limit and Y is kept. Nothing calls it. Any widths;
+81:F6D7 head returns with 8-bit A and 16-bit index. Clobbers A, X, Y.
+81:F6FC head In: A (8 bits) = hero, Y = how much. With enough mp for it the result is wrong: how much - 2 * mp is stored, and
+81:F6FC head it returns with rts. Else mp = 0, Y = the mp there were, and it returns with rtl. Nothing calls it. Any widths;
+81:F6FC head returns with 8-bit A and 16-bit index. Clobbers A, X, Y.
 81:F723 head A hero comes into the party. In: A (8 bits) = hero. Out: carry clear; else A = 1: it is full, 2: already in it.
 81:F723 head Called with jsl. Needs 8-bit A; returns with 16-bit index. Clobbers A, X, Y.
 81:F74F head A hero leaves the party; the others close up. In: A (8 bits) = hero. Out: carry clear; else A = 1: the only one,
@@ -67,20 +71,22 @@
 81:F9E9 head The exp from which the next level begins. In: $09FA = hero, $09FE = level. Out: $0A2A (3 bytes); from level 98
 81:F9E9 head on 9999999. Keeps X. Called with jsl. Needs 8-bit A and 16-bit index. Clobbers A, Y, $54-$5B, $63-$66.
 81:FAC9 head Runs a script of a record. In: scriptBase ($0A42, 3 bytes) = the record, Y = place of the script in it, 0 for
-81:FAC9 head none. All registers are kept. Called with jsl. Any widths. Clobbers $BB-$BF, $C1-$C2.
-81:FAF5 head In: A (8 bits) = bit mask of a fighter. Out: X = its record. In the menu ($0A13 bit 7 clear) the party of the
-81:FAF5 head fight's list is meant, else that outside. Called with jsr. Needs 8-bit A and 16-bit index. Clobbers A, X, Y.
+81:FAC9 head none. All registers are kept. Called with jsl. Any widths. Clobbers $BB-$BD and in what it calls more of the
+81:FAC9 head direct page.
+81:FAF5 head In: A (8 bits) = bit mask of a fighter. Out: X = its record. Bit 7 of the mask: an enemy of the fight. A hero is
+81:FAF5 head taken from battleParty while inBattle has bit 7, else from partyRecords. Called with jsr. Needs 8-bit A and
+81:FAF5 head 16-bit index. Clobbers A, X, Y.
 81:FB1A head Does the enemy leave an item? For each drop of its record: the chance in 100, then 1 of 4. In: $09FA = the
 81:FB1A head monster. Out: $09FE = the item with count 1, or 0. Called with jsl. Needs 16-bit index; returns with 8-bit A.
 81:FB1A head Clobbers A, X; keeps Y.
 81:FB79 head In: A (8 bits) = monster. Out: A = byte $E of the record. Keeps X. Called with jsl. Needs 16-bit index; returns
 81:FB79 head with 8-bit A. Clobbers A; keeps Y.
 81:FB8E head In: A (8 bits) = number of the picture. Out: A (16 bits) = width in tiles, height in the high byte. Keeps X.
-81:FB8E head Called with jsl. Needs 8-bit A. Clobbers A; keeps Y.
+81:FB8E head Called with jsl. Needs 16-bit index. Clobbers A; keeps Y.
 81:FBA2 head In: A (8 bits) = number of the picture. Out: A (8 bits) = its six flags: how it moves and is drawn. Keeps X.
-81:FBA2 head Called with jsl. Needs 8-bit A. Clobbers A, $CA; keeps Y.
+81:FBA2 head Called with jsl. Needs 8-bit A and 16-bit index. Clobbers A, $CA; keeps Y.
 81:FBC6 head In: A (8 bits) = monster. Out: A (8 bits) = number of the picture, B = the palette. Keeps X. Called with jsl.
-81:FBC6 head Any widths. Clobbers A; keeps Y.
+81:FBC6 head Needs 16-bit index. Clobbers A; keeps Y.
 81:FBDB head In: $09FA = the monster. Out: $09FC = exp, $09FE = gold. Keeps X. Called with jsl. Needs 8-bit A and 16-bit
 81:FBDB head index. Clobbers A; keeps Y.
 81:FC0B head The record of an enemy from the table. In: $B2 = the record, $09F2 = the monster. The chance for the front row
@@ -95,21 +101,23 @@
 85:C754 head In: X = the bytes, $30 = record of the hero. Out: X behind them. Called with jsr. Needs 8-bit A and 16-bit
 85:C754 head index. Clobbers A, X, Y, $22-$24.
 85:C8CF head The seven capsule monsters: craving, hunger, stage reached and what they know are packed. In: $30 (24 bits) =
-85:C8CF head the record, X = the bytes. Called with jsr. Needs 8-bit A and 16-bit index. Clobbers A, X, Y, $23, $2A-$2C.
-85:C932 head In: Y = record of a hero. Counts $22 up if exp is not below that of the next level, which no real saved game
-85:C932 head has; the party is then that of a new game. Called with jsr. Needs 8-bit A. Clobbers A, $22; keeps X, Y.
+85:C8CF head the record, X = the bytes. Out: X behind them. Called with jsr. Needs 8-bit A and 16-bit index. Clobbers A, X,
+85:C8CF head Y, $23, $2A-$2C.
+85:C932 head In: Y = record of a hero. Counts $22 up if exp is not below that of the next level, which no real saved game has
+85:C932 head (level 99 is not looked at); the party is then that of a new game. Called with jsr. Needs 8-bit A and 16-bit
+85:C932 head index. Clobbers A, $22; keeps X, Y.
 85:C954 head From the records to 7E:3BC8, with the check sum. Called with jsl. Any widths. Clobbers A, X, Y, $11, $22-$24,
 85:C954 head $26-$27, $2A-$2C, $30-$32, $B2-$B3.
-85:CA22 head In: $30 = record of the hero, X = the bytes. Out: X behind them. Called with jsr. Needs 16-bit index; returns
-85:CA22 head with 8-bit A. Clobbers A, X, Y, $11, $22-$24, $B2-$B3.
-85:CB7B head In: $30 = record, X = the bytes. Called with jsr. Needs 8-bit A and 16-bit index. Clobbers A, X, Y, $22-$23,
-85:CB7B head $2A-$2C.
+85:CA22 head In: $30 and Y = record of the hero, X = the bytes, $09FA = number of the hero. Out: X behind them, $09FA + 1.
+85:CA22 head Called with jsr. Needs 16-bit index; returns with 8-bit A. Clobbers A, X, Y, $11, $22-$24, $B2-$B3.
+85:CB7B head In: $30 = record, X = the bytes. Out: X behind them. Called with jsr. Needs 8-bit A and 16-bit index. Clobbers
+85:CB7B head A, X, Y, $22-$23, $2A-$2C.
 85:CBD2 head Three bits of A into $22, $23 and $24. Called with jsr. Needs 8-bit A. Clobbers A, $22-$24; keeps X, Y.
 85:CBDC head Adds the sums of the growth tables to the values of the seven heroes, and the exp of the next level. Called with
 85:CBDC head jsr. Needs 16-bit index; returns with 8-bit A. Clobbers A, X, Y, $54-$5B, $63-$66, $B2-$B3.
 85:CC69 head What the values of a hero have more than the sums of the growth tables. In: Y = record, $09FA = number of the
-85:CC69 head hero. Out: 7 words from 7E:0A1C. Called with jsr. Needs 16-bit index; returns with 8-bit A. Clobbers A, $B2-$B3;
-85:CC69 head keeps X, Y.
+85:CC69 head hero. Out: 7 words from 7E:0A1C, $09FA + 1. Called with jsr. Needs 16-bit index; returns with 8-bit A. Clobbers
+85:CC69 head A, $B2-$B3; keeps X, Y.
 8E:B993 head Takes from saveBuffer what is not the party's: flags, variables, travellers, party, chests and maps ($22C bytes
 8E:B993 head to 7E:077E), the persons of the map ($164 to 7E:05D2), doors, ship, the first flags of the logic, the place
 8E:B993 head where the map was entered, map and layer. Keeps all registers. Called with jsl. Any widths. Clobbers nothing.

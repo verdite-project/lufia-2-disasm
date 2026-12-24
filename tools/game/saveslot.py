@@ -160,6 +160,8 @@ def valid(slot):
 
 
 def read(path):
+    if not os.path.isfile(path):
+        raise SystemExit("error: %s is missing; `saveslot.py example %s` makes one" % (path, path))
     with open(path, "rb") as f:
         data = bytearray(f.read())
     if len(data) != SLOT * SLOTS:

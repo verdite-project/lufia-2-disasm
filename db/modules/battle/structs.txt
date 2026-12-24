@@ -82,7 +82,7 @@ struct Action size=$88
   $06 2 kind
   $08 2 argument
   $0A 2 special
-  $0C 2 flags              note=bit 0 no more effect, 1 drains, 3 against magic resistance, 4 and 5 thrown back by a mirror for magic or blows, 6 rows and 7 defence do not count, 8 split among the targets
+  $0C 2 flags              note=bit 0 it is not thrown back, 1 drains, 3 against magic resistance, 4 and 5 thrown back by a mirror for magic or blows, 6 rows and 7 defence do not count, 8 split among the targets
   $0E 2 elements
   $10 2 criticalChance
   $12 2 criticalFactor     note=in sixteenths
@@ -100,12 +100,12 @@ struct Action size=$88
   $5C 32 statusChances     note=for each of the 8 statuses two words: the chance to inflict it, the chance to cure it
   $7C 2 extraAttack
   $7E 2 usedDefence
-  $82 2 marks              note=bit 1: the target nullifies it
+  $82 2 marks              note=bit 1: the script of the target throws it back
 end
 
 # What an action has done to one fighter (7F:F60C, 11 of them)
 struct HitResult size=$1E
-  $00 2 outcome            note=0 nobody, $80 done, 2 thrown back by the mirror for blows, 3 by that for magic, 4 what the actor has drained
+  $00 2 outcome            note=0 nobody, $80 done, 2 thrown back by the mirror for blows, 3 by that for magic or by a script, 4 what the actor has drained
   $02 2 message
   $04 22 changes           note=11 words in the order of the action's values
   $1A 2 cured
@@ -210,4 +210,11 @@ struct ShownResult size=$0B
   $04 5 digits             note=the last one is the kind, if it is a word and no number
   $09 1 column             note=bit 0: a second number for this fighter
   $0A 1 owner              note=the fighter, plus 1
+end
+
+# A list of sprites for Oam_Build: 5 bytes for each sprite
+struct SpriteList size=4
+  $00 1 shown                note=0: the list is left out
+  $01 2 address
+  $03 1 count
 end

@@ -54,6 +54,7 @@ def errors(rom):
         ("too long", area, rows[:3] + ['"CDE{line}{end}"'], "1 more than its room"),
         ("no such label", area, rows[:1] + ['"{goto T8E_9000}"'] + rows[2:], "no label"),
         ("no such command", area, rows[:1] + ['"{gold}"'] + rows[2:], "not known"),
+        ("no such colour", area, rows[:1] + ['"{colour 8}"'] + rows[2:], "8 is too large"),
         ("no such letter", area, rows[:1] + ['"\u00e4"'] + rows[2:], "no letter"),
         ("label twice", area, rows + rows[:2], "stands twice"),
         ("label taken away", area, ["T8E_8000: room 8", '"AB{end}"'], "labels must not be"),

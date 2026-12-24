@@ -3,7 +3,7 @@
 7E:0023 1 padFacing          in=83:BA06-83:C7F8 note=the same as in personFacing
 7E:0A06 2 toolItem           in=83:C24F-83:C7F8,84:836A-84:878A note=for Bag_Count and ItemRecord_Unpack
 7E:11D8 1 toolRingState      in=83:C24F-83:C7F8,84:836A-84:878A note=bit 0 begins, 1 the player chooses, 2 a tool was taken, 3 it goes
-7E:1216 2 thingAhead         note=number of the thing in front of the party
+7E:1216 2 thingAhead         in=Party_Act note=number of the thing in front of the party; nothing reads it
 7E:124E 2 talkerSlot         note=slot of the person that speaks
 7E:1272 1 lastBump           note=direction in which the party walked against something; the second time it may jump
 7E:128A 1 floorHere          note=height of the square of the party

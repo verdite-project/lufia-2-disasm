@@ -16,7 +16,7 @@ python tools/formats/script/scripttest.py edge           the end of a bank at fo
 python tools/build.py --build-dir build/x --mod --assets DIR          a ROM from changed files
 ```
 
-There are 242 maps with 1,345 scripts, 242 enter scripts, 28,736 commands and 5,452 texts. 157 of the 205 commands are used.
+There are 242 maps. Their tables have 1,345 rows: 1,322 scripts and 23 lists of locked doors. With the 242 enter scripts that makes 28,736 commands and 5,452 texts. 157 of the 205 commands are used.
 
 ## The files
 
@@ -84,7 +84,7 @@ Darker and brighter go by `fadeAmount` every `fadeFrames` frames, white by 32 st
 | `7E:0A8A` | `gold` | three bytes |
 
 Persons have numbers: 0 to 6 the heroes, 7 the capsule monster, `$10` to `$4F` the travelling persons, from `$50` on those of the map. Flag `$FF` is the answer of
-`if_coins`, `if_switch` and `if_dragon_eggs`; a `test flag $FF` stands behind them.
+`if_coins`, `if_door` and `if_dragon_eggs`; a `test flag $FF` stands behind them.
 
 ## Which script runs when
 
@@ -103,7 +103,7 @@ The scripts of a map begin with the letters `PH` and six words, the places of si
 The **enter script** runs once while the map is loaded, before its picture is there (`80:BEAF`). It places the persons. After its first command that waits it is given up,
 so nothing in it can wait or say anything; the codec refuses that.
 
-Doors, water, switches, blocks and enemies of the dungeons that follow the party's steps are not told here: `80:CBAE` runs a third kind of byte code in every
+Doors, water, switches, blocks and enemies of the dungeons that follow the party's steps are not told here: `80:CBAE` runs another byte code in every
 frame (table `80:E5A4`, data by `8F:8000` + 3 * map).
 
 ## The file in the ROM
@@ -113,7 +113,7 @@ frame (table `80:E5A4`, data by `8F:8000` + 3 * map).
 | Offset | |
 |---|---|
 | 0 | `MH`, 3, word: offset of the travelling persons |
-| `$10` | 256 records of 8 bytes: scripts of the map (offset & `$7FFF` + `$8000`, bank - `$87`), enter script (the same), name (offset) |
+| `$10` | 256 records of 8 bytes: scripts of the map (offset & `$7FFF`, bank - `$87`), enter script (the same), name (offset) |
 | `$810` | the names, each up to a 0; a copy in them counts from the start of the file |
 | `$114E` | the enter scripts, one behind the other |
 | `$2E4E` | the travelling persons, 64 of 4 bytes |

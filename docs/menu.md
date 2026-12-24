@@ -1,6 +1,6 @@
 # The menus and the title
 
-Code: module `menu` (bank 82, 85:8045-8850, 86:8B1C-919E, tables at 8E:CB9F-EA00) and module `title` (86:8000-8B1C). The tables as files: [formats/menu.md](formats/menu.md); the
+Code: module `menu` (bank 82, 86:8B1C-919E, texts and tables at 8E:C37D-EA00) and module `title` (86:8000-8B1C). The tables as files: [formats/menu.md](formats/menu.md); the
 texts: [formats/text.md](formats/text.md); items, spells, shops and capsule monsters: [formats/stats.md](formats/stats.md). The menus in a fight and the casino have code of their own.
 
 | File | What is in it |
@@ -11,7 +11,8 @@ texts: [formats/text.md](formats/text.md); items, spells, shops and capsule mons
 | `menu/main.s`, `party.s`, `equipment.s`, `settings.s` | main page, items, key items, warp; state, spells, order; equipment; settings |
 | `menu/capsule.s`, `feeding.s`, `growth.s`, `change.s` | page of the capsule monster; food; levels; change of the form |
 | `menu/shop.s`, `service.s`, `bag.s`, `info.s` | shops; files, priest, names, save RAM; bag and heroes; what a thing does |
-| `menu/screen.s`, `data.s`, `debug.s` | registers, tiles, colours, sprites; tables; pages for the makers of the game |
+| `menu/screen.s`, `data.s`, `texts.s` | registers, tiles, colours, sprites; tables; texts |
+| `menu/colors.s`, `cursors.s`, `glow.s`, `key_items.s`, `wishes.s` | tables in other banks |
 
 ```
 python tools/show.py --modules
@@ -45,7 +46,7 @@ again on the other side, except in a list. `cursorPlace` (7E:14B3) = row × colu
 ask for it.
 
 **Windows.** `Window_Draw` (82:810E): A = row × 64 + column × 2, X = columns × 256 + rows. It writes frame and inside into the map in work RAM only. Text comes from `80:8878`: Y and $5F the text, X the place; most texts tell their place themselves.
-The three layers are windows (map 7E:2000, VRAM $1000), background (7E:2800, $1400) and text (7E:3000, $1800).
+The three layers are windows (map 7E:2000, VRAM $0000), background (7E:2800, $0400) and text (7E:3000, $0800).
 
 **Rows of the text** lie 16 points apart in the map and closer on the screen: `Menu_SetTextRows` (82:93F6) puts one of 17 HDMA tables at 7E:80C0, and channel 4 scrolls the text layer band by band. A list glides by changing its part of that table
 (`ScrollList_StepHdma`, 82:8E12), 3 points a frame.
@@ -55,9 +56,9 @@ The three layers are windows (map 7E:2000, VRAM $1000), background (7E:2800, $14
 | Cell | Asks for |
 |---|---|
 | `mapsAskedNow`, 7E:0074 | whole maps: bit 7 windows, 5 background, 3 text |
-| `mapsAsked`, 7E:1568 | the same for the title, two bits for each map: all of it or the lower half (`Vram_SendMaps`, 82:8D44) |
+| `mapsAsked`, 7E:1568 | the same for the title, whose maps are at VRAM $1000, $1400 and $1800 (`Vram_SendMaps`, 82:8D44). In both cells the bit below each of the three sends its map in every frame |
 | 7E:0072, `colorsAsked` 7E:0073 | sprites, colours |
-| 7E:0075-0078 with 7E:0079-007F | DMA with a source of its own (`Vram_Copy`, 82:8044, waits until it is done) |
+| 7E:0075-0078 with 7E:0079-0080 | DMA with a source of its own (`Vram_Copy`, 82:8044, waits until it is done) |
 | `hdmaAsked`, 7E:1565 | HDMA: copy a table, switch the channels on, add layers |
 | `scrollAsked`, 7E:1566; `popupsMove`, 7E:1567 | the list glides; numbers jump |
 
@@ -113,7 +114,7 @@ The caller makes the screen dark before and loads the map again behind (`Script_
 
 **From a fight** nothing of this is opened: a fight has its own lists (module `battle`). It calls the growth of the capsule monster: `Capsule_LearnAfterFight` (82:CD1F) and `Capsule_LevelUp` (82:CD83) from the results (81:DC4F, 81:DCBE).
 
-**For the makers of the game**: `Debug_Menu` (85:8045), flags and variables of the events, tiles of the sprites, and X with L held on the main page (`Debug_MenuKeys`, 82:A4F0). They need `debugMode` (7E:057C), which reset clears; the only code that sets it, 8E:B0E0,
+**For the makers of the game**: `Debug_Menu` (85:8045, module `field`), flags and variables of the events, tiles of the sprites, and X with L held on the main page (`Debug_MenuKeys`, 82:A4F0). They need `debugMode` (7E:057C), which reset clears; the only code that sets it, 8E:B0E0,
 is called by nothing.
 
 ## Title
@@ -144,8 +145,12 @@ python tools/game/menuplay.py capsules      7 kinds in 5 forms at 16 levels, 48 
 
 ## Faults of the original
 
-- **Settings, Left on the fourth line** (sound): the switch for Left has three cases, and the fourth word is code. The number of `SpellList_Sort` (82:B3AD) comes out: it sorts and draws a list over the page. Nothing is lost by it. In a ROM whose code has moved the
-  word is another one. `python tools/game/menuplay.py settings` shows it.
+- **Settings, Left on the fourth line** (sound) **can spoil the last hero of the party.** The switch for Left has three cases (82:BF52), and the fourth word is code. The number of `SpellList_Sort` (82:B3AD) comes out. That routine
+  puts the 36 bytes at `heroPtr` in order, taking them for spells: those that can be cast in the menu to the front, `$FF` to the end. But while the settings are open `heroPtr` is not at the spells of a hero, it is at the start of the
+  record of the last one in the party, where the main page left it. So name, level, state, HP and MP are sorted. A byte that is the number of such a spell goes to the front, and all before it move on by one: with level 25 to 30 or
+  36 to 38 the level becomes 0 and the name begins with a strange letter; an "e" in the name goes to its front. HP or MP with such a byte push the level into the state. Often there is no such byte and nothing changes; numbers from 40 on
+  are no spells, and for them other bytes of the ROM or of work RAM decide. The changed values stay and go into a saved game. Behind it the list of the bag is drawn over the page and the main page is in charge again: B closes the menu.
+  In a ROM whose code has moved the word is another one. `python tools/game/menuplay.py settings` shows it with a last hero of level 30.
 - Layout 5 of the text rows has no end of its table. Nothing uses it.
 
 ## Moved code

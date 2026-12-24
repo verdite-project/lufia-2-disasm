@@ -25,7 +25,7 @@ def place(a):
 def rom_page(p):
     kind, _owner = C.kinds(p)
     out = ["# Map of the ROM", "", NOTE,
-           "2,621,440 bytes in 80 banks of 32 KB. Bank `80` + n stands at n * `$8000` of the file; the game runs it at `80` to `CF` (FastROM), and as banks `00` to `4F` only in its first instructions. [engine.md](engine.md) tells how the parts work together.", "",
+           "2,621,440 bytes in 80 banks of 32 KB. Bank `80` + n stands at n * `$8000` of the file; the game runs it at `80` to `CF` (FastROM), and as banks `00` to `4F` only in the first instructions after a reset or an NMI. [engine.md](engine.md) tells how the parts work together.", "",
            "The bytes of each bank: instructions with their jump tables, data that a codec turns into files, other data with a name, data that nothing reads, free, and not yet explained.", "",
            "| Bank | Code | Codecs | Tables | Unread | Free | Unknown | Modules |", "|---|---|---|---|---|---|---|---|"]
     regions = sorted((r for r in p.db.regions), key=lambda r: r.off)

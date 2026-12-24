@@ -16,7 +16,7 @@
 7E:04C0 32 spriteColors2       scope=title
 7E:04E0 32 spriteColors3       scope=title
 7E:0500 32 spriteColors4       scope=title
-7E:057D 4 copyCode             scope=menu note=an mvn with its banks, and rtl
+7E:057D 4 copyCode             scope=menu note=an mvn with its banks, and rts
 7E:0594 16 scrollValues        scope=menu,title note=words for the registers BG1HOFS to BG4VOFS
 7E:091E 8 keyItems             scope=menu note=a bit for each word of Item_KeyItems
 7E:097B 8 placesVisited        scope=menu
@@ -30,7 +30,7 @@
 7E:09C9 1 menuResult           scope=menu note=for the map: 1 Warp, 2 out of the dungeon, 3 the room begins anew
 7E:09CA 1 warpPlace            scope=menu
 7E:09CB 2 warpTarget           scope=menu
-7E:09CD 2 thingCount           note=how many of foundItem or of a thing that is moved
+7E:09CD 2 thingCount           note=how many of foundItem or of a thing that is moved; where things are put on or bought: how many places of the bag are taken
 7E:09CF 2 foundItem            
 7E:09D1 2 menuPage             scope=menu note=slot of the kept cursor places: 0 items, 2 spells, 4 food, 7 key items; $FF a found thing
 7E:09D3 2 keptPage             scope=menu note=slot for CursorPlaces_Keep and CursorPlaces_BringBack
@@ -89,7 +89,7 @@
 7E:1478 48 spriteTime          scope=menu note=frames that are left
 
 7E:14A9 2 cursorSprite         scope=menu note=sprite of the cursor that moves
-7E:14AB 1 padLow               scope=menu,title note=buttons for this frame, as in padPressedLow
+7E:14AB 1 padLow               scope=menu,title note=buttons for this frame, as in padFreshLow
 7E:14AC 1 padHigh              scope=menu,title
 7E:14AD 2 nameMapPlace         scope=menu
 7E:14AF 2 markedPlace          scope=menu note=place that A has marked; in a shop the choice above the list
@@ -102,7 +102,7 @@
 7E:14BD 2 placesOf             scope=menu note=slot to which the cursor places belong
 7E:14BF 2 chooseFlags          scope=menu
 7E:14C1 6 cursorFlags          scope=menu note=bit 0 a list that glides, 7 above its first row, 6 under its last
-7E:14C7 6 cursorCount          scope=menu note=columns * rows
+7E:14C7 6 cursorCount          scope=menu note=how many places there are when the last row is not full; 0: columns * rows
 7E:14CD 6 cursorLeft           scope=menu
 7E:14D3 6 cursorLeftHigh       scope=menu
 7E:14D9 6 cursorColumn         scope=menu
@@ -159,7 +159,7 @@
 7E:1553 1 wishBlinks           scope=menu
 7E:1554 1 wishClock            scope=menu
 7E:1555 1 wishLevelShown       scope=menu
-7E:1556 1 wishItem             scope=menu
+7E:1556 2 wishItem             scope=menu
 7E:1558 1 serviceNow           scope=menu
 7E:1559 1 newGameKinds         scope=menu
 7E:155A 1 fromNewGame          scope=menu
@@ -171,7 +171,7 @@
 7E:1565 1 hdmaAsked            scope=menu,title
 7E:1566 1 scrollAsked          scope=menu,title
 7E:1567 1 popupsMove           scope=menu
-7E:1568 1 mapsAsked            scope=menu,title note=for Vram_SendMaps: two bits for each map, upper bit all, lower bit half
+7E:1568 1 mapsAsked            scope=menu,title note=for Vram_SendMaps: two bits for each map, upper bit once, lower bit in every frame
 7E:156A 1 playTimeShown        scope=menu
 7E:156B 1 servicePageOpen      scope=menu
 7E:156C 2 buttonsYes           scope=menu note=masks for padLow and padHigh
@@ -207,8 +207,8 @@
 # Buffers that pages share
 7E:93C0 $10D8 gameKept         in=Game_Keep,Game_BringBack note=7E:0100 to 11D7
 7E:A498 $15B soldThingsKept    in=Game_Keep,Game_BringBack
-7E:93C0 2 listTopKept          in=PlacesPage_Open,PlacesPage_Leave
-7E:93C2 2 listRowKept          in=PlacesPage_Open,PlacesPage_Leave
+7E:93C0 2 barRowKept           in=PlacesPage_Open,PlacesPage_Leave
+7E:93C2 2 listTopKept          in=PlacesPage_Open,PlacesPage_Leave
 7E:93C0 36 spellsKept          in=SpellList_Sort
 7E:93E4 36 spellsKept2         in=SpellList_Sort
 7E:93C0 16 shopListPtrs        in=Shop_AddList,Shop_SelectList note=address of each list of the shop
@@ -229,4 +229,4 @@
 7E:3BF8 1 readFileMinutes      in=File_ReadSummary
 7E:3BCE 4 readFileHeroes       in=File_ReadSummary
 7F:D100 20 mapFlags            in=Debug_Change,Debug_ShowPage
-7F:D114 20 mapVariables        in=Debug_Change,Debug_ShowPage
+7F:D114 32 mapVariables        in=Debug_Change,Debug_ShowPage

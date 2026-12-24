@@ -1,6 +1,7 @@
 # The Ancient Cave
 
-99 floors that the game makes at run time, one after the other: map `$F0` is empty in the ROM, and `Floor_Build` (83:9013, `db/modules/cave`) fills it in work RAM.
+99 floors that the game makes at run time, one after the other, as map `$F0`. In the ROM this map is the hall at the mouth of the cave, 23 x 24 squares with seven persons, and that is what one gets who comes
+from elsewhere or was beaten. Whoever goes down its stairs comes to `$F0` again, now by an exit (`comesByExit`, 7E:05B4, is not 0; 83:B254), and `Floor_Build` (83:9013, `db/modules/cave`) puts a floor in its place in work RAM.
 Floor 99 is a map of its own, `$F1`. The tables are files: [formats/cave.md](formats/cave.md).
 
 ```
@@ -31,12 +32,12 @@ Iris that it carries. Beaten (`Cave_Lose` 84:8B9C, `caveLost` = $FF) it gets bac
 
 ## The next floor
 
-`Cave_NextFloor` (83:9E31), when the party comes to map `$F0`:
+`Cave_NextFloor` (83:9E31), when the party comes to map `$F0` by an exit:
 
 1. The deepest floor is kept in `caveDeepest` (7E:0B75).
 2. 1 to 32 random numbers are thrown away, by `frameCount`. This is the only thing that depends on when the player goes down the stairs.
-3. `FloorTilesets` gives the tileset by the tens of the floor; metatiles, patterns, tiles, song and palette animation follow from it, the palette also from bits 1 and 2 of the floor.
-4. `Floor_Build`, then `caveFloor` is one higher.
+3. `FloorTilesets` gives the tileset by (floor - 1) / 10; metatiles, patterns, tiles, song and palette animation follow from it, the palette also from bits 1 and 2 of the floor.
+4. `Floor_Build`, then `caveFloor` is one higher. Floor 99 is loaded as map `$F1` instead, and `caveFloor` stays.
 
 **Random numbers** (80:82C7): 55 bytes at 7E:0521, taken one by one. When all are used up they are mixed: the first 24 with those 31 further, then the others with those 24 before (exclusive or).
 `Random_Below n` (83:9E1B) is n * r / 256; `Random_Middle n` (83:9DE4) the mean of two of them.
@@ -60,10 +61,11 @@ A floor is 96 x 84 squares. It is first drawn on a grid of 16 columns and 14 row
 | $24-$5D | 58 | one of nine common things, those in the middle more often |
 | $00-$23 | 36 | one of 31 rare things |
 
-"For sale" means bit 1 of the first byte of the record is set, bit 5 not, and a price below 1000 * (floor + 1); from floor 60 on any price.
+"For sale" means bit 1 of the first byte of the record is set, bit 5 of the first and of the second byte not, and a price below 1000 * (floor + 1); from floor 60 on any price.
 
 **2. Rooms** (83:91E7). Row by row, from left to right, blocks of 1 to 4 cells in both directions, the middle sizes more often, at most seven, each with its own number; none smaller than two cells. A
-block fills only cells that are free. Of a room that was cut in two only one part stays; the rest goes to a neighbour or away (`Room_KeepOnePart` 83:9BDD). A room of one cell joins its neighbour.
+block fills only cells that are free. Of a room that was cut in two only one part stays; the rest goes to a neighbour or away (`Room_KeepOnePart` 83:9BDD). If the part it finds first
+is one cell, this cell joins its neighbour and the other part stays.
 
 **3. Ways** (83:9273). From a cell drawn at random `Rooms_Walk` (83:9B62) goes everywhere it can: inside a room in all directions, into another room only up or down. Each border it crosses is a way. A
 cell it cannot reach is joined to a room beside it by a bridge of one or two cells (83:9284); then the walk is made again, and what is still not reached is filled up. Of several ways between two rooms
@@ -83,7 +85,7 @@ and with that its behaviour. The number of the enemy in the fight is the one tha
 
 **5. The map** (83:959D). Eight bits say which neighbours of a cell belong to its room; `PatternByNeighbours` (93:D59B) turns them into the number of a pattern, `PatternRows` (93:D69B) into a rectangle
 of 6 x 6 squares in the block of patterns. It is copied in both layers without its empty cells, and every way gets pattern $39. Then four metatiles of the floor are changed by the
-lowest two bits of the number of the room (table $0A of the tileset's record), so that rooms differ; and with 48 in 256 a square gets a variant of its metatile (table $04). At last the stairs, the
+lowest two bits of the number of the room (table $0A of the tileset's record), so that rooms differ; and with 48 in 256 a square with nothing on its upper layer gets a variant of its metatile (table $04), if that has one. At last the stairs, the
 square that heals and the chests are put on the upper layer, those with one of the `KeptThings` with a metatile of their own.
 
 From here on (83:999C) it is a map like others: 8E:B847 writes exits, ways, persons and chests into the copy of the map's record, and the persons begin as in any dungeon

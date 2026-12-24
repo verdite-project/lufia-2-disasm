@@ -62,7 +62,7 @@
 83:F3F8 +$3 ptr24  # sprites: picture of an effect
 83:F3FC +$3 ptr24  # ptrfield, seeds.txt:98
 83:F3FC +$3 ptr24  # sprites: picture of an effect
-83:F408 +$8 ptr16 bank=96  # ptrfield, seeds.txt:457
+83:F408 +$8 ptr16 bank=96  # ptrfield, seeds.txt:454
 CF:F000 +$1F6 ptr16 bank=CF  # sprites: record of a look
 CF:F1F8 +$3 ptr24  # ptrfield, seeds.txt:97
 CF:F1F8 +$3 ptr24  # sprites: picture of a look

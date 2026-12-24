@@ -2,7 +2,7 @@
 81:EF93 head targets. Out: menuResults ($0A37). All registers are kept. Called with jsl. Any widths. Clobbers more than 24
 81:EF93 head cells of the direct page in what it calls.
 81:EFDF head Would it change anything? In: as Item_Use. Out: carry clear: yes. Keeps X and Y. Called with jsl. Needs 8-bit A.
-81:EFDF head Clobbers A, $54, $B5-$BF, $C1-$C2, $CA.
+81:EFDF head Clobbers A, $54 and in what it calls more of the direct page; keeps X, Y.
 81:F034 head Takes one of an item out of the bag. In: itemNumber. All registers are kept. Called with jsl. Any widths.
 81:F057 head In: itemNumber. Out: A (8 bits) = how many are in the bag. Called with jsl. Needs 16-bit index; returns with
 81:F057 head 8-bit A. Clobbers A, X; keeps Y.
@@ -10,28 +10,29 @@
 81:F085 head else itemNumber holds the rest. Called with jsl. Needs 8-bit A and 16-bit index. Clobbers A, X, Y.
 81:F0A2 head The same without unpacking the item. In: $09F4 = the count as well. At most 99 of a kind; a new kind takes the
 81:F0A2 head first empty of the 96 places. Called with jsr. Needs 16-bit index; returns with 8-bit A. Clobbers A, X; keeps Y.
-81:F114 head In: $0A08 = place in the bag, A (8 bits) = how many. Out: A = how many there were or were taken, 0 for an empty
-81:F114 head place. Called with jsl. Needs 8-bit A and 16-bit index. Clobbers A, X; keeps Y.
+81:F114 head In: $0A08 = place in the bag, A (8 bits) = how many. Out: itemNumber = the word of the place; A = 0 for an empty
+81:F114 head place, how many there were if all of them went, else twice the number that is left. Called with jsl. Needs 8-bit
+81:F114 head A and 16-bit index. Clobbers A, X; keeps Y.
 81:F15B head Looks for the item and takes as many as bits 9 to 15 say. In: itemNumber. Out: A as Bag_TakeAt; $0A08 = its
 81:F15B head place. Called with jsl. Needs 16-bit index; returns with 8-bit A. Clobbers A, X, Y.
 81:F2E7 head Casts a spell in the menu. In: spellNumber, $0A03 = mask of who casts, $0A04 = mask of the targets. Out:
 81:F2E7 head menuResults ($0A37). All registers are kept. The MP are taken by Spell_PayMp. Called with jsl. Any widths.
 81:F2E7 head Clobbers more than 24 cells of the direct page in what it calls.
 81:F34D head Are there MP enough and would it change anything? In: as Spell_UseInMenu. Out: carry clear: yes. Keeps X and Y.
-81:F34D head Called with jsl. Needs 8-bit A. Clobbers A, $54-$55, $B5-$BF, $C1-$C2, $CA.
+81:F34D head Called with jsl. Needs 8-bit A. Clobbers A, $54-$55 and in what it calls more of the direct page; keeps X, Y.
 81:F3BC head In: $0A03 = mask of who casts, spellCost. All registers are kept. Called with jsl. Any widths. Clobbers $00-$01.
-81:F3E4 head In: spellNumber. Out: A (8 bits) = byte $A of the record: how targets are chosen. Nothing calls it. Needs 16-bit
+81:F3E4 head In: spellNumber. Out: A (8 bits) = byte $A of the record: who can learn it. Nothing calls it. Needs 16-bit
 81:F3E4 head index; returns with 8-bit A. Clobbers A, X, Y.
 81:F3F4 head In: spellNumber. Out: A (8 bits) = the MP it costs. Called with jsl. Needs 16-bit index; returns with 8-bit A.
 81:F3F4 head Clobbers A, X, Y.
-81:F404 head In: spellNumber. Out: A (8 bits) = byte 8 of the record. Called with jsl. Needs 16-bit index; returns with 8-bit
-81:F404 head A. Clobbers A, X, Y.
+81:F404 head In: spellNumber. Out: A (8 bits) = byte 8 of the record: $80 can be cast in a fight, $40 in the menu. Called
+81:F404 head with jsl. Needs 16-bit index; returns with 8-bit A. Clobbers A, X, Y.
 81:F414 head A spell record into the same cells as an item, 7E:0B77 on, with a 0 behind the name. In: spellNumber. Out:
 81:F414 head spellRecord. Called with jsl. Needs 8-bit A and 16-bit index. Clobbers A, X, Y.
 81:F446 head In: spellNumber. Out: spellRecord, address in bank $95. Called with jsr. Needs 16-bit index; returns with 8-bit
 81:F446 head A. Clobbers A, X; keeps Y.
-81:F45E head In: A (16 bits) = number from 1. Out: carry clear, A = address of the record in bank $84; carry set for 0.
-81:F45E head Called with jsl. Needs 16-bit A and index. Clobbers A, X; keeps Y.
+81:F45E head In: A (16 bits) = number from 1. Out: carry clear, A = address of the record in bank $84; for 0 A = 0 and the
+81:F45E head carry stays as it was. Called with jsl. Needs 16-bit A and index. Clobbers A, X; keeps Y.
 81:F46B head In: A (16 bits) = number of the effect. Out: A = address of its record in bank $95. Called with jsl. Needs
 81:F46B head 16-bit A and index. Clobbers A, X; keeps Y.
 81:F476 head In: A (16 bits) = number of the skill. Out: A = address of its record in bank $97. Called with jsl. Needs 16-bit
@@ -39,5 +40,6 @@
 85:C4F1 head The description of an item, spell or IP skill as letters (words of the text are numbers in it). In: $0A11 = its
 85:C4F1 head number, an item below $200, a spell from $200, an IP skill from $300. Out: the text from 7F:F000. All registers
 85:C4F1 head are kept. Called with jsl. Any widths.
-85:C5B5 head Fills lines of 18 letters. Nothing calls it. Needs 8-bit A and 16-bit index; returns with 16-bit A. Clobbers A,
-85:C5B5 head X, Y, DB.
+85:C5B5 head The end of a routine whose start is gone: it pulls Y, X, A, DB and P, which it does not push. Copies a text to
+85:C5B5 head 7F:F000 and fills each line with $10 to 18 letters, 36 in all, and a 0. In: Y = the text. Nothing calls it.
+85:C5B5 head Needs 8-bit A and 16-bit index; returns with 16-bit A. Clobbers A, X, Y, DB.

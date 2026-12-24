@@ -3,8 +3,8 @@
 7E:0042 2 frameClock         note=counted by the NMI too, for those who set it to 0 and wait
 7E:0048 1 pad2HeldLow        note=second pad, only the tools of the makers look at it
 7E:0049 1 pad2HeldHigh
-7E:004C 1 pad2PressedLow
-7E:004D 1 pad2PressedHigh
+7E:004C 1 pad2FreshLow
+7E:004D 1 pad2FreshHigh
 7E:004E 2 mathFactor         in=80:834C-80:8378 note=times mathByte
 7E:004E 2 mathDividend       in=80:8378-80:8450 note=and the quotient
 7E:0050 1 mathByte           in=80:834C-80:8378

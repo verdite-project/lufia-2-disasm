@@ -81,7 +81,8 @@ A block of the archive is, unpacked, a word with the length and the song:
 | 50 | the lists, then the patterns | |
 
 A list names patterns by their offset, high byte first. A byte with bit 7 in front adds that many half tones (`p4+10`). `$FF`
-behind a pattern ends the list and the track begins again. The driver looks for `$FF` only there: a list without a pattern
+behind a pattern ends the list and the track: it is silent from then on, and the song is over when all its tracks have ended. A track goes
+round by `loop` and `again=forever`, which may stand in different patterns. The driver looks for `$FF` only there: a list without a pattern
 (`as_next`) is read on into the list of the next track, with 127 half tones more. Two songs have such tracks.
 
 Songs 12, 14, 48 and 49 have no track. `Sound_LoadSong` takes numbers below 100 and refuses a block without the mark `S2`.

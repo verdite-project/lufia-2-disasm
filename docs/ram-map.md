@@ -7,8 +7,8 @@ The cells and tables with a name, from `db/modules/*/ram.txt`. A place may have 
 | Area | Names | Bytes with a name |
 |---|---|---|
 | direct page, from 7E:0000 | 159 | 172 |
-| low work RAM, from 7E:0100 | 626 | 7,454 |
-| 7E, from 7E:2000 | 207 | 46,293 |
+| low work RAM, from 7E:0100 | 696 | 7,454 |
+| 7E, from 7E:2000 | 220 | 46,293 |
 | 7F, from 7F:0000 | 261 | 63,500 |
 | save RAM, from 70:0000 | 1 | 8,192 |
 
@@ -32,11 +32,11 @@ The cells and tables with a name, from `db/modules/*/ram.txt`. A place may have 
 | 7E:0622 | $28 | `personFlags` | script |  | bit 0 stopped, 1, 2 not to be seen, 3 walks, 7 on a path |
 | 7E:064A | $20 | `effectMode` | actor |  | bits 0, 1 mirrored, 2 not to be seen, 3 it waits as the enemies do, 4 a pause after each move, 5 its picture is asked for, 6 it may move, 7 there is one |
 | 7E:066A | $28 | `personHeading` | script |  |  |
-| 7E:0692 | $28 | `personFacing` | script |  | 0 down, 2, 4 up, 6 |
+| 7E:0692 | $28 | `personFacing` | script |  | 0 down, 2 left, 4 up, 6 right |
 | 7E:06BA | $28 | `personX` | script |  | in tiles |
 | 7E:06E2 | $28 | `personY` | script |  |  |
 | 7E:070A | $28 | `personBehaviour` | script |  |  |
-| 7E:0736 | $28 | `personState` | field |  | bit 5: beaten |
+| 7E:0736 | $28 | `personState` | field |  | bit 2: hit by a shot, 4: the party has just escaped from it, 5: beaten |
 | 7E:077E | $20 | `flags` | script |  | 256 flags of the story, bit n % 8 of byte n / 8 |
 | 7E:079E | $10 | `eventVariables` | script |  | 14 of them are used |
 | 7E:081E | $40 | `travellerNumber` | actor |  | persons that go from map to map; $FF: none. The last place of the four arrays is the waiting boat: y, map, x, look |
@@ -56,7 +56,9 @@ The cells and tables with a name, from `db/modules/*/ram.txt`. A place may have 
 | 7E:11E9 | $10 | `frameTarget` | actor | 83:8000-84:0000,84:8193-84:8204 |  |
 | 7E:11F9 | $10 | `frameSize` | actor | 83:8000-84:0000,84:8193-84:8204 |  |
 | 7E:1208 | $30 | `spritePicture` | menu | menu | number of the animation |
+| 7E:120F | $20 | `letterDots` | battle | battle | a letter of the line, in two halves when it is moved by 4 dots |
 | 7E:1238 | $30 | `spriteBank` | menu | menu |  |
+| 7E:123C | $10 | `screenValues` | battle | battle | for W12SEL to WOBJLOG, TM to CGWSEL, CGADSUB and COLDATA |
 | 7E:124F | $2C | `listedY` | worldmap | 86:919E-86:F3A4 |  |
 | 7E:1268 | $30 | `spriteKindLow` | menu | menu | its set of animations |
 | 7E:1269 | $2F | `message` | battle | battle |  |
@@ -64,8 +66,10 @@ The cells and tables with a name, from `db/modules/*/ram.txt`. A place may have 
 | 7E:1291 | $28 | `personForm` | actor |  | bits 0-2 free moves that are left, 3 and 4 kind of its frames, 5-7 voice |
 | 7E:1298 | $30 | `spriteKindHigh` | menu | menu |  |
 | 7E:12A5 | $40 | `spriteFrames` | worldmap | 86:919E-86:F3A4 | frames whose tiles are in VRAM: 8 of 32 x 32, 16 of 16 x 16, 8 of 16 x 32 |
+| 7E:12B3 | $30 | `colorsFrom` | battle | battle | 3 bytes for each row: address and bank of its colors |
 | 7E:12B9 | $78 | `personSheet` | actor |  | address of the pictures, three bytes |
 | 7E:12C8 | $30 | `spriteListLow` | menu | menu | its animation: a list of pictures |
+| 7E:12E3 | $10 | `bobPrograms` | battle | battle | numbers for the NMI; $FF: none |
 | 7E:12E5 | $40 | `spriteFrameUses` | worldmap | 86:919E-86:F3A4 |  |
 | 7E:12F8 | $30 | `spriteListHigh` | menu | menu |  |
 | 7E:1325 | $40 | `spriteFrameTiles` | worldmap | 86:919E-86:F3A4 |  |
@@ -91,10 +95,11 @@ The cells and tables with a name, from `db/modules/*/ram.txt`. A place may have 
 | 7E:1471 | $28 | `drawnHeading` | actor |  | for which the picture was sent; $FF: send it |
 | 7E:1478 | $30 | `spriteTime` | menu | menu | frames that are left |
 | 7E:1479 | $14 | `marks` | battle | battle | 4 bytes for each of the party and the capsule monster: shown, statuses, clock, picture |
+| 7E:1499 | $4D | `fighterClocks` | battle | battle | 7 bytes for each of the party, the capsule monster and the enemies; the last counts the rounds of a mirror |
 | 7E:1499 | $20 | `ringItems` | actor |  | words, the tools that the party has |
 | 7E:14B9 | $20 | `ringTools` | actor |  | the same, from the tool in the hand on |
 | 7E:14D9 | $20 | `ringTilt` | actor |  |  |
-| 7E:14E6 | $24 | `enemyTimers` | battle | battle | 6 for each enemy |
+| 7E:14E6 | $42 | `partyTimers` | battle | battle | 6 for each of the party and the capsule monster; those of the enemies behind them are counted down and not used |
 | 7E:14F9 | $20 | `ringTurn` | actor |  |  |
 | 7E:1519 | $20 | `ringPointX` | actor |  | radius times cosine of the angle |
 | 7E:1539 | $20 | `ringPointY` | actor |  | and sine |
@@ -105,6 +110,7 @@ The cells and tables with a name, from `db/modules/*/ram.txt`. A place may have 
 | 7E:1599 | $20 | `ringAngle` | actor |  |  |
 | 7E:15A7 | $10 | `bandScrollHigh` | title | title |  |
 | 7E:15B9 | $20 | `ringFlags` | actor |  | bit 0 reckon the place, 1 the point too, 2 the effect ends when the radius rests, 3 it may shrink to 0 |
+| 7E:15C7 | $24 | `spriteLists` | battle | battle | heroes, capsule monster, signs, enemies, pointer, three of an animation, one that is not used |
 | 7E:15D9 | $20 | `ringRadiusSpeed` | actor |  | upper half: signed step, lower half: frames between two |
 | 7E:15F9 | $20 | `ringRadiusClock` | actor |  |  |
 | 7E:1619 | $20 | `ringRadiusAim` | actor |  | bit 7: there is one |
@@ -140,6 +146,19 @@ The cells and tables with a name, from `db/modules/*/ram.txt`. A place may have 
 | 7E:3800 | $800 | `wideMap` | menu | title |  |
 | 7E:4000 | $4000 | `attributeMap` | field |  | one byte for each cell of the main layer (Map_BuildAttributes) |
 | 7E:4000 | $2000 | `casinoBuffer` | casino | casino | a block of the archive is unpacked here; in the slot machines later the lines of the fixed colour |
+| 7E:4000 | $200 | `scrollLines` | battle | battle | for HDMA, a word for each line: scroll of a layer, or a window |
+| 7E:4200 | $200 | `windowLines` | battle | battle | for HDMA, two bytes for each line: left and right edge of a window, or a scroll |
+| 7E:4400 | $200 | `waveLines` | battle | battle | scroll of the waves of the background |
+| 7E:4600 | $200 | `circleLines` | battle | battle | half the width of the circle for each line |
+| 7E:4800 | $20 | `capsuleColors` | battle | battle |  |
+| 7E:4820 | $A0 | `enemyPictureColors` | battle | battle | 32 bytes for each kind |
+| 7E:48C0 | $50 | `heroSpriteList` | battle | battle | 5 bytes for each sprite, as the next |
+| 7E:4910 | $2D | `capsuleSpriteList` | battle | battle |  |
+| 7E:493D | $19 | `markSpriteList` | battle | battle |  |
+| 7E:4956 | $168 | `enemySpriteList` | battle | battle |  |
+| 7E:4ABE | $78 | `pointerSpriteList` | battle | battle |  |
+| 7E:4B36 | $14 | `emptySpriteList` | battle | battle | nothing writes it |
+| 7E:4B4A | $3C0 | `animSpriteLists` | battle | battle | three with 64 sprites each, for the layers |
 | 7E:4F0B | $84 | `shownResults` | battle | battle |  |
 | 7E:4F8F | $528 | `animTracks` | battle | battle | 30 times the first $2C bytes of AnimThread |
 | 7E:54B7 | $B40 | `animSprites` | battle | battle |  |
@@ -212,7 +231,7 @@ The cells and tables with a name, from `db/modules/*/ram.txt`. A place may have 
 | 7F:D100 | $14 | `logicFlags` | field |  | flags $00 to $9F; the first 32 stay from map to map, until the party is on the world map |
 | 7F:D100 | $14 | `mapFlags` | menu | Debug_Change,Debug_ShowPage |  |
 | 7F:D114 | $20 | `logicVariables` | field |  | variables $A0 to $BF; LogicCmd_Kind, LogicCmd_SlideUp and others leave their answer in $BF |
-| 7F:D114 | $14 | `mapVariables` | menu | Debug_Change,Debug_ShowPage |  |
+| 7F:D114 | $20 | `mapVariables` | menu | Debug_Change,Debug_ShowPage |  |
 | 7F:D134 | $18 | `threadPlace` | logic |  | place of the next command, three bytes for each thread |
 | 7F:D164 | $18 | `threadArguments` | logic |  | arguments 1, 2, 3, eight bytes for each |
 | 7F:D1A3 | $40 | `areaLeft` | field |  | areas $E0 to $FA; right and bottom are the first column and row that do not belong to it |

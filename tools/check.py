@@ -25,6 +25,7 @@ def parts(build):
     yield "kit", [py, "tools/kit.py", "verify"]
     yield "trace", [py, "tools/dis/trace.py", "--check"]
     yield "pages", [py, "tools/game/maps.py", "--check"]
+    yield "coverage", [py, "tools/game/coverage.py", "--banks", "--max", "0"]                    # every byte is explained
     yield "lint", [py, "tools/lint.py"]
     yield "shiftcheck", [py, "tools/dis/shiftcheck.py", "selftest"]
     yield "packing", [py, "tools/formats/packing.py", "verify"]
@@ -34,6 +35,7 @@ def parts(build):
     yield "script-docs", [py, "tools/formats/script/cli.py", "docs", "--check"]
     yield "script-handlers", [py, "tools/formats/script/cli.py", "handlers"]
     yield "script-edits", [py, "tools/formats/script/scripttest.py", "errors"]
+    yield "script-mod", [py, "tools/formats/script/scripttest.py", "mod", "--build-dir", build + "-script-mod"]
     yield "text", [py, "tools/formats/text/cli.py", "verify", "--build-dir", build + "-text"]
     yield "text-edits", [py, "tools/formats/text/cli.py", "errors"]
     yield "font", [py, "tools/formats/font/cli.py", "verify", "--build-dir", build + "-font"]

@@ -2,6 +2,7 @@
 
     python tools/formats/script/scripttest.py errors                 edits that must be refused, and some that must not; the rules at the edge of a bank
     python tools/formats/script/scripttest.py longer DIR             copies the asset tree to DIR; the first dialogue of the first scene grows, and a command is added
+    python tools/formats/script/scripttest.py mod [--build-dir D]    that edit and one in the logic of map $05, built with --mod; without the emulator
     python tools/formats/script/scripttest.py play [--build-dir D]   builds that tree with --mod and plays both games: text and gold of the first scene, and the scenes behind it
     python tools/formats/script/scripttest.py edge [--build-dir D]   puts the edge of a bank into the middle of the first scene, at several places, and compares every picture
 
@@ -149,6 +150,26 @@ def tool(log, *cmd):
             raise SystemExit("failed: %s; see %s" % (" ".join(cmd), log))
 
 
+def mod(build):
+    """Do scripts and map logic that have grown or changed still go through the whole build?"""
+    tree = build + "-edited"
+    longer(tree)
+    logic = os.path.join(tree, "logic", "maps", "05.txt")
+    with open(logic, encoding="utf-8") as f:
+        text, n = re.subn(r"^( +wait) 8\b", r"\1 9", f.read(), count=1, flags=re.M)
+    if not n:
+        raise SystemExit("logic/maps/05.txt has no `wait 8`")
+    with open(logic, "w", encoding="utf-8", newline="\n") as f:
+        f.write(text)
+    tool(build + "-edited.log", "tools/build.py", "--build-dir", build, "--mod", "--assets", tree)
+    with open(os.path.join(build, "lufia2.sfc"), "rb") as f:
+        new = f.read()
+    old = profile.current().read_rom()
+    ok = len(new) == len(old) and new != old
+    print("mod: %s" % ("a changed ROM was built from the edited script and logic" if ok else "WRONG: the ROM is the original or has another size"))
+    return int(not ok)
+
+
 def rows(folder, name):
     with open(os.path.join(folder, name), encoding="utf-8") as f:
         head = f.readline().lstrip("#").split()
@@ -233,12 +254,14 @@ def edge(build):
 
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("command", choices=("errors", "longer", "play", "edge"))
+    ap.add_argument("command", choices=("errors", "longer", "mod", "play", "edge"))
     ap.add_argument("dir", nargs="?")
     ap.add_argument("--build-dir", default="build/script-edit")
     a = ap.parse_args()
     if a.command == "errors":
         return errors()
+    if a.command == "mod":
+        return mod(a.build_dir)
     if a.command == "play":
         return play(a.build_dir)
     if a.command == "edge":

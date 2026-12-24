@@ -1,18 +1,18 @@
 # <address> head|pre|eol <text>
 86:8000 head The title from start to end, with the screen dark before and after. In: serviceNumber: 0 all of it, else the
-86:8000 head short one. Out: carry set if a button ended it. Called with jsl. Any widths. Clobbers A, X, Y, $68-$6A, $71
-86:8000 head and in what it calls more of the direct page.
+86:8000 head short one. Out: carry set if a button ended it. Called with jsl. Any widths; returns with 8-bit A and 16-bit
+86:8000 head index. Clobbers A, X, Y, $68-$6A, $71 and in what it calls more of the direct page.
 86:8033 head Registers, empty maps and no sprites. Called with jsr. Needs 8-bit A and 16-bit index. Clobbers A, X, Y,
 86:8033 head $72.
 86:80DB head Unpacks the tiles (packed blocks 643 to 645) to VRAM. Called with jsr. Needs 8-bit A and 16-bit index.
 86:80DB head Clobbers A, X, Y, $54-$55, $58-$59, $5D-$62 and in what it calls more of the direct page.
-86:8157 head All sixteen palettes. Called with jsr. Needs 16-bit index. Clobbers A, X, Y, $73.
+86:8157 head All sixteen palettes. Called with jsr. Needs 16-bit index; returns with 8-bit A. Clobbers A, X, Y, $73.
 86:817A head Unpacks the maps of the three layers (packed blocks 646 to 648). Called with jsr. Needs 8-bit A and 16-bit
 86:817A head index. Clobbers A, X, Y, $54-$55, $60-$62 and in what it calls more of the direct page.
 86:81A9 head What the title does in the NMI: HDMA, the waves, the maps. Called with jsl. Any widths. Clobbers $3B-$3D;
 86:81A9 head keeps A, X, Y.
-86:81D0 head Maps to the screen, fade in, then one of the two courses. Out: carry set if a button ended it. Called with
-86:81D0 head jsr. Needs 8-bit A and 16-bit index. Clobbers A, X, Y and in what it calls more of the direct page.
+86:81D0 head Maps to the screen, fade in, then one of the two courses. Out: carry set if a button ended it. Called with jsr.
+86:81D0 head Needs 16-bit index; returns with 8-bit A. Clobbers A, X, Y and in what it calls more of the direct page.
 86:81FB head Three times one light alone, three together, one that ends it. Out: carry set if a button ended it. Called
 86:81FB head with jsr. Needs 8-bit A and 16-bit index. Clobbers A, X, Y and in what it calls more of the direct page.
 86:8298 head One light. Out: carry set if a button ended it. Called with jsr. Needs 8-bit A and 16-bit index. Clobbers A,
@@ -27,12 +27,14 @@
 86:8339 head In: X = the number of frames, in which the background moves. Out: carry set if A, B or Start was pressed.
 86:8339 head Called with jsr. Needs 8-bit A and 16-bit index. Clobbers A, X, Y, $11-$12, $19-$1A, $4A-$4B.
 86:835B head In: A = the number of the light * 2, X = its record in Title_Lights, Y = its colours * 2
-86:835B head (Title_LightColours). Called with jsr. Needs 16-bit index. Clobbers A, X, Y, $04.
-86:838C head A frame of the three lights and their trails. Called with jsr. Needs 16-bit index. Clobbers A, X, Y, $04.
+86:835B head (Title_LightColours). Called with jsr. Needs 16-bit index; returns with 8-bit A. Clobbers A, X, Y, $04.
+86:838C head A frame of the three lights and their trails. Called with jsr. Needs 16-bit index; returns with 8-bit A.
+86:838C head Clobbers A, X, Y, $04.
 86:83C3 head Moves a light if it has frames left, and gives it another size if it is nearer or farther. Called with jsr.
-86:83C3 head Needs 16-bit index. Clobbers A, X, Y.
+86:83C3 head Needs 16-bit index; returns with 8-bit A. Clobbers A, X, Y.
 86:83F2 head A light goes round its centre on an ellipse that grows or shrinks; a second angle is the distance. Out: A =
-86:83F2 head its size by the distance, 0 the nearest. Called with jsr. Needs 16-bit index. Clobbers A, X, Y.
+86:83F2 head its size by the distance, 0 the nearest. Called with jsr. Needs 16-bit index; returns with 8-bit A. Clobbers
+86:83F2 head A, X, Y.
 86:8503 head In: productSign, shifted right. Out: product+1 with its sign. Called with jsr. Needs 16-bit A. Clobbers A;
 86:8503 head keeps X, Y.
 86:8513 head The picture of a light by its size. Called with jsr. Needs 8-bit A and 16-bit index. Clobbers A, X, Y.
@@ -43,7 +45,8 @@
 86:8637 head Out: carry clear if a light or a point of a trail is still to be seen. Called with jsr. Needs 8-bit A and
 86:8637 head 16-bit index. Clobbers A, Y, $04; keeps X.
 86:8655 head In: X = the place in Title_Lights. Called with jsr. Needs 8-bit A and 16-bit index. Clobbers A, X, Y, $04.
-86:866A head First place, size and speed of a new light. Called with jsr. Needs 16-bit index. Clobbers A, X, Y.
+86:866A head First place, size and speed of a new light. Called with jsr. Needs 16-bit index; returns with 8-bit A.
+86:866A head Clobbers A, X, Y.
 86:8695 head A new column of the wide map when layer 3 has moved by 8 points. Called with jsr. Needs 8-bit A and 16-bit
 86:8695 head index. Clobbers A, Y, $11-$12, $19-$1A; keeps X.
 86:86ED head The three layers move, each line by its band. Called with jsr. Needs 8-bit A and 16-bit index. Clobbers A,
@@ -53,16 +56,16 @@
 86:8726 head For each band the speed in 1/256 of a point, words.
 86:8740 head In: Y = a map that begins with its width and height, X = where it goes, 64 bytes a row. Called with jsr. Any
 86:8740 head widths. Clobbers A, X, Y, $11-$16, $19-$1A.
-86:8784 head The three maps, the table for the scroll of each layer, HDMA on. Called with jsr. Needs 16-bit index.
-86:8784 head Clobbers A, X, Y, $4A-$4D, $F2 and in what it calls more of the direct page.
+86:8784 head The three maps, the table for the scroll of each layer, HDMA on. Called with jsr. Needs 16-bit index;
+86:8784 head returns with 8-bit A. Clobbers A, X, Y, $4A-$4D, $F2 and in what it calls more of the direct page.
 86:87D3 head Clears the cells of the title. Called with jsr. Needs 8-bit A and 16-bit index. Clobbers X; keeps A, Y.
 86:87E0 head In the NMI: the scroll of the bands into the three HDMA tables, and the new column. Called with jsr. Any
-86:87E0 head widths. Clobbers A, X, Y, $3B-$3D.
+86:87E0 head widths; returns with 8-bit A and 16-bit index. Clobbers A, X, Y, $3B-$3D.
 86:8809 head In: Y = an HDMA table, X = its first band. Out: X = the band behind it. Called with jsr. Needs 8-bit A and
 86:8809 head 16-bit index. Clobbers A, X, Y, $3B-$3C.
 86:8823 head Sends the new column to VRAM if there is one.
-86:8865 head In: A = a layer, 0 to 2. Its HDMA channel with the table of the bands. Called with jsr. Needs 16-bit index.
-86:8865 head Clobbers A, X, Y, $00-$01, $F3-$FB.
+86:8865 head In: A = a layer, 0 to 2. Its HDMA channel with the table of the bands. Called with jsr. Needs 16-bit index;
+86:8865 head returns with 8-bit A. Clobbers A, X, Y, $00-$01, $F3-$FB.
 86:88A6 head Channel * 16 for each layer.
 86:88A9 head The register for the scroll to the side, for each layer.
 86:88AC head Where the table of each layer goes, three bytes each.
@@ -71,9 +74,9 @@
 86:88BE head Sprites of all lights and points. Called with jsr. Needs 8-bit A and 16-bit index. Clobbers A, X, Y,
 86:88BE head $00-$01, $06-$07, $15 and in what it calls more of the direct page.
 86:88E5 head In: X = the record of a point (LightSprite), $00 and $06 the place in the table of the sprites. Called with
-86:88E5 head jsr. Needs 16-bit index. Clobbers A, Y, $00-$0A, $11-$14; keeps X.
-86:8996 head Every third frame the colours of four palettes change places. Called with jsr. Any widths. Clobbers A, Y,
-86:8996 head $73; keeps X.
+86:88E5 head jsr. Needs 16-bit index; returns with 8-bit A. Clobbers A, Y, $00-$0A, $11-$14; keeps X.
+86:8996 head Every third frame the colours of four palettes change places. Called with jsr. Any widths; returns with
+86:8996 head 8-bit A and 16-bit index. Clobbers A, Y, $73; keeps X.
 86:89FD head No light and no point to be seen. Called with jsr. Any widths. Clobbers A, X, $04-$05; keeps Y.
 86:8A17 head HDMA table of layer 1: lines, and a word that is filled in; 0 at the end.
 86:8A24 head The same for layer 2.

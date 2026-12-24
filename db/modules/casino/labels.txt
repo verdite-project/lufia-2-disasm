@@ -133,8 +133,8 @@
 84:B523 routine Cards_LoadTable
 84:B54F routine Blackjack_DrawSign
 84:B57F routine Cards_Open
-84:B603 data Cards_FaceTiles
-84:B633 data Cards_BackTiles
+84:B603 data Cards_BackTiles
+84:B633 data Cards_FaceTiles
 84:B663 data Cards_TurnTiles
 84:B693 data Cards_EdgeTiles
 84:B6C3 table Cards_SuitTiles

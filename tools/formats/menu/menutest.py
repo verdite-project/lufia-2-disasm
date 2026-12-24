@@ -51,6 +51,7 @@ BAD = [
     ("title_sizes", r"(size 1\n  distance = )\d+", r"\g<1>9999", "must rise"),
     ("title_lights", r"light 7", "light 8", "missing"),
     ("title_pictures", r"trail 10", "trail 11", "no trail 10"),
+    ("title_pictures", r"tile = \$3820", "tile = $3821", "share their bytes"),
     ("windows", r"window MainPage_Draw\n", "window MainPage_Drow\n", "there is no"),
     ("windows", r"place = \d+", "place = 32", "not between 0 and 31"),
     ("windows", r"(window MainPage_Draw\n  place = )\d+", r"\g<1>20", "right edge"),
@@ -64,6 +65,7 @@ GOOD = [
     ("cursors", r"left = 80", "left = 60", {0xA6F518: (0, "3C")}),
     ("text_rows", r"windowScroll = -2", "windowScroll = 6", {0x8EE57E: (0, "0600")}),
     ("letters", r'row0 = ".', 'row0 = "*', {0x8ECB9F: (0, "2A")}),
+    ("title_pictures", r"tile = \$3840((?:\n.*)+?tile = )\$3840", r"tile = $3841\1$3841", {0x868A87: (30, "41")}),
     ("title_map2", r"\n\n[0-9A-F]{4} ", "\n\n1234 ", {646: (4, "3412")}),
     ("windows", r"(window MainPage_Draw\n  place = )8 13", r"\g<1>7 12", {0x829B1E: (1, "0E03")}),
 ]

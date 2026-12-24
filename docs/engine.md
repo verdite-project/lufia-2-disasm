@@ -49,8 +49,8 @@ There is no table of modes. Each part has a loop of its own and calls or jumps t
 `Vector_Nmi` (80:862D), once in each frame. No IRQ is ever asked for; COP and BRK start the game anew (`Vector_Cop`).
 
 1. Picture off, HDMA off if it was on.
-2. `Nmi_SendAndReadPads`: sprite table (`spritesAsked`) and colours (`colorsAsked`) by DMA channel 6, then the pads. Held buttons go to `padHeldLow`, new ones are added to `padPressedLow`; those in `repeatMaskLow` count again
-   after 16 frames and then every 4.
+2. `Nmi_SendAndReadPads`: sprite table (`spritesAsked`) and colours (`colorsAsked`) by DMA channel 6, then the pads. Held buttons go to `padHeldLow`. At each change the buttons that are *not* held
+   get their bits in `padFreshLow`: a button counts as new when it is held and has its bit there, and who takes it clears the bit. Held buttons in `repeatMaskLow` get theirs again after 16 frames and then every 4.
 3. The program at `nmiHook`, if `nmiHookBank` is not 0.
 4. The program at `nmiHook2`. Nothing ever sets it.
 5. If `copiesOn`: scroll registers from `bgScroll`, up to four prepared copies, tile maps, HDMA (`Nmi_ScrollAndCopy`).
@@ -62,10 +62,10 @@ There is no table of modes. Each part has a loop of its own and calls or jumps t
 | `Logos_Nmi` 80:92A4 | `Logos_Start` | the pictures of the makers, all of it |
 | `Title_Nmi` 86:81A9 | `Title_Run` | title |
 | `Field_Nmi` 83:9FA9 | `Field_Reset` | colours, edges of the layers, patches, pictures of persons, mosaic |
-| `World_Nmi` | `World_SetUp` | mode 7 and what is sent for the world map |
+| `World_Nmi` | `World_ClearState` | mode 7 and what is sent for the world map |
 | `Battle_Nmi` 85:8DC5 | `Battle_SetupScreen` | list of transfers, HDMA, scroll, windows, light effects |
-| `Menu_Nmi` | `Screen_StartMenus`, `Menu_Service` | menus |
-| 84:F12F | both kinds of slot machines | HDMA channel 4, the light of the lines |
+| `Menu_Nmi` | `Screen_StartMenus`, `Service_Rename` | menus |
+| `Slot_Nmi` 84:F12F | both kinds of slot machines | HDMA channel 4, the light of the lines |
 
 ## Transfers
 
@@ -110,14 +110,15 @@ Four of `$800` bytes at 70:0000 (`saveFiles`).
 |---|---|
 | 0 | state of the file; bits 0-3 are the same in all four |
 | 1 | start value of the random numbers, below `$70` |
-| 2-3 | sum of the words from byte 4 on, begun with `$6502`; each carry is added to the next one |
+| 2-3 | sum of the words from byte 4 on, begun with `$6502`; carries are lost |
 | 4-7FF | the data. To each byte a random number below `$FF` has been added |
 
 `SaveFile_Save` packs place and party into `saveBuffer` (7E:3800, `Save_PackPlace`, `Save_PackParty` in bank 8E) and writes it; `SaveFile_Load` does the reverse. A file with a wrong sum is cleared at power-on.
 
 ## What nothing reads
 
-`python tools/game/coverage.py` counts these as "unread": 11,922 bytes. All have a name with `Unused_`, listed in `db/unreferenced.txt`.
+`python tools/game/coverage.py` counts 10,214 bytes as "unread": what stands behind a name with `Unused_` and is no file of a codec. The pictures and palettes of this list are files, and the rests of a program lie in ranges that it counts as free.
+The names are in `db/unreferenced.txt`.
 
 - **Ends of the packed archive**: 90:FD37, 94:F17B, 97:FE66, A6:FB2D. The bytes look like the ends of packed blocks of an earlier archive. No place in them is the start of a block (tried at every byte), and they stand nowhere else in the ROM.
 - **Rests of another version of the program** at 83:FD0B and 85:FAB6: code whose calls lead into the middle of instructions.
@@ -125,16 +126,17 @@ Four of `$800` bytes at 70:0000 (`saveFiles`).
 - **Pictures**: 21 small frames (A1:8100), a monster with six frames (CF:E300) behind the end of the archive.
 - **Palettes**: 12 ranges, most of them copies ([formats/colours.md](formats/colours.md)).
 - **HDMA tables, curves and lists of the fights**: 85:9E25 to 85:A13F, 97:B2A8, 97:B307, 97:B518.
-- The rest: 1 to 58 bytes behind tables.
+- Bytes behind tables: 770 that continue `World_Reciprocals` (86:D8B7), 256 at CF:EF00, 110 at the end of bank CF, else 1 to 12.
 
 How they were looked for: every address in an instruction, pointer or table of the database; every three bytes in the ROM that would be a long address into the range, and every two bytes that would be one in code of the same data bank;
 the lists of the codecs. That does not exclude a reader that reckons its address from parts.
 
-The free ends of the banks (4,661 bytes) hold what an erased chip holds: no pattern, mostly `$AA`.
+Ten free places in the banks 80 to 86 and 8E (7,045 bytes: 80:FC1A, 8E:A89E and 8E:E7C0, and the ends from 81:FD04, 82:FFB7, 83:FFBA, 84:FD41, 85:FEB2, 86:FC17 and 8E:FD2E on) hold what an erased chip holds: no pattern, `$AA` more often than
+anything else. The 842 bytes at A5:DBB6 are 0.
 
 ## Faults of the original
 
-- The loop that should clear 7E:0000-DFFF at a reset ends after its first round; only 7E:DFF8-DFFF are cleared (80:81DF).
+- The loop that should clear 7E:0000-DFFF at a reset ends after its first round; only 7E:DFF8-DFFF are cleared (80:81E2).
 - The colours are "cleared" with 512 bytes of the program (80:8211), because the DMA does not stand still at its source. The picture is off.
 - `SaveFile_Clear` clears the wrong part of `saveBuffer` for the files 1 to 3; as they are marked empty this has no effect.
 - `Math_AngleTo` (85:DAC7): at exactly 45 degrees it reads the byte behind its table and is wrong by an eighth of a turn, and it keeps an old value in `$5A` when y is not negative.

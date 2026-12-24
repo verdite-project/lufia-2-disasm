@@ -47,7 +47,7 @@ How the code finds its way where no plain call or jump leads:
 | `$057D-$0580` | `mvn` and `rts`; the banks are filled in before each call |
 
 The ends of these banks were never written: they hold the bits of an erased chip (`filler` lines in `db/seeds.txt`). In front of that
-stands a rest of another version of the program at `83:FD0B` and `85:FAEF`: it decodes as code, but its calls go into the middle of
+stands a rest of another version of the program at `83:FD0B` and `85:FAB6`: it decodes as code, but its calls go into the middle of
 instructions of this ROM. A few routines are reached by nothing (`db/seeds.txt`, "Code that nothing reaches").
 
 Data between and behind the code of these banks:
@@ -59,7 +59,7 @@ Data between and behind the code of these banks:
 | 83:F388 | 30 far addresses of tiles, four bytes each | 83:ECA7 |
 | 84:8F10-9B3D | 168 addresses, and the IP skills of the items behind them ([stats](formats/stats.md)) | 81:F463, 82:FF15 |
 | 83:9F3F-9FA8 | the Ancient Cave: what differs between its three kinds of floor, with addresses of sheets (bank A1) and of palettes (bank 9B) | 83:9EA2 |
-| 84:B603-B826, D8ED-DA9A, F19D-F389 | tables of three of the games for coins | 84:B027, 84:D133 |
+| 84:B603-B826, D8ED-DA9A, F19D-F389 | tables of three of the games for coins | 84:B2C3, 84:D11E, 84:F178 |
 | 84:F922-FD40 | texts of the casino ([text](formats/text.md)) | 84:AEEC, 84:C580 |
 | 85:8000-8850 | texts ([text](formats/text.md)) and the numbers and pointers between them | 80:8878, called from 80:D623, 85:919C |
 | 85:9E05 | 16 addresses of routines, one less each, for an `rts` | 85:8F30 |
@@ -82,12 +82,12 @@ Data between and behind the code of these banks:
 | 90:C000-FD36 | program of the sound CPU ([sound](formats/sound.md)) | 80:9383 |
 | 91:8000-9AFE | two sets of scripts of figures, words counted from 91:8000 and 91:8EC7 | 83:D3FF, 83:E001 |
 | 91:9AFF-A1D3 | the credits ([text](formats/text.md)) | 8E:B448 |
-| 91:A1D4-A7DE | 64 scripts of figures | 83:D420 |
+| 91:A1D4-A806 | 64 scripts of figures | 83:D420 |
 | 91:A807 to 94:F13D, between the tables of the next line | one block for each of the 242 rooms, the largest first; it is copied to 7E:F000. Their addresses are at CF:FCBC | 83:B601, 86:9F44 |
 | A1:8B80-A0F1 | 18 blocks; a byte for each room (CF:FBA6) names one, the addresses are at CF:FC98 | 80:EFD3 |
 | 91:B8B5 | words for each room, counted from there | 80:E85D, 8E:B817 |
 | 93:D59B-D786, 94:C998, D95C-DE00, EEA0-EEF1, F13D-FFFF | small tables between those blocks; EEA0, F13D and 91:FFDC are what the chests of the Ancient Cave can hold | 83:962C, 8E:B7F3, 83:9A42, 83:91CD, 83:915F, 83:91B8 |
-| 95:8000-F1EE | scripts of the battle animations: 319 addresses, then the commands ([battle](battle.md)) | 81:895E, 81:9F47 |
+| 95:8000-F1EE | scripts of the battle animations: 256 addresses, 0 for a number without one, 25 more for digits and words, then the commands ([animations](formats/animations.md)) | 81:899A, 81:9F47 |
 | 95:F1EF-FA5A | scripts of the IP skills ([stats](formats/stats.md)) | 81:F46D |
 | 95:FA5B-FF15 | spells and their scripts | 81:F450 |
 | 95:FF16-FFFF | records of four bytes; 19 bytes | 82:C55A, 81:C47D |
@@ -101,7 +101,7 @@ Data between and behind the code of these banks:
 | 97:DCB8-FC3F | capsule monsters, shops, skills of the capsule monsters | 82:C3A2, 82:E72E, 81:F478 |
 | 97:FD40-FFFF | small tables | 81:B9D5, 82:FB59, 81:930E |
 | 98, 99 up to DE6B | 57 samples ([sound](formats/sound.md)) | 80:9383 |
-| 99:DE6C-FA6B, 9C:B400-E7FF, 9D:E000-F7FF, 9E:8000-AFFF, 9F:9500-A8FF | pictures of the seven scenes named at 8E:E5C2 | 81:BB9E, 86:8F90 |
+| 99:DE6C-FA6B, 9C:B400-E7FF, 9D:E000-F7FF, 9E:8000-AFFF, 9F:9500-A8FF | pictures of the seven heroes for menus and fights; the addresses are at 8E:E5C2 | 81:BB9E, 86:8F90 |
 | 9A:8000-F96F, 9B:8000-BC07, 9E:B000-C7E7, A1:A8F2, A6:B200-BFFF | pictures of three scenes with a fight (86:CE38), palettes | 86:CDA5, 86:CE09 |
 | 9A:F970-FF6F | letters of 8 x 16 dots ([text](formats/text.md)) | 80:C7F8, 81:EB48 |
 | 9B:BC08-FFFF | 87 palettes of the places behind a fight, the last for the Ancient Cave, `$B0-$E0` bytes; the number is a byte for each room (CF:FA08), the addresses are at CF:FAFA | 80:F2D2 |
@@ -109,14 +109,14 @@ Data between and behind the code of these banks:
 | 9C:E800-FFFF, 9D:8000-DFFF | the party: four sheets of `$600` bytes for each of five figures, and the pictures are numbered through all four | 83:AB04, 86:9036 |
 | 9E:C7E8-DDCB | names of 467 items | 81:F2C2 |
 | 9E:DDCC-F37A | dictionary of the descriptions | 85:C589 |
-| 9F:8000-84FF | small tiles and palettes | 86:8EB0 |
+| 9F:8000-84FF | palettes of the menus, more than half of them read by nothing ([colours](formats/colours.md)) | 86:90E9 |
 | 9F:8500-94FF | font, 16 bytes for each character | 81:E8FB, 83:B015 |
-| 99:FA6C, 9A:FF70, 9E:F37B, 9F:A900 to A6 | tiles of all other figures, `$80-$C00` bytes a sheet; the records are at CF:F1F6 | 83:A82E, 83:ECA7 |
+| 99:FA6C, 9A:FF70, 9E:F37B, 9F:A900 to A6 | tiles of all other figures, `$80-$C00` bytes a sheet; the records are at CF:F1F6 | 83:AAE5, 83:ECA7 |
 | A5:D700-DEFF, A6:BF00-C01F, A6:FA8D-FFFF | tiles, palettes and tables for fights and menus | 81:D3DE, 82:C875 |
 | A5:DF00-E2FB, A6:F420-F60C | names of 78 attacks of the capsule monsters; how these grow | 82:C3B8, 82:D348 |
 | A7-CF:E2FD | archive of 680 packed blocks ([packing](formats/packing.md)) | 80:8E9D |
 | CF:E2FE-EFFF | nothing found refers to it | |
-| CF:F000-F6B4 | a word for each of the 242 figures, to a record of five bytes: size and kind, palette, far address of the tiles | 83:A9F5 |
+| CF:F000-F6B4 | 251 words, one for each look, to 243 records of five bytes: size and kind, palette, far address of the tiles | 83:A9F5 |
 | CF:F6B5-FFFF | tables with a byte or a word for each room, the addresses of the blocks of the rooms, and what the places behind a fight need | 80:EB4B, 80:F217, 80:EFC8, 83:B601 |
 
 ## What the game gets wrong
@@ -127,6 +127,6 @@ Found while the moved ROMs were compared; none of it is changed here.
 |---|---|
 | 80:81A0 | At the start DMA channel 2 fills the palette from a source that counts on: 512 bytes of the program from 80:8211. The screen is black, and the palette is written again before it is shown |
 | 80:C33C | With `$125D` not 0 the branch goes to 80:C431 with an 8-bit accumulator, where the code is written for 16 bits. The next instruction becomes another one, `sbc $059E8D,x`; its result is not used |
-| 82:BF4F | Page CONFIG, Left on the line MUSIC: the table at 82:BF52 has three entries and the fourth is asked for. The instruction behind it, read as an address, gives 82:B3AD, which sorts the spells; the list of items opens. In a changed ROM where another thing lies at 82:B3AD the game can stop |
+| 82:BF4F | Page CONFIG, Left on the line MUSIC: the table at 82:BF52 has three entries and the fourth is asked for. The instruction behind it, read as an address, gives 82:B3AD, which sorts spells; here it sorts the start of the record of the last hero (level 30 becomes 0, [menu.md](menu.md)), and the list of the bag is drawn. In a changed ROM where another thing lies at 82:B3AD the game can stop |
 | 86:EEB9, 86:EED5 | Two animations count one step more than they hold |
 | 80:F338 | 208 or 224 bytes are copied from a palette of any length, so a short one takes the start of the next. The last begins at 9B:FF38: its last 8 bytes come from behind the end of the bank, work RAM. No picture shows them |

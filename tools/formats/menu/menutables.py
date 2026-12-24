@@ -547,6 +547,9 @@ class TitlePictures(Range):
                     body += one + b"\xFF" * (size - 5)
                 table += w16((self.at & 0xFFFF) + len(out) + 2 * count + start)
             out += table + body
+        if len(out) != self.end - self.at:
+            raise StatError("%s.txt: %d bytes, but the range keeps its %d; records that follow each other and are alike share their bytes, so change those together" % (
+                self.file, len(out), self.end - self.at))
         return out
 
     def pointers_of(self, data):

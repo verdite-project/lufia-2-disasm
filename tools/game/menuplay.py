@@ -4,7 +4,7 @@
     python tools/game/menuplay.py mod                   cursors, a list, a hero, two windows and a word of the title's map changed in the files, built with --mod: windows, cursors
                                                         and list act as the files say, in the changed ROM and in the original, and neither as the files of the other say
     python tools/game/menuplay.py capsules              the capsule monsters: values and exp of every kind, form and 16 levels, 48 victories and 13 meals against the rules alone
-    python tools/game/menuplay.py settings              a fault of the original: Left on the fourth line of the settings puts spells in order
+    python tools/game/menuplay.py settings              a fault of the original: Left on the fourth line of the settings sorts the record of the last hero, and level 30 becomes 0
     python tools/game/menuplay.py moved --rom ROM       a ROM whose menus have moved (build.py --shift ...,areas=BANK_82+BANK_85+BANK_86+BANK_8E): the same buttons by chance on each
                                                         page, in it and in the original; the video memory must be the same all the way
     all of them: [--build-dir build/menuplay]           pictures of every page and the ROM of `mod` go there
@@ -804,9 +804,12 @@ def settings_script(p):
 
     def sorts():
         return bool(p.m.cdl()[off(names["SpellList_Sort"])] & 1)
+    from snesdis.emu.game import GAME
     yield from p.wait(5)
+    GAME.start(p.m, GAME.compile_action(RICH))                          # four heroes of level 30, a spell for the menu if it is taken for one
+    yield from p.wait(120)
     yield from p.menu(CONFIG)
-    p.out = {}
+    p.out, p.levels = {}, [p.w[word(p.w, 0x0A80 + 2 * i) + 0x0E] for i in range(4)]
     for row in range(4):
         yield from p.to(row)
         for keys in ("Left", "Right"):
@@ -815,6 +818,7 @@ def settings_script(p):
             p.out[row, keys] = sorts()
             if p.out[row, keys]:
                 yield from p.snap("settings")
+                p.levels += [p.w[word(p.w, 0x0A80 + 2 * i) + 0x0E] for i in range(4)]
                 return
 
 
@@ -822,7 +826,8 @@ def test_settings(build):
     p = Play(os.path.join(ROOT, "baserom.sfc"), os.path.join(build, "settings"), settings_script).run()
     where = [k for k, v in p.out.items() if v]
     print("settings: SpellList_Sort runs with %s" % (", ".join("%s on line %d" % (keys, row + 1) for row, keys in where) or "no button"))
-    return where != [(3, "Left")]
+    print("settings: levels of the party before %s, behind it %s" % (p.levels[:4], p.levels[4:]))
+    return where != [(3, "Left")] or p.levels != [30, 30, 30, 30, 30, 30, 30, 0]
 
 
 # --------------------------------------------------------------------------------------------------- the same buttons on a moved ROM

@@ -34,7 +34,8 @@ A command is a byte and its parameters, one byte each; a label is a word, the of
 | to | `l5` | a label |
 
 A `*` in the table: the value may also be `arg1`, `arg2`, `arg3` ($FC to $FE), an argument of the thread, or `asked` ($FB), the number of the place or area that the thread asked for last
-(for a program that has just begun, the number of its entry). Where it says place, where, thing, slot or a value, a variable stands for what is in it. For a place, $FB is `here`.
+(for a program that has just begun, the number of its entry). `asked` works for flag, door, var and piece; for a place, $FB is `here`. A variable stands for what is in it with where, thing, slot and
+a value, and with a place too, except in `put`, `put_above`, `put_plain`, `put_hidden`, `put_var`, `take`, `lay`, `effect`, `find`, `goto_if_hole` and `goto_if_not_hole`.
 
 How it goes on: `next` with the command behind it, `jumps` there or to the label, `waits`: later, `ends` the thread, `cond`: with the command behind it; the answer stays in the thread.
 

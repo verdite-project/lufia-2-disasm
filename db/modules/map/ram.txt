@@ -13,7 +13,7 @@
 7E:05BE 1 restartY
 7E:05BF 1 restartFacing
 7E:0594 16 bgScroll          note=x and y for BG1 to BG4, for the NMI
-7E:0736 40 personState       note=bit 5: beaten
+7E:0736 40 personState       note=bit 2: hit by a shot, 4: the party has just escaped from it, 5: beaten
 7E:093B 32 openChests        note=one bit for each treasure chest of the game
 7E:121E 8 layerX             note=position of each layer, in pixels
 7E:1226 8 layerY

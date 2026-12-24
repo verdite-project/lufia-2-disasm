@@ -425,9 +425,6 @@ ptrimm 86:CBB1 bank=86
 unit 8E:E52E-8E:E55E       # twelve addresses in work RAM, read from the seventh and the eleventh on as well
 unit 83:C633-83:C63F       # entries of two bytes, read as two bytes
 unit 9F:A900-9F:DA80       # sheets of small figures (records 120-128, and number 10 at 83:F388): a picture may lie in a later sheet
-# The scripts of the battle animations (81:895E, commands 81:8C5C), with a table of their addresses in front: they jump to and start
-# each other by addresses inside the commands, which are not typed. So they stay where they are
-align 95:8000-95:F1EF $8000
 # The table 1/n; the index passes 86:D8B6
 unit 86:D3B7-86:DBB9
 # One byte for each of up to 128 numbers (81:931A), with other labels inside

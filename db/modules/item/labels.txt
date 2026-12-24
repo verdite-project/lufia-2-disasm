@@ -10,14 +10,14 @@
 81:F2E7 routine Spell_UseInMenu
 81:F34D routine Spell_CanUse
 81:F3BC routine Spell_PayMp
-81:F3E4 routine Spell_GetTargets
+81:F3E4 routine Spell_GetLearners
 81:F3F4 routine Spell_GetCost
-81:F404 routine Spell_GetIcon
+81:F404 routine Spell_GetFlags
 81:F414 routine Spell_Load
 81:F446 routine Spell_Find
 81:F45E routine IpSkill_Find
 81:F46B routine IpSkill_FindScript
 81:F476 routine CapsuleSkill_FindScript
 85:C4F1 routine Description_Expand
-85:C5B5 routine Description_Center
+85:C5B5 routine Description_FillLines
 96:CF69 table ItemRecords
