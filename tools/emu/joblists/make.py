@@ -1,6 +1,7 @@
 """make.py -- writes the job lists of this directory from the tables of the ROM and from the rules below.
 
     python tools/emu/joblists/make.py
+    python tools/emu/joblists/make.py facts          maps without content, maps no exit leads to, monsters that no battle has
 
 story.jsonl     the input scripts from power-on
 saved.jsonl     inputs/load.inp and inputs/menus.inp with the example save (tools/game/saveslot.py example), for the original only
@@ -14,7 +15,7 @@ spells.jsonl    each spell in a battle, and the ones for the menu
 skills.jsonl    each skill of a thing worn (IP), by somebody who can wear it
 things.jsonl    each thing that can be used, in a battle or in the menu; each way to strike with a weapon; defence, escape, change of places
 shops.jsonl     each shop, inn and church, by the game's own command
-tools.jsonl     the tools (arrow, fire arrow, bomb, hammer, hook) on maps with puzzles
+tools.jsonl     the tools (arrow, fire arrow, bomb, hammer, hook) in Maxim's hand ($0C1F), used on maps with puzzles
 menu.jsonl      each page of the menu, saving, the page of the capsule monsters, the page that a held Start and Select open at power-on
 cave.jsonl      the Ancient Cave
 casino.jsonl    the games of chance, with coins, played three ways
@@ -239,17 +240,19 @@ def shop_jobs(rom):
                               profile="keys", profile_opt={"keys": SHOP_KEYS}, seed=b[1], input_after=120)
 
 
-PUZZLES = ("0A", "0B", "0C", "10", "12", "18", "1A", "1B", "21", "23", "2A", "33", "3B", "3D", "49", "4A", "52", "5D", "67", "70", "72", "77", "7E", "90", "A3", "B2",
-           "C7", "CC", "D5", "E0")
+PUZZLES = ("0A", "0B", "0C", "28", "12", "18", "1A", "1B", "21", "23", "2A", "33", "3B", "3D", "49", "4A", "52", "5D", "67", "70", "72", "77", "7E", "90", "A3", "B2",
+           "C7", "BC", "D5", "E0")
 TOOL_THINGS = (0x1A9, 0x1AA, 0x1A8, 0x1AB, 0x1A7)
+TOOL_USED = {0x1A9: "83:C29B", 0x1AA: "83:C28A", 0x1A8: "83:C2B6", 0x1AB: "83:C291", 0x1A7: "83:C2A2"}        # 83:C24F goes there by byte 1 of the thing
 
 
 def tool_jobs(rom):
     for i, m in enumerate(PUZZLES):
         t = TOOL_THINGS[i % 5]
         n = int(m, 16)
-        yield job("tool_%s_%03X" % (m, t), {"bag": {"%X" % t: 1, "2": 9}, "warp": m, "at": at(rom, n, i)}, 1200, [{"map": m}, {"has": "%X" % t}],
-                  profile="visit", profile_opt={"keys": "Y B Y L R", "stay": True}, seed=i, input_after=40)
+        yield job("tool_%s_%03X" % (m, t), {"poke": {"7E0C1F": "%02X01" % (t & 0xFF)}, "bag": {"%X" % t: 1, "2": 9}, "warp": m, "at": at(rom, n, i)}, 1200,
+                  [{"map": m}, {"exec": TOOL_USED[t]}],
+                  profile="visit", profile_opt={"keys": "Y B Y L R", "stay": True}, seed=i + 40 * (m == "E0"), input_after=40)
 
 
 PAGES = {"item": "A - A - A - A - B - Right A - A - B - Right A - B B B", "spell": "Down A - A - A - A - B - Down A - B - Right A - B B B",
@@ -313,8 +316,21 @@ def write(name, jobs):
     print("%-10s %4d jobs %7d frames" % (name, len(jobs), sum(j["frames"] for j in jobs)))
 
 
+def facts(rom):
+    place = lambda m: rom.d[offset(0x878010) + 8 * m:][:6]                                                     # noqa: E731
+    empty = [m for m in range(MAPS, 0x100) if place(m) == place(0xFF)]
+    print("maps %02X-%02X: all begin with the same three addresses; none of the %d maps before them has these" % (empty[0], empty[-1], sum(place(m) != place(0xFF) for m in range(MAPS))))
+    print("no exit leads to map", " ".join("%02X" % m for m in range(MAPS) if not rom.entries.get(m)))
+    there = set(rom.d[offset(0x97BE93):][:8 * GROUPS])
+    for n in range(BATTLES):
+        there |= set(rom.d[offset(0x97C53D) + rom.word(0x97C53D, n):][:6])
+    print("monsters in no group and in no battle of the story:", " ".join(str(n) for n in range(MONSTERS) if n not in there))
+
+
 def main():
     rom = Rom()
+    if sys.argv[1:] == ["facts"]:
+        return facts(rom)
     for name, jobs in (("story", story_jobs()), ("saved", saved_jobs()), ("maps", map_jobs(rom)), ("commands", command_jobs(rom)), ("bosses", battle_jobs(rom)),
                        ("groups", group_jobs(rom)), ("monsters", monster_jobs(rom)), ("spells", spell_jobs(rom)), ("skills", skill_jobs(rom)), ("things", thing_jobs(rom)), ("shops", shop_jobs(rom)),
                        ("tools", tool_jobs(rom)), ("menu", menu_jobs(rom)), ("cave", cave_jobs(rom)), ("casino", casino_jobs(rom)), ("capsules", capsule_jobs(rom))):
