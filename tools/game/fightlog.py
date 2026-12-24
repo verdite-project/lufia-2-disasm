@@ -1,6 +1,9 @@
 """Plays a fight and holds the numbers the game reckons against the formulas of docs/battle.md.
 
     python tools/game/fightlog.py check                      the fights of CHECKS on the original: every number, and how many of each kind
+    python tools/game/fightlog.py mod [--build-dir build/fightmod]                an enemy with three times the attack and life and an item that heals three times
+                                                             as much and MP too (a command more in its script, one less in that of the next
+                                                             item: the bank is full), built with --mod: the same fight on both ROMs
     python tools/game/fightlog.py show '{"group": 12}' [--rom ROM] [--orders JSON] [--frames N]       one fight, a line for each blow
 
 The fight is started by the plug-in (tools/game/emu.py: `group`, `battle`, `heroes`, ...), the pad presses A. A script in the emulator
@@ -94,12 +97,12 @@ emu.addEventCallback(function() out:flush() end, emu.eventType.endFrame)
 STRONG = {str(n): {"level": 20, "hp": 900, "mp": 200, "stat": 60} for n in range(4)}
 WEAK = {str(n): {"level": 5, "hp": 400, "mp": 60, "stat": 30, "wear": ["3F", "AD"]} for n in range(4)}
 CHECKS = [
-    ("weapons", {"heroes": WEAK, "party": [0, 1, 2, 3], "group": 40}, {}),
+    ("weapons", {"poke": {"7E0BBC": "01"}, "heroes": WEAK, "party": [0, 1, 2, 3], "group": 40}, {}),
     ("spells", {"heroes": STRONG, "party": [0, 1, 2, 3], "group": 90}, {"0": [2, 4, 0xBF], "1": [2, 10, 0xBF], "2": [2, 26, 0x0F], "3": [2, 1, 0x81]}),
     ("things", {"heroes": STRONG, "party": [0, 1, 2, 3], "group": 120, "bag": {"3": 90, "190": 90}}, {"0": [3, 3, 1], "1": [3, 0x190, 0xBF], "2": [4, 0, 4]}),
     ("late", {"heroes": STRONG, "party": [0, 1, 2, 3], "group": 170}, {"0": [2, 7, 0xBF], "2": [4, 0, 4]}),
     ("first", {"heroes": {"0": {"level": 1, "hp": 900, "stat": 40}}, "group": 3}, {}),
-    ("levels", {"poke": {"7E0BBC": "01", "7E0BBE": "8403", "7E0BD2": "8403", "7E0BD6": "D007", "7E0BFE": "8403", "7E0C25": "D007"}, "group": 60}, {}),
+    ("levels", {"poke": {"7E0BBC": "01", "7E0BBE": "8403", "7E0BD2": "8403", "7E0BD6": "D007", "7E0C21": "8403", "7E0C25": "D007"}, "group": 60}, {}),
     ("story", {"heroes": STRONG, "party": [0, 1, 2, 3], "battle": 6}, {"1": [2, 18, 0x81], "2": [2, 25, 1]}),
 ]
 
@@ -298,16 +301,96 @@ def one(job):
     return name, good, bad, res.get("foes"), res.get("wall")
 
 
+ENEMY, ITEM, TIMES = 35, 3, 3
+
+
+def edit(tree):
+    """The two edits as text, in a copy of the asset tree."""
+    import re
+
+    def change(name, head, *steps):
+        path = os.path.join(tree, "stats", name)
+        with open(path, encoding="utf-8", newline="") as f:
+            text = f.read()
+        begin = re.search(r"(?m)^%s\b" % head, text).start()
+        end = text.find("\n" + head.split()[0] + " ", begin)
+        part = text[begin:end]
+        for pattern, new in steps:
+            part, n = re.subn(pattern, new, part)
+            if not n:
+                raise SystemExit("%s: nothing to change in %s" % (pattern, head))
+        with open(path, "w", encoding="utf-8", newline="") as f:
+            f.write(text[:begin] + part + text[end:])
+
+    def more(m):
+        return m[1] + str(int(m[2]) * TIMES)
+    change("enemies.txt", "enemy %d" % ENEMY, (r"(?m)^(  attack = )(\d+)", more), (r"(?m)^(  maxHp = )(\d+)", more))
+    change("items.txt", "item %d" % ITEM, (r"(?m)^(  change +hp, )(\d+)", more), (r"(?m)^(fight:\r?\n)", r"\1  change          mp, 25, 1\n"))
+    change("items.txt", "item %d" % (ITEM + 1), (r"(?m)(^menu:\r?\n(?:  message.*\n)?)  change .*\n", r"\1"))      # the bank is full: as many bytes less there
+
+
+def shown(blows):
+    """What the fight says about the enemy and the item, as {what: sorted values}."""
+    out = collections.defaultdict(set)
+    for b in blows:
+        h = b.get("hit")
+        if not h or "hpGame" not in b:
+            continue
+        if h["actor"] >= 0x80 and h["kind"] == 1:
+            out["attack of the enemy"].add(h["attack"])
+            out["its damage"].add(-signed(b["hpGame"]))
+        if h["target"] >= 0x80:
+            out["life of the enemy"].add(h["maxHp"])
+        if h["kind"] == 3 and h["arg"] == ITEM:
+            out["life the item gives"].add(signed(b["hpGame"]))
+            out["MP the item gives"].add(signed(b["mpGame"]))
+        if h["kind"] == 3 and h["arg"] == ITEM + 1:
+            out["life the next item gives"].add(signed(b["hpGame"]))
+    return {k: sorted(v) for k, v in out.items()}
+
+
+def mod(rom, build_dir, out, frames):
+    import shutil
+    import subprocess
+    from snesdis import profile
+    root = profile.current().root
+    tree = os.path.join(build_dir, "tree")
+    shutil.rmtree(tree, ignore_errors=True)
+    shutil.copytree(os.path.join(root, "assets"), tree)
+    edit(tree)
+    r = subprocess.run([sys.executable, os.path.join(root, "tools", "build.py"), "--build-dir", build_dir, "--mod", "--assets", tree], capture_output=True, text=True)
+    print((r.stdout or r.stderr).strip().split("\n")[-1])
+    if r.returncode:
+        print(r.stdout[-2000:])
+        return 1
+    action = {"heroes": {k: dict(v, hp=900, mp=100) for k, v in WEAK.items()}, "party": [0, 1, 2, 3], "group": 40, "bag": {"%X" % ITEM: 90, "%X" % (ITEM + 1): 90}}
+    action["poke"] = {"7E%04X" % (0x0BAD + 0xBE * n + 0x74): "8403" for n in range(4)}     # room for the healing
+    orders = {"0": [3, ITEM, 1], "1": [3, ITEM, 2], "2": [3, ITEM + 1, 4]}
+    new = os.path.join(build_dir, "lufia2.sfc")
+    wrong = 0
+    with cf.ProcessPoolExecutor(2, max_tasks_per_child=1) as pool:
+        both = [pool.submit(play, action, orders, x, os.path.join(out, n), frames) for x, n in ((rom, "original"), (new, "changed"))]
+        for name, x, job in zip(("original", "changed"), (rom, new), both):
+            blows = read(job.result()[0])
+            with open(x, "rb") as f:
+                good, bad = compare(blows, f.read())
+            print("%s: %s" % (name, "; ".join("%s %s" % (k, " ".join(map(str, v))) for k, v in sorted(shown(blows).items()))))
+            print("   %d numbers as reckoned, %d not" % (sum(good.values()), len(bad)))
+            wrong += len(bad) + (not good)
+    return int(bool(wrong))
+
+
 def main():
     from snesdis import profile
     root = profile.current().root
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("command", choices=("check", "show"))
+    ap.add_argument("command", choices=("check", "show", "mod"))
     ap.add_argument("action", nargs="?")
     ap.add_argument("--rom", default=os.path.join(root, "baserom.sfc"))
     ap.add_argument("--orders", default="{}")
     ap.add_argument("--frames", type=int, default=9000)
     ap.add_argument("--out", default=os.path.join(root, "build", "emu", "fightlog"))
+    ap.add_argument("--build-dir", default=os.path.join(root, "build", "fightmod"))
     ap.add_argument("--workers", type=int, default=6)
     a = ap.parse_args()
     if a.command == "show":
@@ -316,6 +399,8 @@ def main():
             print(json.dumps(b))
         print(json.dumps(res))
         return 0
+    if a.command == "mod":
+        return mod(a.rom, a.build_dir, a.out, a.frames)
     total, wrong = collections.Counter(), 0
     with cf.ProcessPoolExecutor(a.workers, max_tasks_per_child=1) as pool:
         for name, good, bad, foes, wall in pool.map(one, [(*c, a.rom, a.out, a.frames) for c in CHECKS]):
