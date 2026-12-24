@@ -1,0 +1,2 @@
+# <address> <expression>
+81:FBB9 EnemyPicture_Sizes+1

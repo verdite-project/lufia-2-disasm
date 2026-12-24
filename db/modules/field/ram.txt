@@ -146,7 +146,6 @@
 7F:EC00 $80 paletteTrackPlace
 7F:ED00 $80 paletteTrackTime
 # Cells of the whole game: the pad, the NMI and the screen
-7E:0040 1 frameCount         note=counted by the NMI
 7E:0046 1 padHeldLow         note=A $80, X $40, L $20, R $10
 7E:0047 1 padHeldHigh        note=B $80, Y $40, Select $20, Start $10, up 8, down 4, left 2, right 1
 7E:004A 1 padPressedLow      note=pressed or repeated since it was read last
@@ -183,3 +182,30 @@
 7E:0003 1 debugRow           in=85:8045-85:8850
 7E:0006 1 debugFilesEmpty    in=85:8045-85:8850 note=a bit for each saved game that is not there
 7E:000D 1 debugOfLogic       in=85:8045-85:8850 note=not 0: flags and variables of the map logic
+# Doors, chests, camera and boat (bank $8E)
+7E:0002 1 debugLook          in=Debug_ChangeLook
+7E:0002 2 eggNumber          in=DragonEggs_Hide,DragonEggs_PickChest
+7E:0004 2 eggLimit           in=DragonEggs_Hide note=for World_RandomBelow
+7E:0006 2 foundLength        in=DragonEggs_Hide,DragonEggs_PickChest note=length of foundChests in bytes
+7E:0054 2 layerOldX          in=8E:BD77-8E:C04D
+7E:0056 2 layerOldY          in=8E:BD77-8E:C04D
+7E:0058 2 layerNewX          in=8E:BD77-8E:C04D
+7E:005A 2 layerNewY          in=8E:BD77-8E:C04D
+7E:005D 2 layerNumber        in=8E:BD77-8E:C04D note=twice the number
+7E:004E 2 layerShift         in=8E:BD77-8E:C04D
+7E:05A4 2 cameraX            note=where the camera should be: the upper left corner, in pixels
+7E:05A6 2 cameraY
+7E:0734 2 cameraPerson       note=twice the slot of the person that the camera shows
+7E:092B 16 eggChests         note=eight chests with a dragon egg: words, chestBit and chestBitHigh
+7E:0B5F 2 chestsOpened
+7E:0B61 1 eggsFound          note=dragon eggs of all chests so far
+7E:0B6E 2 blueChests         note=of the Ancient Cave, what may be kept
+7E:0B70 2 redChests
+7E:0B77 13 foundName         in=8E:B760-8E:B7CD,8E:C1DE-8E:C338
+7E:0B84 5 foundFields        in=8E:B760-8E:B7CD,8E:C1DE-8E:C338 note=flags, flags1, cursor, icon, sprite of the thing
+7E:D000 $200 foundChests     in=DragonEggs_Hide,DragonEggs_PickChest note=words as in eggChests; bit 15: taken
+7E:E000 $100 foundText       in=8E:B5FB-8E:B7CD,8E:C1DE-8E:C338
+7F:D4EE 1 chestNumber
+7F:D4EF 2 chestThing         note=bits 0-8 the thing, bit 15 a spell
+7F:D4F1 1 chestBit           note=number of its bit in openChests
+7F:D4F2 1 chestBitHigh       note=1: $100 more

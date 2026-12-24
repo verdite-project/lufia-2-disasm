@@ -102,6 +102,7 @@
 80:9A59 data Sound_DrumSamples
 80:9A62 table Sound_EffectSampleLists
 80:9B80 data Sound_NoEffectSamples
+80:9B81 data Sound_EffectSamples
 80:9C0F routine Sound_UploadDriver
 80:9C18 local waitIpl
 80:9C23 local firstByte

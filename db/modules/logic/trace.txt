@@ -2,3 +2,7 @@
 unit 8F:8000-90:C000
 # Text in bank $86 that the handler gives to 85:8415
 ptrimm 80:D620 bank=86
+
+# Code that nothing reaches: no call, jump, table or constant names it. It decodes cleanly from its first instruction to a return (or into
+# known code), with calls of known routines. Tier 2, because no path proves the widths where the code does not set them itself.
+seed 80:D835 m8 x16 t2

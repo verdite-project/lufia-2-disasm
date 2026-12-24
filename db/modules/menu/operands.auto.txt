@@ -77,10 +77,10 @@
 82:C5E5 .loword(Text_Menu+1374)  # ptrarg Y of the call at 82:C5EB
 82:C677 ^(Text_Menu+1058)  # ptrarg bank (DMA source bank register) of the call at 82:C67E
 82:C67B .loword(Text_Menu+1058)  # ptrarg Y of the call at 82:C67E
-82:C88E .loword(data_9F8366)  # mvn source of 82:C897
-82:C897 data_9F8366,$000000  # mvn bank of 82:C897
-82:CF8E .loword(data_97D258)  # mvn source of 82:CF96
-82:CF96 data_97D258,$000000  # mvn bank of 82:CF96
+82:C88E .loword(Menu_GlowColors+6)  # mvn source of 82:C897
+82:C897 Menu_GlowColors+6,$000000  # mvn bank of 82:C897
+82:CF8E .loword(Capsule_Colors)  # mvn source of 82:CF96
+82:CF96 Capsule_Colors,$000000  # mvn bank of 82:CF96
 82:D08D ^(Text_Menu+848)  # ptrarg bank (DMA source bank register) of the call at 82:D094
 82:D091 .loword(Text_Menu+848)  # ptrarg Y of the call at 82:D094
 82:D0A4 ^(Text_Menu+1374)  # ptrarg bank (DMA source bank register) of the call at 82:D0AE
@@ -94,8 +94,8 @@
 82:D12E ^(Text_Menu+908)  # ptrarg bank (DMA source bank register) of the call at 82:D135
 82:D132 .loword(Text_Menu+908)  # ptrarg Y of the call at 82:D135
 82:D4A8 .loword(Hdma_CapsuleScreens)  # ptrimm, trace.txt:7
-82:D53A .loword(data_9F8380)  # mvn source of 82:D543
-82:D543 data_9F8380,$000000  # mvn bank of 82:D543
+82:D53A .loword(Menu_StarColors)  # mvn source of 82:D543
+82:D543 Menu_StarColors,$000000  # mvn bank of 82:D543
 82:D6E2 ^HeroPlaces_Shop  # ptr24 bank byte of the pointer at 82:D6E6
 82:D6E6 .loword(HeroPlaces_Shop)  # ptr24 low word to 82:D6E6, used by [$005D]
 82:D755 ^(Text_MenuShop+279)  # ptrarg bank (DMA source bank register) of the call at 82:D75C
@@ -161,19 +161,19 @@
 82:FE98 .loword(Hdma_InfoSprites)  # ptrimm, trace.txt:8
 82:FFAB ^(Text_MenuSave+152)  # ptrarg bank (DMA source bank register) of the call at 82:FFB2
 82:FFAF .loword(Text_MenuSave+152)  # ptrarg Y of the call at 82:FFB2
-86:8EB0 .loword(data_9F8500)  # ptrimm, trace.txt:11
-86:90C3 .loword(data_9F8200)  # mvn source of 86:90CC
-86:90CC data_9F8200,$000000  # mvn bank of 86:90CC
-86:90D6 .loword(data_9F8420)  # mvn source of 86:90DF
-86:90DF data_9F8420,$000000  # mvn bank of 86:90DF
-86:90E9 .loword(data_9F8040)  # mvn source of 86:90F2
-86:90F2 data_9F8040,$000000  # mvn bank of 86:90F2
-86:90FC .loword(data_9F8100)  # mvn source of 86:9105
-86:9105 data_9F8100,$000000  # mvn bank of 86:9105
-86:910F .loword(data_9F8140)  # mvn source of 86:9118
-86:9118 data_9F8140,$000000  # mvn bank of 86:9118
-86:9147 .loword(data_97CCF8)  # mvn source of 86:9150
-86:9150 data_97CCF8,$000000  # mvn bank of 86:9150
+86:8EB0 .loword(Font_Small)  # ptrimm, trace.txt:11
+86:90C3 .loword(Menu_Colors)  # mvn source of 86:90CC
+86:90CC Menu_Colors,$000000  # mvn bank of 86:90CC
+86:90D6 .loword(Menu_FoundColors)  # mvn source of 86:90DF
+86:90DF Menu_FoundColors,$000000  # mvn bank of 86:90DF
+86:90E9 .loword(Menu_WindowColors)  # mvn source of 86:90F2
+86:90F2 Menu_WindowColors,$000000  # mvn bank of 86:90F2
+86:90FC .loword(Menu_SpriteColors)  # mvn source of 86:9105
+86:9105 Menu_SpriteColors,$000000  # mvn bank of 86:9105
+86:910F .loword(Menu_SpriteColors+64)  # mvn source of 86:9118
+86:9118 Menu_SpriteColors+64,$000000  # mvn bank of 86:9118
+86:9147 .loword(Hero_Colors)  # mvn source of 86:9150
+86:9150 Hero_Colors,$000000  # mvn bank of 86:9150
 86:917F .loword(SpritePalettes)  # mvn source of 86:9188
 86:9188 SpritePalettes,$000000  # mvn bank of 86:9188
 8E:E674 ^(Text_MenuSave+167)  # ptrarg bank (DMA source bank register) of the call at 8E:E67B

@@ -50,12 +50,15 @@ callers, or every use of a RAM address.
 |---|---|---|
 | ROM | byte-identical | `python tools/build.py --build-dir build/x --strict-assets` |
 | Code found | 201,933 bytes | `python tools/dis/trace.py` |
-| Data | 1,470 ranges rebuilt from decoded files: enemies, items, spells, heroes, capsule monsters and shops, the event scripts of 242 maps with their dialogue, all other texts, the font, 240 maps for the editor Tiled with metatiles, tiles, palettes, exits, doors and chests, the world map, the backgrounds of the fights, 235 sheets of sprites, the movement of persons, the tables of the Ancient Cave, the windows and lists of the menus, the title, 680 packed blocks (enemies and tiles as PNG, some not yet decoded further), songs, effects and samples | the first command |
-| Names | fights and their numbers, items and spells, the event scripts and their 205 commands, texts, the unpacker and the sound, maps and their logic, the world map, persons and movement, the Ancient Cave, menus and title; the casino and the start of the engine are not begun | `python tools/show.py --modules` |
+| Data | 1,519 ranges rebuilt from decoded files: enemies, items, spells, heroes, capsule monsters and shops, the event scripts of 242 maps with their dialogue, all other texts, the font, 240 maps for the editor Tiled with metatiles, tiles, palettes, exits, doors and chests, the world map, the backgrounds of the fights, the movement of persons, the tables of the Ancient Cave, the windows and lists of the menus, the title, the animations of the fights as text, 249 files of pictures and 29 palettes, 680 packed blocks (enemies and tiles as PNG, some not yet decoded further), songs, effects and samples | the first command |
+| Bytes | all but 4,725 are code, files, tables, free or known to be read by nothing; the rest belongs to the casino | `python tools/game/coverage.py` |
+| Names | fights and their numbers, items and spells, the event scripts and their 205 commands, texts, the unpacker and the sound, maps and their logic, the world map, persons and movement, the Ancient Cave, menus and title, start and services of the engine; the casino is not begun | `python tools/show.py --modules` |
 | Moved ROM | builds, and does not yet play like the original | `make moved` |
 
 | Read | For |
 |---|---|
+| [docs/engine.md](docs/engine.md) | from power-on to the first picture, what gives control to what, NMI, transfers, random numbers, saved games |
+| [docs/rom-map.md](docs/rom-map.md), [docs/ram-map.md](docs/ram-map.md) | what stands where in the ROM and in work RAM |
 | [docs/emulator-runs.md](docs/emulator-runs.md) | input scripts, save files, and 1,960 test jobs for maps, fights, shops and menus |
 | [docs/menu.md](docs/menu.md) | the menus, shops and the title |
 | [docs/battle.md](docs/battle.md) | how a fight runs, with its formulas |

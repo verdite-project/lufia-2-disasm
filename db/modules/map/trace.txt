@@ -1,3 +1,6 @@
 # The records of the maps, address and bank, by map number (83:B5D3); the palettes, addresses in bank $9B (80:F2D1)
 ptrfield CF:FCBC ptr24 stride=3 count=242
 ptrfield CF:FAFA ptr16 bank=9B stride=2 count=87
+
+# The free end of a bank: what an erased chip holds, bytes of ones and zeros with no pattern the tools could see
+filler 80:FC1A-80:FFAA

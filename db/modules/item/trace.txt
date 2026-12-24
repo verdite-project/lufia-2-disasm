@@ -2,3 +2,8 @@
 ptrimm 81:F455 bank=95
 ptrimm 81:F472 bank=95
 ptrimm 81:F47D bank=97
+
+# Code that nothing reaches: no call, jump, table or constant names it. It decodes cleanly from its first instruction to a return (or into
+# known code), with calls of known routines. Tier 2, because no path proves the widths where the code does not set them itself.
+seed 81:F3E4 m8 x16 t2
+seed 85:C5B5 m8 x16 t2

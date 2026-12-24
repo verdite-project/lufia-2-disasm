@@ -4,3 +4,16 @@ unit 87:8000-8E:B000
 ptrimm 8E:B741 bank=@8E:B747
 ptrimm 8E:B764 bank=85
 ptrimm 8E:C1EF bank=85
+
+# 80:B579 comes with X = 2, 4, 6 or 8 ($54 / 8): the table starts one word behind its base
+codetable 80:B5BE-80:B5C6 m16 x16 site=80:B579
+
+# 86:B907 jumps through $122E, which bank 86 fills with constants
+seed 80:B57C m16 x16 t1 entry      # where the routines of the table at 80:B5BE return to (80:B579 calls through it)
+
+# Code that nothing reaches: no call, jump, table or constant names it. It decodes cleanly from its first instruction to a return (or into
+# known code), with calls of known routines. Tier 2, because no path proves the widths where the code does not set them itself.
+seed 80:C1C3 m8 x16 t2
+
+# The free end of a bank: what an erased chip holds, bytes of ones and zeros with no pattern the tools could see
+filler 8E:A89E-8E:B000

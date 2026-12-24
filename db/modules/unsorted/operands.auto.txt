@@ -1,11 +1,11 @@
 # Operand expressions derived by tools/dis/reloc.py (toolkit/snesdis/model/ptrs.py) -- do not edit.
 # A hand-written operands.txt line for the same address always wins. After `#`: the evidence.
-84:82ED .loword(data_9FBA80)  # ptr24 low word to 84:82ED, used by [$4302]
-84:82F3 ^data_9FBA80  # ptr24 bank byte of the pointer at 84:82ED
+84:82ED .loword(Font_Tall)  # ptr24 low word to 84:82ED, used by [$4302]
+84:82F3 ^Font_Tall  # ptr24 bank byte of the pointer at 84:82ED
 84:873C .loword(Text_AncientFloor+18)  # ptrarg Y of the call at 84:8743
 84:873F ^(Text_AncientFloor+18)  # ptrarg bank (DMA source bank register) of the call at 84:8743
-84:A4B2 .loword(data_9F8500)  # ptr24 low word to 84:A4B2, used by [$4302]
-84:A4B8 ^data_9F8500  # ptr24 bank byte of the pointer at 84:A4B2
+84:A4B2 .loword(Font_Small)  # ptr24 low word to 84:A4B2, used by [$4302]
+84:A4B8 ^Font_Small  # ptr24 bank byte of the pointer at 84:A4B2
 84:A52F .loword(data_A6EC20)  # mvn source of 84:A538
 84:A538 data_A6EC20,$000000  # mvn bank of 84:A538
 84:A53B .loword(data_A6EC20)  # mvn source of 84:A544
@@ -91,7 +91,3 @@
 84:F56E .loword(Text_Casino+35)  # ptrarg Y of the call at 84:F571
 84:F77B ^(Text_Casino+35)  # ptrarg bank (DMA source bank register) of the call at 84:F787
 84:F784 .loword(Text_Casino+35)  # ptrarg Y of the call at 84:F787
-8E:B741 .loword(Text_Locked)  # ptrimm, trace.txt:4
-8E:B747 ^Text_Locked  # ptrimm bank, trace.txt:4
-8E:B764 .loword(Text_Used)  # ptrimm, trace.txt:5
-8E:C1EF .loword(Text_Found)  # ptrimm, trace.txt:6

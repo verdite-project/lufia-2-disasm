@@ -3,3 +3,18 @@ ptrimm 81:F8B2 bank=97
 ptrimm 81:F9FF bank=97
 ptrimm 81:FC35 bank=96
 ptrimm 81:FCF7 bank=96
+
+# Code that nothing reaches: no call, jump, table or constant names it. It decodes cleanly from its first instruction to a return (or into
+# known code), with calls of known routines. Tier 2, because no path proves the widths where the code does not set them itself.
+seed 81:F577 m8 x16 t2
+seed 81:F59B m8 x16 t2
+seed 81:F639 m8 x16 t2
+seed 81:F647 m8 x16 t2
+seed 81:F683 m8 x16 t2
+seed 81:F6A8 m8 x16 t2
+setmx 81:F655 m8 x16              # 81:F6CE, which nothing reaches, calls it with 16-bit A
+seed 81:F6D7 m8 x16 t2
+seed 81:F6FC m8 x16 t2
+
+# The free end of a bank: what an erased chip holds, bytes of ones and zeros with no pattern the tools could see
+filler 81:FD04-82:0000

@@ -1,0 +1,6 @@
+# <address> <expression>
+# The number 24 places before; colors is only near
+80:8340 randomNumbers-$18
+# Code in work RAM
+80:8650 nmiHookJump
+80:8657 nmiHook2Jump

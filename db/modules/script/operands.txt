@@ -8,3 +8,8 @@
 # The first address of a bank, not a place in this one.
 80:C0CC $8000
 80:C10B $8000
+# The direction counts from 1; the word before the table is the last of the one in front
+80:B579 .loword(CameraDirections-2)
+80:A7A0 Person_HeadingValues-1
+80:B1CF Letters_LargeTiles2-$20
+80:B144 Letters_LargeTiles-$20

@@ -1,2 +1,6 @@
 83:83EB-83:84E1 scope=battle
 83:B8BF-83:BA06 scope=battle
+# Bank $8E: D is 0
+8E:B000-8E:B2EE D=$0000
+8E:B5FB-8E:B847 D=$0000
+8E:BA81-8E:C37D D=$0000

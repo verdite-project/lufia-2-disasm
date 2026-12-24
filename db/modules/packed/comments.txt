@@ -1,0 +1,4 @@
+90:FD37 head Bytes that nothing reads. They look like the packed form of docs/formats/packing.md, but no block begins here:
+90:FD37 head the end of a block of an earlier state of the archive.
+CF:E2FE head End of the archive: the last entry of Packed_Directory points here, so that every block has the start of the
+CF:E2FE head next one as its end. Two bytes 0.

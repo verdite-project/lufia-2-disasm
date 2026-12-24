@@ -20,3 +20,4 @@
 81:F476 routine CapsuleSkill_FindScript
 85:C4F1 routine Description_Expand
 85:C5B5 routine Description_Center
+96:CF69 table ItemRecords

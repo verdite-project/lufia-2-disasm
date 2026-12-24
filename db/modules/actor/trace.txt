@@ -1,2 +1,11 @@
 # Tables of the frames, words
 ptrfield 83:AC14 ptr16 bank=83 stride=2 count=3
+
+# 86:B907 jumps through $122E, which bank 86 fills with constants
+tablelen 83:ED48 16               # the index is a byte and #$0F (83:ED68); 83:F388 is data
+
+# Code that nothing reaches: no call, jump, table or constant names it. It decodes cleanly from its first instruction to a return (or into
+# known code), with calls of known routines. Tier 2, because no path proves the widths where the code does not set them itself.
+seed 83:D858 m8 x16 t2
+seed 83:DB3A m8 x16 t2
+seed 83:F192 m8 x16 t2

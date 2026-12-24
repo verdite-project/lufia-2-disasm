@@ -125,3 +125,8 @@ What the jobs met:
 All lists together run 157,440 of the 201,933 bytes in the code map (78.0 %): battle 81.1 %, script 88.9 %, stats 87.0 %, system 85.5 %, text 93.0 %, unsorted 74.5 %.
 Nothing ran that the code map does not have. 393 of 2,093 routines, 18,619 bytes, never ran; the longest are 82:D3AC, 86:B857, 85:8045, 86:BC4F, 85:E923 and 82:FDF6.
 What stands at 86:B1DE-BF50 and in the other places of that list is not known. The makers' viewer of enemies (84:9B3E) is among them.
+
+## Proof that a changed file is seen
+
+`python tools/game/pictureproof.py play` builds a ROM with other colours, letters, pictures and animations and compares what the game shows with what the files say, 17 lines. `control` does the same without the changes; there each of
+the 17 comparisons has to fail. About half a minute each.

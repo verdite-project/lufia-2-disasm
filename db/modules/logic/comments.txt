@@ -95,7 +95,7 @@
 80:D2D3 head Command $71 `goto_if_not_facing facing to`: Jump if the party does not look this way.
 80:D2E1 head Command $0F `goto_if_hole at to`: Jump if the metatile there has bit 0 of its first kind byte (7F:D296).
 80:D2EE head Command $6C `goto_if_not_hole at to`: The opposite of `goto_if_hole`.
-80:D2FB head Reads a place. Out: A = the first kind byte of the metatile there (Metatile_KindAt). Keeps Y. Called with jsr.
+80:D2FB head Reads a place. Out: A = the first kind byte of the metatile there (Tile_GetTraitsLow). Keeps Y. Called with jsr.
 80:D2FB head Needs 8-bit A and 16-bit index. Clobbers A, X, Y, DB, $54-$55, $5A, $5D-$5F, $8F, $91.
 80:D30D head Command $10 `redraw`: Draw the whole picture anew.
 80:D319 head Command $11 `wait frames`: Go on after so many frames.

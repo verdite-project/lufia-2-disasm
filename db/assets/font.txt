@@ -1,4 +1,9 @@
-# db/assets/font.txt -- the font of the dialogue, rebuilt by tools/formats/font/cli.py from assets/font/font.png (docs/formats/text.md).
+# db/assets/font.txt -- letters and tiles of the windows, rebuilt by tools/formats/font/cli.py from assets/font/ (docs/formats/text.md).
+# Written by `cli.py manifest`.
 !build {python} tools/formats/font/cli.py build --build-dir {build}
 
-9A:F970  +$690  {build}/assets/font/font.bin  label=Text_Font
+96:FF3C  +$B0  {build}/assets/font/bars.bin  label=BattleWindow_Tiles
+9A:F970  +$600  {build}/assets/font/font.bin  label=Text_Font
+9F:8500  +$1000  {build}/assets/font/small.bin  label=Font_Small
+9F:BA80  +$1000  {build}/assets/font/tall.bin  label=Font_Tall
+A5:E2FC  +$300  {build}/assets/font/window.bin  label=TextWindow_Tiles

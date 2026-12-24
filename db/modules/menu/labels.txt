@@ -663,6 +663,7 @@
 82:F2C0 data File_LevelPlaces
 82:F2CE routine FilePage_DrawFiles
 82:F2FE routine FilePage_DrawFile
+82:F363 data Unused_FileWords
 82:F36B data FilePage_HeroSprites
 82:F373 data FilePage_HeroPlaces
 82:F37B data FilePage_TextPlaces
@@ -743,6 +744,7 @@
 82:FEFE routine Info_LoadSkill
 82:FF3A routine Info_DrawName
 82:FF99 routine Info_DrawHint
+82:FFB7 data Unused_BankEnd82
 86:8B1C routine Menu_FadeIn
 86:8B32 routine Menu_FadeOut
 86:8B48 routine Screen_WaitNmi
@@ -837,3 +839,4 @@
 8E:E700 routine CursorPlaces_ClearShop
 8E:E710 routine CursorPlaces_Keep
 8E:E751 routine CursorPlaces_BringBack
+8E:E7C0 data Unused_BankMiddle8E

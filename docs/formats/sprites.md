@@ -1,4 +1,4 @@
-# Pictures of persons, monsters and effects on maps
+# Pictures of persons, monsters, effects and heroes
 
 Codec `tools/formats/sprites/`, ranges `db/assets/sprites.txt`, files `assets/sprites/`. How a sprite is put together is in
 [../actor.md](../actor.md).
@@ -9,7 +9,7 @@ Codec `tools/formats/sprites/`, ranges `db/assets/sprites.txt`, files `assets/sp
 | `monsters.txt` | CF:F6B5-F730 | behaviour of a monster by its look, $80 to $FA |
 | `effects.txt` | 83:F388-F400 | the 30 pictures of the effects |
 | `palettes.txt` | A6:BF00-C000 | the eight palettes of the sprites, the same on every map |
-| `sheets/*.png` | in many banks | the pictures: 235 files with 1033 frames |
+| `sheets/*.png` | in many banks | the pictures: 249 files with 1171 frames |
 
 ```
 python tools/formats/sprites/cli.py extract
@@ -42,4 +42,14 @@ In the ROM a frame is made of squares of 16 x 16 pixels, left to right, then dow
 each half two tiles of 32 bytes in the 4-bit form of the console. This is the order in which they are sent: the first part of a frame to one row of
 tiles in the video memory, the second to the row below.
 
-The picture of look $48 (9A:FF70) lies in the range of the font and is not among the files.
+Files of other pictures in the same form:
+
+| File | Range | |
+|---|---|---|
+| `hero_0` to `hero_6` | table `Hero_Pictures` 8E:E5C2 | the heroes in fights and menus, 10 to 14 frames of 32 x 32; palettes `colours/heroes.gpl` |
+| `menu_signs` | 97:D6B8 +$600 | signs of the choice in a fight: five of 16 x 16 for one place, then seven for places of two |
+| `world_ships`, `world_town`, `world_island` | 9C:A400, 9C:AC00, A1:A0F2 | sprites of the world map |
+| `unused_1` | A1:8100 | 21 small frames behind the picture of effect 3; nothing reads them |
+| `unused_2` | CF:E300 | six frames of a monster behind the end of the archive; nothing reads them. Behind it (CF:EF00) stands the upper half of a seventh |
+
+`python tools/game/pictureproof.py play` shows changed frames of `hero_0` and `menu_signs` in the game.
