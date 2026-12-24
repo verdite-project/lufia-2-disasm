@@ -7,26 +7,28 @@ python tools/build.py --build-dir build/x --moved rot=rotate shuf=shuffle=1 lab=
 python tools/emu/compare.py --a baserom.sfc --b build/x-lab/lufia2.sfc --inputs inputs/power_on.inp --channels video,apu,spc
 python tools/game/saveslot.py example build/example.srm            # once; for load.inp, menus.inp and tour.inp: --sram build/example.srm
 python tools/game/rooms.py build/x-lab                             # every room
-python tools/emu/movedcheck.py build/y --list inputs/fights.jsonl --layout rot=rotate --layout shuf=shuffle=1 --layout lab=shuffle=1,labels
+python tools/emu/movedcheck.py build/y --list tools/emu/joblists/shops.jsonl --layout lab=shuffle=1,labels       # any list; it plays the original too
+python tools/emu/firstdiff.py build/y/jobs-... --states build/y/states --b lab=build/y/lab/lufia2.sfc             # why a job differs
 python tools/emu/audit.py --inputs inputs/power_on.inp --moved build/x-lab
 ```
 
 | Layout | Bytes that moved |
 |---|---|
-| `rot` | 458,666 |
-| `shuf` | 546,548 |
-| `lab` | 944,118 |
-| `r256` | 270,592 |
+| `rot` | 786,328 |
+| `shuf` | 923,977 |
+| `lab` | 943,883 |
+| `r256` | 681,722 |
 
-`build.py` prints them. **The moved ROMs play like the original on every input tried, but for the differences explained below.**
+`build.py` prints them. **The moved ROMs play like the original on everything tried, but for the differences explained below.**
 
 | Played | Frames | Layouts | Result |
 |---|---|---|---|
-| `power_on.inp`, `menus_first_day.inp`, `save.inp` | 4,084, 6,436, 3,900 | all four | picture, commands to the sound CPU and its memory equal |
+| `power_on.inp`, `menus_first_day.inp`, `save.inp`, `explore.inp`, `boot_page.inp` | 4,084, 6,436, 3,900, 6,991, 1,720 | all four | picture, commands to the sound CPU and its memory equal |
 | `load.inp`, `tour.inp` (walks and fights with random keys) | 1,222, 13,174 | all four | the same |
-| `menus.inp` | 6,258 | all four | equal up to frame 5,903; then A is pressed on the line MUSIC, see below. On `rot` the game **hangs** there |
-| `fights.jsonl`, six fights | 6,000 each | `rot`, `shuf`, `lab` | picture and commands equal in every frame, every value the sound CPU read as well; its memory at the end of 2-15 frames is another (`timing`). `movedcheck.py` says `NOT OK` for that, because no results are recorded for these jobs |
-| `rooms.py`, 242 rooms | 1,772 each | `lab` | 138 `same`, 86 `timing`, 18 `DIFFERS`, all below |
+| `menus.inp` | 6,258 | all four | picture equal up to frame 5,903; then Left is pressed on the line MUSIC, see below. On `rot` the game can **hang** there |
+| all lists in `tools/emu/joblists` but `saved.jsonl`: 1,958 jobs | 1,767,100 | `lab` | 1,021 identical in every channel; in 891 more the picture is equal in every frame; 46 differ in the picture, by names of maps (29), the page CONFIG (2), jobs that cannot run as they are (12) and timing (3) |
+| about every 12th job of each list, 191 jobs | 259,300 together | `rot`, `shuf`, `r256` | 79, 79 and 173 identical in every channel; the picture differs in 15, 15 and 12, all of the same kinds |
+| `rooms.py`, 242 rooms | 1,772 each | `lab` | 122 `same`, 103 `timing`, 17 `DIFFERS`, all below |
 
 `lab` is the strictest layout: it cuts at every label, not only where a routine or a typed table begins.
 
@@ -34,12 +36,15 @@ python tools/emu/audit.py --inputs inputs/power_on.inp --moved build/x-lab
 
 | Where | What |
 |---|---|
-| start of the program, channel `ppu` only | 80:81A0 sends 512 bytes of the program itself to the palette, and these are others when the program has moved. The screen is black, and the palette is written before it is lit: `ppu` differs in the frames 2-33 (2-8 with a saved game) and in no later one of the inputs |
-| page CONFIG of the menu, A on the line MUSIC | a fault of the original. 82:BF4F takes the fourth entry of a table of three (82:BF52), so the next instruction, `lda $14B3` at 82:BF58, is read as the address 82:B3AD. In the original that is by chance a routine, one that sorts the spells, and the list of items opens. In a moved ROM something else lies there: on `shuf`, `lab` and `r256` 77 frames differ and the list opens as well; on `rot` the game stops |
+| start of the program and commands `$57`, `$5B` that come back to it, channel `ppu` only | 80:81A0 sends 512 bytes of the program itself to the palette, and these are others when the program has moved. The screen is black, and the palette is written before it is lit: `ppu` differs in the frames 2-33 (2-8 with a saved game) and in no later one of the inputs |
+| page CONFIG of the menu, Left on the line MUSIC ([menu.md](menu.md)) | a fault of the original. 82:BF4F takes the fourth entry of a table of three (82:BF52), so the next instruction, `lda $14B3` at 82:BF58, is read as the address 82:B3AD. In the original that is by chance a routine, one that sorts the spells, and the list of items opens. In a moved ROM something else lies there: on `shuf`, `lab` and `r256` 77 frames differ and the list opens as well; on `rot` the game stops |
 | the names of the maps `$D2-$D7`, `$D9`, `$EF` | they are packed wrongly in the ROM ([script.md](script.md)). One of the letters that come out is `$F2`; the font ends at `$88`, so 80:C7F8 takes its picture from behind the end of the bank, in work RAM. Where the font has moved it lies elsewhere |
 | room `$F0`, channel `ppu` only | the last 8 bytes of its palette (9B:FF38, 208 bytes) lie behind the end of the bank, in work RAM (80:F338); no picture shows them |
+| the sound CPU, one byte | samples are sent in pairs of bytes (80:9971). One of odd length takes the byte behind it along, and that is another one when another block lies there. The next sample is written over it (`command_31`, `command_54`) |
+| jobs `capsule_*` | they own capsule monsters without a level (7E:10ED, 7F:F1A3). With level 0 the loop at 82:D33D goes round 65,536 times and reads far behind the table A6:F420. With a level in both cells picture and commands are equal |
+| jobs `command_0B`, `command_0Eb` | they begin with a command that cannot stand first: `choose` without its `choice`, and a sign of a text, behind which the letters are taken for commands |
 | rooms `$00`, `$26`, `$9E`, `$A7`, `$B6`, `$D9`, `$E8` in `rooms.py` | the place in the saved game is outside of the map. In the original too the pass over the tiles at 80:FB44 then runs on into the table of the figures (7F:E52F becomes `$B1` from `$91`), and the game takes scripts from bank `$B1` |
-| `timing` | the main processor takes some clocks more or less for the same instructions, as an indexed read over a page costs one more. A loop that waits then goes round once more or less, and the memory of the sound CPU is looked at another moment |
+| `timing`; the start of `group_084`, `monster_023`, `monster_093` | the main processor takes some clocks more or less for the same instructions, as an indexed read over a page costs one more. A loop that waits then goes round once more or less, and the memory of the sound CPU is looked at another moment. A fight can begin a frame earlier: its first 19-27 pictures are then those of the next frame |
 | rooms `$44` (all but `r256`), `$37` and `$DD` (`lab`) | the same: up to the difference both ROMs run the same instructions but for interrupts and waiting loops (`diverge.py`), and then the vertical blank comes before a read of the frame counter `$40` and not behind it (85:EC96), or the sound CPU is asked a round later |
 
 `rotate=256` alone is no proof of timing: it moves fewer pieces. The letters of the names were equal there because the font had stayed in place.
@@ -57,4 +62,4 @@ python tools/emu/audit.py --inputs inputs/power_on.inp --moved build/x-lab
 
 - An address in code that did not run. `python tools/dis/shiftcheck.py coverage build/x-rot build/x-shuf build/x-lab` lists the typed addresses that
   no layout changed; numbers that look like addresses are in `shift-report.txt` of each layout under `raw`.
-- The rooms were entered with a changed save at one place and played with random keys for 500 frames each. The story, the shops and most fights did not run.
+- The rooms were entered with a changed save at one place and played with random keys for 500 frames each. The story was not played through; the lists enter its battles, maps and commands one by one.

@@ -18,15 +18,15 @@ Bytes, from `python tools/game/banks.py`:
 
 | Bank | Code | Pointers | Rebuilt by a codec | Free | Other data |
 |---|---|---|---|---|---|
-| 80 | 29,321 | 1,204 | 0 | 912 | 1,331 |
+| 80 | 29,321 | 1,206 | 0 | 912 | 1,329 |
 | 81 | 31,200 | 670 | 0 | 768 | 130 |
-| 82 | 32,121 | 212 | 0 | 73 | 362 |
-| 83 | 30,795 | 676 | 0 | 757 | 540 |
-| 84 | 25,713 | 0 | 4,173 | 703 | 2,179 |
+| 82 | 32,121 | 192 | 100 | 73 | 282 |
+| 83 | 30,795 | 634 | 154 | 757 | 428 |
+| 84 | 25,713 | 17 | 4,173 | 703 | 2,162 |
 | 85 | 24,609 | 266 | 4,088 | 1,351 | 2,454 |
-| 86 | 22,852 | 1,349 | 0 | 1,001 | 7,566 |
-| 8E | 5,322 | 821 | 23,300 | 576 | 2,749 |
-| whole ROM | 201,933 | 7,360 | 1,745,432 | 6,322 | 660,393 |
+| 86 | 22,852 | 1,301 | 301 | 1,001 | 7,313 |
+| 8E | 5,322 | 31 | 26,605 | 576 | 234 |
+| whole ROM | 201,933 | 5,253 | 2,277,671 | 6,277 | 130,306 |
 
 `dispatch.py` lists one jump with unknown targets: `82:D120`, where `tdc` leaves 0 on the stack as a number. The bytes
 that `dispatch.py --untraced` still lists were read and are data. Every instruction that ran in the inputs of
@@ -127,6 +127,6 @@ Found while the moved ROMs were compared; none of it is changed here.
 |---|---|
 | 80:81A0 | At the start DMA channel 2 fills the palette from a source that counts on: 512 bytes of the program from 80:8211. The screen is black, and the palette is written again before it is shown |
 | 80:C33C | With `$125D` not 0 the branch goes to 80:C431 with an 8-bit accumulator, where the code is written for 16 bits. The next instruction becomes another one, `sbc $059E8D,x`; its result is not used |
-| 82:BF4F | Page CONFIG, A on the line MUSIC: the table at 82:BF52 has three entries and the fourth is asked for. The instruction behind it, read as an address, gives 82:B3AD, which sorts the spells; the list of items opens. In a changed ROM where another thing lies at 82:B3AD the game can stop |
+| 82:BF4F | Page CONFIG, Left on the line MUSIC: the table at 82:BF52 has three entries and the fourth is asked for. The instruction behind it, read as an address, gives 82:B3AD, which sorts the spells; the list of items opens. In a changed ROM where another thing lies at 82:B3AD the game can stop |
 | 86:EEB9, 86:EED5 | Two animations count one step more than they hold |
 | 80:F338 | 208 or 224 bytes are copied from a palette of any length, so a short one takes the start of the next. The last begins at 9B:FF38: its last 8 bytes come from behind the end of the bank, work RAM. No picture shows them |
