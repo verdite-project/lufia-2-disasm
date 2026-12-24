@@ -1,0 +1,218 @@
+# What the index registers point at (structs.txt of module battle), read from the code.
+81:8000-81:EC35 scope=battle
+84:9B3E-84:9F1A scope=battle
+85:8850-85:B2A1 scope=battle
+85:B452-85:C4F1 scope=battle
+85:CCCE-85:F2D7 scope=battle
+81:8000-81:81E6 Y=Fighter
+81:895E-81:8AA9 Y=AnimThread
+81:8AA9-81:8B1A Y=AnimThread X=AnimThread
+81:8B1A-81:8C58 Y=AnimThread
+81:8C58-81:8C5A Y=AnimThread
+81:8C5A-81:8C5C Y=AnimThread
+81:8E92-81:8EEA Y=AnimThread
+81:8EEA-81:8F91 Y=AnimThread
+81:8F91-81:8FAB Y=AnimThread X=AnimThread
+81:8FAB-81:8FC5 Y=AnimThread X=AnimThread
+81:8FC5-81:905B Y=AnimThread X=AnimThread
+81:905B-81:90DF Y=AnimThread X=AnimThread
+81:90DF-81:912C Y=AnimThread X=AnimThread
+81:912C-81:915B Y=AnimThread
+81:915B-81:9169 Y=AnimThread
+81:9169-81:917F Y=AnimThread
+81:917F-81:918F Y=AnimThread
+81:918F-81:9198 Y=AnimThread
+81:9198-81:91AD Y=AnimThread
+81:91AD-81:91B7 Y=AnimThread
+81:91B7-81:91F2 Y=AnimThread
+81:91F2-81:920F Y=AnimThread
+81:920F-81:929E Y=AnimThread X=AnimThread
+81:929E-81:92BE Y=AnimThread
+81:92BE-81:92E7 Y=AnimThread
+81:92E7-81:92E9 Y=AnimThread
+81:92E9-81:9393 Y=AnimThread X=AnimThread
+81:9393-81:940E Y=AnimThread X=AnimThread
+81:940E-81:94CA Y=AnimThread X=AnimThread
+81:94CA-81:94EB Y=AnimThread
+81:94EB-81:9500 Y=AnimThread
+81:9500-81:9515 Y=AnimThread
+81:9515-81:952A Y=AnimThread
+81:952A-81:953F Y=AnimThread
+81:953F-81:9553 Y=AnimThread X=AnimThread
+81:9553-81:9567 Y=AnimThread X=AnimThread
+81:9567-81:957B Y=AnimThread X=AnimThread
+81:957B-81:958F Y=AnimThread X=AnimThread
+81:958F-81:963A Y=AnimThread
+81:963A-81:9653 Y=AnimThread
+81:9653-81:9662 Y=AnimThread
+81:9662-81:9663 Y=AnimThread
+81:9663-81:9664 Y=AnimThread
+81:9664-81:968A Y=AnimThread
+81:968A-81:96C5 Y=AnimThread
+81:96C5-81:96C6 Y=AnimThread
+81:96C6-81:96F6 Y=AnimThread
+81:96F6-81:96FA Y=AnimThread
+81:96FA-81:96FE Y=AnimThread
+81:96FE-81:9738 Y=AnimThread
+81:9738-81:976A Y=AnimThread
+81:976A-81:976B Y=AnimThread
+81:976B-81:97A5 Y=AnimThread
+81:97A5-81:97D7 Y=AnimThread
+81:97D7-81:97D8 Y=AnimThread
+81:97D8-81:9853 Y=AnimThread
+81:9853-81:986E Y=AnimThread
+81:986E-81:9934 Y=AnimThread
+81:9934-81:9935 Y=AnimThread
+81:9935-81:9968 Y=AnimThread
+81:9968-81:9976 Y=AnimThread
+81:9976-81:9998 Y=AnimThread
+81:9998-81:9999 Y=AnimThread
+81:9999-81:99A5 Y=AnimThread
+81:99A5-81:99B0 Y=AnimThread
+81:99B0-81:99D0 Y=AnimThread
+81:99D0-81:9A12 Y=AnimThread
+81:9A12-81:9A54 Y=AnimThread
+81:9A54-81:9AB1 Y=AnimThread X=AnimThread
+81:9AB1-81:9AF7 Y=AnimThread X=AnimThread
+81:9AF7-81:9B56 Y=AnimThread
+81:9B56-81:9B7E Y=AnimThread
+81:9B7E-81:9BA3 Y=AnimThread
+81:9BA3-81:9BAC Y=AnimThread
+81:9BAC-81:9BBE Y=AnimThread
+81:9BBE-81:9C76 Y=AnimThread
+81:9C76-81:9CCC Y=AnimThread
+81:9CCC-81:9D0B Y=AnimThread
+81:9D0B-81:9D1F Y=AnimThread
+81:9D1F-81:9D75 Y=AnimThread
+81:9D75-81:9DC9 Y=AnimThread
+81:9DC9-81:9DF6 Y=AnimThread
+81:9DF6-81:9E13 Y=AnimThread
+81:9E13-81:9E22 Y=AnimThread
+81:9E22-81:9F39 Y=AnimThread
+81:9F39-81:9F8B Y=AnimThread
+81:9F8B-81:9FAB Y=AnimThread
+81:9FAB-81:A03A Y=AnimThread X=AnimThread
+81:A03A-81:A04E Y=AnimThread
+81:A04E-81:A062 Y=AnimThread
+81:A062-81:A094 Y=AnimThread
+81:A094-81:A0C4 Y=AnimThread
+81:A0C4-81:A0F4 Y=AnimThread
+81:A0F4-81:A129 Y=AnimThread
+81:A129-81:A12A Y=AnimThread
+81:A12A-81:A162 Y=AnimThread
+81:A162-81:A19C Y=AnimThread
+81:A19C-81:A1C8 Y=AnimThread
+81:A1C8-81:A1C9 Y=AnimThread
+81:A1C9-81:A1CA Y=AnimThread
+81:A1CA-81:A1CC Y=AnimThread
+81:A1CC-81:A1EC Y=AnimThread
+81:A1EC-81:A1F5 Y=AnimThread
+81:A1F5-81:A1FF Y=AnimThread
+81:A1FF-81:A25F Y=AnimThread
+81:A263-81:A264 Y=AnimThread
+81:A264-81:A295 Y=AnimThread
+81:A295-81:A2B0 Y=AnimThread
+81:A2B0-81:A31D Y=AnimThread X=AnimThread
+81:A31D-81:A35E Y=AnimThread X=AnimThread
+81:A35E-81:A373 Y=AnimThread
+81:A373-81:A388 Y=AnimThread
+81:A388-81:A39D Y=AnimThread
+81:A39D-81:A3BF Y=AnimThread X=AnimThread
+81:A3BF-81:A3D4 Y=AnimThread
+81:A3D4-81:A3E9 Y=AnimThread
+81:A3E9-81:A40B Y=AnimThread X=AnimThread
+81:A40B-81:A431 Y=AnimThread X=AnimThread
+81:A431-81:A455 Y=AnimThread X=AnimThread
+81:A455-81:A46E Y=AnimThread
+81:A46E-81:A489 Y=AnimThread
+81:A489-81:A4A6 Y=AnimThread
+81:A4A6-81:A4C3 Y=AnimThread
+81:A4C3-81:A4DC Y=AnimThread
+81:A4DC-81:A4F7 Y=AnimThread
+81:A4F7-81:A512 Y=AnimThread
+81:A512-81:A52D Y=AnimThread
+81:A52D-81:A54A Y=AnimThread
+81:A54A-81:A567 Y=AnimThread
+81:A567-81:A588 Y=AnimThread
+81:A588-81:A598 Y=AnimThread
+81:A598-81:A5BD Y=AnimThread
+81:A5BD-81:A5D5 Y=AnimThread
+81:A5D5-81:A5ED Y=AnimThread
+81:A5ED-81:A605 Y=AnimThread
+81:A605-81:A60F Y=AnimThread
+81:A60F-81:A619 Y=AnimThread
+81:A619-81:A623 Y=AnimThread
+81:A623-81:A62D Y=AnimThread
+81:A62D-81:A637 Y=AnimThread
+81:A637-81:A641 Y=AnimThread
+81:A641-81:A64B Y=AnimThread
+81:A64B-81:A655 Y=AnimThread
+81:A655-81:A65F Y=AnimThread
+81:A65F-81:A676 Y=AnimThread
+81:A676-81:A696 Y=AnimThread
+81:A696-81:A69A Y=AnimThread
+81:A69A-81:A6C6 Y=AnimThread
+81:A6C6-81:A6F2 Y=AnimThread
+81:A6F2-81:A71C Y=AnimThread
+81:A71C-81:A746 Y=AnimThread
+81:A746-81:A770 Y=AnimThread
+81:A770-81:A79A Y=AnimThread
+81:A79A-81:A832 X=Fighter
+81:A832-81:A867 X=Fighter
+81:A8A8-81:A968 X=Fighter
+81:A977-81:AA1B X=Fighter
+81:AAD0-81:AB07 X=Fighter
+81:AB0C-81:AB94 X=Fighter
+81:AB94-81:AC72 X=Fighter
+81:AF37-81:AF7A X=Fighter
+81:B057-81:B08A X=Fighter
+81:B1C9-81:B1F7 X=Fighter
+81:B1F7-81:B228 X=Fighter
+81:B264-81:B2B5 Y=Fighter
+81:B7D9-81:B80A X=Fighter
+81:B80A-81:B8B1 X=Fighter
+81:B8B1-81:B974 X=Fighter
+81:BAFB-81:BB75 X=Fighter
+81:BBE0-81:BC51 X=Fighter
+81:C031-81:C129 X=Fighter
+81:C129-81:C240 X=Fighter
+81:C254-81:C294 Y=Fighter
+81:C294-81:C2C0 Y=Fighter
+81:C652-81:C739 X=Fighter
+81:C739-81:CB77 X=Fighter Y=Fighter
+81:CC2E-81:D081 X=Fighter Y=Fighter
+81:D0C6-81:D129 X=Fighter
+81:D9E1-81:DD7F X=Fighter
+81:E1B5-81:E2AF X=Fighter
+81:E645-81:E73B X=Fighter
+85:8905-85:894A X=Fighter
+85:8F8A-85:903F X=Fighter
+85:90BC-85:9114 X=Fighter
+85:9150-85:9173 X=Fighter
+85:91A1-85:91E0 X=Fighter
+85:9255-85:9265 X=Fighter
+85:9275-85:92CE X=Fighter Y=Fighter
+85:93B7-85:9419 X=Fighter
+85:948C-85:94E7 X=Fighter
+85:9906-85:9A71 X=Fighter
+85:BB4F-85:BB7E X=Fighter
+85:BEF5-85:BF73 X=Fighter
+85:BFED-85:C023 X=Fighter
+85:C023-85:C05F X=Fighter
+85:C117-85:C168 Y=Fighter
+85:C306-85:C3B2 Y=Fighter
+85:D025-85:D080 X=Fighter
+85:D080-85:D0CD X=Fighter
+85:D0CD-85:D711 X=Fighter
+85:D7CE-85:D828 X=Fighter
+85:D8B9-85:D94F X=Fighter
+85:DA11-85:DA43 X=Fighter
+85:DA71-85:DA9C Y=Fighter
+85:DA9C-85:DAC7 Y=Fighter
+85:DF44-85:DFB9 X=Fighter
+85:DFB9-85:E02D X=Fighter
+85:ECF0-85:ED51 X=Fighter
+85:ED51-85:EDB2 X=Fighter
+85:EDDB-85:EDF1 X=Fighter
+85:EE9B-85:EEA1 X=Fighter
+85:EEA1-85:EF20 Y=Fighter

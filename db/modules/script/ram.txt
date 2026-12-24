@@ -22,7 +22,6 @@
 7E:09B7 3 scriptPos      note=place of the command that runs or runs again
 7E:0A8A 3 gold
 7E:0B52 1 textSpeed      note=frames between two letters
-7E:0BAD 12 heroName      note=of the first hero, up to 0
 7E:120A 1 placeX         note=answer of the readers of the map's tables
 7E:120B 1 placeY
 7E:1252 3 wordReturn     note=place behind a word of the dictionary; bank 0: not in one
@@ -41,4 +40,3 @@
 7F:D0FF 1 textDelay
 7F:D0C0 1 voiceToggle
 7F:D0C1 1 windowTime     note=frames until the window closes by itself; $FF: none
-7F:F8A0 1 battleGround
