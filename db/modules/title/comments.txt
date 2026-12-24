@@ -11,8 +11,8 @@
 86:817A head index. Clobbers A, X, Y, $54-$55, $60-$62 and in what it calls more of the direct page.
 86:81A9 head What the title does in the NMI: HDMA, the waves, the maps. Called with jsl. Any widths. Clobbers $3B-$3D;
 86:81A9 head keeps A, X, Y.
-86:81D0 head Maps to the screen, fade in, then one of the two courses. Out: carry set if a button ended it. Called with
-86:81D0 head jsr. Needs 8-bit A and 16-bit index. Clobbers A, X, Y and in what it calls more of the direct page.
+86:81D0 head Maps to the screen, fade in, then one of the two courses. Out: carry set if a button ended it. Called with jsr.
+86:81D0 head Needs 16-bit index; returns with 8-bit A. Clobbers A, X, Y and in what it calls more of the direct page.
 86:81FB head Three times one light alone, three together, one that ends it. Out: carry set if a button ended it. Called
 86:81FB head with jsr. Needs 8-bit A and 16-bit index. Clobbers A, X, Y and in what it calls more of the direct page.
 86:8298 head One light. Out: carry set if a button ended it. Called with jsr. Needs 8-bit A and 16-bit index. Clobbers A,

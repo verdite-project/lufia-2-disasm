@@ -54,11 +54,11 @@
 83:9D88 head Y = offset of the target. Called with jsr. Needs 8-bit A and 16-bit index. Clobbers A, X, Y, $56-$5B, $5D-$5E,
 83:9D88 head $60-$61.
 83:9DE4 head In: A = n. Out: A = the mean of two numbers below n, so that the middle comes more often. Called with jsr. Needs
-83:9DE4 head 8-bit A and 16-bit index. Clobbers A, $54.
+83:9DE4 head 8-bit A. Clobbers A, $54.
 83:9E11 head In: A = n. Out: A = a number below n, X = 2 * it. Called with jsr. Needs 8-bit A and 16-bit index. Clobbers A,
 83:9E11 head X.
 83:9E1B head In: A = n, up to $7F. Out: A = a number from 0 to n - 1; takes one number from 80:82C7. Called with jsr. Needs
-83:9E1B head 8-bit A and 16-bit index. Clobbers A.
+83:9E1B head 8-bit A. Clobbers A.
 83:9E31 head The next floor of the cave: keeps the deepest one in caveDeepest, throws 1 to 32 random numbers away (by
 83:9E31 head frameCount), chooses tileset, colours and song by the floor and makes it. Floor 99 is a map of its own, $F1.
 83:9E31 head In: caveFloor. Out: the floor, and caveFloor one higher; for floor 99 only currentMap, nextX, nextY and the
