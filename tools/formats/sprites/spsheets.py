@@ -1,4 +1,5 @@
-"""The looks of persons and effects: which picture, which shape, which palette, and the pictures themselves.
+"""The looks of persons and effects: which picture, which shape, which palette, and the pictures themselves; with them all other pictures that
+lie in the ROM in the same form.
 
 A picture is a row of frames of 4-bit tiles, not packed. The tiles of a frame come as the video memory takes them: the upper halves of all its
 squares of 16 pixels, then the lower halves; the squares go from left to right, then down (docs/formats/sprites.md).
@@ -22,8 +23,14 @@ PALETTES = 0xA6BF00
 EFFECT_FRAMES = {1: 6, 2: 5, 3: 2, 4: 6, 5: 6, 6: 8, 7: 16, 8: 3, 9: 5, 10: 1, 11: 5, 13: 3, 14: 1, 15: 3, 16: 6, 17: 3, 18: 4, 19: 6, 20: 1, 21: 3, 23: 8, 24: 6, 28: 5}
 # Pictures of looks that go on behind the frames their kind names: an effect shows them, or things lie there one after the other
 MORE = {0x99FA6C: 10, 0x9FAB00: 2, 0x9FAC00: 4, 0x9FAE00: 3, 0x9FAF80: 9, 0x9FB400: 11, 0x9FB980: 2}
-# A picture inside the range of another codec: the last 128 bytes of font.png (docs/formats/text.md) are the picture of look $48
-ELSEWHERE = {0x9AFF70: "font"}
+# Pictures of squares of 32 pixels that no look and no effect names: name, address, frames, address of a palette to show them with.
+# The heroes in fights and menus (table Hero_Pictures), frames of the world map's sprites (table SpriteFrames), and a monster that nothing shows
+OTHERS = (("hero_0", 0x9DE000, 12, 0x97CCF8), ("hero_1", 0x99DE6C, 14, 0x97CCF8), ("hero_2", 0x9F9500, 10, 0x97CD18), ("hero_3", 0x9E8000, 12, 0x97CCF8),
+          ("hero_4", 0x9E9800, 12, 0x97CCF8), ("hero_5", 0x9CB400, 13, 0x97CCF8), ("hero_6", 0x9CCE00, 13, 0x97CCF8),
+          ("world_ships", 0x9CA400, 4, 0xA6BF00), ("world_town", 0x9CAC00, 4, 0xA6BF00), ("world_island", 0xA1A0F2, 4, 0xA6BF00),
+          ("unused_2", 0xCFE300, 6, 0xA6BF00))
+# Squares of 16 pixels: the signs of the choice in a fight, and small frames behind the picture of effect 3 that nothing reads
+SMALL = (("menu_signs", 0x97D6B8, 12, 0x97CD38), ("unused_1", 0xA18100, 21, 0xA6BF00))
 
 
 def far(b, i):
@@ -61,15 +68,14 @@ def sheets(rom):
         at, form = far(effects, 4 * i), effects[4 * i + 3]
         if at not in out:
             out[at] = Sheet("effect_%02d" % i, at, form >> 4, EFFECT_FRAMES[i], form & 15)
+    for some, shape in ((OTHERS, 3), (SMALL, 0)):
+        for name, at, frames, palette in some:
+            out[at] = Sheet(name, at, shape, frames, palette)
     out = sorted(out.values(), key=lambda s: s.at)
     for s, t in zip(out, out[1:]):                              # the frames of a figure may go on in the next picture
         if s.end > t.at:
             s.frames = (t.at - s.at) // s.step
     return out
-
-
-def own(all_):
-    return [s for s in all_ if s.at not in ELSEWHERE]
 
 
 def words(b):
@@ -83,6 +89,11 @@ def colour(w):
 def palettes(rom):
     w = words(take(rom, PALETTES, 256))
     return [w[i:i + 16] for i in range(0, 128, 16)]
+
+
+def palette_of(rom, s, colours):
+    """The 16 colours a picture is shown with. s.palette: a number of the eight, or an address."""
+    return colours[s.palette] if s.palette < 8 else words(take(rom, s.palette, 32))
 
 
 def order(s):
@@ -253,9 +264,9 @@ def extract(rom, folder):
     write(os.path.join(folder, "effects.txt"), show_effects(rom, by_at))
     write(os.path.join(folder, "palettes.txt"), show_palettes(rom))
     os.makedirs(os.path.join(folder, "sheets"), exist_ok=True)
-    for s in own(all_):
+    for s in all_:
         width, height, pixels = draw(s, take(rom, s.at, s.frames * s.step))
-        png.write(os.path.join(folder, "sheets", s.name + ".png"), width, height, pixels, [colour(w) for w in colours[s.palette]])
+        png.write(os.path.join(folder, "sheets", s.name + ".png"), width, height, pixels, [colour(w) for w in palette_of(rom, s, colours)])
 
 
 def build(rom, folder):
@@ -265,12 +276,20 @@ def build(rom, folder):
     looks, look_refs = read_looks(os.path.join(folder, "looks.txt"), by_name)
     effects, effect_refs = read_effects(os.path.join(folder, "effects.txt"), by_name)
     out = {"looks": looks, "effects": effects, "monsters": read_monsters(os.path.join(folder, "monsters.txt")), "palettes": read_palettes(os.path.join(folder, "palettes.txt"))}
-    for s in own(all_):
+    for s in all_:
         out[s.name] = undraw(s, os.path.join(folder, "sheets", s.name + ".png"))
     return out, {TABLE: look_refs, EFFECTS: effect_refs}
+
+
+LABELS = {"hero": "HeroPicture_%s", "world": "WorldPicture_%s", "menu": "Menu_%s", "unused": "Unused_Picture%s"}
+
+
+def label(name):
+    kind, rest = name.split("_", 1)
+    return LABELS[kind] % rest.capitalize() if kind in LABELS else "Sheet_" + name
 
 
 def ranges(rom):
     """[(name, first address, end, label)]"""
     fixed = [("looks", TABLE, MONSTERS, "LookTable"), ("monsters", MONSTERS, MONSTERS_END, "LookBehaviours"), ("effects", EFFECTS, EFFECTS + 4 * EFFECT_COUNT, "EffectPictures"), ("palettes", PALETTES, PALETTES + 256, "SpritePalettes")]
-    return sorted(fixed + [(s.name, s.at, s.end, "Sheet_" + s.name) for s in own(sheets(rom))], key=lambda r: r[1])
+    return sorted(fixed + [(s.name, s.at, s.end, label(s.name)) for s in sheets(rom)], key=lambda r: r[1])

@@ -280,3 +280,53 @@ ptrfield 86:CE5C ptr24
 ptrfield 86:CE5F ptr24
 ptrfield 86:CE62 ptr24
 ptrfield 86:CE65 ptr24
+
+# 86:C246 pushes 86:C271 and 86:C282 before its jumps through $00: the handlers return to 86:C272 and 86:C283
+seed 86:C272 m8 x16 t1 entry
+seed 86:C283 m8 x16 t1 entry
+preserve 86:C246
+seed 86:B90A m8 x16 t1 entry      # 86:B903 pushes 86:B909 before the jump through $122E
+
+# 86:AEF6 comes with X = $54 * 2; entry 0 is empty, and 86:AF38 behind the table is two rts
+tablelen 86:AEF6 23
+
+# Scenes of bank 86: 86:C1D2 takes in X the address of a record: address of a routine to run every frame, number of a mode, then
+# (frames, address of a routine) up to a 0 for the frames. 86:C246 calls both kinds through $00.
+codetable 86:AF6D-86:AF6F m8 x16 site=86:C280
+codetable 86:AFDD-86:AFDF m8 x16 site=86:C280
+codetable 86:B020-86:B022 m8 x16 site=86:C280
+codetable 86:B024-86:B038 m8 x16 stride=3 site=86:C26F
+codetable 86:B1AD-86:B1AF m8 x16 site=86:C280
+codetable 86:B1B1-86:B1DD m8 x16 stride=3 site=86:C26F
+codetable 86:B5D2-86:B5D4 m8 x16 site=86:C280
+codetable 86:B5D6-86:B5DE m8 x16 stride=3 site=86:C26F
+codetable 86:B732-86:B734 m8 x16 site=86:C280
+codetable 86:B736-86:B747 m8 x16 stride=3 site=86:C26F
+codetable 86:B835-86:B837 m8 x16 site=86:C280
+codetable 86:B839-86:B856 m8 x16 stride=3 site=86:C26F
+codetable 86:BBF9-86:BBFB m8 x16 site=86:C280
+codetable 86:BBFD-86:BC0E m8 x16 stride=3 site=86:C26F
+codetable 86:BED9-86:BEDB m8 x16 site=86:C280
+codetable 86:BEDD-86:BEE5 m8 x16 stride=3 site=86:C26F
+codetable 86:BFDE-86:BFE0 m8 x16 site=86:C280
+codetable 86:BFE2-86:BFEA m8 x16 stride=3 site=86:C26F
+codetable 86:C09F-86:C0A1 m8 x16 site=86:C280
+codetable 86:C0A3-86:C0AB m8 x16 stride=3 site=86:C26F
+codetable 86:C01C-86:C01E m8 x16 site=86:C280
+codetable 86:C020-86:C02B m8 x16 stride=3 site=86:C26F
+
+# 86:B1F1 comes with X = 2, 4 ... 10 (kind of the object, 0 is left out): the table starts one word behind its base
+codetable 86:B44A-86:B454 m8 x16 site=86:B1F1
+
+# 86:B907 jumps through $122E, which bank 86 fills with constants
+hook $122E ptr16 m8 x16
+
+# Code that nothing reaches: no call, jump, table or constant names it. It decodes cleanly from its first instruction to a return (or into
+# known code), with calls of known routines. Tier 2, because no path proves the widths where the code does not set them itself.
+seed 86:920E m8 x16 t2
+seed 86:AF39 m8 x16 t2
+seed 86:C5F4 m8 x16 t2
+seed 86:E6F3 m8 x16 t2
+
+# The free end of a bank: what an erased chip holds, bytes of ones and zeros with no pattern the tools could see
+filler 86:FC17-87:0000

@@ -1,0 +1,33 @@
+# db/assets/colours.txt -- palettes that lie in the ROM as they are, rebuilt by tools/formats/colours/cli.py from assets/colours/ (docs/formats/colours.md).
+# Written by `cli.py manifest`.
+!build {python} tools/formats/colours/cli.py build --build-dir {build}
+
+96:8000  +$5C0  {build}/assets/colours/animations.bin  label=Battle_AnimationColors
+96:FE3C  +$100  {build}/assets/colours/unused_96FE3C.bin  label=Unused_Colors1
+97:CCF8  +$40  {build}/assets/colours/heroes.bin  label=Hero_Colors
+97:CD38  +$20  {build}/assets/colours/battle_marks.bin  label=Battle_MarkColors
+97:D258  +$460  {build}/assets/colours/capsules.bin  label=Capsule_Colors
+97:FC40  +$100  {build}/assets/colours/unused_97FC40.bin  label=Unused_Colors2
+97:FDE6  +$20  {build}/assets/colours/battle_windows.bin  label=Battle_WindowColors
+97:FE06  +$20  {build}/assets/colours/battle_orders.bin  label=Battle_OrderColors
+97:FE46  +$20  {build}/assets/colours/battle_letters.bin  label=Battle_LetterColors
+9F:8000  +$40  {build}/assets/colours/unused_9F8000.bin  label=Unused_Colors3
+9F:8040  +$C0  {build}/assets/colours/menu_windows.bin  label=Menu_WindowColors
+9F:8100  +$80  {build}/assets/colours/menu_sprites.bin  label=Menu_SpriteColors
+9F:8180  +$80  {build}/assets/colours/unused_9F8180.bin  label=Unused_Colors4
+9F:8200  +$40  {build}/assets/colours/menu.bin  label=Menu_Colors
+9F:8240  +$120  {build}/assets/colours/unused_9F8240.bin  label=Unused_Colors5
+9F:8360  +$20  {build}/assets/colours/menu_glow.bin  label=Menu_GlowColors
+9F:8380  +$20  {build}/assets/colours/menu_stars.bin  label=Menu_StarColors
+9F:83A0  +$80  {build}/assets/colours/unused_9F83A0.bin  label=Unused_Colors6
+9F:8420  +$20  {build}/assets/colours/menu_found.bin  label=Menu_FoundColors
+9F:8440  +$C0  {build}/assets/colours/unused_9F8440.bin  label=Unused_Colors7
+A1:FFA2  +$40  {build}/assets/colours/unused_A1FFA2.bin  label=Unused_Colors8
+A6:B000  +$100  {build}/assets/colours/title.bin  label=Title_Colors
+A6:B100  +$100  {build}/assets/colours/title_sprites.bin  label=Title_SpriteColors
+A6:B300  +$100  {build}/assets/colours/unused_A6B300.bin  label=Unused_Colors9
+A6:B500  +$300  {build}/assets/colours/unused_A6B500.bin  label=Unused_Colors10
+A6:B900  +$100  {build}/assets/colours/unused_A6B900.bin  label=Unused_Colors11
+A6:BB00  +$100  {build}/assets/colours/unused_A6BB00.bin  label=Unused_Colors12
+A6:C000  +$20  {build}/assets/colours/world_shadow.bin  label=World_LastSpriteColors
+A6:FB0D  +$20  {build}/assets/colours/field_windows.bin  label=Field_WindowColors

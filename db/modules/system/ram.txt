@@ -1,0 +1,51 @@
+# Cells of start-up, NMI, random numbers, the printer of the menus and the saved games
+7E:0040 2 frameCount         note=counted by the NMI
+7E:0042 2 frameClock         note=counted by the NMI too, for those who set it to 0 and wait
+7E:0048 1 pad2HeldLow        note=second pad, only the tools of the makers look at it
+7E:0049 1 pad2HeldHigh
+7E:004C 1 pad2PressedLow
+7E:004D 1 pad2PressedHigh
+7E:004E 2 mathFactor         in=80:834C-80:8378 note=times mathByte
+7E:004E 2 mathDividend       in=80:8378-80:8450 note=and the quotient
+7E:0050 1 mathByte           in=80:834C-80:8378
+7E:0051 3 mathProduct        in=80:834C-80:8378
+7E:0051 2 mathDivisor        in=80:8378-80:8450
+7E:0054 2 printValue         in=80:8866-80:8E9D note=first column of a number, first operand of a condition
+7E:0056 2 printCell          in=80:8866-80:8E9D note=address of a cell, second operand
+7E:0058 2 printCell2         in=80:8866-80:8E9D
+7E:005D 3 printText          in=80:8866-80:8E9D note=the text; Y is the place in it
+7E:0060 3 printSubText       in=80:8866-80:8E9D note=a text within the text; also a power of ten
+7E:0067 1 nmiHookJump        note=jsl, nmiHook, nmiHookBank and an rts: code that the NMI calls
+7E:006B 1 nmiHookReturn
+7E:006C 1 nmiHook2Jump
+7E:006D 2 nmiHook2           note=a second routine for the NMI; nothing sets it
+7E:006F 1 nmiHook2Bank
+7E:0070 1 nmiHook2Return
+7E:0071 1 copiesOn           note=not 0: the NMI does scroll, copies and maps
+7E:0075 4 copiesAsked        note=four copies for the NMI: bits 0-5 channels, bits 7 and 6 = %10 to the colours; 0 none
+7E:0079 8 copyTargets        note=for each its place in video memory, or number of the first colour
+7E:0081 1 hdmaOn             note=channels of HDMA for the NMI to start
+7E:0520 1 softResetOn        note=not 0: L, R, Start and Select together start the game anew
+7E:0558 1 randomSeed
+7E:055A 4 padRepeatClock        note=for each pad, frames until held buttons count again
+7E:055E 4 padBefore          note=for each pad, its buttons in the last frame
+7E:0565 1 printWidth         note=letters to a line
+7E:0566 1 printLeft
+7E:0567 8 printDigits
+7E:0570 3 printNumber
+7E:0573 2 printLine          note=place where the lines begin
+7E:0575 2 printPlace
+7E:0577 1 printKeptColour
+7E:0578 1 printRaw           note=not 0: the next byte is a tile
+7E:0579 2 printMark
+7E:057B 1 printFlags         note=second byte of the code that runs
+7E:0B4D 1 playHours
+7E:0B4E 1 playMinutes
+7E:0B4F 1 playSeconds
+7E:0B50 1 playFrames         note=bit 7: the time stands still
+7E:3800 $800 saveBuffer      in=80:9037-80:91DF,8E:B993-8E:BA81 note=a saved game as it is, without the random numbers
+70:0000 $2000 saveFiles      note=four saved games of $800 bytes: 0 state, 1 start value of the random numbers, 2 sum (word), 4 on the data
+7E:0050 1 logoStep           in=80:91DF-80:9383
+7E:004E 1 logoClock          in=80:91DF-80:9383
+7E:0B77 13 printName         in=80:8B57-80:8BA7
+7E:0B87 1 printIcon          in=80:8B57-80:8BA7

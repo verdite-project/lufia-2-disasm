@@ -1,0 +1,11 @@
+# D is 0 in all of this. What the index registers point at was read from the code.
+80:8000-80:8E9D D=$0000
+80:9037-80:9383 D=$0000
+80:8131-80:8133 X=ptr
+80:814D-80:8154 X=ptr
+80:81E6-80:81F2 X=ptr
+80:87B5-80:87BC X=ptr
+80:8988-80:898A X=ptr
+80:8B8E-80:8B9B X=ptr
+80:8DBE-80:8DC7 X=ptr
+80:8DE4-80:8DF7 X=ptr

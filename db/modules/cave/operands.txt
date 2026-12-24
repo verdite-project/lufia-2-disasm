@@ -34,3 +34,4 @@
 83:9C43 .loword(roomGrid)-1
 83:9C6B .loword(roomGrid)-1
 83:9C89 .loword(roomGrid)-1
+

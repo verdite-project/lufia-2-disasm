@@ -30,3 +30,14 @@
 85:8007 data Text_Locked
 85:8013 data Text_Used
 85:8019 data Text_AncientFloor
+85:FAB6 data Unused_Leftover85
+8E:B2EE routine Credits_Run
+8E:B4FC routine Credits_MeasureText
+8E:B50F routine Credits_PutText
+8E:B534 routine Credits_PutPictureRow
+8E:B550 routine Frame_WaitNext
+8E:B557 routine Credits_SendTiles
+8E:B578 routine Credits_ClearRows
+8E:B59B data CreditsLetterTiles
+8E:FD2E data Unused_BankEnd8E
+9E:C7E8 data ItemNames

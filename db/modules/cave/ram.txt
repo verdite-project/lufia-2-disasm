@@ -41,3 +41,4 @@
 # Random numbers (80:82C7): the cave depends on them
 7E:0521 55 randomNumbers    note=taken one after the other and mixed when all are used up
 7E:0559 1 randomPlace       note=which of them was taken last
+7E:F800 34 floorChestRows    in=8E:B847-8E:B993 note=table `chests` of the record: number, x, y, 1 red or 2 blue

@@ -37,3 +37,4 @@
 83:9F6B table TilesetAnimations
 83:9F73 table TilesetRecords
 83:9F7F table TilesetPalettes
+8E:B847 routine Floor_MakeRecord

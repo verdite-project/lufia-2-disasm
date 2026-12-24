@@ -1,0 +1,137 @@
+# The byte code of the animations in fights (docs/formats/animations.md).
+#
+# <byte> <name> <arguments or -> <how> <what it does>
+#
+# Arguments: n a byte, h a byte in hex, s a byte with a sign, d a word, w a word in hex, sw a word with a sign, to a place in the scripts,
+#   heroes seven places, one for each hero
+# How: on     goes on at once
+#      wait   the track or the sprite waits, the next one goes on behind the command
+#      end    what stands behind it is not reached from here
+# Every other number stops the game or hangs it.
+# The four values of a track or sprite are named by 0, 2, 4, 6.
+
+00 end                  -            end   the track or sprite is over
+01 wait                 -            wait  waits as many frames as `set_delay` or `delay...` has said
+02 set_delay            n            on    frames for each wait
+03 goto                 to           end   the script goes on there
+04 call                 to           on    goes on there; `return` comes back. One deep
+05 return               -            end   back behind the call
+06 goto_if_equal        to,n,n       on    goes there if the byte at this place of the track or sprite (`AnimThread`) has this value
+08 new_track            to,n,n       on    a track with this script at x, y
+09 track_each           to           on    a track for each fighter in the list of results (7E:4F0A), at the fighter's place
+0A new_sprite           to,s,s,h     on    a sprite with this script, x, y beside its maker, and an angle
+0B routine              n            on    calls one of the 18 routines of the table 81:8E5C: waves and lights by HDMA
+0C track_at_actor       to           on    a track at the place of the one who acts
+0D track_at_owner       to           on    a track at the place of the fighter this one belongs to, but not when the number of the fighter is that of the actor
+0E track_dead           to           on    a track for each enemy and the capsule monster in the list of results that is dead
+0F goto_by_hero         heroes       end   seven places: goes to the one of this hero, by the number of the hero. Stops the game for an enemy or the capsule monster
+10 loop1                n            on    what follows runs so many times, up to `next1`
+11 loop2                n            on    as `loop1`, a second counter
+12 loop3                n            on    as `loop1`, a third counter
+13 loop4                n            on    as `loop1`, a fourth counter
+18 next1                -            on    back to the start of the loop, or on when it has run often enough
+19 next2                -            on    the end of the second loop
+1A next3                -            on    the end of the third loop
+1B next4                -            on    the end of the fourth loop
+20 picture              n,d,d        on    an own picture and map for the effect, two numbers of the table 85:EF53 (packed blocks; one that holds $FFFF: none). In front of them the mode of the layers; from 4 on it depends on the side of the target
+21 set_screen           n,h          on    puts the second number into this byte of the values for the screen (7E:123C)
+22 map_size             n            on    size and place of the map of layer 3
+23 nothing              -            on    does nothing
+27 unpack               d,w          on    unpacks a block (number of the table 85:EF53) to this address. The bank is the byte in the cell $007E
+28 colors_back          n,d          on    the saved colours again, from this row on, so many words
+2C colors               n,n,n,d      on    loads colours: row, first colour, how many, and the palette of `colours/animations.gpl`
+2D clear_map            -            on    empties the map of the effect
+2E clear_text           -            on    empties the map of the text
+30 move_map             s,s          on    moves the layer of the effect by x, y
+31 place_map            s,s          on    puts the layer of the effect at x, y
+33 move_back            s,s          on    moves the layer of the background by x, y
+34 place_back           s,s          on    puts the layer of the background at x, y
+50 copy_rect            n,n,n,n,n,n  on    copies a rectangle from the map of the picture (7E:3800) into the map that is shown (7E:3000): column and row there, column and row here, width, height
+51 set_light            n,s          on    row of colours, light from -$40 (black) over 0 to $40 (white)
+52 copy_rect_here       n,n          on    copies a rectangle of the map to the place of this track; its size is in the values of the track
+53 nothing2             -            on    does nothing
+54 add_light            n,s          on    row of colours, added to its light, which stays between -$40 and $40
+55 show_state           -            on    draws the values of the party anew
+56 track_if_critical    to           on    a track with this script if the blow was critical (criticalCount is not 0)
+59 send_map             n            on    sends the map at 7E:3800 to this place of the video memory (table 97:B554)
+5A back_off             -            on    stops the movement of the background and sends the map at 7E:3800 to place 4
+5B back_on              -            on    the background again: copies its map to 7E:3800, sends that to place 4 and starts the movement
+5C upload               d,w,w        on    unpacks a block (number of the table 85:EF53) and sends it to this address of the video memory, so many bytes
+5D upload2              d,w,w        on    the same as `upload`
+5E iris                 n            on    a round window whose radius is this value of the track; when the value is $FF it ends. Window 2 masks the rest of the picture
+5F shutter              n            on    a window over the middle that is as wide as twice this value of the track; from $7C on the whole width
+60 place_hero           s,s          on    how far the hero stands away from the usual place, x, y. Nothing for an enemy or the capsule monster
+61 pose                 n            on    the pose of the hero. Nothing for an enemy or the capsule monster
+62 enemy_mode           n            on    enemies in the map (1) or as sprites (2), and sends pictures and colours at once
+63 skip                 n            on    reads the byte and does nothing
+64 mirror_enemy         -            on    mirrors the picture of the enemy, or turns it back; nothing for the party
+65 move                 s,s          on    moves the fighter by x, y: a hero's sprites, or the place of an enemy
+66 show                 h            on    $80 shows the picture of the enemy or of the capsule monster, 0 hides it. Nothing for a hero
+67 pose_if_well         n            on    as `pose`, but only if the hero is not dead, poisoned, paralyzed or asleep
+68 mirror_capsule       -            on    mirrors the picture of the capsule monster, or turns it back; nothing for others
+69 move_capsule         s,s          on    moves the capsule monster by x, y
+6A pose_back            -            on    the hero's pose as it was before
+6B enemy_mode_soon      n            on    as `enemy_mode`, sent with the next frame
+70 sound                n            on    a sound
+71 numbers              -            on    a sprite for each digit or word of every entry in the list of results
+72 sound_if_two         n            on    a sound, but only when the first two tracks are both in use and no enemy is drawn as the background
+80 turn_from_start      h            on    the angle becomes the one at the start plus this
+81 turn                 s            on    added to the angle
+82 aim                  sw,sw        on    the angle from here to x, y
+83 forward              d            on    goes so far along its angle, in 1/256
+84 back                 d            on    goes so far against its angle
+85 back_turned          h,d          on    goes so far against the angle plus the first number
+87 shape                w            on    the picture of the sprite in one word as in the memory of the sprites: tile, colours, layer, size, mirrored or not
+88 shape_high           w            on    as `shape`, from the second half of the tiles
+89 shape_long           h,h,h,h      on    mirror bits, tile, layer, size
+8E new_sprite_on_track  to,s,s,h     on    a sprite that goes with this track: script, x, y, angle
+8F hide                 -            on    the sprite is not drawn
+90 alone                -            on    the sprite no longer goes with its track
+91 scatter              n,n          on    which of the four places (x, y from the track, x, y of the track: table 81:A25F), and how far: sets it to a random number around 0
+94 around               h,d          on    puts x, y at this angle and distance around the place of the track
+95 place                sw,sw        on    x, y from the track
+96 new_sprite_round     to,h,d,h     on    a sprite with this script, put at this angle and distance around the track, and an angle of its own
+97 orbit                n,n          on    puts x, y at an angle and distance that are values of the sprite
+98 mirror               h            on    the mirror bits
+99 tile                 h            on    the tile
+9A palette              h            on    colours and half of the tiles
+9B tile_from            n            on    the tile is this value of the sprite
+9C layer                n            on    the layer of the sprite
+9D size                 n            on    1: a large sprite
+C0 set_value            n,sw         on    sets one of the four values
+C1 add_value            n,sw         on    adds to one of the four values
+C2 random_value         n            on    sets one of the four values to an even random number below 256
+D0 sprite0              to           on    a sprite with this script at the place of its maker, angle 0
+D1 sprite80             to           on    as `sprite0`, angle $80
+D2 sprite_angle         to,h         on    as `sprite0`, with an angle
+D3 sprite_far           to           on    a sprite 50 to the right and 50 down, angle $20
+D4 on_track0            to           on    a sprite that goes with this track, angle 0
+D5 on_track80           to           on    as `on_track0`, angle $80
+D6 on_track_right       to           on    as `on_track0`, 16 to the right
+D7 on_track_up          to           on    as `on_track0`, 16 up
+D8 on_track_angle       to,h         on    as `on_track0`, with an angle
+D9 on_track_y           to,s         on    as `on_track0`, so far down
+DA tile_plain           h            on    the tile, on layer 3, small, not mirrored
+DB tile_of_value        -            on    the tile is the third value of the sprite
+DC orbit_values         -            on    puts x, y at the angle of the first and the distance of the second value
+DD colors1              d            on    a palette of `colours/animations.gpl` into row 1 (from colour 16)
+DE colors9              d            on    the same into row 9
+DF colors10             d            on    the same into row 10
+E0 delay1               -            on    a wait is one frame
+E1 delay2               -            on    a wait is 2 frames
+E2 delay3               -            on    a wait is 3 frames
+E3 delay4               -            on    a wait is 4 frames
+E4 delay5               -            on    a wait is 5 frames
+E5 delay6               -            on    a wait is 6 frames
+E6 delay8               -            on    a wait is 8 frames
+E7 delay10              -            on    a wait is 10 frames
+E8 delay20              -            on    a wait is 20 frames
+E9 track0               to           on    a track with this script at 0, 0
+EA track_middle         to,n         on    a track with this script at x = 128 and this y
+EB send_map0            -            on    as `send_map 0`
+EC forward_byte         n            on    as `forward`
+ED back_byte            n            on    as `back`
+EE forward1             -            on    as `forward 1`
+EF forward2             -            on    as `forward 2`
+F0 forward3             -            on    as `forward 3`
+F1 forward4             -            on    as `forward 4`

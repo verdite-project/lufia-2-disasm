@@ -30,8 +30,8 @@
 7E:09C9 1 menuResult           scope=menu note=for the map: 1 Warp, 2 out of the dungeon, 3 the room begins anew
 7E:09CA 1 warpPlace            scope=menu
 7E:09CB 2 warpTarget           scope=menu
-7E:09CD 2 thingCount           scope=menu note=how many of foundItem or of a thing that is moved
-7E:09CF 2 foundItem            scope=menu
+7E:09CD 2 thingCount           note=how many of foundItem or of a thing that is moved
+7E:09CF 2 foundItem            
 7E:09D1 2 menuPage             scope=menu note=slot of the kept cursor places: 0 items, 2 spells, 4 food, 7 key items; $FF a found thing
 7E:09D3 2 keptPage             scope=menu note=slot for CursorPlaces_Keep and CursorPlaces_BringBack
 7E:09D5 4 expStep              scope=menu
@@ -40,10 +40,6 @@
 7E:09DD 2 capsuleKind5         scope=menu
 7E:0A10 1 spellCostHigh        scope=menu
 7E:0A11 2 descriptionPtr       scope=menu
-7E:0B4D 1 playHours            scope=menu
-7E:0B4E 1 playMinutes          scope=menu
-7E:0B4F 1 playSeconds          scope=menu
-7E:0B50 1 playFrames           scope=menu note=bit 7: the time stands still
 7E:0B54 1 monoSound            scope=menu
 7E:0B55 3 coins                scope=menu
 7E:0B76 1 keepMenuPlaces       scope=menu note=setting: the cursors stay where they were

@@ -1,10 +1,14 @@
 # Operand expressions derived by tools/dis/reloc.py (toolkit/snesdis/model/ptrs.py) -- do not edit.
 # A hand-written operands.txt line for the same address always wins. After `#`: the evidence.
-83:B015 .loword(data_9F8500)  # ptr24 low word to 83:B015, used by [$4302]
-83:B01B ^data_9F8500  # ptr24 bank byte of the pointer at 83:B015
-83:B03B .loword(data_A5E2FC)  # ptr24 low word to 83:B03B, used by [$4302]
-83:B041 ^data_A5E2FC  # ptr24 bank byte of the pointer at 83:B03B
+83:B015 .loword(Font_Small)  # ptr24 low word to 83:B015, used by [$4302]
+83:B01B ^Font_Small  # ptr24 bank byte of the pointer at 83:B015
+83:B03B .loword(TextWindow_Tiles)  # ptr24 low word to 83:B03B, used by [$4302]
+83:B041 ^TextWindow_Tiles  # ptr24 bank byte of the pointer at 83:B03B
 83:B06E .loword(SpritePalettes)  # mvn source of 83:B077
 83:B077 SpritePalettes,$000000  # mvn bank of 83:B077
-83:B07A .loword(data_A6FB0D)  # mvn source of 83:B083
-83:B083 data_A6FB0D,$000000  # mvn bank of 83:B083
+83:B07A .loword(Field_WindowColors)  # mvn source of 83:B083
+83:B083 Field_WindowColors,$000000  # mvn bank of 83:B083
+8E:B741 .loword(Text_Locked)  # ptrimm, trace.txt:4
+8E:B747 ^Text_Locked  # ptrimm bank, trace.txt:4
+8E:B764 .loword(Text_Used)  # ptrimm, trace.txt:5
+8E:C1EF .loword(Text_Found)  # ptrimm, trace.txt:6

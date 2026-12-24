@@ -1,8 +1,1 @@
 # <address> <kind> <name>
-96:CF69 table ItemRecords
-9E:C7E8 data ItemNames
-97:CD58 data Background_Palettes
-97:FD40 data Background_Records
-97:FD41 data Background_RecordTiles
-97:FD42 data Background_RecordPalette
-97:FD43 data Background_RecordEffect

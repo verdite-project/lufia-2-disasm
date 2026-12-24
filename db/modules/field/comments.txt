@@ -439,3 +439,126 @@
 85:8743 head Message for a rectangle of a map with a number that is not there.
 85:875A head More error messages that nothing refers to.
 85:87D7 head The menu of the makers, and the day on which this program was made.
+8E:B000 head The menu from the map: fades out, runs Menu_Open, builds the map anew with its logic (entry $22) and fades in.
+8E:B000 head Then it does what the player wanted there, by travelKind: 1 to the world map at travelPlace (Warp), 2 out of the
+8E:B000 head dungeon to escapeMap (Escape), with 255 there as 1, 3 the map starts over. It only sets nextMap, mapEvents and
+8E:B000 head enterFlags; Field_Main does the rest. Leaving the Ancient Cave or its end (maps $F0 and $F1) clears comesByExit
+8E:B000 head and caveDataShown. Called with jsl. Needs 8-bit A. Clobbers A, X, Y, and what menu and map use of the direct
+8E:B000 head page.
+8E:B09C head Puts the camera at once: cameraX and cameraY from the first of the party, the squares for Layers_Place from the
+8E:B09C head person in cameraPerson. Called with jsl. Any widths; returns with 8-bit A and index. Clobbers A, X, Y, DB,
+8E:B09C head $54-$59.
+8E:B0D4 head Keys of the makers on the second pad: Select turns debugMode on and off; with it, Select there and Start on the
+8E:B0D4 head first pad opens Debug_Menu, Y shows the squares of sprite tiles, B hides the sprites, and A shows the plan of
+8E:B0D4 head the floor in the Ancient Cave. Called by nothing.
+8E:B134 head In: A = buttons of pad2HeldHigh. Out: Z clear if one of them is held; it no longer counts as pressed then.
+8E:B134 head Called with jsr. Needs 8-bit A. Clobbers A, $4D.
+8E:B13B head The same for pad2HeldLow. Called with jsr. Needs 8-bit A. Clobbers A, $4C.
+8E:B142 head In: A = buttons of padHeldLow. Out: Z clear if one of them is held; it no longer counts as pressed then. Called
+8E:B142 head with jsl. Needs 8-bit A. Clobbers A, $4A.
+8E:B149 head The same for padHeldHigh. Called with jsl. Needs 8-bit A. Clobbers A, $4B.
+8E:B150 head Writes the plan of the floor and its numbers into the map of the text windows: the 16 x 16 rooms with their
+8E:B150 head numbers, the stairs, and in hexadecimal below: floor, treasure of Iris, the thing for the way out, red and blue
+8E:B150 head chests of the party, enemies, chests, ways between rooms. Called with jsr. Needs 8-bit A. Clobbers A, X, Y,
+8E:B150 head $54-$55, $74.
+8E:B23F head Writes a sign and a byte in hexadecimal into the map of the text windows. In: A = tile of the sign, B = the
+8E:B23F head byte, X = place. Called with jsr. Needs 8-bit A. Clobbers A, $55.
+8E:B275 head In: A. Out: RDDIVL = A / 6. Called with jsr. Needs 8-bit A. Clobbers A.
+8E:B287 head Only an rts, for the time that a division takes.
+8E:B288 head Waits for the next NMI. Called by nothing.
+8E:B28F head When the party has come into another room: fades out quickly, finds the room (Rooms_ShowParty), runs the scripts
+8E:B28F head that are ready and the logic (entry $14), draws the two layers of the map, sends them while the picture is off,
+8E:B28F head fades in and makes the attribute map anew. Called with jsl. Needs 8-bit A; returns with 8-bit index. Clobbers A,
+8E:B28F head X, Y, DB, $74 and what the routines it calls use.
+8E:B5FB head Makes the text for a thing that was found or used: the beginning at bank $85, then a name without the blanks at
+8E:B5FB head its end. In: $60 = address of the beginning, X = the name in work RAM, 12 letters and a 0. The blanks of the
+8E:B5FB head name itself become 0. Out: the text at foundText. Called with jsl. Needs 8-bit A and 16-bit index, D = 0, DB
+8E:B5FB head with work RAM. Clobbers A, X, Y, $5D-$5E.
+8E:B63B head The party walks against something: if it stands where a door can be opened with a key, looks for the door in the
+8E:B63B head list that is number 3 of the table `ready` in the map's scripts: number of the door + 1, thing (word), up to a
+8E:B63B head 0. If it is there the party needs that thing: with it Door_UseKey opens the door, without it Text_Locked is
+8E:B63B head shown, once until the party goes away. A door that is not in the list opens. In: bumpDirection (only up and down
+8E:B63B head count), personX, personY. Out: carry set if there was such a door. Keeps DB. Called with jsl. Needs 8-bit A;
+8E:B63B head returns with 16-bit index. Clobbers A, X, Y, $56-$58 and what the routines it calls use.
+8E:B760 head Opens the door patchDoor and shows for 60 frames, or until a button is pressed, that itemNumber was used. The
+8E:B760 head thing stays in the bag. Called with jsr. Needs 8-bit A and 16-bit index, D = 0, DB with work RAM. Clobbers A, X,
+8E:B760 head Y, DB, $42, $60-$61 and what the routines it calls use.
+8E:B7CD head Next byte of a script file, over the end of a bank. In: Y = address, DB = scriptPos + 2 = its bank. Out: A, Y
+8E:B7CD head one more. Called with jsr. Needs 8-bit A and 16-bit index. Clobbers DB at the end of a bank.
+8E:B7E2 head How many treasure chests are still closed in the whole place to which the map belongs (MapPlaces). Out: A; 0 on
+8E:B7E2 head the world maps. Keeps DB and the widths; X and Y come back exchanged. Called with jsl. Needs 8-bit A and 16-bit
+8E:B7E2 head index, D = 0. Clobbers A, X, Y, $54-$55, $58-$59, $5D-$5F.
+8E:BA81 head Nothing moves on the map: doors, threads of the logic, shaking, script, text, rings; the camera is at the party,
+8E:BA81 head the persons on layer 1. Keeps the widths. Called with jsl. Any widths, DB with work RAM. Clobbers A, X.
+8E:BAE7 head The party has fled from this enemy: it waits for two moves and until it has moved the party can go through it
+8E:BAE7 head (bit 4 of personState). In: X = its slot. Called with jsl. Needs 8-bit A, DB with work RAM. Clobbers A.
+8E:BAF6 head Shows a person again (bit 2 of personFlags). One that was beaten is no longer so, and as an enemy of the map it
+8E:BAF6 head gets a new group. In: slot. Out: X = slot. Called with jsl. Needs 8-bit A and 16-bit index, D = 0, DB with work
+8E:BAF6 head RAM. Clobbers A, X, $00-$01, $05, $11-$18, $22-$29.
+8E:BB17 head Hides a person that was beaten or is gone (bits 2 of personFlags and 5 of personState) and frees its square. In:
+8E:BB17 head slot. Called with jsl. Needs 8-bit A and 16-bit index, D = 0, DB with work RAM. Clobbers A, X.
+8E:BB2E head For the makers of the game, while debugMode is on: L and R of the second pad give the party the look before or
+8E:BB2E head after debugLook. Keeps A, X, Y, DB and the widths. Called with jsl. Any widths, D = 0. Clobbers $02, $A7 and
+8E:BB2E head what the routines it calls use.
+8E:BBA1 head As Debug_TakePad2High. Called by nothing.
+8E:BBA8 head As Debug_TakePad2Low, for Debug_ChangeLook.
+8E:BBAF head The party walks from one landing place (metatile of kind 6) against another one: if it sits in a boat it goes
+8E:BBAF head ashore and the boat stays there as a person ($FD), if not and the waiting boat (place 63 of the travellers) is
+8E:BBAF head here, it goes aboard. In: padFacing. Out: carry set if one of both happened. Called with jsl. Needs 8-bit A and
+8E:BBAF head 16-bit index, D = 0, DB with work RAM. Clobbers A, X, Y, $54-$56, $5D-$5F, $8F, $91, $97, $A7-$AD.
+8E:BC99 head The last of the slots 7 to 1 whose person is not shown, for the boat. Out: slot, X; 0 if there is none. Called
+8E:BC99 head with jsl. Needs 8-bit A and 16-bit index, D = 0, DB with work RAM. Clobbers A, X, $A7-$AD.
+8E:BCAD head Hides eight dragon eggs (thing $2B) anew: collects all chests that are open, but for those with bit 5 in
+8E:BCAD head ChestLists, closes eight of them by chance and puts them into eggChests, and takes all the eggs out of the bag.
+8E:BCAD head Chest_Open gives an egg for such a chest. With fewer than eight open chests the last ones are taken twice.
+8E:BCAD head Called with jsl by a script command. Needs 16-bit index, D = 0, DB with work RAM; returns with 8-bit A. Clobbers
+8E:BCAD head A, X, Y, $02-$07 and what World_RandomBelow uses.
+8E:BD5E head The nth chest of the list at foundChests that is not taken. In: $02 = n from 1, $06 = length of the list in
+8E:BD5E head bytes. Out: carry set and X = its place; carry clear and X = 0 if the list has ended, then $02 is what is left
+8E:BD5E head and a second call goes on from the start. Called with jsr. Needs 16-bit A and index, D = 0. Clobbers A, X,
+8E:BD5E head $02-$03.
+8E:BD77 head Each frame: where the camera should be (cameraX, cameraY: the middle of cameraPerson or, with bit 3 of
+8E:BD77 head effectFlags, cameraAimX), then each layer that is there by its mode (LayerModes), the row or column of metatiles
+8E:BD77 head that comes in, and bgScroll with the shaking. Called with jsl. Needs 8-bit A and index, D = 0, DB with work RAM.
+8E:BD77 head Clobbers A, X, Y, DB, $22-$2E, $30-$31, $54-$5B, $5D-$5E, $65-$66, $83-$8E.
+8E:BE6E head How a layer moves, by the lower byte of layerMode. The routines are called with 16-bit A and 8-bit index; $54
+8E:BE6E head and $56 are the old place x and y, $58 and $5A the new one, $5D the layer.
+8E:BE78 head Mode 0: goes with the camera, at once or with cameraSpeed until it is there, then cameraSpeed is 0. With bit 6
+8E:BE78 head of effectFlags it goes to layerAimX, layerAimY with layerSpeedX, layerSpeedY instead. Out: $58, $5A. Clobbers A,
+8E:BE78 head X.
+8E:BF24 head Mode 1: does not move.
+8E:BF25 head Mode 2: goes with the camera, but only an eighth, a quarter or half as far; upper byte of layerMode: x in the
+8E:BF25 head upper half, y in the lower, as numbers of LayerSpeedShifts. x with the shift 0 does not move, y then stays at
+8E:BF25 head $80. Out: $58, $5A. Clobbers A, X, Y, $4E-$4F.
+8E:BF70 head In: A, $4E = shift. Out: carry clear, A shifted to the right with its sign, 0 for shift 0; carry set and A as it
+8E:BF70 head is for $80. Called with jsr. Needs 16-bit A and 8-bit index. Clobbers Y.
+8E:BF88 head In: A = number in LayerSpeedShifts. Out: $4E and A = the shift. Called with jsr. Needs 16-bit A and 8-bit index.
+8E:BF88 head Clobbers X.
+8E:BF93 head Shifts by number: 3, 2, 1, 0, 1, 2, 3 and $80, which leaves the place as it is.
+8E:BF9B head Mode 4: goes with the camera, but two, four or eight times as far; the numbers as in mode 2. Out: $58, $5A.
+8E:BF9B head Clobbers A, X, Y, $4E-$4F.
+8E:BFDE head In: A, $4E = shift. Out: A shifted to the left. Called with jsr. Needs 16-bit A and 8-bit index. Clobbers Y.
+8E:BFEE head Mode 3: moves by itself in each frame; upper byte of layerMode: number of LayerSteps for x in the upper half,
+8E:BFEE head for y in the lower. Begins anew at the end of the layer. Out: $58, $5A. Clobbers A, X.
+8E:C04D head Pixels for a frame, words: 0 to 4, then -1 to -4.
+8E:C05F head Opens the treasure chest at the square in front of the party. On a map with a list the bit in openChests says
+8E:C05F head whether it is open; one of the eight in eggChests has a dragon egg, the others what ChestLists says. In the
+8E:C05F head Ancient Cave it is chestContents and floorChestsOpen; a spell is taught to all seven heroes at once. If the bag
+8E:C05F head has no room the chest closes again. Counts the chests: chestsOpened and eggsFound, in the cave blueChests (what
+8E:C05F head may be kept) and redChests. In: tileX, tileY. Out: carry set if there is a chest; clear if there is none or
+8E:C05F head while a door moves. Called with jsl. Needs 8-bit A and 16-bit index, D = 0, DB with work RAM. Clobbers A, X, Y,
+8E:C05F head DB, $58, $8B-$8C, $8F, $91 and what the routines it calls use.
+8E:C1C5 head One egg more in eggsFound, up to 255, if the thing is one. In: A = the thing, 16 bits. Out: carry set if it is.
+8E:C1C5 head Keeps the widths. Called with jsl. Any widths, DB with work RAM. Clobbers A.
+8E:C1DE head Opens the chest chestNumber, shows what is in it over the party's head with music and a window for 200 frames,
+8E:C1DE head and puts it into the bag by Menu_Service 4; if that had to show its page the map is built anew. In: chestThing
+8E:C1DE head (bit 15: a spell). Out: foundItem: what is left, 0 if all is well; then the chest stays open, else it closes.
+8E:C1DE head Called with jsl. Needs 8-bit A and 16-bit index, D = 0, DB with work RAM. Clobbers A, X, Y, DB, $30-$31, $42,
+8E:C1DE head $60-$61 and what the routines it calls use.
+8E:C338 head In: X = row in ChestLists. Out: chestBit, chestBitHigh. Called with jsl. Needs 8-bit A. Clobbers A.
+8E:C34F head In: chestBit, chestBitHigh. Out: X = byte of openChests, A = mask. Called with jsl. Needs 8-bit A and 16-bit
+8E:C34F head index, D = 0. Clobbers $54-$55.
+8E:C36D head In: X = row in ChestLists. Out: A = the thing, lower byte; B = its bit 8. Called with jsr. Needs 8-bit A.
+8E:C36D head Clobbers nothing else.
+A6:FB2D head Bytes that nothing reads. They look like the packed form of docs/formats/packing.md, but no block begins here:
+A6:FB2D head the end of a block of an earlier state of the archive.

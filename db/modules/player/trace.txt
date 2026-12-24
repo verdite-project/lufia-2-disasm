@@ -1,0 +1,4 @@
+# Code that nothing reaches: no call, jump, table or constant names it. It decodes cleanly from its first instruction to a return (or into
+# known code), with calls of known routines. Tier 2, because no path proves the widths where the code does not set them itself.
+seed 83:C17F m8 x16 t2
+seed 83:C442 m8 x16 t2

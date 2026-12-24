@@ -73,3 +73,18 @@
 83:9F73 head Record of the map with the ways and the patterns, far addresses; the last is that of map $F1.
 83:9F7F head Offset of the four palettes of the tileset, words. Behind them the palettes, far addresses: one for two floors
 83:9F7F head each, by bits 1 and 2 of the floor.
+8E:B847 head Writes the tables of the finished floor into mapRecord, where other maps have them from the ROM: the stairs as
+8E:B847 head the only exit (to map $F0, which means one floor further), the enemies as persons, a door for each way between
+8E:B847 head two rooms and the chests, blue ones for what may be kept. Called with jsl. Needs 16-bit index; returns with
+8E:B847 head 8-bit A. Keeps DB. Clobbers A, X, Y, $54-$55, $58-$59.
+91:FFCA head The nine treasures that lie only in the cave, words; story flag $C8 and the next say which the party has.
+91:FFDC head Nine things for a chest, words; those in the middle come more often.
+93:D59B head Pattern of a cell of the floor by the eight cells round it that belong to the same room.
+93:D69B head Where a pattern lies in the unpacked map of patterns: offset, a word, width and height.
+94:D2BF head Record of a map with the ways of tileset 1.
+94:D54E head Record of a map with the ways of tileset 0.
+94:D61F head Record of a map with the ways of tileset 2.
+94:D95C head Kinds of the enemies: a floor takes one of six, which begin two further for each floor.
+94:DDF6 head Look of each monster on a map.
+94:EEA0 head The 41 things that may be taken out of the cave, words.
+94:F13D head 31 things for a chest, words.

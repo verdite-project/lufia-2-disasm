@@ -1,0 +1,15 @@
+# Nmi calls $0067 when $6A is not 0, and $006C when $6F is not 0. 80:80E1 writes a jsl there and an rts behind it, so the cells
+# from $0068 and $006D are far addresses, with $6A and $6F as their banks. Nothing in the code map sets $6D-$6F to an address.
+hook $0068 m8 x8
+hook $006D m8 x8
+
+# $057D-$0580 is a block move and an rts, with the banks filled in before each call: it comes back, and there is nothing to follow
+skipcall 83:057D
+skipcall 86:057D
+
+# Code that nothing reaches: no call, jump, table or constant names it. It decodes cleanly from its first instruction to a return (or into
+# known code), with calls of known routines. Tier 2, because no path proves the widths where the code does not set them itself.
+seed 80:8866 m8 x16 t2
+seed 80:8AF7 m8 x16 t2
+seed 80:9073 m8 x16 t2
+seed 80:9378 m8 x16 t2

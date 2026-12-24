@@ -3,3 +3,7 @@ ptrfield 83:9F73 ptr24 stride=3 count=4
 ptrfield 83:9F85 ptr24 stride=3 count=12
 # Two of the tilesets have a palette animation, a place in bank $A1
 ptrfield 83:9F6D ptr16 bank=A1 stride=2 count=2
+
+# Code that nothing reaches: no call, jump, table or constant names it. It decodes cleanly from its first instruction to a return (or into
+# known code), with calls of known routines. Tier 2, because no path proves the widths where the code does not set them itself.
+seed 83:9D57 m16 x16 t2

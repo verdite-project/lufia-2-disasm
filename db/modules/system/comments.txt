@@ -1,0 +1,234 @@
+80:8000 head Power-on and reset. Sets the native mode, the stack to $1FFF, D and DB to 0, FastROM and the registers, looks at
+80:8000 head the saved games and begins the game. If the sound driver does not answer it is a cold start: the lower work RAM
+80:8000 head is cleared, the two pictures of the makers are shown and the driver is loaded meanwhile. If it answers (reset
+80:8000 head with the buttons), song and effects are stopped and the pictures are shown all the same. Then it waits for the
+80:8000 head end of the pictures, tests whether the save RAM is one of 8 KB (what is written to 70:0000 must be seen at
+80:8000 head 70:2000 too; if not it starts anew, without end), and with Start and Select held it opens the page that erases
+80:8000 head the saved games. Never returns: it goes on to Game_Begin.
+80:80D3 head Writes 0 to 7E:0002-1DFF. Keeps the widths. Called with jsr. Any widths. Clobbers X.
+80:80E1 head Prepares the cells of work RAM that hold code: jsl and rts round the two hooks of the NMI, mvn and rts of
+80:80E1 head moveCode. Takes both hooks away, stops fade and HDMA, brightness $80 (picture off), debugMode 0, repeatMaskLow
+80:80E1 head $30, repeatMaskHigh $0F. Called with jsr. Any widths, D = 0. Clobbers A.
+80:8117 head Writes the start values of Reset_Registers and Reset_ScrollRegisters, clears video memory, sprite table, colours
+80:8117 head and the copies of the sprite table in work RAM, and 7E:2000-3FFF. The colours get other bytes than 0, as their
+80:8117 head channel does not stand still at the source; nothing is seen of them, the picture is off. The loop that ought to
+80:8117 head clear 7E:0000-DFFF ends after its first round, for the address is negative as a 16-bit number: only 7E:DFF8-DFFF
+80:8117 head are cleared. Keeps DB and the widths. Called with jsr. Any widths, D = 0. Clobbers A, X, Y.
+80:8211 head The byte with which the DMA of Reset_SetHardware fills video memory and sprite table; the colours get what
+80:8211 head stands behind it too.
+80:8212 head Start values of the hardware registers: address (word), then a byte for this and each following register up to
+80:8212 head $FF. $FF in place of an address, read as its first byte, ends the list.
+80:825E head The same for the registers that are written twice, those of the scroll and of mode 7: the byte is written, then
+80:825E head the next one, which is the first of the following register.
+80:8281 head On to the game: a jump to Game_Begin.
+80:8285 head Nmi_SendMaps for the rest of the program: sends the tile maps whose bits are set in mapsAskedNow. The picture
+80:8285 head has to be off, or it has to be called within the NMI. Keeps A, DB and the widths. Called with jsl. Any widths.
+80:8285 head Clobbers nothing but $74.
+80:8299 head A random number from 0 to A - 1. In: A = 1 to $FF (0 gives 0). Out: A, 16 bits of it. Keeps X, Y, DB and the
+80:8299 head widths. Called with jsl. Any widths. Clobbers A.
+80:82C7 head A random byte. Out: A, the lower half; the upper one stays. Keeps X, Y, DB and the widths. Called with jsl. Any
+80:82C7 head widths. Clobbers A.
+80:82E7 head Fills randomNumbers from a start value: each number is the difference of the two before it, and they are written
+80:82E7 head 21 places apart. Then it mixes them three times. The same value gives the same numbers, by which the saved games
+80:82E7 head are read. In: randomSeed, which is changed. Keeps the widths and $00. Called with jsl. Any widths, D = 0, DB with
+80:82E7 head work RAM. Clobbers A, X, Y.
+80:832D head New numbers from the old ones, an additive generator with exclusive or: number n and the one 31 places on, from
+80:832D head the 25th on the one 24 places before. Called with jsr. Needs 8-bit A and index, DB with work RAM. Clobbers A, X.
+80:834C head In: $4E a word, $50 a byte. Out: $51-$53 the product. Keeps A, X and the widths. Called with jsl. Any widths, D
+80:834C head = 0. Clobbers $51-$53.
+80:8378 head In: $4E and $51, words. Out: $4E the quotient, A the remainder (16 bits of it). A divisor of 0 gives $FFFF.
+80:8378 head Keeps the widths. Called with jsl. Any widths, D = 0. Clobbers A.
+80:8450 head Sine of an angle in steps of 2 degrees. In: A = 0 to 179. Out: A = 0 to $7F for 0 to 1, bit 7 set if it is
+80:8450 head negative. Keeps X, Y and the widths. Called with jsl. Any widths. Clobbers A.
+80:8486 head The same for the cosine.
+80:84BF head Sine of 0 to 90 degrees in steps of 2, $7F for 1.
+80:84ED head Sine of an angle that has 256 steps to the circle, a signed byte. The table goes on in CosineTable: 256 bytes
+80:84ED head from here are the sine, 256 from there the cosine.
+80:852D head Cosine of an angle that has 256 steps to the circle, a signed byte.
+80:862D head Once in each frame. Turns the picture off, sends sprite table and colours if they are asked for and reads the
+80:862D head pads (Nmi_SendAndReadPads), calls the program at nmiHook if nmiHookBank is not 0 and the one at nmiHook2
+80:862D head (nothing sets it), does scroll, copies and maps (Nmi_ScrollAndCopy) if copiesOn is not 0, lets a fade go on and
+80:862D head writes brightness to the register. Then it counts the time that was played, frameCount and frameClock. L, R,
+80:862D head Start and Select together start the game anew if softResetOn is not 0. The hooks are called with jsl, 8-bit A
+80:862D head and index, DB = $80, D as in the program that was interrupted; every use of the page needs D = 0. Keeps all
+80:862D head registers.
+80:86C0 head Nothing; no IRQ is ever asked for.
+80:86C1 head One step of a fade: adds the speed in fadeControl to fadeClock and makes an eighth of it the brightness, or 15
+80:86C1 head less that. At the end the fade is taken away; the dark end is $80, picture off. Called with jsr. Needs 8-bit A.
+80:86C1 head Clobbers A.
+80:8703 head Sends the table of the sprites if spritesAsked has bit 7 or 6, and the 256 colours likewise with colorsAsked;
+80:8703 head bit 7 goes away by that, bit 6 stays and sends in every frame. Then it waits until the pads are read and takes
+80:8703 head both: held buttons to padHeldLow, new ones to padPressedLow, which collects them until somebody clears them.
+80:8703 head While nothing changes, the buttons in repeatMaskLow count as pressed anew after 16 frames and then every 4.
+80:8703 head Keeps the widths. Called with jsr. Needs 8-bit A, D = 0, DB = $80. Clobbers A, X, $72-$73.
+80:87A7 head Writes bgScroll to the eight scroll registers, starts the up to four copies that copiesAsked names, sends the
+80:87A7 head tile maps (Nmi_SendMaps) and starts HDMA for the channels in hdmaOn. Whoever asks for a copy has set up its
+80:87A7 head channels. Keeps the widths. Called with jsr. Any widths, D = 0, DB = $80. Clobbers A, X, Y, $74-$78.
+80:87FC head Sends tile maps from bank $7E to video memory by mapsAskedNow: bits 7 and 6 the one at $2000 to $0000, bits 5
+80:87FC head and 4 the one at $2800 to $0400, bits 3 and 2 the one at $3000 to $0800. Then bits 7, 5, 3 and 1 go away, so
+80:87FC head that the other ones send in every frame. Called with jsr. Needs 8-bit A and 16-bit index, D = 0, DB = $80.
+80:87FC head Clobbers A, X, Y, $74.
+80:882E head Copies $800 bytes from bank $7E to video memory with channel 6. In: X = address in bank $7E, Y = word in video
+80:882E head memory. Called with jsr. Needs 8-bit A and 16-bit index, DB = $80. Clobbers A, X.
+80:884F head Starts a copy that is set up. In: A = bits 0-5 its channels, bits 7 and 6 = %10 colours, else video memory; X =
+80:884F head target there. Called with jsr. Needs 8-bit A and 16-bit index, DB = $80. Clobbers A.
+80:8866 head Print_Text with a line of A letters. Called by nothing.
+80:8878 head Writes a text with the codes of PrintCommands into a tile map in bank $7E, 32 letters to a line. A code of $10
+80:8878 head or more is the tile of a letter two rows high at most: letter in the lower row, its mark (PrintPairMarks) in the
+80:8878 head upper one. In: X = place in bank $7E of the first letter, Y and $5F = the text; textTiles the upper byte of the
+80:8878 head tiles. Out: X = place in the upper row behind the last letter. Keeps Y, DB and the widths. Called with jsl. Any
+80:8878 head widths, D = 0. Clobbers A, X, $5D-$5E and what the codes of the text use: $54-$62, and with a name of a thing or
+80:8878 head a spell its record.
+80:888C head A text or a text within a text. In: X, Y and $5F as Print_Text; printWidth and printLeft are set. The loop: a
+80:888C head letter goes to Print_Tile, a code below $10 to its routine in PrintCommands, which jumps back to Print_Continue
+80:888C head or, if it keeps the place in X, to Print_Next; PrintCmd_End returns to who called this. Out: 8-bit A, 16-bit
+80:888C head index. Called with jsr. Any widths. Clobbers A, X, Y, $5D-$5E and what the codes use.
+80:88C8 head Behind the code $04 the next byte is a tile and no code. In: A = the byte. Out: carry set and the tile written,
+80:88C8 head if so. The caller does not look at the carry and runs the code all the same. Called with jsr. Needs 8-bit A and
+80:88C8 head 16-bit index. Clobbers A, X.
+80:88DA head Writes a letter and begins the next line when printLeft is used up. In: A = its code, X = place. Out: X = next
+80:88DA head place. Called with jsr. Needs 8-bit A and 16-bit index, DB = $7E. Clobbers A, X.
+80:88E9 head Code $00: end of the text. Takes the bank from the stack that Print_Run left there and returns to its caller.
+80:88E9 head Out: X = printPlace. Needs 16-bit index.
+80:88EE head Code $01, a number: flags, first column, address of the cell. Flags: bit 7 one byte, else bit 6 two, else three
+80:88EE head bytes; bit 4 from the first digit on (else from the given column of eight); bit 3 its bytes are printed as they
+80:88EE head are, two digits each; bit 2 it has a sign; bit 1 leading zeros stay; bits 1 and 0 = 1 the address is that of a
+80:88EE head pointer to a record and an offset of one byte follows. Goes on with the text. Needs 8-bit A and 16-bit index.
+80:88EE head Clobbers $54-$57, $60-$62.
+80:89AA head Digits of printNumber into the eight places of printDigits, the last one behind them. In: printFlags, bit 3 as
+80:89AA head they are, else decimal. Out: 0 to 7 from the left; decimal numbers of 1 or 2 bytes fill the left with $30.
+80:89AA head Called with jsr. Needs 8-bit A and 16-bit index, DB with work RAM. Clobbers A, X, $60-$62.
+80:89D0 head In: A = 0 to 15, X = place in printDigits. Out: X one more. Called with jsr. Needs 8-bit A. Clobbers A, X.
+80:8A57 head 10,000,000 to 10 in seven rows of three bytes; read by columns.
+80:8A6C head Code $02: a text or name from elsewhere, by the kind in the next byte (PrintTextKinds). Bit 7 of it goes to
+80:8A6C head printFlags, where the kinds do not look at it. Needs 8-bit A and 16-bit index.
+80:8A81 head Routines for the kinds 0 to 11 of the code $02.
+80:8A99 head Kind 0: address of a text in the bank of this one. Goes on with the text. Needs 16-bit index. Clobbers $60-$62.
+80:8AAD head Kind 1: address of a cell with the address of a text in the bank of this one. Goes on with the text. Needs
+80:8AAD head 16-bit index. Clobbers $56-$57, $60-$62.
+80:8AC5 head Kind 2: far address of a text. Goes on with the text. Needs 16-bit index. Clobbers $60-$62.
+80:8ADA head Kind 3: address of a cell with the far address of a text. Goes on with the text. Needs 16-bit index. Clobbers
+80:8ADA head $56-$57, $60-$62.
+80:8AF7 head Address of a cell with the address of a record; takes the word there and adds $56 to it. Neither called nor in a
+80:8AF7 head table.
+80:8B09 head Kind 4: address of a cell with the place of a hero in partyRecords: the name. Goes on with the text. Needs
+80:8B09 head 16-bit index. Clobbers $56-$57, $60-$62.
+80:8B12 head Kind 7: the same with the address of a pointer to a record and an offset. Goes on with the text. Needs 16-bit
+80:8B12 head index. Clobbers $56-$57, $60-$62.
+80:8B1B head Kind 5: address of a cell with the number of a thing: its picture and name. Goes on with the text. Needs 16-bit
+80:8B1B head index. Clobbers $56-$57, $60-$62.
+80:8B24 head Kind 8: the same with the address of a pointer to a record and an offset. Goes on with the text. Needs 16-bit
+80:8B24 head index. Clobbers $56-$57, $60-$62.
+80:8B2D head Kind 6: address of a cell with the number of a spell: its name. Goes on with the text. Needs 16-bit index.
+80:8B2D head Clobbers $56-$57, $60-$62.
+80:8B36 head Kind 9: the same with the address of a pointer to a record and an offset. Goes on with the text. Needs 16-bit
+80:8B36 head index. Clobbers $56-$57, $60-$62.
+80:8B3F head Name of a hero, the first bytes of the record. In: $56 = address of its place in partyRecords. Called with jsr.
+80:8B3F head Needs 8-bit A and 16-bit index, DB = $7E. The kinds 10 and 11 of PrintTextKinds jump here too, but nothing
+80:8B3F head brings them back into the text: its rts leaves Print_Run with DB changed. No text has them. Clobbers A, X,
+80:8B3F head $60-$62.
+80:8B57 head Name of a spell. In: $56 = address of its number. Out: spellNumber and its record as Spell_Load leaves it.
+80:8B57 head Called with jsr. Needs 16-bit index, DB = $7E. Clobbers A, X, $60-$62.
+80:8B73 head Picture and name of a thing: first the tile that its record has at 7E:0B87, in palette 7, then the name. In: $56
+80:8B73 head = address of its number. Out: its record as ItemRecord_Unpack leaves it. Called with jsr. Needs 16-bit index, DB
+80:8B73 head = $7E. Clobbers A, X, $60-$62.
+80:8BA7 head Takes the address of a cell from the text. Out: $56, Y two more, 8-bit A. Called with jsr. Needs 16-bit index.
+80:8BA7 head Clobbers A.
+80:8BB2 head Takes the address of a pointer to a record and an offset (words) from the text. Out: $56 = the cell, Y four
+80:8BB2 head more, 8-bit A. Called with jsr. Needs 16-bit index. Clobbers A, $60-$61.
+80:8BCA head A text within the text, from printPlace on. In: $60-$62 its address. Out: printPlace behind it, 8-bit A. The
+80:8BCA head place in the text that calls, Y, $5D-$5F and the start of the line stay. Called with jsr. Any widths, DB = $7E.
+80:8BCA head Clobbers A, X.
+80:8BFD head Code $03: goes on at another place of the text if a condition holds. A byte: bits 0-2 the condition
+80:8BFD head (PrintConditions), bits 3-7 flags for Print_ReadOperands and PrintIf_Equal; two operands; the address to go to,
+80:8BFD head in the same bank. Needs 8-bit A and 16-bit index.
+80:8C11 head Conditions 0 to 3 of the code $03; 4 to 7 would run off the table.
+80:8C19 head Condition 0: equal; with bit 4 of the flags: they have a bit in common. Needs 16-bit index. Clobbers $54-$57.
+80:8C3E head Condition 1: the first is not less than the second. Needs 16-bit index. Clobbers $54-$57.
+80:8C4E head Condition 2: the first is less than the second. Needs 16-bit index. Clobbers $54-$57.
+80:8C5E head Condition 3, and the end of the others: goes on at the address that follows. Condition 3 has no operands. Needs
+80:8C5E head 16-bit index. Clobbers $5D-$5E.
+80:8C6C head Reads a number of 1 to 3 bytes to printNumber. In: $56 = its address, printFlags: bit 7 one byte, else bit 6
+80:8C6C head two, else bit 5 three; bit 2 it has a sign. Called with jsr. Needs 8-bit A and 16-bit index. Clobbers A, Y.
+80:8C9E head The two operands of a condition. In: printFlags: bit 3 both are pointer to a record and offset, four words; else
+80:8C9E head the first is the address of a cell and the second, with bit 5 and without bit 6, too, or else a number. Bit 7:
+80:8C9E head words, else bytes. Out: $54, $56, Y behind them, 8-bit A. Called with jsr. Needs 16-bit index. Clobbers A.
+80:8CFC head Code $04: the next byte is a tile, even below $10. Goes on with the text. Needs 8-bit A.
+80:8D04 head Code $0A: next row, at the start of the line. Goes on with the text. Needs 16-bit index.
+80:8D0D head Code $0B: goes to the place in the map that follows, and lines begin there. It is that of the upper row. Goes on
+80:8D0D head with the text. Needs 16-bit index.
+80:8D22 head Code $0C: palette, 0 to 7. Goes on with the text. Needs 8-bit A and 16-bit index.
+80:8D2B head Code $0D: address of a table and of a cell; the palette is the byte of the table that the cell says. Both are in
+80:8D2B head bank $7E. Goes on with the text. Needs 16-bit index. Clobbers $56-$59.
+80:8D4B head Code $0E: address of a cell with the palette. Goes on with the text. Needs 16-bit index. Clobbers $56-$57.
+80:8D5D head Puts the palette A into textTiles. Called with jsr. Needs 8-bit A. Clobbers A.
+80:8D6C head Code $05: keeps the place. Goes on with the text. Any widths.
+80:8D79 head Code $06: goes to the kept place plus the word that follows, and lines begin there. Goes on with the text. Needs
+80:8D79 head 16-bit index.
+80:8D91 head Code $07: keeps the palette. Goes on with the text. Needs 8-bit A.
+80:8D9E head Code $08: the kept palette again. Goes on with the text. Needs 8-bit A.
+80:8DA7 head Code $09: textTiles, that is palette, priority and upper bits of the tile. Goes on with the text. Needs 8-bit A
+80:8DA7 head and 16-bit index.
+80:8DB0 head Code $0F: nothing.
+80:8DB3 head Writes a letter into the map: at X + $40 the tile, for the codes from $CD on also the mark above it, at X. $CC
+80:8DB3 head looks one byte before the table. In: A, X = place in the upper row; with printRaw the code is a tile. Out: X two
+80:8DB3 head more. Called with jsr. Needs 8-bit A and 16-bit index, DB = $7E. Clobbers A.
+80:8DF9 head One row further, at the start of the line. Out: X = printPlace, 8-bit A. Called with jsr. Needs 16-bit index.
+80:8DF9 head Clobbers A.
+80:8E0F head The line is empty again: printLeft = printWidth. Called with jsr. Needs 8-bit A. Clobbers A.
+80:8E16 head Tile of the letter for the codes from $CD on.
+80:8E49 head Tile of the mark above the letter for the same codes.
+80:8E7C head Routines for the codes $00 to $0F of the texts that Print_Text writes.
+80:9037 head Looks at the sums of the four saved games and clears those that are wrong. Out: $66 = a bit for each that was
+80:9037 head wrong. Keeps A, X, Y, DB and the widths. Called with jsl. Any widths, D = 0. Clobbers $00, $54, $56-$57,
+80:9037 head $5D-$62, $65-$66.
+80:905F head In: A = 0 to 3. Out: carry set if nothing is saved there; 8-bit A, 16-bit index. Keeps X. Called with jsl. Any
+80:905F head widths. Clobbers A.
+80:9073 head SaveFile_Load without spreading the file over work RAM. Called by nothing.
+80:9099 head Loads a saved game into work RAM. In: A = 0 to 3. Out: carry set if nothing is saved there. Keeps A, X, Y, DB
+80:9099 head and the widths. Called with jsl. Any widths, D = 0. Clobbers $00, $54, $60-$62, $65 and what Save_UnpackPlace
+80:9099 head and Save_UnpackParty use.
+80:90C9 head Saves the game. In: A = 0 to 3. Keeps A, X, Y, DB and the widths. Called with jsl. Any widths, D = 0. Clobbers
+80:90C9 head $00, $54, $56-$57, $5D-$62 and what Save_PackPlace and Save_PackParty use.
+80:90E5 head Compares the sum of a saved game with the one that is kept in it. In: A = 0 to 3. Out: carry set if they differ,
+80:90E5 head X = its place. Called with jsr. Needs 8-bit A and 16-bit index, D = 0. Clobbers A, Y, $56-$57, $5D-$5F.
+80:90FC head Sum of the words of a saved game from its fifth byte on, begun with $6502, and each carry is added to the next
+80:90FC head one. In: A = 0 to 3. Out: $56, X = its place. Called with jsr. Needs 8-bit A and 16-bit index, D = 0. Clobbers
+80:90FC head A, Y, $5D-$5F.
+80:911C head Makes a saved game an empty one with a right sum. In: A = 0 to 3. It clears $800 bytes of work RAM at saveBuffer
+80:911C head plus the place of the file, so for the files 1 to 3 not those that are written then; as the file is marked empty
+80:911C head this has no effect. Called with jsr. Needs 8-bit A and 16-bit index, D = 0. Clobbers A, X, Y, $00, $54, $56-$57,
+80:911C head $5D-$62.
+80:914B head Reads a saved game to saveBuffer: starts the random numbers with its second byte and takes one below $FF off
+80:914B head each byte from the fifth on; the first is taken as it is. In: A = 0 to 3. Out: X, Y = $800. Called with jsl.
+80:914B head Needs 8-bit A and 16-bit index, D = 0, DB with work RAM. Clobbers A, $00, $54, $60-$62.
+80:9184 head Writes saveBuffer as a saved game. The start value is itself a random number below $70, as the bank that was
+80:9184 head just stored is still in A. The first byte gets the bits 0-3 of the first byte of file 0, which are the same in
+80:9184 head all files. In: A = 0 to 3. Called with jsr. Needs 8-bit A and 16-bit index, D = 0, DB with work RAM. Clobbers A,
+80:9184 head X, Y, $00, $54, $56-$57, $5D-$62.
+80:91D3 head In: A = 0 to 3. Out: X = $800 * A. Called with jsr. Needs 8-bit A and 16-bit index. Clobbers A.
+80:91DF head The two pictures of the makers: unpacks block $3F of the archive, which has both maps, the tiles and the
+80:91DF head colours, sets the registers, and leaves the rest to Logos_Nmi. They are over when nmiHookBank is 0. Keeps A, X,
+80:91DF head Y, DB and the widths. Called with jsr. Any widths, D = 0. Clobbers $50, $54-$55, $60-$62, $68-$6A, $73 and what
+80:91DF head Packing_Unpack uses.
+80:92A4 head Hook of the NMI while the pictures are shown: does the step logoStep. Keeps DB and the widths. Clobbers A, X, Y.
+80:92B7 head Steps of the two pictures: send the tiles, then for each picture its map, fade in, hold, fade out, and the end.
+80:92CB head Sends the tiles to $4000 in video memory; next step. Called with jsr. Needs 16-bit index, D = 0. Out: 8-bit A.
+80:92CB head Clobbers A, X.
+80:92FE head Sends the first map; next step. Called with jsr. Needs 8-bit A and 16-bit index, D = 0. Clobbers A, X, Y, $4E.
+80:930C head Brighter in every second frame, 32 frames; then the next step. Called with jsr. Needs 8-bit A, D = 0. Clobbers
+80:930C head A.
+80:9320 head 120 frames without a change; then the next step. Called with jsr. Needs 8-bit A, D = 0. Clobbers A.
+80:9330 head Darker in every second frame, 32 frames; then the picture is off and the next step comes. Called with jsr. Needs
+80:9330 head 8-bit A, D = 0. Clobbers A.
+80:9346 head Sends the second map; next step. Called with jsr. Needs 8-bit A and 16-bit index, D = 0. Clobbers A, X, Y, $4E.
+80:9354 head Takes the hook of the NMI away; Vector_Reset waits for that. Called with jsr. Needs 8-bit A, D = 0. Clobbers
+80:9354 head nothing.
+80:9357 head Sends 28 rows of a tile map with channel 6. In: X = address in bank $7E, Y = word in video memory. Called with
+80:9357 head jsr. Needs 8-bit A and 16-bit index, DB with the registers. Clobbers A, X.
+80:9378 head Waits for the next NMI. Called by nothing.
+80:FFAA head COP, BRK and their emulation vectors: start the game anew.
+80:FFAE head Nothing: the two bytes before the header.
+80:FFB0 head The header of the cartridge: maker code, game code, title in 21 letters, map mode ($30: LoROM, fast), kind of
+80:FFB0 head the cartridge (ROM, RAM, battery), size of the ROM (4 MB) and of the save RAM (8 KB), country (USA), maker,
+80:FFB0 head version, checksum and its complement. The vectors follow.

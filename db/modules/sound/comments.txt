@@ -110,6 +110,8 @@
 80:9A34 head Notes of the drums, 0 at the end, and what the driver does for each (five columns). Only the notes and the samples
 80:9A34 head are read here; the driver has a copy of all five.
 80:9A62 head For each effect the list of the samples it needs: a slot, sample numbers, $FF. All are empty.
+80:9B81 head The lists that Sound_EffectSampleLists points to, one byte each: $FF, the end. So no effect loads samples of its
+80:9B81 head own.
 80:9C0F head Sends a program to the IPL ROM of the sound CPU and starts it: blocks of length, address, bytes; length 0 ends the
 80:9C0F head list, and its address is where the program starts. All of it must lie in one bank. In: soundSource = the list; any
 80:9C0F head widths; D = 0; DB = a bank that shows the ports. Out: the widths as before. Clobbers A, X, Y.

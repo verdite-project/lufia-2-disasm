@@ -113,6 +113,10 @@
 91:B8B5 head chest: its number and flags, the number of its bit in openChests, the item. $FF ends a list. The word of map 0 is
 91:B8B5 head the number of chests in the game.
 92:8000 head Record of a map (docs/map.md): length, 21 offsets of tables, the tables. 83:B5D3 copies it to mapRecord.
+93:FFFF head The last byte of the bank, behind the records of the maps. Nothing reads it.
+94:C998 head For each map the number of the town or dungeon it belongs to; the chests of a place are counted together.
+94:F17B head Bytes that nothing reads. They look like the packed form of docs/formats/packing.md, but no block begins here:
+94:F17B head the end of a block of an earlier state of the archive.
 9B:BC08 head Colours of the backgrounds of maps, from colour 24 on (docs/map.md): 104 of them, 88 for a map whose further layer
 9B:BC08 head has tiles of its own.
 A1:8B80 head Changes of colours: "PS", number of tracks, a word for each with its offset; a track is a colour and rows of frames

@@ -28,3 +28,4 @@ code 81:FAF4-81:FBA2 m8 x16 t1
 code 81:FBA2-81:FBDB m8 x16 t1
 code 81:FBDB-81:FD00 m8 x16 t1
 code 85:C60E-85:CCCE m8 x16 t1
+code 8E:B993-8E:BA81 m8 x16 t1

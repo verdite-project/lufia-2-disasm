@@ -89,8 +89,8 @@
 86:C085 .loword(SceneRecord_22)  # ptrimm, trace.txt:80
 86:C26B .loword(loc_86C272-1)  # ptrimm, trace.txt:81
 86:C27C .loword(loc_86C283-1)  # ptrimm, trace.txt:82
-86:CDDE .loword(data_A6C000)  # ptr24 low word to 86:CDDE, used by [$4372]
-86:CDE4 ^data_A6C000  # ptr24 bank byte of the pointer at 86:CDDE
+86:CDDE .loword(World_LastSpriteColors)  # ptr24 low word to 86:CDDE, used by [$4372]
+86:CDE4 ^World_LastSpriteColors  # ptr24 bank byte of the pointer at 86:CDDE
 86:CEB8 .loword(World_OpeningColors)  # ptr24 low word to 86:CEB8, used by [$4372]
 86:CEBE ^World_OpeningColors  # ptr24 bank byte of the pointer at 86:CEB8
 86:CECE .loword(World_TitleColors)  # ptr24 low word to 86:CECE, used by [$4372]

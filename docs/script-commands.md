@@ -204,7 +204,7 @@ A script calls each command by its name, followed by its values: `walk $03, tia`
 | AA | `clear_switches` |  | next | Clear the 32 switches of the map's machines (7F:D100) |
 | AB | `if_dragon_eggs n` | n:n | next | Flag $FF is set when the party has n or more of item 43 |
 | AC | `safe_place place, dir` | place:place dir:x | next | Place to which `reset` brings the party back (7E:05BD) |
-| AD | `cave_treasure` |  | waits | Give all that the chests that are still closed would hold |
+| AD | `hide_eggs` |  | waits | Eight of the opened chests hold a dragon egg again (item 43), and the eggs leave the bag |
 | AE | `mute n` | n:x | next | Sounds of scripts and letters off; $FF: on again |
 | AF | `blink who, n` | who:who n:x | next | The person blinks; both halves of n: frames of a half |
 | B0 | `blink_off who` | who:who | next | End of `blink` |
