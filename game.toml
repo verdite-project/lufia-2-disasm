@@ -1,0 +1,24 @@
+# What the tools must be told about this cartridge (docs/profile.md of the toolkit).
+[rom]
+name = "lufia2"
+title = "Lufia II: Rise of the Sinistrals (USA)"
+file = "baserom.sfc"
+sha1 = "a89931c1f29b161b8be717dfab4a4adb54b42b84"
+size = 0x280000
+map = "lorom"
+canonical = 0x80
+
+[run]
+# banks in which the same ROM is also seen; FastROM: code normally runs in $80 and up
+mirrors = [0x00]
+
+[sram]
+size = 0x2000
+
+[trace]
+# The game puts a BRK where the program must not come (behind a search that has to find something, for
+# example); the vector leads to Reset. STP is not used.
+trap = ["BRK", "STP"]
+
+[output]
+expand = 0x400000            # size of an output with room to grow (build.py --move)

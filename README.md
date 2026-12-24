@@ -1,0 +1,53 @@
+# Lufia II: Rise of the Sinistrals (SNES, USA): disassembly
+
+A disassembly of *Lufia II: Rise of the Sinistrals* for the Super NES, North American release, as ca65 assembly source. Assembled and
+linked from your own copy of the ROM it gives a file that is byte-identical to that ROM. Work in progress: see
+[Where it stands](#where-it-stands).
+
+- **You need your own ROM.** This repository contains no ROM and no game data. What is not code is extracted from your ROM
+  into the gitignored `assets/` and `build/`.
+- **It is assembly, not C.** The game was written in 65816 assembly by hand, so there is no C to recover.
+- **It is not a patch, a translation or a port.**
+- **Licence:** [MIT](LICENSE) for the project's own work (tools, database, documentation, names and comments). It grants
+  no rights to the game.
+
+## Requirements
+
+- `Lufia II - Rise of the Sinistrals (USA)`, headerless, 2,621,440 bytes, SHA-1 `a89931c1f29b161b8be717dfab4a4adb54b42b84`. Other releases are not supported.
+- Python 3.11 or newer and a C compiler (`gcc` or `clang`), which builds the assembler once. `make` is optional.
+- Only for runs under the emulator: Windows, the .NET 8 desktop runtime, `numpy`, and Mesen, which `python tools/emu/setup.py` fetches.
+
+## Build
+
+The tools are a git submodule, so clone with `--recursive`. GitHub's "Download ZIP" leaves `toolkit/` empty and does not build.
+
+```
+git clone --recursive https://github.com/verdite-project/lufia-2-disasm
+cd lufia-2-disasm
+cp /path/to/your/rom.sfc baserom.sfc
+python tools/setup.py                          # once: the pinned assembler and linker
+python tools/build.py --build-dir build/x      # must print MATCH
+make check                                     # everything that has to stay true
+```
+
+## How it is made
+
+| Place | Holds |
+|---|---|
+| `db/` | everything known about the game, as text: module map, names, comments, types |
+| `build/` | generated source (`build/x/src`) and ROMs; never committed |
+| `assets/` | the decoded data; never committed |
+| `docs/` | how the game works |
+| `tools/` | the commands, and what is made for this game alone |
+| `toolkit/` | the toolkit [snesdis](https://github.com/verdite-project/snesdis), a git submodule at a fixed commit; not edited here (`python tools/kit.py verify`) |
+
+The source is generated from the ROM and `db/`: change `db/`, not the output. `python tools/show.py <address or name>` shows a routine with its
+callers, or every use of a RAM address.
+
+## Where it stands
+
+| | | Printed by |
+|---|---|---|
+| ROM | byte-identical | `python tools/build.py --build-dir build/x` |
+| Code found | 162,520 bytes, not complete | `python tools/dis/trace.py` |
+| Names | not begun | `python tools/lint.py` |

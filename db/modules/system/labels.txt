@@ -1,0 +1,5 @@
+# <address> <kind> <name>
+80:8000 routine Vector_Reset
+80:862D routine Vector_Nmi
+80:86C0 routine Vector_Irq
+80:FFAA routine Vector_Cop

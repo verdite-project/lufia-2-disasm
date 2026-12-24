@@ -1,0 +1,150 @@
+# Operand expressions derived by tools/dis/reloc.py (toolkit/snesdis/model/ptrs.py) -- do not edit.
+# A hand-written operands.txt line for the same address always wins. After `#`: the evidence.
+81:867F .loword(data_9F8500)  # ptr24 low word to 81:867F, used by [$4302]
+81:8685 ^data_9F8500  # ptr24 bank byte of the pointer at 81:867F
+81:86A5 .loword(data_96FF3C)  # ptr24 low word to 81:86A5, used by [$4302]
+81:86AB ^data_96FF3C  # ptr24 bank byte of the pointer at 81:86A5
+81:8754 .loword(data_85F291)  # xptr X holds the address, used as the index of 85:94FE
+81:8759 .loword(data_85F283)  # xptr X holds the address, used as the index of 85:94FE
+81:92E1 .loword(sub_8192E7-1)  # retaddr pushed for RTS/RTL, $92E6+1 is the instruction after the jump
+81:A9ED .loword(data_85F1FE)  # xptr X holds the address, used as the index of 85:94FE
+81:A9F4 .loword(data_85F20C)  # xptr X holds the address, used as the index of 85:94FE
+81:AB6D .loword(data_85F21B)  # xptr X holds the address, used as the index of 85:94FE
+81:AC0A .loword(data_85F1F0)  # xptr X holds the address, used as the index of 85:94FE
+81:AC37 .loword(data_85F1E7)  # xptr X holds the address, used as the index of 85:94FE
+81:AC7C .loword(data_85F245)  # xptr X holds the address, used as the index of 85:94FE
+81:AC9F .loword(data_85F26A)  # xptr X holds the address, used as the index of 85:94FE
+81:ACC0 .loword(data_85F245)  # xptr X holds the address, used as the index of 85:94FE
+81:AD14 .loword(data_85F257)  # xptr X holds the address, used as the index of 85:94FE
+81:ADE8 .loword(data_85F2B8)  # xptr X holds the address, used as the index of 85:94FE
+81:B0D1 .loword(data_85F1F0)  # xptr X holds the address, used as the index of 85:94FE
+81:B0FE .loword(data_85F1E7)  # xptr X holds the address, used as the index of 85:94FE
+81:C625 .loword(data_85F2CC)  # xptr X holds the address, used as the index of 85:94FE
+81:D14C .loword(data_85F05E)  # xcell stored to $001C, which indexes 81:D1C1
+81:D97C .loword(data_85F077)  # xptr X holds the address, used as the index of 81:D98B
+81:EC8A .loword(data_85B2A1)  # xptr X holds the address, used as the index of 81:EC90
+81:ED4C .loword(data_85B395)  # xptr X holds the address, used as the index of 81:EEA1
+81:F8B2 .loword(data_97B62C)  # ptr16 stored to $00B2, used as ($00B2) at a known data bank
+81:FC35 .loword(data_9685C0)  # xptr adc base, then the index of 81:FC43
+82:9AE0 ^data_8ED8E3  # ptr24 bank byte of the pointer at 82:9AE4
+82:9AE4 .loword(data_8ED8E3)  # ptr24 low word to 82:9AE4, used by [$005D]
+82:D6E2 ^data_8ED8EB  # ptr24 bank byte of the pointer at 82:D6E6
+82:D6E6 .loword(data_8ED8EB)  # ptr24 low word to 82:D6E6, used by [$005D]
+82:E729 .loword(data_97EE9F)  # ptr24 low word to 82:E729, used by [$0008]
+82:E72E ^data_97EE9F  # ptr24 bank byte of the pointer at 82:E729
+82:E73E .loword(data_97EE9F)  # ptr24 table base added to an offset, stored to [$0008] (bank $97)
+83:967B .loword(data_839F3F)  # mvn source of 83:9684
+83:9684 data_839F3F,$7F0000  # mvn bank of 83:9684
+83:9687 .loword(data_839F45)  # mvn source of 83:9690
+83:9690 data_839F45,$7F0000  # mvn bank of 83:9690
+83:B015 .loword(data_9F8500)  # ptr24 low word to 83:B015, used by [$4302]
+83:B01B ^data_9F8500  # ptr24 bank byte of the pointer at 83:B015
+83:B03B .loword(data_A5E2FC)  # ptr24 low word to 83:B03B, used by [$4302]
+83:B041 ^data_A5E2FC  # ptr24 bank byte of the pointer at 83:B03B
+83:B06E .loword(data_A6BF00)  # mvn source of 83:B077
+83:B077 data_A6BF00,$000000  # mvn bank of 83:B077
+83:B07A .loword(data_A6FB0D)  # mvn source of 83:B083
+83:B083 data_A6FB0D,$000000  # mvn bank of 83:B083
+84:82ED .loword(data_9FBA80)  # ptr24 low word to 84:82ED, used by [$4302]
+84:82F3 ^data_9FBA80  # ptr24 bank byte of the pointer at 84:82ED
+84:A4B2 .loword(data_9F8500)  # ptr24 low word to 84:A4B2, used by [$4302]
+84:A4B8 ^data_9F8500  # ptr24 bank byte of the pointer at 84:A4B2
+84:A52F .loword(data_A6EC20)  # mvn source of 84:A538
+84:A538 data_A6EC20,$000000  # mvn bank of 84:A538
+84:A53B .loword(data_A6EC20)  # mvn source of 84:A544
+84:A544 data_A6EC20,$000000  # mvn bank of 84:A544
+84:A76A ^data_84B7E5  # ptr24 bank byte of the pointer at 84:A76E
+84:A76E .loword(data_84B7E5)  # ptr24 low word to 84:A76E, used by [$0008]
+84:A994 ^data_84B7AB  # ptr24 bank byte of the pointer at 84:A998
+84:A998 .loword(data_84B7AB)  # ptr24 low word to 84:A998, used by [$0008]
+84:AB2E ^data_84B807  # ptr24 bank byte of the pointer at 84:AB32
+84:AB32 .loword(data_84B807)  # ptr24 low word to 84:AB32, used by [$0008]
+84:AF4D ^data_84B6ED  # ptr24 bank byte of the pointer at 84:AF51
+84:AF51 .loword(data_84B6ED)  # ptr24 low word to 84:AF51, used by [$0019]
+84:AF8B ^data_84B6FC  # ptr24 bank byte of the pointer at 84:AF90
+84:AF90 .loword(data_84B6FC)  # ptr24 low word to 84:AF90, used by [$0019]
+84:B032 ^data_84B7E5  # ptr24 bank byte of the pointer at 84:B036
+84:B036 .loword(data_84B7E5)  # ptr24 low word to 84:B036, used by [$0008]
+84:B049 ^data_84B779  # ptr24 bank byte of the pointer at 84:B04D
+84:B04D .loword(data_84B779)  # ptr24 low word to 84:B04D, used by [$0008]
+84:B09B .loword(data_84B785)  # ptr24 low word to 84:B09B, used by [$0008]
+84:B0E0 .loword(data_84B791)  # ptr24 low word to 84:B0E0, used by [$0008]
+84:B190 ^data_84B719  # ptr24 bank byte of the pointer at 84:B194
+84:B194 .loword(data_84B719)  # ptr24 low word to 84:B194, used by [$0019]
+84:B2BF ^data_84B633  # ptr24 bank byte of the pointer at 84:B2CC
+84:B2CC .loword(data_84B633)  # ptr24 low word to 84:B2CC, used by [$002A]
+84:B583 .loword(data_A6ED20)  # mvn source of 84:B58C
+84:B58C data_A6ED20,$000000  # mvn bank of 84:B58C
+84:B58F .loword(data_A6ED20)  # mvn source of 84:B598
+84:B598 data_A6ED20,$000000  # mvn bank of 84:B598
+84:C5B2 ^data_84B701  # ptr24 bank byte of the pointer at 84:C5B6
+84:C5B6 .loword(data_84B701)  # ptr24 low word to 84:C5B6, used by [$0019]
+84:C830 .loword(data_A6EE20)  # mvn source of 84:C839
+84:C839 data_A6EE20,$000000  # mvn bank of 84:C839
+84:C83C .loword(data_A6EE20)  # mvn source of 84:C845
+84:C845 data_A6EE20,$000000  # mvn bank of 84:C845
+84:CCD6 ^data_84DA69  # ptr24 bank byte of the pointer at 84:CCDA
+84:CCDA .loword(data_84DA69)  # ptr24 low word to 84:CCDA, used by [$0008]
+84:CEE7 ^data_84DA31  # ptr24 bank byte of the pointer at 84:CEEB
+84:CEEB .loword(data_84DA31)  # ptr24 low word to 84:CEEB, used by [$0008]
+84:CF94 ^data_84DA31  # ptr24 bank byte of the pointer at 84:CF98
+84:CF98 .loword(data_84DA31)  # ptr24 low word to 84:CF98, used by [$0008]
+84:D025 ^data_84DA31  # ptr24 bank byte of the pointer at 84:D029
+84:D029 .loword(data_84DA31)  # ptr24 low word to 84:D029, used by [$0008]
+84:D042 .loword(data_84D911)  # ptr24 low word to 84:D042, used by [$0008]
+84:D04E .loword(data_84D959)  # ptr24 low word to 84:D04E, used by [$0008]
+84:D055 .loword(data_84D9A1)  # ptr24 low word to 84:D055, used by [$0008]
+84:D061 .loword(data_84D9E9)  # ptr24 low word to 84:D061, used by [$0008]
+84:D0F2 ^data_84D909  # ptr24 bank byte of the pointer at 84:D0F6
+84:D0F6 .loword(data_84D909)  # ptr24 low word to 84:D0F6, used by [$0008]
+84:D123 .loword(data_84D8F9)  # ptr24 low word to 84:D123, used by [$0008]
+84:D17D ^data_84DA69  # ptr24 bank byte of the pointer at 84:D181
+84:D181 .loword(data_84DA69)  # ptr24 low word to 84:D181, used by [$0019]
+84:D821 ^data_84DA39  # ptr24 bank byte of the pointer at 84:D825
+84:D825 .loword(data_84DA39)  # ptr24 low word to 84:D825, used by [$0008]
+84:DAB2 .loword(data_A6F020)  # mvn source of 84:DABB
+84:DABB data_A6F020,$000000  # mvn bank of 84:DABB
+84:DABE .loword(data_A6EF20)  # mvn source of 84:DAC7
+84:DAC7 data_A6EF20,$000000  # mvn bank of 84:DAC7
+84:DADB .loword(sub_868000)  # ptr16 stored to $0000, used as ($0000) at a known data bank
+84:EE58 .loword(data_A6F120)  # mvn source of 84:EE61
+84:EE61 data_A6F120,$000000  # mvn bank of 84:EE61
+84:EEF8 .loword(data_A6F020)  # mvn source of 84:EF01
+84:EF01 data_A6F020,$000000  # mvn bank of 84:EF01
+84:F178 ^data_84F19D  # ptr24 bank byte of the pointer at 84:F17C
+84:F17C .loword(data_84F19D)  # ptr24 low word to 84:F17C, used by [$0008]
+84:F3A1 .loword(data_A6F320)  # mvn source of 84:F3AA
+84:F3AA data_A6F320,$000000  # mvn bank of 84:F3AA
+84:F3AD .loword(data_A6F220)  # mvn source of 84:F3B6
+84:F3B6 data_A6F220,$000000  # mvn bank of 84:F3B6
+84:F3CA .loword(sub_868000)  # ptr16 stored to $0000, used as ($0000) at a known data bank
+85:8F33 .loword(sub_858F3C-1)  # retaddr pushed for RTS/RTL, $8F3B+1 is a labelled instruction
+85:EAEF .loword(data_85F22A)  # xptr X holds the address, used as the index of 85:94FE
+86:815A .loword(data_A6B000)  # mvn source of 86:8163
+86:8163 data_A6B000,$000000  # mvn bank of 86:8163
+86:8166 .loword(data_A6B100)  # mvn source of 86:816F
+86:816F data_A6B100,$000000  # mvn bank of 86:816F
+86:90C3 .loword(data_9F8200)  # mvn source of 86:90CC
+86:90CC data_9F8200,$000000  # mvn bank of 86:90CC
+86:90D6 .loword(data_9F8420)  # mvn source of 86:90DF
+86:90DF data_9F8420,$000000  # mvn bank of 86:90DF
+86:90E9 .loword(data_9F8040)  # mvn source of 86:90F2
+86:90F2 data_9F8040,$000000  # mvn bank of 86:90F2
+86:90FC .loword(data_9F8100)  # mvn source of 86:9105
+86:9105 data_9F8100,$000000  # mvn bank of 86:9105
+86:9147 .loword(data_97CCF8)  # mvn source of 86:9150
+86:9150 data_97CCF8,$000000  # mvn bank of 86:9150
+86:92FE .loword(data_86DC8F)  # xptr X holds the address, used as the index of 86:947A
+86:93C1 .loword(data_86F32C)  # xptr X holds the address, used as the index of 86:EA45
+86:9409 .loword(data_86DD07)  # xptr X holds the address, used as the index of 86:947A
+86:9DFE .loword(data_86DD31)  # xptr X holds the address, used as the index of 86:947A
+86:9FBA .loword(data_86DC59)  # xptr X holds the address, used as the index of 86:947A
+86:A126 .loword(data_86DC6D)  # xptr X holds the address, used as the index of 86:947A
+86:CDDE .loword(data_A6C000)  # ptr24 low word to 86:CDDE, used by [$4372]
+86:CDE4 ^data_A6C000  # ptr24 bank byte of the pointer at 86:CDDE
+86:CEB8 .loword(data_A6B800)  # ptr24 low word to 86:CEB8, used by [$4372]
+86:CEBE ^data_A6B800  # ptr24 bank byte of the pointer at 86:CEB8
+86:CECE .loword(data_A6EA20)  # ptr24 low word to 86:CECE, used by [$4372]
+86:CED4 ^data_A6EA20  # ptr24 bank byte of the pointer at 86:CECE
+86:D1B3 .loword(data_86D1E7)  # ptr24 low word to 86:D1B3, used by [$4372]
+86:D1B9 ^data_86D1E7  # ptr24 bank byte of the pointer at 86:D1B3

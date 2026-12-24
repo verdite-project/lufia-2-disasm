@@ -1,0 +1,29 @@
+# Where the trace starts (docs/database.md of the toolkit, "Tracing"): the interrupt vectors.
+# seed <address in the bank it runs in> <A width> <index width> <tier>
+# An interrupt keeps the register widths of the code it interrupts, so those of the handlers other
+# than Reset are a guess until their first instructions set them; check before you rely on it.
+seed 00:8000 m8 x8 t1      # Reset
+seed 00:862D m16 x16 t1      # Nmi, EmulationNmi
+seed 00:86C0 m16 x16 t1      # Irq, EmulationIrq
+seed 00:FFAA m16 x16 t1      # Cop, Brk, EmulationCop
+
+# Reset, Nmi and Irq start in bank 00, where the vectors point, and jump on to the FastROM view with a jml.
+anybank 80:8000-80:8035
+anybank 80:862D-80:8638
+anybank 80:86C0-80:86C1
+
+# Widths that the paths do not settle
+returns 83:8DF0 m8 x16      # sep #$20 in front of its only rts
+setmx 81:CC07 m8 x16        # joined from 81:CBFB with 8-bit A; bit #$A0 / bne / bit #$40 / bne decodes only so
+setmx 83:FAFA m8 x16        # ora #$00 / bpl / xba / lda #$FF / xba: made for 8-bit A. 83:DDAC calls it with 16-bit A (a fault of the original)
+setmx 83:8D98 m8 x16        # behind the call of 83:8DF0
+setmx 83:8E2B m8 x16        # and #$07 / tay / tdc / lda $8E44,y: with 16-bit A nothing sensible follows
+
+# 82:8028 takes its return address as the base of a table of words behind the call and jumps to entry A.
+# Each table ends where its first target begins.
+codetable 82:A322-82:A32C m8 x16 site=82:8041
+codetable 82:DCA6-82:DCAE m8 x16 site=82:8041
+codetable 82:E74B-82:E75D m8 x16 site=82:8041
+
+# Nmi calls $0067 when $6A is not 0: a long jump in RAM whose bank is $6A
+hook $0068 m8 x8
