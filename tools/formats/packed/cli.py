@@ -56,7 +56,7 @@ def main():
                 f.write(T.manifest(P.Archive(profile.current().read_rom())))
         else:
             print("\n".join(T.units(P.Archive(profile.current().read_rom()))))
-    except (T.TreeError, P.PackError) as e:
+    except (T.TreeError, T.pictures.PictureError, P.PackError) as e:
         raise SystemExit("error: %s" % e)
     return 0
 

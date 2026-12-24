@@ -30,8 +30,40 @@ LONGEST_NEAR = 17               # longest copy in two bytes
 SHORTEST = 3
 
 
+# What the blocks are; the evidence is in docs/formats/packing.md.
+CLASSES = (
+    ("song", "0-62"),
+    ("whole screen", "63"),
+    ("map", "65-304 355-356 361-363"),
+    ("metatiles", "305-331 359-360"),
+    ("animated tiles", "352-354"),
+    ("tiles, 2 bpp", "64 649-650"),
+    ("tiles, 4 bpp", "332-351 357-358 364-376 397-401 576-590 592-595 598 601-603 606-607 611 613 615 617 622 624 626 630 632 634 "
+                     "636 641-645 653 656-668"),
+    ("tile map", "377-396 591 596-597 605 608-610 612 614 616 618-621 623 625 627-629 631 633 635 637-640 646-648 670-679"),
+    ("palette", "402"),
+    ("picture of a capsule monster", "404-438"),
+    ("picture of an enemy", "439-572"),
+    ("Mode 7 tiles", "651 654"),
+    ("Mode 7 map", "652 655"),
+    ("other", "403 573-575 599-600 604 669"),
+)
+
+
 class PackError(Exception):
     pass
+
+
+def numbers(ranges):
+    """"3 5-7" -> [3, 5, 6, 7]"""
+    out = []
+    for part in ranges.split():
+        first, _, last = part.partition("-")
+        out += range(int(first), int(last or first) + 1)
+    return out
+
+
+CLASS = {i: name for name, ranges in CLASSES for i in numbers(ranges)}
 
 
 def unpack(data, at=0):
@@ -260,7 +292,7 @@ def main(argv=None):
         return 0
     from snesdis.c816 import canon, fa
     for i in args.numbers or range(BLOCKS):
-        print("%3d  $%03X  %s  %6d  %6d" % (i, i, fa(canon(a.starts[i])), a.starts[i + 1] - a.starts[i], len(a.block(i))))
+        print("%3d  $%03X  %s  %6d  %6d  %s" % (i, i, fa(canon(a.starts[i])), a.starts[i + 1] - a.starts[i], len(a.block(i)), CLASS[i]))
     return 0
 
 

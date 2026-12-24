@@ -1,6 +1,7 @@
 """The archive of packed blocks as files, and the archive from the files.
 
-A block is a file in assets/packed/. Layout packs all of them and lays the archive out again. Its place in the ROM is
+A block is a file in assets/packed/: NNN.png if it is a picture (pictures.py), else NNN.bin with its unpacked bytes. A picture
+may also be given as NNN.bin, for example with another number of tiles; then its PNG must go. Layout packs all of them and lays the archive out again. Its place in the ROM is
 fixed: it begins behind the directory and ends where the original ends, over all bank edges between.
 db/assets/packed.txt cuts this place into windows, one for each block of the original and two where a bank ends inside
 the block. A window is only a part of the place: when an edit makes a block longer, the blocks behind it begin somewhere
@@ -16,6 +17,7 @@ for _p in (os.path.dirname(HERE), HERE):
         sys.path.append(_p)
 
 import packing as P             # noqa: E402
+import pictures                 # noqa: E402
 from snesdis import profile     # noqa: E402
 from snesdis.c816 import canon, fa      # noqa: E402
 
@@ -119,29 +121,59 @@ def assets_dir():
     return os.path.join(top, "packed")
 
 
-def path_of(top, i):
-    return os.path.join(top, "%03d.bin" % i)
+def path_of(top, i, kind=None):
+    return os.path.join(top, "%03d.%s" % (i, kind or ("png" if pictures.kind(i) else "bin")))
+
+
+def _extract_some(job):
+    top, numbers = job
+    a = P.Archive(profile.current().read_rom())
+    for i in numbers:
+        data, path = a.block(i), path_of(top, i)
+        if pictures.kind(i):
+            pictures.write(path, i, data, a.rom)
+            raw = path_of(top, i, "bin")        # of a tree from before the block had a picture
+            if os.path.isfile(raw) and open(raw, "rb").read() == data:
+                os.remove(raw)
+        else:
+            with open(path, "wb") as f:
+                f.write(data)
+
+
+def _read_some(job):
+    top, numbers = job
+    a = P.Archive(profile.current().read_rom())
+    blocks = {}
+    for i in numbers:
+        path, raw = path_of(top, i), path_of(top, i, "bin")
+        if path != raw and os.path.isfile(path) and os.path.isfile(raw):
+            raise TreeError("%s and %s are the same block: remove one of them" % (path, raw))
+        if path != raw and os.path.isfile(path):
+            blocks[i] = pictures.read(path, i, a.block(i), a.rom)
+            continue
+        try:
+            with open(raw, "rb") as f:
+                blocks[i] = f.read()
+        except OSError:
+            raise TreeError("%s is missing" % path)
+        if not 0 < len(blocks[i]) <= 0xFFFF:
+            raise TreeError("%s: a block has 1 to 65535 bytes, not %d" % (raw, len(blocks[i])))
+    return blocks
+
+
+def _deal(function, top):
+    with ProcessPoolExecutor(JOBS) as pool:
+        return list(pool.map(function, [(top, range(k, P.BLOCKS, JOBS)) for k in range(JOBS)]))
 
 
 def extract(top):
-    a = P.Archive(profile.current().read_rom())
     os.makedirs(top, exist_ok=True)
-    for i in range(P.BLOCKS):
-        with open(path_of(top, i), "wb") as f:
-            f.write(a.block(i))
+    _deal(_extract_some, top)
 
 
 def read(top):
-    blocks = []
-    for i in range(P.BLOCKS):
-        try:
-            with open(path_of(top, i), "rb") as f:
-                blocks.append(f.read())
-        except OSError:
-            raise TreeError("%s is missing" % path_of(top, i))
-        if not 0 < len(blocks[-1]) <= 0xFFFF:
-            raise TreeError("%s: a block has 1 to 65535 bytes, not %d" % (path_of(top, i), len(blocks[-1])))
-    return blocks
+    blocks = {i: b for part in _deal(_read_some, top) for i, b in part.items()}
+    return [blocks[i] for i in range(P.BLOCKS)]
 
 
 def build(top, out):

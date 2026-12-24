@@ -1,7 +1,7 @@
 80:8E9D head Unpacks a block of the archive into work RAM (docs/formats/packing.md). Called with jsl. In: blockNumber ($54) =
 80:8E9D head number, 0-679; unpackDest ($60) and unpackBank ($62) = where to; D = 0; any widths. Out: blockSize ($58) = number of
 80:8E9D head bytes, unpackEnd ($63) = address behind the last one; blockNumber, unpackDest and unpackBank are as before.
-80:8E9D head Clobbers A, X, Y, $56-$59, $5A-$5F, $63-$66; keeps DB and all flags. The number is not checked. It ends when
+80:8E9D head Clobbers A, X, Y, $56-$5B, $5D-$5F, $63-$66; keeps DB and all flags. The number is not checked. It ends when
 80:8E9D head X is unpackEnd, so the last copy of a block has to end exactly there. The code for bank $7E and that for $7F
 80:8E9D head differ in the banks of the mvn only.
 80:8EAD eol the directory counts banks of 32 KB: bits 0-14 are the address in the bank
@@ -16,7 +16,7 @@
 80:8F6F pre nnnn = 0, a long copy: a third byte ddnnnnnn has the two low bits of a distance of 14 bits (1-$2000) and the length less 3 (3-66).
 80:8F93 pre The same for bank $7F.
 81:F194 head The first byte of an item's record. Called with jsl. In: itemNumber. Out: A (8 bits) = the byte, itemRecord. Any
-81:F194 head widths. Clobbers Y and the upper byte of A; keeps DB and all flags, so the byte is not tested.
+81:F194 head widths. Clobbers X, Y and the upper byte of A; keeps DB and all flags, so the byte is not tested.
 81:F1AB head Puts the word at offset 7 of an item's record in its place in itemFields. Nothing calls it. In: itemNumber. Out:
 81:F1AB head itemRecord. Clobbers A, X, Y; keeps DB and all flags.
 81:F1C5 head Unpacks the record of an item (docs/formats/packing.md): the name to itemName, nine bytes that every record has to

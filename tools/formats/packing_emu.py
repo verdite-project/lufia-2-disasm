@@ -87,8 +87,9 @@ def run(rom, home, inputs, frames):
     log = m.script_log(sid)
     m.remove_script(sid)
     m.close()
-    if log.strip():
-        print(log)
+    faults = [line for line in log.splitlines() if line.strip() and not line.startswith(("Loading script", "Registered", "Script loaded"))]
+    if faults:
+        print("\n".join(faults))
     with open(path, "rb") as f:
         return f.read(), n
 
