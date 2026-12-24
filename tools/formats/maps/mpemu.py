@@ -73,6 +73,8 @@ def visit(m, folder, rom, state, number, at, walk=None, frames=FRAMES, name=None
         got[f] = {n: bytes(m.mem(k)) for n, k in (("vram", mesen.MEM_VRAM), ("cgram", mesen.MEM_CGRAM), ("oam", mesen.MEM_OAM), ("wram", mesen.MEM_WRAM))} if f >= frames - 3 else None
 
     job = {"id": "map", "state": state, "action": {"warp": "%02X" % number, "at": list(at), "face": 4}, "frames": frames + 4}
+    if number == 0xF0:
+        job["action"]["from"] = "00"                # from any other map than the world map the game lays out a floor of the cave there (83:B254)
     if walk:
         job["inputs"] = walk
     if os.path.isfile(shot):
