@@ -8,13 +8,13 @@ The bytes of each bank: instructions with their jump tables, data that a codec t
 
 | Bank | Code | Codecs | Tables | Unread | Free | Unknown | Modules |
 |---|---|---|---|---|---|---|---|
-| 80 | 30,239 |  | 1,616 |  | 912 | 1 | system, packing, sound, script, text, logic, map |
+| 80 | 30,239 |  | 1,617 |  | 912 |  | system, packing, sound, script, text, logic, map |
 | 81 | 31,870 |  | 112 | 18 | 768 |  | battle, stats, item, packing |
 | 82 | 32,313 | 100 | 274 | 8 | 73 |  | menu |
 | 83 | 31,363 | 154 | 474 | 20 | 757 |  | field, cave, actor, player |
 | 84 | 25,713 | 5,894 | 458 |  | 703 |  | script, actor, field, player, cave, stats, battle, casino |
 | 85 | 24,857 | 4,088 | 1,993 | 479 | 1,351 |  | text, field, battle, stats, item |
-| 86 | 23,150 | 301 | 5,075 | 2,933 | 1,001 | 308 | title, menu, worldmap |
+| 86 | 23,150 | 301 | 5,383 | 2,933 | 1,001 |  | title, menu, worldmap |
 | 87 |  | 32,768 |  |  |  |  | script |
 | 88 |  | 32,768 |  |  |  |  | script |
 | 89 |  | 32,768 |  |  |  |  | script |
@@ -88,7 +88,7 @@ The bytes of each bank: instructions with their jump tables, data that a codec t
 | CD |  | 32,768 |  |  |  |  | packed |
 | CE |  | 32,768 |  |  |  |  | packed |
 | CF |  | 31,464 | 938 | 366 |  |  | packed, actor, map |
-| all | 204,837 | 2,383,951 | 15,057 | 10,214 | 7,072 | 309 | |
+| all | 204,837 | 2,383,951 | 15,366 | 10,214 | 7,072 | 0 | |
 
 ## Ranges
 

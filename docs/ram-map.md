@@ -32,7 +32,7 @@ The cells and tables with a name, from `db/modules/*/ram.txt`. A place may have 
 | 7E:0622 | $28 | `personFlags` | script |  | bit 0 stopped, 1, 2 not to be seen, 3 walks, 7 on a path |
 | 7E:064A | $20 | `effectMode` | actor |  | bits 0, 1 mirrored, 2 not to be seen, 3 it waits as the enemies do, 4 a pause after each move, 5 its picture is asked for, 6 it may move, 7 there is one |
 | 7E:066A | $28 | `personHeading` | script |  |  |
-| 7E:0692 | $28 | `personFacing` | script |  | 0 down, 2, 4 up, 6 |
+| 7E:0692 | $28 | `personFacing` | script |  | 0 down, 2 left, 4 up, 6 right |
 | 7E:06BA | $28 | `personX` | script |  | in tiles |
 | 7E:06E2 | $28 | `personY` | script |  |  |
 | 7E:070A | $28 | `personBehaviour` | script |  |  |
