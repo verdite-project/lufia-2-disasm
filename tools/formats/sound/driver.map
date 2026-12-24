@@ -1,0 +1,852 @@
+# Map of the SPC700 sound driver of Lufia II (USA): $0300-$43F9, sent by the main CPU from 90:C000 in two blocks,
+# $0300-$0602 and $09D2-$43F9; the variables between them are not sent. Input of sounddriver.py (syntax:
+# toolkit/snesdis/spc700/gensrc.py). Names say what the code shows.
+
+org 0300
+top driver.s
+inc spc700.inc
+
+ext F0 TEST
+ext F1 CONTROL
+ext F2 DSPADDR
+ext F3 DSPDATA
+ext F4 CPUIO0
+ext F5 CPUIO1
+ext F6 CPUIO2
+ext F7 CPUIO3
+ext FA T0DIV
+ext FB T1DIV
+ext FC T2DIV
+ext FD T0OUT
+ext FE T1OUT
+ext FF T2OUT
+
+const - Sizes and places. X = voice 0-7 of the song, or 8-15 = voice 0-7 of the effects; both use the same eight voices
+const - of the DSP.
+const SONG_TRACKS 8
+const TRACKS 16
+const COMMANDS $21                ; number of the last host command
+const EFFECT_NUMBERS 16           ; different effects at once are told apart by such a number
+const SONG $4400                  ; the song in memory; its offsets count from here
+const SONG_DIVIDER SONG+3
+const SONG_VOICES SONG+$10
+const SONG_ECHO_DELAY SONG+$19
+const SAMPLE_DIRECTORY $0200      ; 64 entries of start and loop point
+const SAMPLE_INFO_SIZE 4
+const -
+const - Bits of state
+const SONG_PLAYS 0
+const EFFECT_PLAYS 1
+const FADES_OUT 2
+const FADES_IN 3
+const -
+const - Bits of trackFlags
+const ACTIVE $01
+const TAKEN $02                   ; of a song track: an effect has its voice
+const INVERT_LEFT $20
+const INVERT_RIGHT $40
+const DRUMS $80                   ; a note is the number of a drum
+const -
+const - Bits of echoInverted
+const ECHO_RIGHT 3
+const ECHO_LEFT 4
+const -
+const - loopCount
+const LOOP_FOREVER $FF
+const LOOP_NEW $FE                ; `loop` has been passed, `again` not yet
+
+rcmt ---- direct page
+var 04 loopOffset 2 of the sample that is loaded
+var 08 sampleLength 2
+var 0C uploadPtr 2 where the block goes; also the start of the sample
+var 10 tmp 2
+var 12 product 2 volume left and right, DSP value, 16-bit product
+var 14 tmp2 1
+var 15 tmp3 1
+var 16 tmp4 1
+var 17 tmp5 1
+var 18 trackPtr 2 the event of the track; start of an effect
+var 1C ticks 1
+var 1D waitTicks 16 ticks until the next event
+var 2D gateTicks 16 ticks until the note is released
+var 3D trackFlags 16
+var 4D pitchLow 16
+var 5D pitchHigh 16
+var 6D dspPitchLow 16 with bend and vibrato
+var 7D dspPitchHigh 16
+var 8D patternCount 8 patterns the song track has begun
+var 95 keyOn 1 voices to key on, one bit each
+var 96 keyOff 1
+var 98 echoInverted 1
+var 99 mono 1 bit 0
+var 9A keyMask 1 song tracks that may sound
+var 9B state 1
+var 9C sampleEnd 2 where the next sample goes
+var 9E sampleSlot 1 number * 4
+var A0 heldVoices 1 voices whose note is not released
+var A1 songNoise 1 one bit for each voice, as in the next five
+var A2 effectNoise 1
+var A3 songEcho 1
+var A4 effectEcho 1
+var A5 songModulation 1 pitch modulation by the voice before
+var A6 effectModulation 1
+var A7 songVoices 1 voices no effect has
+var A8 streamPtr 2
+var AD unused_AD 1 only written
+var AE voiceEffect 8 number of the effect on the voice; bit 7: this voice of it is over
+var B6 unused_B6 1 only written
+var B7 reloadVoices 1 voices given back by an effect: the song has to set its instrument again
+var B8 songVoicesBefore 1
+var B9 echoOffDelay 1
+
+bit 9B 0 SONG_PLAYS
+bit 9B 1 EFFECT_PLAYS
+bit 9B 2 FADES_OUT
+bit 9B 3 FADES_IN
+bit 98 3 ECHO_RIGHT
+bit 98 4 ECHO_LEFT
+
+file 0300 main.s Start, main loop, commands of the main CPU.
+file 0603 variables.s Variables of the tracks. This part is not sent to the sound CPU.
+file 09D2 effects.s The effects.
+file 3560 song.s Songs: start, end, the events of a track.
+file 3C3E effect.s Effects: every 1/64 second, start, end.
+file 3F08 voice.s Keys, volumes and pitches of the voices.
+file 4242 dsp.s The sound chip: start values, echo; tables.
+
+ptrs 03B8 33 Command_Handlers 4
+ptrs 3BA0 16 Event_Handlers 4
+ptrs 3BC8 32 Event_MoreHandlers 4
+entry 0300
+entry 386B
+entry 3BC0
+entry 3C08
+
+bytes 0603 16 orderLow 16
+row 0603 .res 16
+eol 0603 place in the list of patterns
+bytes 0613 16 orderHigh 16
+row 0613 .res 16
+bytes 0623 16 transpose 16
+row 0623 .res 16
+eol 0623 half tones added to the notes of the pattern
+bytes 0633 16 eventLow 16
+row 0633 .res 16
+eol 0633 next event
+bytes 0643 16 eventHigh 16
+row 0643 .res 16
+bytes 0653 32 loopOrderLow 32
+row 0653 .res 32
+eol 0653 what `loop` keeps: level 1 for 16 tracks, then level 2
+bytes 0673 32 loopOrderHigh 32
+row 0673 .res 32
+eol 0673 0: this level is free
+bytes 0693 32 loopEventLow 32
+row 0693 .res 32
+bytes 06B3 32 loopEventHigh 32
+row 06B3 .res 32
+bytes 06D3 32 loopCount 32
+row 06D3 .res 32
+bytes 06F3 32 loopTranspose 32
+row 06F3 .res 32
+bytes 0713 16 instrument 16
+row 0713 .res 16
+bytes 0723 16 volume 16
+row 0723 .res 16
+bytes 0733 16 pan 16
+row 0733 .res 16
+eol 0733 0 left, $40 middle, $7F right
+bytes 0743 16 note 16
+row 0743 .res 16
+bytes 0753 16 noteLength 16
+row 0753 .res 16
+bytes 0763 16 noteGate 16
+row 0763 .res 16
+bytes 0773 16 noteVelocity 16
+row 0773 .res 16
+bytes 0783 16 lastNote 16
+row 0783 .res 16
+eol 0783 the event before, for the short form of a note
+bytes 0793 16 lastLength 16
+row 0793 .res 16
+bytes 07A3 16 lastGate 16
+row 07A3 .res 16
+bytes 07B3 16 lastVelocity 16
+row 07B3 .res 16
+bytes 07C3 16 bend 16
+row 07C3 .res 16
+eol 07C3 $80 = the pitch as it is
+bytes 07D3 16 unusedGain 16
+row 07D3 .res 16
+eol 07D3 $80 + value of an event; only written
+bytes 07E3 16 vibratoPhase 16
+row 07E3 .res 16
+bytes 07F3 16 vibratoRate 16
+row 07F3 .res 16
+bytes 0803 16 vibratoFraction 16
+row 0803 .res 16
+bytes 0813 16 vibratoDepth 16
+row 0813 .res 16
+bytes 0823 16 vibratoValue 16
+row 0823 .res 16
+eol 0823 sign and size
+bytes 0833 16 tremoloPhase 16
+row 0833 .res 16
+bytes 0843 16 tremoloRate 16
+row 0843 .res 16
+bytes 0853 16 tremoloFraction 16
+row 0853 .res 16
+bytes 0863 16 tremoloDepth 16
+row 0863 .res 16
+bytes 0873 16 tremoloValue 16
+row 0873 .res 16
+bytes 0883 16 modulation 16
+row 0883 .res 16
+eol 0883 strength of vibrato and tremolo, 0: none
+bytes 0893 16 tuning 16
+row 0893 .res 16
+eol 0893 factor for the pitch of the sample
+bytes 08A3 16 tuningFraction 16
+row 08A3 .res 16
+bytes 08B3 16 noteVolume 16
+row 08B3 .res 16
+eol 08B3 of note, track and song or effects together
+bytes 08C3 2 mainVolume 2
+row 08C3 .res 2
+bytes 08C5 1 echoRight 1
+row 08C5 .res 1
+bytes 08C6 1 echoLeft 1
+row 08C6 .res 1
+bytes 08C7 1 echoFilter 1
+row 08C7 .res 1
+bytes 08C8 1 echoFeedback 1
+row 08C8 .res 1
+bytes 08C9 1 echoDelay 1
+row 08C9 .res 1
+eol 08C9 used when the next song starts
+bytes 08CA 1 fadeLevel 1
+row 08CA .res 1
+bytes 08CB 1 fadeStep 1
+row 08CB .res 1
+bytes 08CC 1 songVolume 1
+row 08CC .res 1
+bytes 08CD 1 effectVolume 1
+row 08CD .res 1
+bytes 08CE 2 flagRegister 2
+row 08CE .res 2
+eol 08CE value of DSP register FLG without the echo bit
+bytes 08D0 1 doubleSpeed 1
+row 08D0 .res 1
+eol 08D0 0 or $FF
+bytes 08D1 1 effectNumber 1
+row 08D1 .res 1
+bytes 08D2 256 sampleInfo 256
+row 08D2 .res 256
+eol 08D2 for each slot: two envelope bytes, tuning, tuning fraction
+
+bytes 3C10 10 Drum_Notes 10
+bytes 3C1A 9 Drum_PitchLow 9
+bytes 3C23 9 Drum_PitchHigh 9
+bytes 3C2C 9 Drum_Pan 9
+bytes 3C35 9 Drum_Samples 9
+bytes 3FDD 32 Echo_Filters 8
+bytes 4323 8 Dsp_VoiceStart 8
+bytes 432B 23 Dsp_GlobalStart 2
+bytes 4342 16 Voice_Bits 8
+bytes 4352 16 Voice_Masks 8
+bytes 4362 12 Pitch_Low 12
+bytes 436E 12 Pitch_High 12
+bytes 437A 128 Wave_Sine 16
+bytes 09D2 11150 Effect_Table 16
+
+label 0300 Driver_Start
+local 0308 clearPage
+local 030E resetTracks
+local 031C resetVoices
+local 0367 waitKeyOff
+local 0372 waitHost
+local 0377 waitHost2
+label 0385 Main_Answer
+label 0388 Main_Loop
+local 0398 songTick
+local 039F effectTimer
+local 03A6 hostCommand
+label 03FA Command_PlaySong
+label 0406 Command_StopSong
+label 040C Command_FadeTime
+label 0419 Command_FadeOut
+label 0420 Command_PlaySongFadeIn
+label 042C Command_ReadPosition
+label 0435 Command_MainVolume
+label 0440 Command_SongVolume
+label 0448 Command_EffectVolume
+label 0450 Command_Mono
+label 0457 Command_ReadMono
+label 045E Command_TrackVolume
+label 046B Command_EffectTrackVolume
+label 047C Command_ResetDsp
+label 0482 Command_ReadState
+label 0488 Command_KeyMask
+label 048E Command_SampleAddress
+label 0495 Command_SampleSlot
+label 049E Command_DoubleSpeed
+label 04A9 Command_LoadSample
+label 04B2 Command_DeclareSample
+label 04B8 Sample_ReadHead
+local 0511 waitHost
+label 0517 Sample_ReadByte
+local 0518 waitHost
+label 0527 Command_ReadKeyed
+label 052D Command_EchoFilter
+label 0538 Command_EchoFeedback
+label 0545 Command_EchoVolume
+label 054D Command_ReadAddress
+label 0554 Command_StreamAddress
+label 055E Command_StreamChunk
+local 0563 waitHost
+local 056B nextPair
+local 0576 sameCount
+local 0585 low
+local 058E taken
+label 0595 Command_StreamWord
+label 05B3 Command_Upload
+label 05BA Upload_Receive
+local 05BC waitHost
+local 05C4 nextPair
+local 05C7 waitPair
+local 05CF sameCount
+local 05DE low
+local 05E7 taken
+label 05EE Host_Answer
+local 05F4 waitPort2
+local 05F8 waitPort3
+label 3560 Song_Start
+local 3578 nextVoice
+local 358C unused
+local 3596 nextTrack
+local 35C6 tracksReady
+label 35FB Song_Tick
+local 35FD nextTrack
+local 3614 countWait
+local 3636 next
+label 3645 Song_Stop
+local 3667 nextTrack
+local 3676 clear
+label 3691 Track_NextEvent
+local 36C7 shortOrCommand
+local 36CF shortNote
+local 36F5 play
+local 3710 key
+local 3716 setTimes
+local 3721 drum
+local 3726 findDrum
+local 3733 drumFound
+local 3753 done
+local 3754 command
+label 375D Event_Modulation
+local 376D store
+label 3776 Event_Volume
+label 3785 Event_Pan
+label 3791 Event_Wait
+label 379A Event_Tempo
+label 37AE Event_Bend
+label 37BA Event_Instrument
+local 37CD done
+label 37D2 Event_Loop
+local 37E5 keepPlace
+local 380D done
+label 3813 Event_Again
+local 3828 level
+local 383E firstTime
+local 3843 goBack
+local 3865 goOn
+label 386B Event_UnusedReturn
+label 386C Event_PatternEnd
+local 389B anyActive
+local 38AB release
+local 38B6 ended
+local 38B7 nextPattern
+label 38BD Event_End
+label 38D8 Event_More
+label 38E0 Event_EchoDelay
+label 38EB Event_EchoFeedback
+label 38FB Event_EchoFilter
+label 390B Event_EchoOn
+local 3919 song
+local 391D set
+label 3925 Event_EchoOff
+local 3933 song
+local 3937 set
+label 393F Event_Nothing5
+label 3945 Event_Nothing6
+label 394B Event_Nothing7
+label 3951 Event_Attack
+label 3965 Event_Decay
+label 397F Event_SustainLevel
+label 399A Event_SustainRate
+label 39B3 Event_UnusedGain
+label 39C2 Event_EnvelopeRegister
+local 39CE voice
+label 39D5 Event_EchoVolume
+label 39E6 Event_EchoVolumeRight
+label 39F8 Event_EchoVolumeLeft
+label 3A0A Echo_SetVolume
+label 3A18 Event_NoiseClock
+label 3A33 Event_NoiseOn
+local 3A41 song
+local 3A45 set
+label 3A4D Event_NoiseOff
+local 3A5B song
+local 3A5F set
+label 3A67 Event_ModulationOn
+local 3A75 song
+local 3A79 set
+label 3A81 Event_ModulationOff
+local 3A8F song
+local 3A93 set
+label 3A9B Event_TremoloDepth
+label 3AA6 Event_VibratoDepth
+label 3AB1 Event_TremoloRate
+label 3ABC Event_VibratoRate
+label 3AC7 Event_InvertLeft
+label 3AD3 Event_InvertRight
+label 3ADF Event_InvertNone
+label 3AED Event_EchoInvertLeft
+label 3AF5 Event_EchoInvertRight
+label 3AFD Event_EchoInvertNone
+label 3B07 Track_Advance
+local 3B0F again
+label 3B12 Track_ReadWait
+label 3B1A Track_Skip
+label 3B28 Track_ReadOrder
+local 3B29 next
+local 3B4B address
+label 3B59 Track_KeepNote
+label 3B74 Voice_KeyOn
+local 3B7F first
+local 3B8C second
+label 3B8F Voice_KeyOff
+label 3BC0 Event_Broken
+label 3C08 Event_MoreBroken
+label 3C3E Effect_Tick
+label 3C54 Echo_CountOff
+local 3C60 done
+label 3C61 Fade_Step
+local 3C7C in
+local 3C92 done
+label 3C93 Track_StepModulation
+local 3C95 nextTrack
+local 3C9D vibrato
+local 3CC6 negative
+local 3CC9 keep
+local 3CFA negative2
+local 3CFD keep2
+local 3D00 next
+label 3D04 Command_PlayEffect
+local 3D16 lowHalf
+local 3D28 tryNumber
+local 3D2C compare
+local 3D38 numberInUse
+local 3D41 numberFound
+local 3D55 nextVoice
+local 3D69 takeVoice
+local 3DB2 started
+label 3DC4 Effect_Update
+local 3DCD some
+local 3DD2 nextTrack
+local 3DE1 countWait
+local 3DFC findVoice
+local 3E04 nextVoice
+local 3E09 freeNumber
+local 3E17 nextFree
+local 3E1A stillPlays
+local 3E1B next
+local 3E2B done
+label 3E2C Voice_SetNoiseAndModulation
+label 3E33 Command_StopEffects
+local 3E35 nextTrack
+local 3E41 next
+label 3E57 Command_StopEffect
+label 3E78 Effect_StopOnVoices
+local 3E82 nextVoice
+local 3E8F nextTrack
+local 3EA9 next
+local 3EAE voiceDone
+local 3EBD done
+label 3EBE Effect_EndTrack
+local 3EEE songVoice
+local 3EFA clear
+label 3F08 Voice_SendKeys
+local 3F13 wait
+local 3F15 on
+local 3F21 wait2
+local 3F29 clear
+label 3F30 Track_Reset
+label 3F90 Voice_SetModulation
+label 3F9C Voice_SetEcho
+label 3FA8 Voice_SetNoise
+label 3FB4 Dsp_SetMainVolume
+label 3FC2 Echo_SetFilter
+local 3FCB next
+label 3FFD Track_NoteVolume
+local 4007 volumeKnown
+label 4018 Voice_SetVolumes
+local 401A nextTrack
+local 4023 active
+local 402C sounds
+local 403B effect
+local 4040 tremolo
+local 4060 louder
+local 4068 changed
+local 406A panning
+local 4083 middle
+local 408A invert
+local 4098 invertRight
+local 40A3 register
+local 40AE songVoice
+local 40B0 send
+local 40BA next
+local 40C2 echo
+local 40D3 sendRight
+local 40E9 sendLeft
+label 40EF Voice_SetPitches
+local 40F1 nextTrack
+local 40FA active
+local 4103 bend
+local 4116 bent
+local 4128 multiply
+local 413C double
+local 4145 vibrato
+local 417A lower
+local 4187 next
+local 418F send
+local 4193 nextVoice
+local 41A1 songTrack
+local 41A7 sendPitch
+local 41B3 voiceDone
+label 41BF Track_NotePitch
+local 41D6 halve
+local 41DE tune
+label 420F Voice_SetInstrument
+local 4219 voice
+label 4242 Dsp_Reset
+local 424E nextGlobal
+local 4260 echoOff
+local 426E nextVoice
+local 4270 nextRegister
+local 4290 wait
+label 42C4 Echo_Start
+local 42F3 buffer
+local 4307 nextPage
+local 430B clear
+
+cmt 0300 Entry after the upload. Clears the direct page and all tracks, greets the main CPU ($AB, $CD) and waits for
+cmt 0300 $67, $89.
+cmt 0385 End of most commands: tells the main CPU that the command is done.
+cmt 0388 Three things in turn: ticks of the song (timer 0), 1/64 seconds (timer 1), a command of the main CPU. A
+cmt 0388 command is a number from 1 to COMMANDS in ports 2 and 3 alike, its parameters are in ports 0 and 1.
+cmt 03FA $02: song in memory from its start, at full level.
+cmt 0406 $03
+cmt 040C $0A: port 0 = time of a fade in 1/64 seconds. With 1 the step is 0 and a fade never ends.
+cmt 0419 $06: the song gets softer and stops at the end.
+cmt 0420 $07: like $02, from silence to full level.
+cmt 042C $08: patterns that track 0 has begun, and the held voices, in ports 0 and 1.
+cmt 0435 $09: port 0 = 0-127, for the sound chip.
+cmt 0440 $0B: port 0 = volume of the song, for notes from now on.
+cmt 0448 $0C: the same for effects.
+cmt 0450 $0D: port 0, bit 0 = mono: no pan, no inverted voices.
+cmt 0457 $18: port 0 gets what $0D has set.
+cmt 045E $1A: port 0 = volume, port 1 = track of the song. This one ends without an answer.
+cmt 046B $1B: the same for a track of the effects.
+cmt 047C $0E
+cmt 0482 $0F: port 0 gets state.
+cmt 0488 $10: port 0 = song tracks that may key a voice, one bit each.
+cmt 048E $11: ports 0 and 1 = place for the next sample.
+cmt 0495 $13: port 0 = slot 0-63 for the next sample.
+cmt 049E $15: twice as many ticks, or no longer.
+cmt 04A9 $14: a sample, head and blocks.
+cmt 04B2 $1D: the head of a sample; its blocks come with $16 and $17.
+cmt 04B8 Takes the 8 bytes of a head in ports 0 and 2: length, loop point, two envelope bytes, tuning. Enters the
+cmt 04B8 sample in the directory at sampleSlot and moves sampleSlot and sampleEnd on. Waits for $FF in port 2.
+cmt 0517 A = byte Y (8-1) of the head; Y = the next.
+cmt 0527 $1E: port 0 gets the held voices.
+cmt 052D $1F: port 0 = set of filter values 0-3.
+cmt 0538 $20: port 0 = echo feedback, signed.
+cmt 0545 $21: port 0 = echo volume of both sides.
+cmt 054D $12: ports 0 and 1 get the place behind the last sample.
+cmt 0554 $16: ports 0 and 1 = place for the bytes of $17 and $1C.
+cmt 055E $17: bytes for streamPtr, as $01.
+cmt 0595 $1C: ports 0 and 1 = two bytes for streamPtr. The main CPU does not use it.
+cmt 05B3 $01: ports 0 and 1 = place for the bytes that follow.
+cmt 05BA Takes bytes for uploadPtr, two at a time in ports 0 and 1. Port 2 counts 0, 2, ... $7E, 0; the answer is the
+cmt 05BA same with bit 7. $FF in port 3 ends it.
+cmt 05EE Tells the main CPU that the command is done, or that data may come, and waits until it has seen that ($CD,
+cmt 05EE $EF, then 0, 0). Changes A.
+cmt 3560 Reads the head of the song: tracks, tempo, echo; the first pattern of each track. Tracks whose voice an effect
+cmt 3560 has stay marked.
+cmt 35FB One tick of the song: releases notes whose time is over, reads events that are due, sends the new values to
+cmt 35FB the sound chip.
+cmt 3645 Ends the song and its fade; the effects go on.
+cmt 3691 Reads events of track X until one has to be waited for. X = 0-7: song, 8-15: effects. Events:
+cmt 3691 docs/formats/sound.md.
+cmt 375D $F0. All events from here to Track_Advance find X on the stack.
+cmt 3776 $F1
+cmt 3785 $F2
+cmt 3791 $F3
+cmt 379A $F4: for the song this is the time of a tick, in an effect too.
+cmt 37AE $F6
+cmt 37BA $F7. A song track whose voice an effect has keeps the number for later.
+cmt 37D2 $FB: keeps the place behind it, for `again`. Two levels.
+cmt 3813 $FC, n: goes back to the last `loop` until the part has been played n times, 0: without end.
+cmt 386B Nothing reaches this.
+cmt 386C $FD: goes to the next pattern of the track's list. The list ends with $FF.
+cmt 38BD $FE
+cmt 38D8 $FF, number, value. All of them take three bytes, whether they use the value or not.
+cmt 38E0 $FF $00
+cmt 38EB $FF $01
+cmt 38FB $FF $02
+cmt 390B $FF $03
+cmt 3925 $FF $04
+cmt 393F $FF $05
+cmt 3945 $FF $06
+cmt 394B $FF $07
+cmt 3951 $FF $08
+cmt 3965 $FF $09
+cmt 397F $FF $0A
+cmt 399A $FF $0B
+cmt 39B3 $FF $0C: nothing reads the value.
+cmt 39C2 product = value of the event, DSPADDR = first envelope register of the voice.
+cmt 39D5 $FF $0D
+cmt 39E6 $FF $0E
+cmt 39F8 $FF $0F
+cmt 3A0A A = echo volume 0-127, of which the main volume takes its part.
+cmt 3A18 $FF $10
+cmt 3A33 $FF $11
+cmt 3A4D $FF $12
+cmt 3A67 $FF $13
+cmt 3A81 $FF $14
+cmt 3A9B $FF $15
+cmt 3AA6 $FF $16
+cmt 3AB1 $FF $17
+cmt 3ABC $FF $18
+cmt 3AC7 $FF $19
+cmt 3AD3 $FF $1A
+cmt 3ADF $FF $1B
+cmt 3AED $FF $1C
+cmt 3AF5 $FF $1D
+cmt 3AFD $FF $1E
+cmt 3B07 Moves track X on by A bytes; reads the next event when it is due at once.
+cmt 3B12 waitTicks = first byte behind the event, A = second.
+cmt 3B1A Moves track X on by A bytes from trackPtr.
+cmt 3B28 Reads the list of patterns of track X at tmp: bytes with bit 7 set the transposition, then comes the offset of
+cmt 3B28 a pattern, high byte first. Keeps Y.
+cmt 3B59 Keeps the last note of track X for the short form.
+cmt 3B74 Notes that voice X is to be keyed, unless keyMask forbids it (song tracks only).
+cmt 3B8F Notes that voice X is to be released.
+cmt 3BC0 $F5, $F8-$FA: X is still on the stack and holds the offset of the handler, so this would damage another track.
+cmt 3BC0 No song has them.
+cmt 3C08 $FF $1F: the same fault.
+cmt 3C10 Drums: a track that begins with the bit DRUMS plays these notes with their own pitch, pan and sample. The main
+cmt 3C10 CPU has a copy of the table (80:9A34).
+cmt 3C3E Every 1/64 second: fade, vibrato and tremolo of all tracks, events of the effects.
+cmt 3C54 The echo of an effect that is over is switched off some steps later.
+cmt 3C61 fadeLevel goes up or down by fadeStep. At 0 the song stops.
+cmt 3C93 Moves the sine waves of vibrato and tremolo, for tracks with modulation.
+cmt 3D04 $04: port 0 = effect. Every effect names the voices it takes; other effects on them end, song tracks fall
+cmt 3D04 silent meanwhile.
+cmt 3DC4 Reads the events of the effects that are due. An effect that is over gives its voice back.
+cmt 3E2C Both registers after songVoices has changed.
+cmt 3E33 $05
+cmt 3E57 $19: port 0 = effect; ends whatever plays on its voices. A number above 127 ends that of effect number - 128:
+cmt 3E57 the carry of the doubling is lost.
+cmt 3E78 Ends the effects on the voices that the effect at trackPtr names, with all their other voices.
+cmt 3EBE Gives the voice of effect track X back to the song.
+cmt 3F08 Sends keyOff and keyOn to the sound chip and clears them.
+cmt 3F30 Start values of track X.
+cmt 3FB4 Both sides alike.
+cmt 3FC2 One of four sets of eight values for the echo.
+cmt 3FFD noteVolume = velocity * volume of the track * volume of song or effects, each doubled plus one.
+cmt 4018 Volume left and right of all voices: noteVolume, fade (song only), tremolo, pan. Then the echo volume.
+cmt 40EF Pitch of all voices with bend and vibrato, then the registers.
+cmt 41BF Pitch of the note of track X: frequency of the half tone in octave 8, halved for each octave below, times the
+cmt 41BF tuning of the sample.
+cmt 420F Sets sample A for track X: the registers for sample and envelope, and the tuning.
+cmt 4242 Silence, start values of all registers, echo off; waits 0.24 seconds for the end of an old echo.
+cmt 42C4 Sets the echo buffer below $10000 by echoDelay, clears it and switches the echo on. 0: no echo.
+cmt 4323 Registers of a voice
+cmt 432B Global registers: number, value; $FF ends the list
+cmt 4362 Pitch of the half tones from c in octave 8, for a sample with tuning 1
+cmt 437A Half a wave
+cmt 09D2 For each effect the distance from here to it. Then the effects.
+
+imm 035F DSP_KOF
+imm 03AE COMMANDS+1
+imm 046E SONG_TRACKS
+imm 050E SAMPLE_INFO_SIZE
+imm 053D DSP_EFB
+imm 356E <SONG_VOICES
+imm 3571 >SONG_VOICES
+imm 357A TAKEN
+imm 3586 ACTIVE
+imm 358E SONG_TRACKS
+imm 35AC >SONG
+imm 35BF SONG_TRACKS
+imm 35F5 1<<SONG_PLAYS
+imm 35FF ACTIVE
+imm 360D TAKEN
+imm 361F TAKEN
+imm 3647 <~(1<<SONG_PLAYS|1<<FADES_OUT|1<<FADES_IN)
+imm 3669 ACTIVE
+imm 366F TAKEN
+imm 3678 TAKEN
+imm 3689 FLG_ECHO_OFF
+imm 368B DSP_FLG
+imm 36F7 TAKEN
+imm 37C3 TAKEN
+imm 3802 LOOP_NEW
+imm 382B LOOP_FOREVER
+imm 382F LOOP_NEW
+imm 3893 <~ACTIVE
+imm 38A1 ACTIVE
+imm 38A7 <~(1<<SONG_PLAYS)
+imm 38AD TAKEN
+imm 38F1 DSP_EFB
+imm 390F SONG_TRACKS
+imm 3929 SONG_TRACKS
+imm 39C7 SONG_TRACKS
+imm 39CC SONG_TRACKS
+imm 39D0 DSP_ADSR1
+imm 3A29 DSP_FLG
+imm 3A37 SONG_TRACKS
+imm 3A51 SONG_TRACKS
+imm 3A6B SONG_TRACKS
+imm 3A85 SONG_TRACKS
+imm 3ACA INVERT_LEFT
+imm 3AD6 INVERT_RIGHT
+imm 3AE3 <~(INVERT_LEFT|INVERT_RIGHT)
+imm 3B4C >SONG
+imm 3B79 SONG_TRACKS
+imm 3B86 SONG_TRACKS
+imm 3C93 TRACKS-1
+imm 3D0A <Effect_Table
+imm 3D0D >Effect_Table
+imm 3D1A <Effect_Table
+imm 3D21 >Effect_Table
+imm 3D3D EFFECT_NUMBERS
+imm 3D5C TAKEN
+imm 3D62 ACTIVE
+imm 3D9B SONG_TRACKS
+imm 3DBB 1<<EFFECT_PLAYS
+imm 3DC6 1<<EFFECT_PLAYS
+imm 3DD0 SONG_TRACKS
+imm 3DEA ACTIVE
+imm 3E1C TRACKS
+imm 3E33 SONG_TRACKS
+imm 3E37 ACTIVE
+imm 3E42 TRACKS
+imm 3E4C <~(1<<EFFECT_PLAYS)
+imm 3E57 <Effect_Table
+imm 3E5A >Effect_Table
+imm 3E64 <Effect_Table
+imm 3E6B >Effect_Table
+imm 3E8D SONG_TRACKS
+imm 3E91 ACTIVE
+imm 3EAA TRACKS
+imm 3EE9 <~(1<<EFFECT_PLAYS)
+imm 3EF0 ACTIVE
+imm 3EFC <~TAKEN
+imm 3F0C DSP_KOF
+imm 3F19 DSP_KOF
+imm 3F23 DSP_KON
+imm 3F96 DSP_PMON
+imm 3FA2 DSP_EON
+imm 3FAE DSP_NON
+imm 3FB7 DSP_MVOLR
+imm 3FBC DSP_MVOLL
+imm 4000 SONG_TRACKS
+imm 401C ACTIVE
+imm 4025 TAKEN
+imm 402C SONG_TRACKS
+imm 408F INVERT_LEFT
+imm 409A INVERT_RIGHT
+imm 40A3 SONG_TRACKS
+imm 40A9 SONG_TRACKS
+imm 40BB TRACKS
+imm 40D3 DSP_EVOLR
+imm 40E9 DSP_EVOLL
+imm 40F3 ACTIVE
+imm 40FC TAKEN
+imm 4188 TRACKS
+imm 4196 TAKEN
+imm 419C SONG_TRACKS
+imm 41A3 ACTIVE
+imm 41C7 12
+imm 4212 SONG_TRACKS
+imm 4217 SONG_TRACKS
+imm 421B DSP_SRCN
+imm 4246 DSP_FLG
+imm 4260 DSP_ESA
+imm 4266 DSP_EDL
+imm 429A DSP_FLG
+imm 429D FLG_ECHO_OFF
+imm 42C6 DSP_EON
+imm 42CB DSP_EVOLR
+imm 42D0 DSP_EVOLL
+imm 42D8 FLG_ECHO_OFF
+imm 42DA DSP_FLG
+imm 42DF DSP_EDL
+imm 42E7 DSP_ESA
+imm 431D DSP_FLG
+opnd 04DC 0 sampleInfo+1
+opnd 04E2 0 sampleInfo+2
+opnd 04E8 0 sampleInfo+3
+opnd 04ED 0 SAMPLE_DIRECTORY
+opnd 04F9 0 SAMPLE_DIRECTORY+1
+opnd 0506 0 SAMPLE_DIRECTORY+2
+opnd 050A 0 SAMPLE_DIRECTORY+3
+opnd 35CC 0 SONG_ECHO_DELAY
+opnd 35EA 0 SONG_DIVIDER
+opnd 37DB 0 loopOrderHigh+16
+opnd 381E 0 loopOrderHigh+16
+opnd 3D77 0 eventLow+8
+opnd 3D7F 0 eventHigh+8
+opnd 3D8A 0 Voice_Bits+8
+opnd 3D91 0 Voice_Masks+8
+opnd 3DF1 0 voiceEffect-8
+opnd 3DF7 0 voiceEffect-8
+opnd 3E95 0 a:voiceEffect-8
+opnd 3EA0 0 a:voiceEffect-8
+opnd 3EEE 0 trackFlags-8
+opnd 3EFA 0 trackFlags-8
+opnd 3EFE 0 trackFlags-8
+opnd 3F53 0 loopOrderHigh+16
+opnd 3F59 0 loopCount+16
+opnd 422E 0 sampleInfo+1
+opnd 4235 0 sampleInfo+2
+opnd 423B 0 sampleInfo+3
+
+eol 0322 for the first effect
+eol 0339 and all other variables of the direct page
+eol 0362 releases all voices
+eol 037C the IPL ROM shows, timers off
+eol 037F 125 / 8000 s = 1/64 s
+eol 0382 timer 1
+eol 03AE larger numbers: does what a tick does, by mistake
+eol 0396 double speed
+eol 03AC ports 2 and 3 must be alike
+eol 0412 256 / time
+eol 3580 $FF: not used
+eol 3584 bit 7: DRUMS
+eol 3594 X = track, Y = place in the head
+eol 35D2 the head has no field for these three
+eol 361F TAKEN means that the song may not touch the voice
+eol 3696 the note of a long event has no bit 7
+eol 36C0 note, length, gate, velocity
+eol 36FE gate 0: no new key, the note before goes on
+eol 3708 the note before is still held: only another note is keyed
+eol 3D48 number of voices
+eol 3E7D number of voices
+eol 3F04 in 1/64 s
+eol 4058 bit 7 of the wave: softer
+eol 4288 128 / 8000 s, 15 times
+eol 42F3 $10000 - delay * $800
