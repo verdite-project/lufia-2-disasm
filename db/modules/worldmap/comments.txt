@@ -1,6 +1,7 @@
-86:919E head The world map from the arrival on it until the party goes into a place, a fight or the menu; called by the loop of
-86:919E head the maps when nextMap is 0 or 1. In: nextX, nextY, arrival, travelKind, shipState. Leaves through World_EnterPlace
-86:919E head with the stack of its start. Called with jsl. Any widths. Does not return.
+86:919E head The world map from the arrival on it until the party goes into a place, fights and menu included; called by Field_Enter
+86:919E head when nextMap is 0 or 1. In: nextX, nextY, arrival, travelKind, shipState. Out: currentMap, nextX, nextY, arrival.
+86:919E head World_TestExits returns for it, with the stack of its start (worldStack). A lost fight jumps to Game_Restart.
+86:919E head Called with jsl. Any widths; keeps them and DB. Clobbers A, X, Y and in what it calls more of the direct page.
 86:91FE head Middle of a square of the world map in pixels. In: A = its number. Out: Y = 16 * A + 8. Clobbers A; returns with
 86:91FE head 8-bit A. Called with jsr. Needs 16-bit index. Clobbers A, Y; keeps X.
 86:920E head Starts the world map at a fixed place with a ship that can fly. Nothing calls it. Reached by a jump. Any widths. Does

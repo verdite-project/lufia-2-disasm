@@ -156,7 +156,7 @@ python tools/build.py --build-dir build/x --mod --assets DIR --expand 0x300000 -
 
 ## The world map
 
-`World_Enter` (`86:919E`) runs it, a loop of its own until the party goes into a place, a fight or the menu. The picture is mode 7: one background of 1,024 x 1,024 pixels, over which the game lays the 64 x 64 squares around the party.
+`World_Enter` (`86:919E`) runs it, a loop of its own until the party goes into a place; fights and the menu are called from it. The picture is mode 7: one background of 1,024 x 1,024 pixels, over which the game lays the 64 x 64 squares around the party.
 
 `World_Records` (`86:CE32`) has three rows of 18 bytes: the world map, the bottom of the sea, and the world map in other colours for scenes.
 

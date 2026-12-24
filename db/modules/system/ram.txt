@@ -27,7 +27,7 @@
 7E:0081 1 hdmaOn             note=channels of HDMA for the NMI to start
 7E:0520 1 softResetOn        note=not 0: L, R, Start and Select together start the game anew
 7E:0558 1 randomSeed
-7E:055A 4 repeatClock        note=for each pad, frames until held buttons count again
+7E:055A 4 padRepeatClock        note=for each pad, frames until held buttons count again
 7E:055E 4 padBefore          note=for each pad, its buttons in the last frame
 7E:0565 1 printWidth         note=letters to a line
 7E:0566 1 printLeft

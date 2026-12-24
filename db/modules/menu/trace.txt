@@ -1,4 +1,4 @@
-# Text_Print takes the address of a text in Y; the bank is set by the caller long before.
+# Print_Text takes the address of a text in Y; the bank is set by the caller long before.
 ptrarg 80:8878 Y bank=$5F
 # Tables given as an address: places of the heroes, HDMA tables, pictures of the sprites; bases of offsets in two tables of codec stats and text
 ptrimm 82:9AE4 bank=8E

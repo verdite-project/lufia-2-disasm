@@ -30,8 +30,8 @@
 80:82C7 head widths. Clobbers A.
 80:82E7 head Fills randomNumbers from a start value: each number is the difference of the two before it, and they are written
 80:82E7 head 21 places apart. Then it mixes them three times. The same value gives the same numbers, by which the saved games
-80:82E7 head are read. In: randomSeed. Keeps the widths and $00. Called with jsl. Any widths, D = 0, DB with work RAM.
-80:82E7 head Clobbers A, X, Y.
+80:82E7 head are read. In: randomSeed, which is changed. Keeps the widths and $00. Called with jsl. Any widths, D = 0, DB with
+80:82E7 head work RAM. Clobbers A, X, Y.
 80:832D head New numbers from the old ones, an additive generator with exclusive or: number n and the one 31 places on, from
 80:832D head the 25th on the one 24 places before. Called with jsr. Needs 8-bit A and index, DB with work RAM. Clobbers A, X.
 80:834C head In: $4E a word, $50 a byte. Out: $51-$53 the product. Keeps A, X and the widths. Called with jsl. Any widths, D
