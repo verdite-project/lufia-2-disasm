@@ -1,0 +1,16 @@
+# db/assets/cave.txt -- the tables of the Ancient Cave, rebuilt by tools/formats/cave/cli.py from assets/cave/ (docs/formats/cave.md).
+!build {python} tools/formats/cave/cli.py build --build-dir {build}
+
+83:9F49  +$6  {build}/assets/cave/tileset_metatiles.bin
+83:9F4F  +$A  {build}/assets/cave/tens.bin
+83:9F59  +$6  {build}/assets/cave/tileset_patterns.bin
+83:9F5F  +$6  {build}/assets/cave/tileset_tiles.bin
+83:9F65  +$6  {build}/assets/cave/tileset_song.bin
+91:FFCA  +$12  {build}/assets/cave/treasure.bin
+91:FFDC  +$12  {build}/assets/cave/common.bin
+93:D59B  +$100  {build}/assets/cave/near.bin
+93:D69B  +$EC  {build}/assets/cave/patterns.bin
+94:D95C  +$CA  {build}/assets/cave/monsters.bin
+94:DDF6  +$C0  {build}/assets/cave/looks.bin
+94:EEA0  +$52  {build}/assets/cave/kept.bin
+94:F13D  +$3E  {build}/assets/cave/rare.bin

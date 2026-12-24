@@ -23,13 +23,4 @@
 7F:D2A3 1 savedThread
 7F:D466 $80 logicCalls      note=ten bytes for each call: depth * 16 + thread, 0: free; place behind it (3), four arguments, tested, answer
 7F:D4E6 8 callDepth
-7E:008F 2 tileX              in=80:CBAE-80:EF2F note=a square of the map, for the routines that look at the map
-7E:0091 2 tileY              in=80:CBAE-80:EF2F
-7E:009F 1 boundLeft          in=80:CBAE-80:EA5B note=answer of Logic_GetArea
-7E:00A0 1 boundTop           in=80:CBAE-80:EA5B
-7E:00A1 1 boundRight         in=80:CBAE-80:EA5B
-7E:00A2 1 boundBottom        in=80:CBAE-80:EA5B
-7E:00A7 2 slot               in=80:CBAE-80:EA5B note=the thread, or a person; slot2 and slot3 are its double and triple
-7E:00A9 2 slot2              in=80:CBAE-80:EA5B
-7E:00AB 2 slot3              in=80:CBAE-80:EA5B
 7E:00AE 1 testBits           in=80:E177-80:E4A1 note=bits of attributeMap that count

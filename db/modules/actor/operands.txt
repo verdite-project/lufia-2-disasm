@@ -1,0 +1,30 @@
+# The index does not begin at 0: effects are figures 40 to 71, kinds of metatiles begin at $10, a queue counts down to 2.
+83:A2F5 .loword(drawKeys)-2
+83:A2FF .loword(drawSlots)-2
+83:A357 effectShares-$28
+83:EA2A kindTraits2-$10
+83:EBBA kindTraits-$10
+83:EBC0 kindTraits2-$10
+# Places in the programs count from the start of each file, the bank stands beside.
+83:CA89 .loword(EffectPrograms)
+83:E008 .loword(EffectPrograms)
+83:E011 ^EffectPrograms
+83:ED3E .loword(EffectPrograms)
+83:F15B .loword(EffectPrograms)
+83:D406 .loword(MotionPrograms)
+83:D40F ^MotionPrograms
+83:D61D .loword(MotionPrograms)
+83:D86C .loword(MotionPrograms)
+83:D1DD .loword(BehaviourPrograms)
+83:D216 .loword(BehaviourPrograms)
+83:D2AA .loword(BehaviourPrograms)
+83:D2BA .loword(BehaviourPrograms)
+83:D336 .loword(BehaviourPrograms)
+83:D427 .loword(BehaviourPrograms)
+83:D430 ^BehaviourPrograms
+83:A9FD ^LookTable
+# Columns of a table
+83:ECB4 EffectPictures+2
+83:ECBF EffectPictures+3
+# The way back of the hook, effect $32
+83:CA84 EffectPrograms+$64

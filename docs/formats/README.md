@@ -14,6 +14,9 @@ back into the bytes of the ROM. The build uses the files; without a change it gi
 | `backdrops` | the backgrounds of the fights | [backdrops.md](backdrops.md) |
 | `logic` | the programs of the map logic: switches, doors, pillars, traps | [../map-logic.md](../map-logic.md) |
 | `stats` | enemies, groups, items, spells, IP skills, capsule monsters, growth, shops, and the scripts of the fights | [stats.md](stats.md) |
+| `moves` | the programs of motions, effects and behaviours: what moves on a map | [moves.md](moves.md) |
+| `sprites` | pictures of persons, monsters and effects on maps as PNG, looks, palettes | [sprites.md](sprites.md) |
+| `cave` | chests, monsters, tilesets and patterns of the Ancient Cave | [cave.md](cave.md) |
 
 ```
 python tools/formats/<codec>/cli.py extract     ROM -> assets/<codec>/

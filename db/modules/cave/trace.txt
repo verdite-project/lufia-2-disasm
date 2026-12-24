@@ -1,0 +1,5 @@
+# Records and palettes of the tilesets
+ptrfield 83:9F73 ptr24 stride=3 count=4
+ptrfield 83:9F85 ptr24 stride=3 count=12
+# Two of the tilesets have a palette animation, a place in bank $A1
+ptrfield 83:9F6D ptr16 bank=A1 stride=2 count=2

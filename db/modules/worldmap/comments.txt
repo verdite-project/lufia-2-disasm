@@ -32,8 +32,8 @@
 86:966C head Subtracts one colour from a row of colours, each part down to 0. In: X = offset of the first colour in bank $7E,
 86:966C head $15 = the colour, $26 = how many. Out: the differences in dimmedColors, at the same offset from $0320. Called with
 86:966C head jsr. Needs 8-bit A and 16-bit index. Clobbers A, X, $00-$01, $04-$07, $26; keeps Y.
-86:96BC head With developerMode on, on the middle of a square: A and B together bring the flying ship, select forces a fight,
-86:96BC head start takes the sprites off and holds until it is pressed again. Nothing sets developerMode. Called with jsr. Needs
+86:96BC head With debugMode on, on the middle of a square: A and B together bring the flying ship, select forces a fight,
+86:96BC head start takes the sprites off and holds until it is pressed again. Nothing sets debugMode. Called with jsr. Needs
 86:96BC head 8-bit A and 16-bit index. Clobbers A, X, Y, $4B and in what it calls more of the direct page.
 86:973C head Called with jsr. Any widths. Keeps A, X, Y.
 86:973D head Called with jsr. Any widths. Keeps A, X, Y.

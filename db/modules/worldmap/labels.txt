@@ -59,7 +59,7 @@
 86:9F5C routine Ship_TakeOffFromWater
 86:9F63 entry Ship_Rise
 86:A03B routine Colors_StepTowards
-86:A0A2 routine Colors_Send
+86:A0A2 routine World_SendColors
 86:A0B9 routine Ship_LandOnGround
 86:A0C6 routine Ship_LandOnWater
 86:A0D6 entry Ship_Land
@@ -517,8 +517,8 @@
 86:E423 routine Sprite_KeepOam
 86:E430 routine Sprite_FindTiles
 86:E479 routine Sprite_Put32
-86:E4E7 routine Sprite_Put16
-86:E555 routine Sprite_Put16x32
+86:E4E7 routine Scene_PutSprite16
+86:E555 routine Scene_PutSprite16x32
 86:E5BB routine Sprite_PutHighBits
 86:E5DA table Oam_HighRoutines
 86:E5E2 routine Oam_SetHigh0

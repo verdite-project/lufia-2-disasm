@@ -1,0 +1,43 @@
+# The Ancient Cave (docs/cave.md)
+7E:0B75 1 caveDeepest        note=the deepest floor that the party has seen, for the page of the saves
+7F:E696 1 caveFloor          note=the floor that comes next; 0: not in the cave
+7F:E697 1 floorTileset       note=0 to 2
+7F:E698 1 floorUnused
+7F:E699 2 floorPatterns      note=block of the archive with the patterns
+7F:E69B 2 floorMetatiles
+7F:E6A5 3 floorRecord        note=record of the tileset, far address
+7F:E6A8 1 blockCell          note=cell in which a chest or an enemy is put
+7F:E6A9 1 arrivalX           note=where the party arrives; first a cell of roomGrid
+7F:E6AA 1 arrivalY
+7F:E6AB 1 stairsX
+7F:E6AC 1 stairsY
+7F:E6AD 1 healX              note=square that heals; $FF: none
+7F:E6AE 1 healY
+7F:E6AF 2 roomCellCount
+7F:E6B1 32 floorEnemyX
+7F:E6D1 32 floorEnemyY
+7F:E6F1 64 passageCells      note=upper cell of each way between two rooms; 0 taken away, $FF the end
+7F:E731 2 floorEnemyCount
+7F:E733 1 floorChestsOpen    note=one bit for each chest of the floor
+7F:E734 2 floorChestCount
+7F:E736 8 floorChestX
+7F:E73E 8 floorChestY
+7F:E746 16 chestContents     note=words: bits 0-8 the thing, 14 it may be kept, 15 a spell, 9 a treasure of Iris
+7F:E759 1 caveLost
+7F:E75A 1 caveDataShown      note=for the makers: the numbers of the floor are on the screen
+7F:E75B 1 caveKeyGiven       note=1 the thing for the way out lies in a chest of this floor, $FF the party has it
+7F:E75D 1 irisChest          note=bit 7: the first chest of the floor has a treasure of Iris
+7F:E75E 2 irisGiven          note=a bit for each of the nine treasures that lay on a floor
+7F:EA00 256 roomGrid         note=16 rows of 16 cells: number of the room, bits 6 and 7 marks
+7F:EB00 256 patternGrid      note=number of the pattern of each cell; $1C: rock
+# Scratch cells
+7E:0022 1 patternNumber      in=83:9D88-83:9DE4
+7E:0024 1 blockColumns       in=83:91E7-83:9266,83:9CA0-83:9CCB
+7E:0025 1 blockRows          in=83:91E7-83:9266,83:9CA0-83:9CCB
+7E:0026 1 blockColumn        in=83:91E7-83:9266,83:9CA0-83:9CCB
+7E:0027 1 blockRow           in=83:91E7-83:9266,83:9CA0-83:9CCB
+7E:002A 1 roomNumber         in=83:9266-83:9284,83:9BDD-83:9CA0
+7E:002D 2 passageCount       in=83:9284-83:940C,83:9B62-83:9BDD,83:9D39-83:9D46
+# Random numbers (80:82C7): the cave depends on them
+7E:0521 55 randomNumbers    note=taken one after the other and mixed when all are used up
+7E:0559 1 randomPlace       note=which of them was taken last

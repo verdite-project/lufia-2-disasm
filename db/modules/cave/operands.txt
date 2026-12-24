@@ -1,0 +1,36 @@
+# Second bytes and columns of the tables; the word tables are read at an odd place.
+83:9F18 TilesetRecords+2
+83:9EFC TilesetPalettes+1
+83:91BF CaveCommonThings+1
+83:9D9A PatternRows+2
+83:9DA2 PatternRows+3
+83:91D4 KeptThings+1
+83:9166 CaveRareThings+1
+# The cells beside and above one of roomGrid
+83:92C0 .loword(roomGrid)-17
+83:9333 .loword(roomGrid)-17
+83:9343 .loword(roomGrid)-17
+83:95F2 .loword(roomGrid)-17
+83:92A1 .loword(roomGrid)-16
+83:933A .loword(roomGrid)-16
+83:9346 .loword(roomGrid)-16
+83:9354 .loword(roomGrid)-16
+83:9360 .loword(roomGrid)-16
+83:95D8 .loword(roomGrid)-16
+83:9B7F .loword(roomGrid)-16
+83:9C0C .loword(roomGrid)-16
+83:9C70 .loword(roomGrid)-16
+83:9C8E .loword(roomGrid)-16
+83:92A9 .loword(roomGrid)-15
+83:934D .loword(roomGrid)-15
+83:935D .loword(roomGrid)-15
+83:95C8 .loword(roomGrid)-15
+83:9297 .loword(roomGrid)-1
+83:92D1 .loword(roomGrid)-1
+83:92E3 .loword(roomGrid)-1
+83:932A .loword(roomGrid)-1
+83:95EA .loword(roomGrid)-1
+83:9BC1 .loword(roomGrid)-1
+83:9C43 .loword(roomGrid)-1
+83:9C6B .loword(roomGrid)-1
+83:9C89 .loword(roomGrid)-1

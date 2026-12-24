@@ -1,0 +1,9 @@
+# Columns of a table; the bank is 83
+83:C6D7 RingChanges+2
+83:C6DC RingChanges+3
+83:C6E1 RingChanges+4
+83:C477 .loword(RingToolItems)
+83:C47D .loword(RingToolItems)+1
+83:C613 .loword(RingToolKinds)
+83:C621 .loword(RingToolPictures)
+83:C628 .loword(RingToolFrames)
