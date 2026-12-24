@@ -89,7 +89,7 @@
 7E:1478 48 spriteTime          scope=menu note=frames that are left
 
 7E:14A9 2 cursorSprite         scope=menu note=sprite of the cursor that moves
-7E:14AB 1 padLow               scope=menu,title note=buttons for this frame, as in padPressedLow
+7E:14AB 1 padLow               scope=menu,title note=buttons for this frame, as in padFreshLow
 7E:14AC 1 padHigh              scope=menu,title
 7E:14AD 2 nameMapPlace         scope=menu
 7E:14AF 2 markedPlace          scope=menu note=place that A has marked; in a shop the choice above the list

@@ -17,8 +17,8 @@
 80:8F93 pre The same for bank $7F.
 81:F194 head The first byte of an item's record. Called with jsl. In: itemNumber. Out: A (8 bits) = the byte, itemRecord. Any
 81:F194 head widths. Clobbers X, Y and the upper byte of A; keeps DB and all flags, so the byte is not tested.
-81:F1AB head Puts the word at offset 7 of an item's record in its place in itemFields. Nothing calls it. In: itemNumber. Out:
-81:F1AB head itemRecord. Clobbers A, X, Y; keeps DB and all flags.
+81:F1AB head Puts the word at offset 7 of an item's record in its place in itemFields. In: itemNumber. Out: itemRecord. Called
+81:F1AB head with jsl. Any widths. Clobbers A, X, Y; keeps DB and all flags.
 81:F1C5 head Unpacks the record of an item (docs/formats/packing.md): the name to itemName, nine bytes that every record has to
 81:F1C5 head itemFields, and behind them 32 words of which the record holds only those whose bit in a mask is set. Called with jsl.
 81:F1C5 head In: itemNumber. Out: itemName, itemFields, itemRecord. Any widths. Clobbers A, X, Y, recordMask, maskBits; keeps DB

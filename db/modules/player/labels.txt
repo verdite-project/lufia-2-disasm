@@ -106,7 +106,7 @@
 84:862E local end
 84:863D local done
 84:863E routine ToolRing_SwapRings
-84:8652 local toTools
+84:8652 local toReset
 84:8657 local start
 84:8685 routine ToolRing_SetMosaic
 84:868C routine ToolRing_BlinkCursor

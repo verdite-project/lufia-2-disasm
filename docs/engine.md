@@ -49,8 +49,8 @@ There is no table of modes. Each part has a loop of its own and calls or jumps t
 `Vector_Nmi` (80:862D), once in each frame. No IRQ is ever asked for; COP and BRK start the game anew (`Vector_Cop`).
 
 1. Picture off, HDMA off if it was on.
-2. `Nmi_SendAndReadPads`: sprite table (`spritesAsked`) and colours (`colorsAsked`) by DMA channel 6, then the pads. Held buttons go to `padHeldLow`, new ones are added to `padPressedLow`; those in `repeatMaskLow` count again
-   after 16 frames and then every 4.
+2. `Nmi_SendAndReadPads`: sprite table (`spritesAsked`) and colours (`colorsAsked`) by DMA channel 6, then the pads. Held buttons go to `padHeldLow`. At each change the buttons that are *not* held
+   get their bits in `padFreshLow`: a button counts as new when it is held and has its bit there, and who takes it clears the bit. Held buttons in `repeatMaskLow` get theirs again after 16 frames and then every 4.
 3. The program at `nmiHook`, if `nmiHookBank` is not 0.
 4. The program at `nmiHook2`. Nothing ever sets it.
 5. If `copiesOn`: scroll registers from `bgScroll`, up to four prepared copies, tile maps, HDMA (`Nmi_ScrollAndCopy`).
