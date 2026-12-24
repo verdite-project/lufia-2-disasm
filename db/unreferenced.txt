@@ -39,7 +39,7 @@
 81:E38F code  Window_DrawPlain
 81:E40A code  Unused_FrameSecond
 81:E7A6 code  Unused_ClearArea
-81:F3E4 code  Spell_GetTargets
+81:F3E4 code  Spell_GetLearners
 81:F577 code  Gold_Add
 81:F59B code  Gold_Take
 81:F639 code  Hero_AddStatus
@@ -61,7 +61,7 @@
 85:B56E code  Script_CmdIfResult
 85:BEA6 code  Script_CmdMark5
 85:C07C code  Script_GetTargetValue
-85:C5B5 code  Description_Center
+85:C5B5 code  Description_FillLines
 85:CCE3 code  Action_ClearCopy
 85:CCF8 code  Results_Clear
 85:D828 code  Action_WouldDoYes

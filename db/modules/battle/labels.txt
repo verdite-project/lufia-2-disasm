@@ -689,7 +689,7 @@
 85:BE4C routine Script_CmdResults
 85:BE56 routine Script_CmdDropDead
 85:BE68 routine Script_CmdSameTargets
-85:BE7D routine Script_CmdNullify
+85:BE7D routine Script_CmdThrowBack
 85:BE96 routine Script_CmdMark52
 85:BEA6 routine Script_CmdMark5
 85:BEBF routine Script_CmdCastFree

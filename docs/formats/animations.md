@@ -17,8 +17,9 @@ python tools/game/pictureproof.py play                 changed animations in the
 gesture of hero n at a spell, `$93` that of a capsule monster. 95:8200 holds 25 words more, for the sprites that show a digit or a word over a fighter (command `numbers`): 10 to 19 are digits.
 Behind it lie the scripts. Commands name places by their address in the bank.
 
-A script runs as a **track** or as a **sprite**. A track has no picture: it starts others, loads pictures and colours, moves the layers and the fighters. A sprite belongs to the track or sprite that made it, takes over its four values
-and is drawn when a command has given it a picture. There can be 30 tracks and 64 sprites at a time; when none is free the game hangs. The animation is over when no track and no sprite is left.
+A script runs as a **track** or as a **sprite**. A track has no picture: it starts others, loads pictures and colours, moves the layers and the fighters. A sprite is made by a track or by another sprite and takes over
+its four values (not with `new_sprite_round`); some go with their track, the others stay where they were made. It is drawn when a command has given it a picture.
+There can be 30 tracks and 64 sprites at a time; when none is free the game hangs. The animation is over when no track and no sprite is left.
 
 Each frame, every track and sprite whose wait is over runs its commands up to the next `wait` or `end`. An angle is a byte, `$40` a quarter of a circle.
 
@@ -74,12 +75,12 @@ The list is written by `cli.py docs` from `tools/formats/animations/commands.txt
 | 19 | `next2` | 94 |  | the end of the second loop |
 | 1A | `next3` | 8 |  | the end of the third loop |
 | 1B | `next4` | 0 |  | the end of the fourth loop |
-| 20 | `picture n w w` | 146 |  | an own picture and map for the effect, two numbers of the table 85:EF53 (packed blocks; one that holds $FFFF: none). In front of them the mode of the layers; from 4 on it depends on the side of the target |
+| 20 | `picture n w w` | 146 |  | an own picture and map for the effect, two numbers of the table 85:EF53 (packed blocks; one that holds 0: none). In front of them the mode of the layers; from 4 on it depends on the side of the target |
 | 21 | `set_screen n n` | 16 |  | puts the second number into this byte of the values for the screen (7E:123C) |
 | 22 | `map_size n` | 68 |  | size and place of the map of layer 3 |
 | 23 | `nothing` | 0 |  | does nothing |
 | 27 | `unpack w w` | 90 |  | unpacks a block (number of the table 85:EF53) to this address. The bank is the byte in the cell $007E |
-| 28 | `colors_back n w` | 0 |  | the saved colours again, from this row on, so many words |
+| 28 | `colors_back n w` | 0 |  | the saved colours again, from this row on. The low byte of the word is the first colour in it, the high byte how many |
 | 2C | `colors n n n w` | 4 |  | loads colours: row, first colour, how many, and the palette of `colours/animations.gpl` |
 | 2D | `clear_map` | 28 |  | empties the map of the effect |
 | 2E | `clear_text` | 0 |  | empties the map of the text |
@@ -89,7 +90,7 @@ The list is written by `cli.py docs` from `tools/formats/animations/commands.txt
 | 34 | `place_back s s` | 24 |  | puts the layer of the background at x, y |
 | 50 | `copy_rect n n n n n n` | 26 |  | copies a rectangle from the map of the picture (7E:3800) into the map that is shown (7E:3000): column and row there, column and row here, width, height |
 | 51 | `set_light n s` | 302 |  | row of colours, light from -$40 (black) over 0 to $40 (white) |
-| 52 | `copy_rect_here n n` | 72 |  | copies a rectangle of the map to the place of this track; its size is in the values of the track |
+| 52 | `copy_rect_here n n` | 72 |  | copies a rectangle of the map to the place of this track; its size is that of the fighter for whom the track was started |
 | 53 | `nothing2` | 0 |  | does nothing |
 | 54 | `add_light n s` | 622 |  | row of colours, added to its light, which stays between -$40 and $40 |
 | 55 | `show_state` | 3 |  | draws the values of the party anew |
@@ -106,7 +107,7 @@ The list is written by `cli.py docs` from `tools/formats/animations/commands.txt
 | 62 | `enemy_mode n` | 4 |  | enemies in the map (1) or as sprites (2), and sends pictures and colours at once |
 | 63 | `skip n` | 0 |  | reads the byte and does nothing |
 | 64 | `mirror_enemy` | 2 |  | mirrors the picture of the enemy, or turns it back; nothing for the party |
-| 65 | `move s s` | 2 |  | moves the fighter by x, y: a hero's sprites, or the place of an enemy |
+| 65 | `move s s` | 2 |  | moves the fighter by x, y: a hero's sprites, or the place of an enemy. A hero's x is counted from the hero's y, a fault of the original |
 | 66 | `show n` | 2 |  | $80 shows the picture of the enemy or of the capsule monster, 0 hides it. Nothing for a hero |
 | 67 | `pose_if_well n` | 2 |  | as `pose`, but only if the hero is not dead, poisoned, paralyzed or asleep |
 | 68 | `mirror_capsule` | 2 |  | mirrors the picture of the capsule monster, or turns it back; nothing for others |
@@ -119,7 +120,7 @@ The list is written by `cli.py docs` from `tools/formats/animations/commands.txt
 | 80 | `turn_from_start n` | 0 |  | the angle becomes the one at the start plus this |
 | 81 | `turn s` | 152 |  | added to the angle |
 | 82 | `aim s s` | 0 |  | the angle from here to x, y |
-| 83 | `forward w` | 0 |  | goes so far along its angle, in 1/256 |
+| 83 | `forward w` | 0 |  | goes so far along its angle, in pixels |
 | 84 | `back w` | 0 |  | goes so far against its angle |
 | 85 | `back_turned n w` | 20 |  | goes so far against the angle plus the first number |
 | 87 | `shape w` | 547 |  | the picture of the sprite in one word as in the memory of the sprites: tile, colours, layer, size, mirrored or not |
@@ -129,7 +130,7 @@ The list is written by `cli.py docs` from `tools/formats/animations/commands.txt
 | 8F | `hide` | 1 |  | the sprite is not drawn |
 | 90 | `alone` | 3 |  | the sprite no longer goes with its track |
 | 91 | `scatter n n` | 173 |  | which of the four places (x, y from the track, x, y of the track: table 81:A25F), and how far: sets it to a random number around 0 |
-| 94 | `around n w` | 0 |  | puts x, y at this angle and distance around the place of the track |
+| 94 | `around n w` | 0 |  | puts x, y at this angle and distance around the place of the track. The place is added twice |
 | 95 | `place s s` | 0 |  | x, y from the track |
 | 96 | `new_sprite_round place n w n` | 0 |  | a sprite with this script, put at this angle and distance around the track, and an angle of its own |
 | 97 | `orbit n n` | 0 |  | puts x, y at an angle and distance that are values of the sprite |

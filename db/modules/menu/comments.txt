@@ -68,7 +68,7 @@
 82:841E head A and 16-bit index. Clobbers A, X, Y.
 82:8483 head Colour of a spell in a list. In: spellNumber, casterMp. Out: textTiles: $20 if it can be cast now, $24 if
 82:8483 head not. The spells $24, $25 and $26 depend on what the map allows (textStyle), the others on bit 6 of
-82:8483 head Spell_GetIcon; all on the cost. Called with jsr. Needs 8-bit A and 16-bit index. Clobbers A, X, Y.
+82:8483 head Spell_GetFlags; all on the cost. Called with jsr. Needs 8-bit A and 16-bit index. Clobbers A, X, Y.
 82:84D5 head Rows of the bag, one item each. In: $00 the first place, $11 place in the map, $15 the number of rows.
 82:84D5 head Called with jsr. Needs 8-bit A and 16-bit index. Clobbers A, X, Y, DB, $11-$12, $15-$16, $5F, $74 and in
 82:84D5 head what it calls more of the direct page.

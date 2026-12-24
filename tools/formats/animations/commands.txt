@@ -33,12 +33,12 @@
 19 next2                -            on    the end of the second loop
 1A next3                -            on    the end of the third loop
 1B next4                -            on    the end of the fourth loop
-20 picture              n,d,d        on    an own picture and map for the effect, two numbers of the table 85:EF53 (packed blocks; one that holds $FFFF: none). In front of them the mode of the layers; from 4 on it depends on the side of the target
+20 picture              n,d,d        on    an own picture and map for the effect, two numbers of the table 85:EF53 (packed blocks; one that holds 0: none). In front of them the mode of the layers; from 4 on it depends on the side of the target
 21 set_screen           n,h          on    puts the second number into this byte of the values for the screen (7E:123C)
 22 map_size             n            on    size and place of the map of layer 3
 23 nothing              -            on    does nothing
 27 unpack               d,w          on    unpacks a block (number of the table 85:EF53) to this address. The bank is the byte in the cell $007E
-28 colors_back          n,d          on    the saved colours again, from this row on, so many words
+28 colors_back          n,d          on    the saved colours again, from this row on. The low byte of the word is the first colour in it, the high byte how many
 2C colors               n,n,n,d      on    loads colours: row, first colour, how many, and the palette of `colours/animations.gpl`
 2D clear_map            -            on    empties the map of the effect
 2E clear_text           -            on    empties the map of the text
@@ -48,7 +48,7 @@
 34 place_back           s,s          on    puts the layer of the background at x, y
 50 copy_rect            n,n,n,n,n,n  on    copies a rectangle from the map of the picture (7E:3800) into the map that is shown (7E:3000): column and row there, column and row here, width, height
 51 set_light            n,s          on    row of colours, light from -$40 (black) over 0 to $40 (white)
-52 copy_rect_here       n,n          on    copies a rectangle of the map to the place of this track; its size is in the values of the track
+52 copy_rect_here       n,n          on    copies a rectangle of the map to the place of this track; its size is that of the fighter for whom the track was started
 53 nothing2             -            on    does nothing
 54 add_light            n,s          on    row of colours, added to its light, which stays between -$40 and $40
 55 show_state           -            on    draws the values of the party anew
@@ -65,7 +65,7 @@
 62 enemy_mode           n            on    enemies in the map (1) or as sprites (2), and sends pictures and colours at once
 63 skip                 n            on    reads the byte and does nothing
 64 mirror_enemy         -            on    mirrors the picture of the enemy, or turns it back; nothing for the party
-65 move                 s,s          on    moves the fighter by x, y: a hero's sprites, or the place of an enemy
+65 move                 s,s          on    moves the fighter by x, y: a hero's sprites, or the place of an enemy. A hero's x is counted from the hero's y, a fault of the original
 66 show                 h            on    $80 shows the picture of the enemy or of the capsule monster, 0 hides it. Nothing for a hero
 67 pose_if_well         n            on    as `pose`, but only if the hero is not dead, poisoned, paralyzed or asleep
 68 mirror_capsule       -            on    mirrors the picture of the capsule monster, or turns it back; nothing for others
@@ -78,7 +78,7 @@
 80 turn_from_start      h            on    the angle becomes the one at the start plus this
 81 turn                 s            on    added to the angle
 82 aim                  sw,sw        on    the angle from here to x, y
-83 forward              d            on    goes so far along its angle, in 1/256
+83 forward              d            on    goes so far along its angle, in pixels
 84 back                 d            on    goes so far against its angle
 85 back_turned          h,d          on    goes so far against the angle plus the first number
 87 shape                w            on    the picture of the sprite in one word as in the memory of the sprites: tile, colours, layer, size, mirrored or not
@@ -88,7 +88,7 @@
 8F hide                 -            on    the sprite is not drawn
 90 alone                -            on    the sprite no longer goes with its track
 91 scatter              n,n          on    which of the four places (x, y from the track, x, y of the track: table 81:A25F), and how far: sets it to a random number around 0
-94 around               h,d          on    puts x, y at this angle and distance around the place of the track
+94 around               h,d          on    puts x, y at this angle and distance around the place of the track. The place is added twice
 95 place                sw,sw        on    x, y from the track
 96 new_sprite_round     to,h,d,h     on    a sprite with this script, put at this angle and distance around the track, and an angle of its own
 97 orbit                n,n          on    puts x, y at an angle and distance that are values of the sprite

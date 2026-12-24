@@ -16,7 +16,7 @@ file keeps its number of lines.
 
 | File | Range | Used for | Reader |
 |---|---|---|---|
-| `animations` | 96:8000 +$5C0 | 46 palettes of the animations of a fight; command $07 to $09 names one | `Anim_LoadColors` 81:912C |
+| `animations` | 96:8000 +$5C0 | 46 palettes of the animations of a fight; the commands `colors`, `colors1`, `colors9` and `colors10` name one | `Anim_LoadColors` 81:912C |
 | `heroes` | 97:CCF8 +$40 | two palettes for the heroes in fights and menus | `Colors_LoadHeroes` 85:8AAF, `Palette_LoadHeroes` 86:911F |
 | `battle_marks` | 97:CD38 +$20 | signs above the fighters, the signs of the choice | `Battle_SetupScreen` 81:851E |
 | `capsules` | 97:D258 +$460 | 35 palettes: seven capsule monsters, five stages each | `CapsulePicture_Load` 81:BC55, `Palette_LoadCapsule` 82:CF72 |

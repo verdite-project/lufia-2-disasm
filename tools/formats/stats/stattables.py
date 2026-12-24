@@ -124,6 +124,22 @@ class Fields:
         except StatError as e:
             raise StatError("%s: %s" % (where, e)) from None
 
+    def values(self, name, high, low=0):
+        """The numbers of a field that may have any count of them."""
+        text, where = self.raw(name)
+        try:
+            return [number(v, high, low) for v in text.split()]
+        except StatError as e:
+            raise StatError("%s: %s" % (where, e)) from None
+
+    def one(self, name, high, low=0):
+        """The one number of a field."""
+        text, where = self.raw(name)
+        try:
+            return number(text, high, low)
+        except StatError as e:
+            raise StatError("%s: %s" % (where, e)) from None
+
     def done(self):
         left = [n for n in self.fields if n not in self.used]
         if left:
@@ -269,10 +285,9 @@ class Enemies(Scripted):
         head = bytearray()
         for name, form in self.HEAD:
             if form == "W":
-                text, where = f.raw(name)
-                v = number(text, 510)
+                v = f.one(name, 510)
                 if v & 1:
-                    raise StatError("%s: %s is kept as its half and must be even" % (where, name))
+                    raise StatError("%s: %s is kept as its half and must be even" % (f.raw(name)[1], name))
                 head.append(v // 2)
             else:
                 head += f.get(name, form)
@@ -327,7 +342,7 @@ class Items(Scripted):
             if i < 4:
                 v = self.entry(f, labels, self.WORDS[i])
             else:
-                v = number(f.raw(self.WORDS[i])[0], 0xFFFF, -0x8000) & 0xFFFF
+                v = f.one(self.WORDS[i], 0xFFFF, -0x8000) & 0xFFFF
             words += v.to_bytes(2, "little")
         return head + mask.to_bytes(4, "little") + words + body
 
@@ -419,11 +434,11 @@ class Shops(Table):
         return out
 
     def make(self, f):
-        mask, body = number(f.raw("more")[0], 0xFFFF), b""
+        mask, body = f.one("more", 0xFFFF), b""
         for bit, name, n in self.LISTS:
             if f.has(name):
                 mask |= bit
-                body += b"".join(number(v, 0x1FF if n == 2 else 0xFE, 1 if n == 2 else 0).to_bytes(n, "little") for v in f.raw(name)[0].split())
+                body += b"".join(v.to_bytes(n, "little") for v in f.values(name, 0x1FF if n == 2 else 0xFE, 1 if n == 2 else 0))
                 body += b"\0\0" if n == 2 else b"\xFF"
         return f.get("unknown_00", "b") + mask.to_bytes(2, "little") + body
 
@@ -481,7 +496,7 @@ class MapGroups(Table):
             f = Fields(r)
             if f.kind != self.kind or len(f.numbers) != 1 or f.numbers[0] in lists or f.numbers[0] >= self.COUNT:
                 raise StatError("%s: 'map' and a number below %d that no other record has" % (f.where, self.COUNT))
-            lists[f.numbers[0]] = bytes(number(v, 0xFF) for v in f.raw("groups")[0].split())
+            lists[f.numbers[0]] = bytes(f.values("groups", 0xFF))
             f.done()
         words, body = b"", b""
         for i in range(self.COUNT):

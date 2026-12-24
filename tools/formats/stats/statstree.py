@@ -79,8 +79,8 @@ class Heroes:
             if self.story:
                 out += f.get("name", "s%d" % NAME_LENGTH)
             out += f.get("level", "w") + f.get("unknown_94", "w")
-            text, where = f.raw("spells")
-            spells = bytes(number(v, 0xFE) for v in text.split())
+            where = f.raw("spells")[1]
+            spells = bytes(f.values("spells", 0xFE))
             if len(spells) > 36:
                 raise StatError("%s: a hero knows 36 spells at most" % where)
             layout = [("exp", "t")] + [(e, "w") for e in (EQUIPMENT if self.story else self.PERMANENT)] + [("ip", "b")]

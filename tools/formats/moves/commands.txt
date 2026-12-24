@@ -71,9 +71,9 @@
 3E by_pad_mirrored  -        turn  a step against the pad
 3F aim_behind       n,to     on    aims at the square n steps behind the back of the party; goes to the place if the way there is not free
 40 appear           -        on    motion $60: is there at the square of the aim, and takes it
-41 aim_near_party   n,n,to   on    aims at a square near the party, at most (first) and at least (second) steps along free ways; goes to the place if it lies outside of its area
+41 aim_near_party   n,n,to   on    aims at a square near the party, less than (first) and at least (second) steps along free ways; goes to the place if it lies outside of its area
 42 vanish           -        on    motion $5F: is gone, its square is free
-43 aim_near         -        on    aims at a square 2 to 16 steps from its own place
+43 aim_near         -        on    aims at a square: 2 to 15 steps up or down from its own place, then as many across, each only as far as the way is free
 44 find_monster     n,to     on    looks for another monster n squares away or less; goes to the place if there is none
 45 to_monster       -        turn  a step nearer to it
 46 unless_free      f,to     on    goes on if the next square in this direction is free and in its area, else to the place
@@ -153,7 +153,7 @@ FF fall_in          -        on    event 3 of the map if it stands on kind 9, a 
 1A frame_own        n        on    the frame, if the tiles are its own
 1D is_hook          -        on    is the hook
 1E on_thread        w        on    its place on the thread, by effectMove in quarters; the word is not read
-20 slower           n        on    keeps the kept speed less n
+20 slower           n        on    flies back with the kept speed less n
 21 if_catches       to       on    goes to the place if the hook holds in front; the party begins to fly
 22 party_heading    n        on    the picture of the party, by its direction
 23 free_party       -        on    nothing holds the party any more
@@ -185,7 +185,7 @@ FF fall_in          -        on    event 3 of the map if it stands on kind 9, a 
 89 no_picture       -        on    has none
 8A new_shifted      e,s,s,s,s on   as new, drawn beside its place
 8B to_party_step    to       on    nearer to the party by its speed; goes to the place when it is there
-8C order            -        on    in front of or behind the persons by the height in front of it
+8C order            -        on    in front of or behind the persons by the height of its square, or of the one below when it flies up
 8D hold_party       n        on    sets bits of partyHold
 8E picture_given    -        on    the picture that was given to it
 8F frame_given      -        on    and the frame, if the tiles are its own
@@ -197,7 +197,7 @@ E2 speed            s,s      on    x and y in a frame
 E3 fly              -        turn  moves by its speed
 EA is_bomb          -        on    is a bomb
 EB turn_back        -        on    flies back with the kept speed
-EC loop_rest        n        on    a loop with as many rounds as the last one still had, of n
+EC loop_rest        n        on    a loop with as many rounds as the last one of n rounds has done
 ED links_goto       to       on    the whole chain goes on there
 EE new_link         e,s,s,s,s on   as new, with a speed; it belongs to the chain
 EF end_links        -        on    the chain is gone

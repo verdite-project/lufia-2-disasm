@@ -35,7 +35,7 @@ COMMANDS = {
     0x3F: ("ifKnown", "bL"), 0x40: ("getKnown", "v"), 0x41: ("announce", ""), 0x42: ("library", "w"), 0x43: ("return", ""),
     0x44: ("setTimer", "bb"), 0x45: ("getTimer", "vb"), 0x46: ("ifTimerOver", "bL"), 0x47: ("text", "V"), 0x48: ("endText", ""),
     0x49: ("waitText", ""), 0x4A: ("wait", "b"), 0x4B: ("resultsDrained", ""), 0x4C: ("results", "b"), 0x4D: ("dropDead", ""),
-    0x4E: ("getActor", "va"), 0x4F: ("cancel", ""), 0x50: ("sameTargets", ""), 0x51: ("nullify", ""), 0x52: ("mark52", ""),
+    0x4E: ("getActor", "va"), 0x4F: ("cancel", ""), 0x50: ("sameTargets", ""), 0x51: ("throwBack", ""), 0x52: ("mark52", ""),
     0x53: ("castFree", "b"), 0x54: ("castSilent", "b"), 0x55: ("divideUnsigned", "vV"), 0x56: ("textTime", "V"),
     0x57: ("ifWearing", "wb"), 0x58: ("clearParty", ""), 0x59: ("clearEnemies", ""), 0x5A: ("effect", "b"), 0x5B: ("noVictory", ""),
     0x5C: ("lastBreath", ""),

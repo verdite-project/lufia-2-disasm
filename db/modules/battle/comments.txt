@@ -14,13 +14,14 @@
 81:839F head widths. Clobbers A, X, Y, DB, $05, $11-$18, $22-$29.
 81:84FC head One more enemy of a kind, if the row of enemies does not get wider than 24 units. In: A = the kind, 0-2; $13 two
 81:84FC head bytes for each kind, number and how many; $11 the width up to now. Out: the count, $11 and $23 the number of
-81:84FC head all. Called with jsr. Needs 8-bit A and index. Clobbers A, X, Y, $05, $11, $23.
+81:84FC head all. Called with jsr. Needs 8-bit A and index. Clobbers A, X, Y, $05, $11, $14, $23.
 81:851E head The screen of a fight: clears the maps, unpacks the pictures, loads colors, letters and background, and shows
 81:851E head who strikes first if only one side does. Called with jsr. Needs 8-bit A and 16-bit index. Clobbers A, X, Y, $1B,
 81:851E head $24, $54-$55, $60-$62, $68-$6A, $71-$74, $D8-$D9, $DB and in what it calls more of the direct page.
-81:876B head The end of the screen: the enemies fade or the picture goes dark, by the result; then the NMI and HDMA are off
-81:876B head and the picture blank. In: battleResult. Called with jsr. Needs 8-bit A; returns with 16-bit index. Clobbers A,
-81:876B head X, Y, $6A and in what it calls more of the direct page.
+81:876B head The end of the screen: after a lost fight the defeat is shown (not in the formations $0B and $25 of the story,
+81:876B head which may be lost), else the picture goes dark; then the NMI and HDMA are off and the picture blank. In:
+81:876B head battleResult. Called with jsr. Needs 8-bit A; returns with 16-bit index. Clobbers A, X, Y, $6A and in what it
+81:876B head calls more of the direct page.
 81:87B7 head Tiles of a frame for Frame_DrawByTable, words as they stand in the map: left, middle and right of the upper
 81:87B7 head line, left and right of the lines between, left, middle and right of the lower line.
 81:87C7 head The same for the window of the hero whose orders are asked for.
@@ -39,7 +40,7 @@
 81:8855 head battleStack.
 81:886F head Round after round until roundSides has bit 7. In each: the clocks and changes of a round, the orders of the
 81:886F head party, the list of who acts, the actions. roundSides bit 0: the party acts, bit 1: the enemies. Called with jsr.
-81:886F head Needs 8-bit A and 16-bit index. Clobbers more than 24 cells of the direct page in what it calls.
+81:886F head Needs 8-bit A and 16-bit index. Clobbers A, X, Y, DB and in what it calls more of the direct page.
 81:88D5 head Comes here with a jump when one side is down: takes the stack back from roundStack. Reached by a jump. Needs
 81:88D5 head 8-bit A and 16-bit index. Clobbers A, X, Y, DB and in what it calls more of the direct page.
 81:88DB head Clears the text; after a victory the song and the reward.
@@ -48,14 +49,14 @@
 81:890A head in what it calls more of the direct page.
 81:895E head Plays an animation to its end: the interpreter of the scripts of bank $95. In: A = its number. A script is a
 81:895E head track; tracks start others and sprites, and each has a clock. The routine returns when none is left. Called with
-81:895E head jsl. Needs 16-bit index; returns with 8-bit A. Clobbers A, X, Y, $24, $C3-$C5, $D9 and in what it calls more of
-81:895E head the direct page.
+81:895E head jsl. Needs 8-bit A and 16-bit index. Clobbers A, X, Y, $24, $C3-$C5, $D9 and in what it calls more of the direct
+81:895E head page.
 81:8A76 head One frame: every track ($2C bytes, 30 of them from 7E:4F8F), then every sprite ($2D bytes, 64 from 7E:54B7)
 81:8A76 head whose clock has run out goes on in its script; then what they have changed is sent to the picture.
 81:8AA9 head A command that waits, or the end of a script, comes back here: the next track.
 81:8B1A head The same for the script of a sprite.
 81:8C58 head The end of a command that ends the turn of its script: the return address of the interpreter's loop is dropped.
-81:8C58 head Reached by a jump. Any widths. Clobbers X; keeps A, Y.
+81:8C58 head Reached by a jump. Needs 16-bit index. Clobbers X; keeps A, Y.
 81:8C5A head The entry of every number that is no command: runs forever. Reached through a table. Any widths.
 81:8C5C head The routines of the commands of the animation scripts, by the number of the command
 81:8C5C head (docs/formats/animations.md).
@@ -65,7 +66,8 @@
 81:8E92 head lists at 7E:4B4A, 7E:4C8A and 7E:4DCA with their counts. Called with jsr. Needs 8-bit A and 16-bit index.
 81:8E92 head Clobbers A, X, Y, $00-$05, $0E-$0F.
 81:8EEA head Adds one sprite to the list of its layer, unless it is off the picture. In: Y = the sprite. $00-$07 = where the
-81:8EEA head four lists go on. Needs DB = $7E. Called with jsr. Needs 16-bit A and index. Clobbers A, X, $0E-$0F; keeps Y.
+81:8EEA head four lists go on. Needs DB = $7E. Called with jsr. Needs 16-bit A and index. Clobbers A, X, $00, $0E-$0F; keeps
+81:8EEA head Y.
 81:8F91 head Looks for a free sprite. Out: X = its place. With none free it runs forever. Needs DB = $7E. Called with jsr.
 81:8F91 head Needs 8-bit A and 16-bit index. Clobbers A, X; keeps Y.
 81:8FAB head Looks for a free track. Out: X = its place. With none free it runs forever. Needs DB = $7E. Called with jsr.
@@ -81,11 +83,13 @@
 81:912C head Copies colors from bank $96 to the colors of the picture and to the saved ones. In: C3 = script, a word: the
 81:912C head number of 16 colors from 96:8000; $0B = where in the colors; X = bytes; the port of 7F:F1DB is set. Pulls Y,
 81:912C head which its callers have pushed. Reached by a jump. Needs 16-bit A and index; returns with 8-bit A. Clobbers A, X,
-81:912C head Y, $08-$0A, $73, $C3-$C4.
-81:915B head The track or sprite is over. Reached through a table. Needs 8-bit A. Clobbers A, X, DB; keeps Y.
-81:9169 head Waits as many frames as Anim_CmdSetDelay has said. Reached through a table. Needs 8-bit A; returns with 16-bit
-81:9169 head index. Clobbers A, X, DB; keeps Y.
-81:917F head b: frames for each wait. Reached through a table. Needs 8-bit A. Clobbers A, DB, $C3-$C4; keeps X, Y.
+81:912C head Y, $08-$0B, $73, $C3-$C4.
+81:915B head The track or sprite is over. Reached through a table. Needs 8-bit A and 16-bit index. Clobbers A, X, DB; keeps
+81:915B head Y.
+81:9169 head Waits as many frames as Anim_CmdSetDelay has said. Reached through a table. Needs 8-bit A and 16-bit index.
+81:9169 head Clobbers A, X, DB; keeps Y.
+81:917F head b: frames for each wait. Reached through a table. Needs 8-bit A and 16-bit index. Clobbers A, DB, $C3-$C4; keeps
+81:917F head X, Y.
 81:918F head w: the script goes on there. Reached through a table. Any widths; returns with 8-bit A. Clobbers A, $C3-$C4;
 81:918F head keeps X, Y.
 81:9198 head w: goes on there; Anim_CmdReturn comes back. One deep. Reached through a table. Needs 8-bit A and 16-bit index.
@@ -113,14 +117,14 @@
 81:940E head Needs 8-bit A and 16-bit index. Clobbers A, X, DB, $00-$03, $22-$23, $C3-$C4; keeps Y.
 81:94CA head a table of words: goes to the one for this hero, by the hero's number. BRK for an enemy or the capsule monster.
 81:94CA head Reached through a table. Needs 8-bit A and 16-bit index. Clobbers A, X, $C3-$C4; keeps Y.
-81:94EB head b: what follows runs b times, up to Anim_CmdNext1. Reached through a table. Needs 8-bit A. Clobbers A, DB,
-81:94EB head $C3-$C4; keeps X, Y.
-81:9500 head b: as Anim_CmdLoop1, a second counter. Reached through a table. Needs 8-bit A. Clobbers A, DB, $C3-$C4; keeps X,
-81:9500 head Y.
-81:9515 head b: as Anim_CmdLoop1, a third counter. Reached through a table. Needs 8-bit A. Clobbers A, DB, $C3-$C4; keeps X,
-81:9515 head Y.
-81:952A head b: as Anim_CmdLoop1, a fourth counter. Reached through a table. Needs 8-bit A. Clobbers A, DB, $C3-$C4; keeps X,
-81:952A head Y.
+81:94EB head b: what follows runs b times, up to Anim_CmdNext1. Reached through a table. Needs 8-bit A and 16-bit index.
+81:94EB head Clobbers A, DB, $C3-$C4; keeps X, Y.
+81:9500 head b: as Anim_CmdLoop1, a second counter. Reached through a table. Needs 8-bit A and 16-bit index. Clobbers A, DB,
+81:9500 head $C3-$C4; keeps X, Y.
+81:9515 head b: as Anim_CmdLoop1, a third counter. Reached through a table. Needs 8-bit A and 16-bit index. Clobbers A, DB,
+81:9515 head $C3-$C4; keeps X, Y.
+81:952A head b: as Anim_CmdLoop1, a fourth counter. Reached through a table. Needs 8-bit A and 16-bit index. Clobbers A, DB,
+81:952A head $C3-$C4; keeps X, Y.
 81:953F head Back to the start of the loop, or on when it has run often enough. Reached through a table. Needs 8-bit A and
 81:953F head 16-bit index. Clobbers A, X, DB, $C3-$C4; keeps Y.
 81:9553 head The end of the second loop. Reached through a table. Needs 8-bit A and 16-bit index. Clobbers A, X, DB, $C3-$C4;
@@ -129,10 +133,9 @@
 81:9567 head keeps Y.
 81:957B head The end of the fourth loop. Reached through a table. Needs 8-bit A and 16-bit index. Clobbers A, X, DB, $C3-$C4;
 81:957B head keeps Y.
-81:958F head b, w, w: an own picture and map for the effect, both packed blocks by the table 85:EF53 ($FFFF there: none). b:
-81:958F head the mode of the layers; from 4 on it depends on the side of the target. Reached through a table. Needs 8-bit A
-81:958F head and 16-bit index. Clobbers A, X, $54-$55, $60-$62, $C3-$C4 and in what it calls more of the direct page; keeps
-81:958F head Y.
+81:958F head b, w, w: an own picture and map for the effect, both packed blocks by the table 85:EF53 (0 there: none). b: the
+81:958F head mode of the layers; from 4 on it depends on the side of the target. Reached through a table. Needs 8-bit A and
+81:958F head 16-bit index. Clobbers A, X, $54-$55, $60-$62, $C3-$C4 and in what it calls more of the direct page; keeps Y.
 81:963A head b, b: puts the second value into this byte of the values for the screen (7E:123C). Reached through a table.
 81:963A head Needs 8-bit A and 16-bit index. Clobbers A, X, $C3-$C4; keeps Y.
 81:9653 head b: size and place of the map of layer 3. Reached through a table. Needs 8-bit A. Clobbers A, $C3-$C4; keeps X,
@@ -141,11 +144,12 @@
 81:9663 head BRK. Reached through a table. Any widths.
 81:9664 head w, w: unpacks a block by the table 85:EF53 to this address. The bank is the byte in the cell $007E. Reached
 81:9664 head through a table. Needs 16-bit index; returns with 8-bit A. Clobbers A, X, $54-$5B, $5D-$66, $C3-$C4; keeps Y.
-81:968A head b, w: the saved colors again, from row b on, w words. Reached through a table. Needs 8-bit A and 16-bit index;
-81:968A head returns with 16-bit A. Clobbers A, X, DB, $00, $02-$03, $73-$74, $C3-$C4; keeps Y.
+81:968A head b, b, b: the saved colors again: row, first color, how many. $01 is not cleared, so it works only while that is
+81:968A head 0. Reached through a table. Needs 8-bit A and 16-bit index; returns with 16-bit A. Clobbers A, X, DB, $00,
+81:968A head $02-$03, $73-$74, $C3-$C4; keeps Y.
 81:96C5 head BRK. Reached through a table. Any widths.
 81:96C6 head b, b, b, w: loads colors: row, first color, how many, and from where in bank $96. Reached through a table. Needs
-81:96C6 head 8-bit A and 16-bit index. Clobbers A, X, Y, DB, $08-$0C, $73, $C3-$C4.
+81:96C6 head 8-bit A and 16-bit index. Clobbers A, X, DB, $08-$0C, $73, $C3-$C4; keeps Y.
 81:96F6 head Empties the map of the effect. Reached through a table. Needs 8-bit A and 16-bit index. Clobbers X; keeps A, Y.
 81:96FA head Empties the map of the text. Reached through a table. Needs 8-bit A and 16-bit index. Clobbers A, X; keeps Y.
 81:96FE head b, b: moves the layer of the effect by x, y. Reached through a table. Needs 8-bit A. Clobbers A, $C3-$C4; keeps
@@ -163,9 +167,9 @@
 81:97D8 head index. Clobbers A, DB, $00-$02, $04-$05, $08-$09, $0B-$0C, $C3-$C4; keeps X, Y.
 81:9853 head b, b: row of colors, light from -$40 (black) over 0 to $40 (white). Reached through a table. Needs 8-bit A and
 81:9853 head 16-bit index. Clobbers A, X, $11, $13, $15-$18, $73, $C3-$C4; keeps Y.
-81:986E head b, b: copies a rectangle of the map to the place of this track; its size is in the values of the track. Reached
-81:986E head through a table. Needs 16-bit index; returns with 8-bit A. Clobbers A, X, DB, $00-$09, $0B-$0C, $C3-$C4; keeps
-81:986E head Y.
+81:986E head b, b: copies a rectangle of the map to the place of this track; its size is that of the fighter at whom the
+81:986E head track was started (angle and startAngle, from the commands that start a track at a fighter). Reached through a
+81:986E head table. Needs 16-bit index; returns with 8-bit A. Clobbers A, X, DB, $00-$09, $0B-$0C, $C3-$C4; keeps Y.
 81:9934 head Does nothing. Reached through a table. Any widths. Keeps A, X, Y.
 81:9935 head b, b: row of colors, added to its light, which stays between -$40 and $40. Reached through a table. Needs 8-bit
 81:9935 head A and 16-bit index. Clobbers A, X, $11, $13, $15-$18, $73, $C3-$C4; keeps Y.
@@ -199,8 +203,9 @@
 81:9BA3 head b: reads the byte and does nothing. Reached through a table. Needs 8-bit A. Clobbers A, $C3-$C4; keeps X, Y.
 81:9BAC head Mirrors the picture of the enemy, or turns it back; nothing for the party. Reached through a table. Needs 8-bit
 81:9BAC head A and 16-bit index. Clobbers A, X, $11; keeps Y.
-81:9BBE head b, b: moves the fighter by x, y: a hero's sprites, or the place of an enemy. Reached through a table. Needs
-81:9BBE head 8-bit A and 16-bit index. Clobbers A, X, DB, $11, $C3-$C4; keeps Y.
+81:9BBE head b, b: moves the fighter by x, y: a hero's sprites, or the place of an enemy; nothing for the capsule monster.
+81:9BBE head For a hero x is counted from yPos as well, a fault. Reached through a table. Needs 8-bit A and 16-bit index.
+81:9BBE head Clobbers A, X, DB, $11, $C3-$C4; keeps Y.
 81:9C76 head b: $80 shows the picture of the enemy or of the capsule monster, 0 hides it. Nothing for a hero. Reached through
 81:9C76 head a table. Needs 8-bit A and 16-bit index. Clobbers A, X, DB, $11, $C3-$C4; keeps Y.
 81:9CCC head b: as Anim_CmdPose, but only if the hero is not dead, poisoned, paralyzed or asleep. Reached through a table.
@@ -210,11 +215,11 @@
 81:9D1F head b, b: moves the capsule monster by x, y. Reached through a table. Needs 8-bit A and 16-bit index. Clobbers A, X,
 81:9D1F head DB, $C3-$C4; keeps Y.
 81:9D75 head A command that no number of the table has: spreads the four sprites of the capsule monster. Nothing calls it.
-81:9D75 head Needs 8-bit A. Clobbers A, DB, $C3-$C4; keeps X, Y.
+81:9D75 head Needs 8-bit A and 16-bit index. Clobbers A, DB, $C3-$C4; keeps X, Y.
 81:9DC9 head The hero's pose as it was before. Reached through a table. Needs 8-bit A and 16-bit index. Clobbers A, X,
 81:9DC9 head $11-$16; keeps Y.
-81:9DF6 head b: as Anim_CmdEnemyMode, sent with the next frame. Reached through a table. Needs 8-bit A. Clobbers A, $C3-$C4;
-81:9DF6 head keeps X, Y.
+81:9DF6 head b: as Anim_CmdEnemyMode, sent with the next frame. Reached through a table. Needs 8-bit A and 16-bit index.
+81:9DF6 head Clobbers A, X, $C3-$C4 and in what it calls more of the direct page; keeps Y.
 81:9E13 head b: a sound. Reached through a table. Needs 8-bit A. Clobbers A, $C3-$C4; keeps X, Y.
 81:9E22 head A sprite for each digit or word of every entry in the list of results. Reached through a table. Needs 8-bit A
 81:9E22 head and 16-bit index. Clobbers A, X, DB, $02-$05, $11-$14; keeps Y.
@@ -225,22 +230,23 @@
 81:9F8B head through a table. Needs 8-bit A and 16-bit index. Clobbers A, X, DB, $C3-$C4; keeps Y.
 81:9FAB head The same as Anim_CmdTrackEach. No command has it. Needs 8-bit A and 16-bit index. Clobbers A, X, DB, $00-$03,
 81:9FAB head $11-$18, $C3-$C4; keeps Y.
-81:A03A head b: the angle becomes the one at the start plus this. Reached through a table. Needs 8-bit A. Clobbers A, DB,
-81:A03A head $C3-$C4; keeps X, Y.
-81:A04E head b: added to the angle. Reached through a table. Needs 8-bit A. Clobbers A, DB, $C3-$C4; keeps X, Y.
-81:A062 head w, w: the angle from here to x, y. Reached through a table. Needs 8-bit A and 16-bit index; returns with 16-bit
-81:A062 head A. Clobbers A, X, DB, $54-$5B, $63-$66, $C3-$C4; keeps Y.
-81:A094 head w: goes so far along its angle, in 1/256. Reached through a table. Needs 8-bit A and 16-bit index. Clobbers A,
-81:A094 head X, Y, DB, $4E-$5B, $63-$64, $C3-$C4.
-81:A0C4 head w: goes so far against its angle. Reached through a table. Needs 8-bit A and 16-bit index. Clobbers A, X, Y, DB,
-81:A0C4 head $4E-$5B, $63-$64, $C3-$C4.
-81:A0F4 head b, w: goes against the angle plus b. Reached through a table. Needs 8-bit A and 16-bit index. Clobbers A, X, Y,
-81:A0F4 head DB, $4E-$5B, $63-$64, $C3-$C4.
+81:A03A head b: the angle becomes the one at the start plus this. Reached through a table. Needs 8-bit A and 16-bit index.
+81:A03A head Clobbers A, DB, $C3-$C4; keeps X, Y.
+81:A04E head b: added to the angle. Reached through a table. Needs 8-bit A and 16-bit index. Clobbers A, DB, $C3-$C4; keeps
+81:A04E head X, Y.
+81:A062 head w, w: the angle from here to x, y. Reached through a table. Needs 8-bit A and 16-bit index; returns with 8-bit A
+81:A062 head if one of the two distances is 0, else with 16-bit A. Clobbers A, X, DB, $54-$5B, $63-$66, $C3-$C4; keeps Y.
+81:A094 head w: goes so far along its angle, in pixels. Reached through a table. Needs 8-bit A and 16-bit index. Clobbers A,
+81:A094 head X, DB, $4E-$5B, $63-$64, $C3-$C4; keeps Y.
+81:A0C4 head w: goes so far against its angle. Reached through a table. Needs 8-bit A and 16-bit index. Clobbers A, X, DB,
+81:A0C4 head $4E-$5B, $63-$64, $C3-$C4; keeps Y.
+81:A0F4 head b, w: goes against the angle plus b. Reached through a table. Needs 8-bit A and 16-bit index. Clobbers A, X, DB,
+81:A0F4 head $4E-$5B, $63-$64, $C3-$C4; keeps Y.
 81:A129 head BRK. Reached through a table. Any widths.
 81:A12A head w: the picture of the sprite in one word as in the memory of the sprites: tile, colors, layer, size, mirrored or
-81:A12A head not. Reached through a table. Needs 8-bit A. Clobbers A, DB, $00, $C3-$C4; keeps X, Y.
-81:A162 head w: as Anim_CmdShape, from the second half of the tiles. Reached through a table. Needs 8-bit A. Clobbers A, DB,
-81:A162 head $00, $C3-$C4; keeps X, Y.
+81:A12A head not. Reached through a table. Needs 8-bit A and 16-bit index. Clobbers A, DB, $00, $C3-$C4; keeps X, Y.
+81:A162 head w: as Anim_CmdShape, from the second half of the tiles. Reached through a table. Needs 8-bit A and 16-bit index.
+81:A162 head Clobbers A, DB, $00, $C3-$C4; keeps X, Y.
 81:A19C head b, b, b, b: mirror bits, tile, layer, size. Reached through a table. Needs 8-bit A and 16-bit index. Clobbers A,
 81:A19C head X, DB, $C3-$C4; keeps Y.
 81:A1C8 head BRK. Reached through a table. Any widths.
@@ -248,28 +254,35 @@
 81:A1CA head Runs forever. Reached through a table. Any widths.
 81:A1CC head w, b, b, b: a sprite that goes with this track: script, x, y, angle. Reached through a table. Needs 16-bit
 81:A1CC head index; returns with 8-bit A. Clobbers A, X, DB, $C3-$C4; keeps Y.
-81:A1EC head The sprite is not drawn. Reached through a table. Needs 8-bit A. Clobbers A, DB; keeps X, Y.
-81:A1F5 head The sprite no longer goes with its track. Reached through a table. Needs 8-bit A. Clobbers A, DB; keeps X, Y.
+81:A1EC head The sprite is not drawn. Reached through a table. Needs 8-bit A and 16-bit index. Clobbers A, DB; keeps X, Y.
+81:A1F5 head The sprite no longer goes with its track. Reached through a table. Needs 8-bit A and 16-bit index. Clobbers A,
+81:A1F5 head DB; keeps X, Y.
 81:A1FF head b, b: which of the four places (x, y from the track, x, y of the track: table 81:A25F), and how far: sets it to
 81:A1FF head a random number around 0. Reached through a table. Needs 8-bit A and 16-bit index. Clobbers A, X, DB, $00,
 81:A1FF head $02-$05, $C3-$C4; keeps Y.
 81:A25F head Offset in the record of a track (struct AnimThread) for each of the four values that a script can scatter:
 81:A25F head xOffset, yOffset, xBase, yBase. Bit 7 would be for a value of one byte; none has it.
 81:A263 head BRK. Reached through a table. Any widths.
-81:A264 head b, w: puts x, y at this angle and distance around the place of the track. Reached through a table. Needs 8-bit A
-81:A264 head and 16-bit index. Clobbers A, X, Y, DB, $4E-$5B, $63-$64, $C3-$C4.
-81:A295 head w, w: x, y from the track. Reached through a table. Needs 8-bit A. Clobbers A, DB, $C3-$C4; keeps X, Y.
+81:A264 head b, w: puts x, y at this angle and distance around the place of the track, which is added twice: here and when
+81:A264 head the sprite is drawn. Reached through a table. Needs 8-bit A and 16-bit index. Clobbers A, X, DB, $4E-$5B,
+81:A264 head $63-$64, $C3-$C4; keeps Y.
+81:A295 head w, w: x, y from the track. Reached through a table. Needs 8-bit A and 16-bit index. Clobbers A, DB, $C3-$C4;
+81:A295 head keeps X, Y.
 81:A2B0 head w, b, w, b: a sprite with this script, put at this angle and distance around the track, and an angle of its own.
-81:A2B0 head Reached through a table. Needs 8-bit A and 16-bit index. Clobbers A, X, Y, DB, $4E-$5B, $63-$64, $C3-$C4.
+81:A2B0 head Reached through a table. Needs 8-bit A and 16-bit index. Clobbers A, X, DB, $4E-$5B, $63-$64, $C3-$C4; keeps Y.
 81:A31D head b, b: puts x, y at an angle and distance that are values of the sprite. Reached through a table. Needs 8-bit A
-81:A31D head and 16-bit index. Clobbers A, X, Y, DB, $4E-$5B, $63-$64, $C3-$C4.
-81:A35E head b: the mirror bits. Reached through a table. Needs 8-bit A. Clobbers A, DB, $C3-$C4; keeps X, Y.
-81:A373 head b: the tile. Reached through a table. Needs 8-bit A. Clobbers A, DB, $C3-$C4; keeps X, Y.
-81:A388 head b: colors and half of the tiles. Reached through a table. Needs 8-bit A. Clobbers A, DB, $C3-$C4; keeps X, Y.
+81:A31D head and 16-bit index. Clobbers A, X, DB, $4E-$5B, $63-$64, $C3-$C4; keeps Y.
+81:A35E head b: the mirror bits. Reached through a table. Needs 8-bit A and 16-bit index. Clobbers A, DB, $C3-$C4; keeps X,
+81:A35E head Y.
+81:A373 head b: the tile. Reached through a table. Needs 8-bit A and 16-bit index. Clobbers A, DB, $C3-$C4; keeps X, Y.
+81:A388 head b: colors and half of the tiles. Reached through a table. Needs 8-bit A and 16-bit index. Clobbers A, DB,
+81:A388 head $C3-$C4; keeps X, Y.
 81:A39D head b: the tile is this value of the sprite. Reached through a table. Needs 8-bit A and 16-bit index. Clobbers A, X,
 81:A39D head DB, $54-$55, $C3-$C4; keeps Y.
-81:A3BF head b: the layer of the sprite. Reached through a table. Needs 8-bit A. Clobbers A, DB, $C3-$C4; keeps X, Y.
-81:A3D4 head b: 1: a large sprite. Reached through a table. Needs 8-bit A. Clobbers A, DB, $C3-$C4; keeps X, Y.
+81:A3BF head b: the layer of the sprite. Reached through a table. Needs 8-bit A and 16-bit index. Clobbers A, DB, $C3-$C4;
+81:A3BF head keeps X, Y.
+81:A3D4 head b: 1: a large sprite. Reached through a table. Needs 8-bit A and 16-bit index. Clobbers A, DB, $C3-$C4; keeps X,
+81:A3D4 head Y.
 81:A3E9 head b, w: sets one of the four values. Reached through a table. Needs 8-bit A and 16-bit index. Clobbers A, X, DB,
 81:A3E9 head $C3-$C4; keeps Y.
 81:A40B head b, w: adds to one of the four values. Reached through a table. Needs 8-bit A and 16-bit index. Clobbers A, X,
@@ -296,50 +309,52 @@
 81:A52D head Clobbers A, X, DB, $C3-$C4; keeps Y.
 81:A54A head w, b: as Anim_CmdOnTrack0, so far down. Reached through a table. Needs 16-bit index; returns with 8-bit A.
 81:A54A head Clobbers A, X, DB, $C3-$C4; keeps Y.
-81:A567 head b: the tile, on layer 3, small, not mirrored. Reached through a table. Needs 8-bit A. Clobbers A, DB, $C3-$C4;
-81:A567 head keeps X, Y.
-81:A588 head The tile is the third value of the sprite. Reached through a table. Needs 8-bit A. Clobbers A, DB; keeps X, Y.
+81:A567 head b: the tile, on layer 3, small, not mirrored. Reached through a table. Needs 8-bit A and 16-bit index. Clobbers
+81:A567 head A, DB, $C3-$C4; keeps X, Y.
+81:A588 head The tile is the third value of the sprite. Reached through a table. Needs 8-bit A and 16-bit index. Clobbers A,
+81:A588 head DB; keeps X, Y.
 81:A598 head Puts x, y at the angle of the first and the distance of the second value. Reached through a table. Needs 8-bit A
-81:A598 head and 16-bit index. Clobbers A, X, Y, DB, $4E-$5B, $63-$64.
+81:A598 head and 16-bit index. Clobbers A, X, DB, $4E-$5B, $63-$64; keeps Y.
 81:A5BD head w: 16 colors of bank $96 into row 1 (from color 16). Reached through a table. Needs 8-bit A and 16-bit index.
-81:A5BD head Clobbers A, X, Y, DB, $08-$0C, $73, $C3-$C4.
-81:A5D5 head w: 16 colors of bank $96 into row 9. Reached through a table. Needs 8-bit A and 16-bit index. Clobbers A, X, Y,
-81:A5D5 head DB, $08-$0C, $73, $C3-$C4.
-81:A5ED head w: 16 colors of bank $96 into row 10. Reached through a table. Needs 8-bit A and 16-bit index. Clobbers A, X, Y,
-81:A5ED head DB, $08-$0C, $73, $C3-$C4.
-81:A605 head A wait is one frame. Reached through a table. Needs 8-bit A. Clobbers A, DB; keeps X, Y.
-81:A60F head A wait is 2 frames. Reached through a table. Needs 8-bit A. Clobbers A, DB; keeps X, Y.
-81:A619 head A wait is 3 frames. Reached through a table. Needs 8-bit A. Clobbers A, DB; keeps X, Y.
-81:A623 head A wait is 4 frames. Reached through a table. Needs 8-bit A. Clobbers A, DB; keeps X, Y.
-81:A62D head A wait is 5 frames. Reached through a table. Needs 8-bit A. Clobbers A, DB; keeps X, Y.
-81:A637 head A wait is 6 frames. Reached through a table. Needs 8-bit A. Clobbers A, DB; keeps X, Y.
-81:A641 head A wait is 8 frames. Reached through a table. Needs 8-bit A. Clobbers A, DB; keeps X, Y.
-81:A64B head A wait is 10 frames. Reached through a table. Needs 8-bit A. Clobbers A, DB; keeps X, Y.
-81:A655 head A wait is 20 frames. Reached through a table. Needs 8-bit A. Clobbers A, DB; keeps X, Y.
+81:A5BD head Clobbers A, X, DB, $08-$0C, $73, $C3-$C4; keeps Y.
+81:A5D5 head w: 16 colors of bank $96 into row 9. Reached through a table. Needs 8-bit A and 16-bit index. Clobbers A, X, DB,
+81:A5D5 head $08-$0C, $73, $C3-$C4; keeps Y.
+81:A5ED head w: 16 colors of bank $96 into row 10. Reached through a table. Needs 8-bit A and 16-bit index. Clobbers A, X,
+81:A5ED head DB, $08-$0C, $73, $C3-$C4; keeps Y.
+81:A605 head A wait is one frame. Reached through a table. Needs 8-bit A and 16-bit index. Clobbers A, DB; keeps X, Y.
+81:A60F head A wait is 2 frames. Reached through a table. Needs 8-bit A and 16-bit index. Clobbers A, DB; keeps X, Y.
+81:A619 head A wait is 3 frames. Reached through a table. Needs 8-bit A and 16-bit index. Clobbers A, DB; keeps X, Y.
+81:A623 head A wait is 4 frames. Reached through a table. Needs 8-bit A and 16-bit index. Clobbers A, DB; keeps X, Y.
+81:A62D head A wait is 5 frames. Reached through a table. Needs 8-bit A and 16-bit index. Clobbers A, DB; keeps X, Y.
+81:A637 head A wait is 6 frames. Reached through a table. Needs 8-bit A and 16-bit index. Clobbers A, DB; keeps X, Y.
+81:A641 head A wait is 8 frames. Reached through a table. Needs 8-bit A and 16-bit index. Clobbers A, DB; keeps X, Y.
+81:A64B head A wait is 10 frames. Reached through a table. Needs 8-bit A and 16-bit index. Clobbers A, DB; keeps X, Y.
+81:A655 head A wait is 20 frames. Reached through a table. Needs 8-bit A and 16-bit index. Clobbers A, DB; keeps X, Y.
 81:A65F head w: a track with this script at 0, 0. Reached through a table. Needs 8-bit A and 16-bit index. Clobbers A, X, DB,
 81:A65F head $C3-$C4; keeps Y.
 81:A676 head w, b: a track with this script at x = 128 and this y. Reached through a table. Needs 8-bit A and 16-bit index.
 81:A676 head Clobbers A, X, DB, $C3-$C4; keeps Y.
 81:A696 head As Anim_CmdSendMap with 0. Reached through a table. Needs 8-bit A. Keeps A, X, Y.
-81:A69A head b: as Anim_CmdForward. Reached through a table. Needs 8-bit A and 16-bit index. Clobbers A, X, Y, DB, $4E-$5B,
-81:A69A head $63-$64, $C3-$C4.
-81:A6C6 head b: as Anim_CmdBack. Reached through a table. Needs 8-bit A and 16-bit index. Clobbers A, X, Y, DB, $4E-$5B,
-81:A6C6 head $63-$64, $C3-$C4.
-81:A6F2 head As Anim_CmdForward with 1. Reached through a table. Needs 8-bit A and 16-bit index. Clobbers A, X, Y, DB,
-81:A6F2 head $4E-$5B, $63-$64.
-81:A71C head As Anim_CmdForward with 2. Reached through a table. Needs 8-bit A and 16-bit index. Clobbers A, X, Y, DB,
-81:A71C head $4E-$5B, $63-$64.
-81:A746 head As Anim_CmdForward with 3. Reached through a table. Needs 8-bit A and 16-bit index. Clobbers A, X, Y, DB,
-81:A746 head $4E-$5B, $63-$64.
-81:A770 head As Anim_CmdForward with 4. Reached through a table. Needs 8-bit A and 16-bit index. Clobbers A, X, Y, DB,
-81:A770 head $4E-$5B, $63-$64.
+81:A69A head b: as Anim_CmdForward. Reached through a table. Needs 8-bit A and 16-bit index. Clobbers A, X, DB, $4E-$5B,
+81:A69A head $63-$64, $C3-$C4; keeps Y.
+81:A6C6 head b: as Anim_CmdBack. Reached through a table. Needs 8-bit A and 16-bit index. Clobbers A, X, DB, $4E-$5B,
+81:A6C6 head $63-$64, $C3-$C4; keeps Y.
+81:A6F2 head As Anim_CmdForward with 1. Reached through a table. Needs 8-bit A and 16-bit index. Clobbers A, X, DB, $4E-$5B,
+81:A6F2 head $63-$64; keeps Y.
+81:A71C head As Anim_CmdForward with 2. Reached through a table. Needs 8-bit A and 16-bit index. Clobbers A, X, DB, $4E-$5B,
+81:A71C head $63-$64; keeps Y.
+81:A746 head As Anim_CmdForward with 3. Reached through a table. Needs 8-bit A and 16-bit index. Clobbers A, X, DB, $4E-$5B,
+81:A746 head $63-$64; keeps Y.
+81:A770 head As Anim_CmdForward with 4. Reached through a table. Needs 8-bit A and 16-bit index. Clobbers A, X, DB, $4E-$5B,
+81:A770 head $63-$64; keeps Y.
 81:A79A head The turn of one fighter: nothing for one who is dead, paralyzed or asleep; one who is confused strikes about; an
 81:A79A head enemy or the capsule monster lets its script choose, a hero has the order already. Then the action. In: A (8
 81:A79A head bits) = the fighter as a bit mask ($20: none), whose order Order_Read finds. Called with jsr. Needs 8-bit A and
-81:A79A head 16-bit index. Clobbers A, X, Y, $22-$25, $30-$31, $BB-$BF, $C1-$C2.
+81:A79A head 16-bit index. Clobbers A, X, Y and in what it calls more of the direct page.
 81:A832 head Carries out the action that is prepared, by its kind (table 81:A867). Called with jsl, also by the command `act`
 81:A832 head of a script. In: the action (7F:F44E); targets that are dead are replaced. Out: targetsAsked = the targets as
-81:A832 head they were asked for. Needs 8-bit A and 16-bit index. Clobbers A, X, Y, DB, $22-$25.
+81:A832 head they were asked for. Needs 8-bit A and 16-bit index. Clobbers A, X, Y, DB and in what it calls more of the
+81:A832 head direct page.
 81:A867 head What a fighter does, by the kind of the action.
 81:A8A7 head Kind 0: nothing. Reached through a table. Any widths. Keeps A, X, Y.
 81:A8A8 head Kind 1, an attack with the weapon: runs the script `hit` of the weapon (without one the script at 85:EF26, for
@@ -356,9 +371,9 @@
 81:AA2E head through a table. Needs 16-bit index; returns with 8-bit A. Clobbers A, X, Y, DB and in what it calls more of the
 81:AA2E head direct page.
 81:AA73 head Name, movement of the actor, changes of status, numbers and animation. Nothing calls it. Needs 16-bit index;
-81:AA73 head returns with 8-bit A. Clobbers A, X, Y, DB and in what it calls more of the direct page.
+81:AA73 head returns with 8-bit A. Clobbers A, X, Y and in what it calls more of the direct page.
 81:AAD0 head Kind 4: sets the mark that halves blows until the next turn (+$10 bit 0) and says so. Reached through a table.
-81:AAD0 head Needs 8-bit A and 16-bit index. Clobbers A, X, Y, DB and in what it calls more of the direct page.
+81:AAD0 head Needs 8-bit A and 16-bit index. Clobbers A, X, Y and in what it calls more of the direct page.
 81:AB07 head Kinds 5 and $A: a script has filled in the action already. Reached through a table. Needs 8-bit A and 16-bit
 81:AB07 head index. Clobbers A, X, Y, DB and in what it calls more of the direct page.
 81:AB0C head Kind 8, the IP skill of an item: takes the IP and runs its script. Without enough IP there is only a message.
@@ -368,8 +383,8 @@
 81:AB94 head monster leaves alone and counts as dead. Reached through a table. Needs 8-bit A and 16-bit index. Clobbers A, X,
 81:AB94 head Y, DB and in what it calls more of the direct page.
 81:AC72 head Kind 7: another enemy comes, if there is a free place and room for it. In: the action's argument = its number.
-81:AC72 head Reached through a table. Needs 8-bit A; returns with 16-bit index. Clobbers A, X, Y, DB and in what it calls
-81:AC72 head more of the direct page.
+81:AC72 head Reached through a table. Needs 8-bit A; returns with 16-bit index. Clobbers A, X, Y and in what it calls more of
+81:AC72 head the direct page.
 81:AD3B head Kind $B: a skill of the capsule monster: name, picture, script. BRK for anybody else. Reached through a table.
 81:AD3B head Needs 8-bit A and 16-bit index. Clobbers A, X, Y, DB, $0E-$10 and in what it calls more of the direct page.
 81:AD8D head Kind $C: only the name of the action and that nothing happens. Reached through a table. Needs 8-bit A and 16-bit
@@ -384,26 +399,27 @@
 81:AEEA head As Action_SayNothingHappens. Nothing calls it. Needs 8-bit A and 16-bit index. Clobbers A, X, Y and in what it
 81:AEEA head calls more of the direct page.
 81:AF37 head Kind $F: an attack with the weapon against the one side or the other, by chance. Not when the confusion has
-81:AF37 head ended. Reached through a table. Needs 8-bit A and 16-bit index. Clobbers A, X, Y, DB, $22-$25.
+81:AF37 head ended. Reached through a table. Needs 8-bit A and 16-bit index. Clobbers A, X, Y, DB and in what it calls more
+81:AF37 head of the direct page.
 81:AF7A head Kind 9: puts the name of the spell on the screen, then as Action_CastFree. Reached through a table. Needs 8-bit
 81:AF7A head A and 16-bit index. Clobbers A, X, Y, DB and in what it calls more of the direct page.
 81:AF89 head Kind $19: a spell that takes no MP. Reached through a table. Needs 8-bit A and 16-bit index. Clobbers A, X, Y,
 81:AF89 head DB and in what it calls more of the direct page.
 81:AFC4 head The actor's movement before the action, once in a turn, by the kind of the action (table 81:AFD9). Called with
-81:AFC4 head jsr. Needs 8-bit A and 16-bit index. Clobbers A, X, Y, DB.
+81:AFC4 head jsr. Needs 8-bit A and 16-bit index. Clobbers A, X, Y and in what it calls more of the direct page.
 81:AFD9 head The movement of the actor before the action, by the kind of the action.
-81:AFF9 head The actor flashes or steps forward. Reached through a table. Needs 8-bit A; returns with 16-bit index. Clobbers
-81:AFF9 head A, X, Y, DB and in what it calls more of the direct page.
+81:AFF9 head The actor flashes or steps forward. Reached through a table. Needs 8-bit A. Clobbers A and in what it calls more
+81:AFF9 head of the direct page; keeps X, Y.
 81:B002 head As Actor_Step, only for an enemy that is drawn as the background: the others have the movement in the animation
-81:B002 head of the attack. Reached through a table. Needs 8-bit A; returns with 16-bit index. Clobbers A, X, Y, DB and in
-81:B002 head what it calls more of the direct page.
+81:B002 head of the attack. Reached through a table. Needs 8-bit A. Clobbers A and in what it calls more of the direct page;
+81:B002 head keeps X, Y.
 81:B012 head A spell: an enemy flashes, a hero and the capsule monster have an animation of their own ($40 + number of the
-81:B012 head hero, $93). Reached through a table. Needs 8-bit A and 16-bit index. Clobbers A, X, Y, DB and in what it calls
-81:B012 head more of the direct page.
+81:B012 head hero, $93). Reached through a table. Needs 8-bit A and 16-bit index. Clobbers A, X, Y and in what it calls more
+81:B012 head of the direct page.
 81:B047 head The animation $93 of the capsule monster. Reached through a table. Needs 8-bit A and 16-bit index. Clobbers A,
 81:B047 head X, Y and in what it calls more of the direct page.
-81:B04E head As Actor_Step. Reached through a table. Needs 8-bit A; returns with 16-bit index. Clobbers A, X, Y, DB and in
-81:B04E head what it calls more of the direct page.
+81:B04E head As Actor_Step. Reached through a table. Needs 8-bit A. Clobbers A and in what it calls more of the direct page;
+81:B04E head keeps X, Y.
 81:B057 head Reckons the prepared action, applies it and shows it. Nothing when a script has said `cancel`, or when the actor
 81:B057 head can no longer act, unless `lastBreath` was said. Called with jsl. Needs 8-bit A and 16-bit index. Clobbers A, X,
 81:B057 head Y, DB and in what it calls more of the direct page.
@@ -415,11 +431,11 @@
 81:B174 head The numbers of the damage, those who have died disappear, the values and poses of the party are drawn anew.
 81:B174 head Called with jsl. Needs 8-bit A and 16-bit index. Clobbers A, X, Y and in what it calls more of the direct page.
 81:B1A3 head Runs the script `turn` of the capsule monster; without one that at 85:EF20. Called with jsl. Needs 8-bit A and
-81:B1A3 head 16-bit index. Clobbers A, X, Y, $BB-$BF, $C1-$C2.
+81:B1A3 head 16-bit index. Clobbers A, X, Y and in what it calls more of the direct page.
 81:B1C9 head Runs the script `turn` of the enemy that acts; without one that at 85:EF20. Called with jsl. Needs 16-bit index;
-81:B1C9 head returns with 8-bit A. Clobbers A, X, Y, $30-$31, $BB-$BF, $C1-$C2.
+81:B1C9 head returns with 8-bit A. Clobbers A, X, Y and in what it calls more of the direct page.
 81:B1F7 head Runs the script `struck` of the weapon. In: X = record of the fighter. Nothing calls it. Needs 8-bit A and
-81:B1F7 head 16-bit index. Clobbers A, Y, $BB-$BF, $C1-$C2; keeps X.
+81:B1F7 head 16-bit index. Clobbers A, Y and in what it calls more of the direct page; keeps X.
 81:B228 head Leaves only the living of the targets; when none of them lives, one of the living of that side by chance. In: A
 81:B228 head (8 bits) = the targets. Out: A = the targets. Called with jsr. Needs 8-bit A and 16-bit index. Clobbers A, X, Y,
 81:B228 head $22-$25.
@@ -474,8 +490,8 @@
 81:B9C7 head Unpacks the picture and map of the background and loads its colors. In: background, by the table 97:FD40; 24: an
 81:B9C7 head empty one. Called with jsl. Needs 8-bit A and 16-bit index. Clobbers A, X, Y, $24-$25, $33, $54-$5B, $5D-$66,
 81:B9C7 head $D9-$DB.
-81:BACB head Starts the movement of the background: 1 waves, 2 as Background_Sea. Nothing calls it. Needs 8-bit A and
-81:BACB head 16-bit index. Clobbers A, X, Y.
+81:BACB head Starts the movement of the background: 1 waves, 2 as Background_Sea. Nothing calls it. Needs 8-bit A and 16-bit
+81:BACB head index. Clobbers A, X, Y, $33-$34, $DA-$DB.
 81:BAD4 head What moves in the background of a fight, by the last number of its record.
 81:BADC head Nothing moves. Reached through a table. Any widths. Keeps A, X, Y.
 81:BADD head Starts the waves. Reached through a table. Needs 8-bit A and 16-bit index. Clobbers A, X, Y, $33, $DA-$DB.
@@ -519,13 +535,13 @@
 81:BF3F head The bag as a list for the orders, 16 letters and 16 more bytes for each of 96 places from 7E:DF00: usable or
 81:BF3F head not, number, cursor, name, how many, sign. Out: A = number of places. Called with jsr. Needs 8-bit A and 16-bit
 81:BF3F head index. Clobbers A, X, Y, $0D.
-81:C031 head The spells of a hero as a list, 24 bytes each from 7E:DF00. In: orderHero. Out: A = number of places, even. A
+81:C031 head The spells of a hero as a list, 16 bytes each from 7E:DF00. In: orderHero. Out: A = number of places, even. A
 81:C031 head spell that costs more than the MP is marked. Called with jsr. Needs 8-bit A and 16-bit index. Clobbers A, X, Y,
 81:C031 head $0D, $CA-$CB.
 81:C129 head What the hero wears with the IP skills as a list, 48 bytes each from 7E:DF00. In: orderHero. Out: A = 11. Called
 81:C129 head with jsr. Needs 8-bit A and 16-bit index. Clobbers A, X, Y, $54, $CA-$CB.
 81:C240 head Both sides may act again in the next round; draws the values of the party. Called with jsr. Needs 8-bit A and
-81:C240 head 16-bit index. Clobbers A, X, Y.
+81:C240 head 16-bit index. Clobbers A, X, Y, $00, $02-$09, $0B-$0D, $11, $13-$1A, $1C-$1D.
 81:C254 head Puts the enemies that can act into the list of turns, with their agility and its change, a little more or less
 81:C254 head by chance (Math_Jitter, 13/256). Called with jsr. Needs 8-bit A and 16-bit index. Clobbers A, X, Y, $00,
 81:C254 head $4E-$5B, $63-$67, $CA-$CB.
@@ -535,15 +551,15 @@
 81:C2C0 head index. Clobbers A, X; keeps Y.
 81:C2D0 head Clears the map of the background (7E:2000). Called with jsr. Needs 8-bit A and 16-bit index. Clobbers X; keeps
 81:C2D0 head A, Y.
-81:C2E3 head Fills the map of layer 3 (7E:2800) with empty tiles. Called with jsr. Needs 8-bit A and 16-bit index. Clobbers
+81:C2E3 head Fills the map of layer 2 (7E:2800) with empty tiles. Called with jsr. Needs 8-bit A and 16-bit index. Clobbers
 81:C2E3 head A, X; keeps Y.
 81:C2FB head Clears the map that is shown over the background (7E:3000). Called with jsr and jsl. Needs 8-bit A and 16-bit
 81:C2FB head index. Clobbers X; keeps A, Y.
 81:C30E head Clears the second map (7E:3800). Called with jsr. Needs 8-bit A and 16-bit index. Clobbers X; keeps A, Y.
 81:C321 head The picture gets dark in 15 frames. Called with jsr. Needs 8-bit A and 16-bit index. Clobbers A, X, Y, $4A-$4B,
-81:C321 head $54-$55, $58-$5B, $5D-$5F, $72, $D9, $DD-$DE.
+81:C321 head $54-$55, $58-$5B, $5D-$5F, $72, $DD-$DE.
 81:C339 head The picture gets light in 15 frames. Called with jsr. Needs 8-bit A and 16-bit index. Clobbers A, X, Y, $4A-$4B,
-81:C339 head $54-$55, $58-$5B, $5D-$5F, $72, $D9, $DD-$DE.
+81:C339 head $54-$55, $58-$5B, $5D-$5F, $72, $DD-$DE.
 81:C35F head Makes the list of those results that are to be shown. In: A (8 bits) = 0 the damage, 1 blows thrown back by the
 81:C35F head mirror against magic, 2 by the one against weapons, 3 changes of values, 4 what was drained. Out: the list from
 81:C35F head 7E:4F0A: how many, then 11 bytes each: x, y, width, height, the kind of value, digits, colors, fighter. Called
@@ -574,48 +590,48 @@
 81:CB77 head $00-$04, $08-$09, $24, $26-$27 and in what it calls more of the direct page.
 81:CC2E head The choice of one of the party: weapon, spell, item, IP skill or defence, by the pad's direction. In: $D5 =
 81:CC2E head record, orderHero = place in the party. Out: A = 0: the order is written, $FF: back to the one before. Called
-81:CC2E head with jsr. Needs 8-bit A and 16-bit index. Clobbers A, X, Y, DB, $00-$04, $08-$09, $11, $24, $26-$27 and in what
-81:CC2E head it calls more of the direct page.
+81:CC2E head with jsr. Needs 8-bit A and 16-bit index. Clobbers A, X, Y, $00-$04, $08-$09, $11, $24, $26-$27 and in what it
+81:CC2E head calls more of the direct page.
 81:CC93 head Begins the choice again.
 81:CC96 head The five pictures; then a frame, and what the buttons say.
-81:D081 head An older way to order a blow; nothing calls it. Needs 16-bit index; returns with 8-bit A. Clobbers A, X, Y, DB
-81:D081 head and in what it calls more of the direct page.
+81:D081 head An older way to order a blow; nothing calls it. Needs 16-bit index; returns with 8-bit A. Clobbers A, X, Y, $00,
+81:D081 head $08-$09, $26-$27 and in what it calls more of the direct page.
 81:D0C6 head Writes the order `defend`. In: $26 = the choice, which must be $0C; $D5 = the record of the hero. Reached by a
 81:D0C6 head jump. Needs 8-bit A and 16-bit index. Clobbers A, X, Y, $11-$16, $1B, $4E-$57, $B2-$B4, $CA-$CB.
-81:D129 head Nothing reaches it. Needs 8-bit A and 16-bit index. Clobbers A, X, Y, DB and in what it calls more of the direct
-81:D129 head page.
+81:D129 head Nothing reaches it. Needs 8-bit A and 16-bit index. Clobbers A, X, Y, $00, $08-$09, $26-$27 and in what it calls
+81:D129 head more of the direct page.
 81:D12C head An endless loop for a choice that does not exist. Reached by a jump. Any widths.
 81:D12E head Nothing. Called with jsr. Any widths. Keeps A, X, Y.
 81:D12F head Choice from a list. In: A (8 bits) = 0 items, 1 spells, 2 IP skills; orderHero. Out: A = 0 chosen, 1 back; $12 =
 81:D12F head the entry of the list at 7E:DF00. Each of the party keeps the place in each list (listPlaces), and the list
 81:D12F head opens there again if keepListPlaces is not 0. Called with jsr. Needs 8-bit A and 16-bit index. Clobbers A, X, Y,
-81:D12F head DB, $11-$18, $1B-$1D and in what it calls more of the direct page.
+81:D12F head $11-$18, $1B-$1D and in what it calls more of the direct page.
 81:D19A head Shows the list from where it stands, with its heading, and waits. Called with jsr. Needs 8-bit A and 16-bit
-81:D19A head index. Clobbers A, X, Y, DB, $11-$16, $18, $22, $4A-$4B, $54-$55, $58-$5B, $5D-$5F, $72, $CA, $D9, $DD-$DE.
+81:D19A head index. Clobbers A, X, Y, $12-$16, $4A-$4B, $55 and in what it calls more of the direct page.
 81:D1E0 head How many entries there are, as two digits. Nothing calls it. In: $17 = how many, $1B = kind of the list, Y =
-81:D1E0 head place in the map. Needs 8-bit A and 16-bit index. Clobbers A, X, Y, DB, $11-$16, $18, $22, $4A-$4B, $54-$55,
-81:D1E0 head $58-$5B, $5D-$5F, $72, $CA, $D9, $DD-$DE.
+81:D1E0 head place in the map. Needs 8-bit A and 16-bit index. Clobbers A, X, Y, DB, $11-$16, $18, $4A-$4B, $CA and in what
+81:D1E0 head it calls more of the direct page.
 81:D218 head Its end: sends the maps.
 81:D237 head A step of the choice: choose, back, description, a page or a line up or down. In: $11 = the first entry shown,
 81:D237 head $12 = the one under the pointer, $17 = how many, $1B = kind of the list. Reached by a jump. Needs 8-bit A and
-81:D237 head 16-bit index. Clobbers A, X, Y, $11-$16, $18, $22, $4A-$4B, $54-$55, $58-$5B, $5D-$5F, $72, $CA, $D9, $DD-$DE.
+81:D237 head 16-bit index. Clobbers A, X, Y, $11-$16, $18, $4A-$4B, $CA and in what it calls more of the direct page.
 81:D336 head The lines anew.
 81:D34B head The next step of the scroll by a line, 4 dots each.
 81:D358 head Line and column of the pointer.
 81:D367 head The pointer, and the arrows if there is more above or below.
 81:D3FE head The number of the entry as two digits. Nothing calls it. In: $12 = the entry. Needs 8-bit A and 16-bit index.
-81:D3FE head Clobbers A, X, Y, $11-$16, $18, $22, $4A-$4B, $54-$55, $58-$5B, $5D-$5F, $72, $CA, $D9, $DD-$DE.
+81:D3FE head Clobbers A, X, Y, $12-$16, $4A-$4B and in what it calls more of the direct page.
 81:D442 head A frame of the list.
-81:D472 head A frame, then on with the choice. Reached by a jump. Needs 8-bit A and 16-bit index. Clobbers A, X, Y, $11-$16,
-81:D472 head $18, $22, $4A-$4B, $54-$55, $58-$5B, $5D-$5F, $72, $CA, $D9, $DD-$DE.
+81:D472 head A frame, then on with the choice. Reached by a jump. Needs 8-bit A and 16-bit index. Clobbers A, X, Y and in
+81:D472 head what it calls more of the direct page.
 81:D482 head Takes the entry under the pointer, if it can be used, and keeps the place. In: $11 = the first entry shown, $12
 81:D482 head = the one under the pointer, $1B = kind of the list. Reached by a jump. Needs 8-bit A and 16-bit index. Clobbers
-81:D482 head A, X, Y.
+81:D482 head A, X, Y and in what it calls more of the direct page.
 81:D4D7 head Back, with the sound. Reached by a jump. Needs 8-bit A. Clobbers A; keeps X, Y.
 81:D4E0 head Choice of the targets. In: A (8 bits): bit 7 begins with the enemies, bit 5 only the party without the capsule
 81:D4E0 head monster, bits 0-1: 0 some, 1 some or all at once, 2 one, 3 exactly two; targetPicture ($129E). Out: A = the
 81:D4E0 head mask, bit 7 for the enemies, or $FF: back. Called with jsr. Needs 8-bit A and 16-bit index. Clobbers A, X, Y,
-81:D4E0 head $22-$29, $4A-$4B, $54-$55, $58-$5B, $5D-$5F, $72, $D9, $DD-$DE.
+81:D4E0 head $24-$29, $5F and in what it calls more of the direct page.
 81:D920 head The pointer at an enemy as a sprite. In: Y = 4 * place, X = place in the list. Out: X behind it. Called with
 81:D920 head jsr. Needs 8-bit A and 16-bit index. Clobbers A, X; keeps Y.
 81:D92C head The same at one of the party. Called with jsr. Needs 8-bit A and 16-bit index. Clobbers A, X; keeps Y.
@@ -624,7 +640,7 @@
 81:D948 head X; keeps Y.
 81:D956 head Their common end. In: A = y, x is written already.
 81:D975 head Says that magic is sealed, and waits for a button. Called with jsr. Needs 8-bit A and 16-bit index. Clobbers A,
-81:D975 head X, Y, $4A-$4B, $54-$55, $58-$5B, $5D-$5F, $72, $D9, $DD-$DE.
+81:D975 head X, Y, $4A-$4B, $54-$55, $58-$5B, $5D-$5F, $72, $DD-$DE.
 81:D9D0 head Enemies and party go on moving during a choice; $00-$32 are kept. Called with jsr. Needs 8-bit A and 16-bit
 81:D9D0 head index. Clobbers A, X, Y.
 81:D9E1 head After a victory: the window with exp, gold and the item, then exp and new levels of each of the party who lives
@@ -632,14 +648,13 @@
 81:D9E1 head much. Adds victoryCount to victories. Called with jsr. Needs 16-bit index; returns with 8-bit A. Clobbers A, X,
 81:D9E1 head Y, $00-$01, $2A-$2F, $5F and in what it calls more of the direct page.
 81:DD7F head The empty window. Called with jsr. Needs 8-bit A and 16-bit index. Clobbers A, X, Y, $1E, $33, $4A-$4B, $54-$55,
-81:DD7F head $58-$5B, $5D-$5F, $72, $D9-$DB, $DD-$DE.
-81:DDE7 head A text as the next line; the window goes up when it is full. In: Y = the text (codes of Print_Text), bank $85 or
-81:DDE7 head $7E in $5F. Called with jsr. Needs 8-bit A and 16-bit index. Clobbers A, X, Y, $4A-$4B, $54-$55, $58-$5B,
-81:DDE7 head $5D-$5F, $63-$64, $72, $D9, $DD-$DE.
+81:DD7F head $58-$5B, $5D-$5F, $72, $DA-$DB, $DD-$DE.
+81:DDE7 head A text as the next line; the window goes up when it is full. In: Y = the text (codes of Print_Text) in bank $85.
+81:DDE7 head Called with jsr. Needs 8-bit A and 16-bit index. Clobbers A, X, Y, $4A-$4B, $54-$5B, $5D-$64, $72, $DD-$DE.
 81:DE55 head One line up, in four frames. Called with jsr. Needs 8-bit A and 16-bit index. Clobbers A, X, Y, DB, $4A-$4B,
-81:DE55 head $54-$55, $58-$5B, $5D-$5F, $63-$64, $72, $D9, $DD-$DE.
+81:DE55 head $54-$55, $58-$5B, $5D-$5F, $63-$64, $72, $DD-$DE.
 81:DE9E head Waits for a button. Called with jsr. Needs 8-bit A and 16-bit index. Clobbers A, X, Y, $4A-$4B, $54-$55,
-81:DE9E head $58-$5B, $5D-$5F, $72, $D9, $DD-$DE.
+81:DE9E head $58-$5B, $5D-$5F, $72, $DD-$DE.
 81:DEA9 head The windows of the party with their values, while orders are given. Called with jsr. Needs 8-bit A and 16-bit
 81:DEA9 head index. Clobbers A, X, Y, $11-$16, $19-$1B, $4E-$53, $B2-$B4.
 81:DEE9 head The lines with the values of the party while the round goes on. Called with jsr. Needs 8-bit A and 16-bit index.
@@ -660,7 +675,7 @@
 81:E100 head An item: picture and 15 letters. In: X = entry, Y = place in the map, $17 = how many there are. Called with jsr.
 81:E100 head Needs 8-bit A and 16-bit index. Clobbers A, X, Y, $54-$55.
 81:E16F head Takes the list off the screen. Called with jsr. Needs 8-bit A and 16-bit index. Clobbers A, X, Y, $4A-$4B,
-81:E16F head $54-$55, $58-$5B, $5D-$5F, $72, $D9, $DD-$DE.
+81:E16F head $54-$55, $58-$5B, $5D-$5F, $72, $DD-$DE.
 81:E1B5 head One of them: name, level, HP, MP, IP and the picture of the order. In: X = 2 * place in the party. Called with
 81:E1B5 head jsr. Needs 16-bit index; returns with 8-bit A. Clobbers A, Y, $11-$16, $1B, $4E-$53, $B2-$B4; keeps X.
 81:E2AF head A label of two tiles and the bar left of the value. In: as Bar_Draw; $16 = the first tile, Y = place in the map.
@@ -668,8 +683,8 @@
 81:E2C8 head A label of two tiles and a number of up to three digits. In: $11 = the number, $16 = the first tile, Y = place
 81:E2C8 head in the map (DB = $7E). Keeps Y. Called with jsr. Needs 8-bit A and 16-bit index. Clobbers A, X, $B2-$B4.
 81:E308 head A bar of four tiles: 26 dots for $13 or more. In: $11 = the value, $13 = the largest value, $15 = the first
-81:E308 head tile, Y = place in the map. One dot at least if the value is not 0. Called with jsr. Any widths; returns with
-81:E308 head 8-bit A. Clobbers A, DB, $16, $4E-$53; keeps X, Y.
+81:E308 head tile, Y = place in the map. One dot at least if the value is not 0. Called with jsr. Needs 16-bit index; returns
+81:E308 head with 8-bit A. Clobbers A, DB, $16, $4E-$53; keeps X, Y.
 81:E38F head A filled window with a frame. In: X = place in the map (bank $7E), $09F2 = width, $09F3 = height. Called by
 81:E38F head nobody. Needs 16-bit index; returns with 8-bit A. Clobbers A, X, Y.
 81:E3AE head The same with the tiles of the lists. Called with jsl. Needs 16-bit index; returns with 8-bit A. Clobbers A, X,
@@ -719,7 +734,7 @@
 81:E8EE head A tile of the letters over a tile of the frame. In: A (8 bits) = the letter, X = tile of the frame from 7E:A000.
 81:E8EE head Out: 32 bytes to the port $2180. Called with jsr. Needs 16-bit index; returns with 8-bit A. Clobbers A; keeps X,
 81:E8EE head Y.
-81:EA35 head A letter 8 dots wide, 16 high into the picture; $23 counts its place in units of 8 dots. In: $24 = the letter.
+81:EA35 head A letter 8 dots wide, 16 high into the picture; $23 counts its place in units of 4 dots. In: $24 = the letter.
 81:EA35 head Called with jsr. Needs 8-bit A and 16-bit index. Clobbers A, X, Y, $23-$25.
 81:EB34 head In: $24 = the letter. Out: its 16 bytes, and 16 empty ones, in 7E:120F. Called with jsr. Needs 8-bit A and
 81:EB34 head 16-bit index. Clobbers A, X; keeps Y.
@@ -731,10 +746,10 @@
 81:EBE0 head times.
 81:EBF4 head The poses of the round, back in their places. All registers are kept. Called with jsl. Any widths. Clobbers
 81:EBF4 head $00-$01, $11-$16.
-84:9B3E head A tool of the makers: goes through the backgrounds and the enemies, colors of the background, and can break off
-84:9B3E head the fight with all IP full. Reached from the first choice of the orders in debug mode. Called with jsl. Needs
-84:9B3E head 8-bit A and 16-bit index; returns with 16-bit A. Clobbers A, X, Y, DB, $54-$55, $5F and in what it calls more of
-84:9B3E head the direct page.
+84:9B3E head A tool of the makers: goes through the backgrounds and the enemies, colors of the background, can fill the IP of
+84:9B3E head all heroes and can break off the fight. Reached from the first choice of the orders in debug mode. Called with
+84:9B3E head jsl. Needs 8-bit A and 16-bit index; returns with 16-bit A. Clobbers A, X, Y, DB, $54-$55, $5F and in what it
+84:9B3E head calls more of the direct page.
 84:9C9B head Its start. Nothing calls it. Any widths; returns with 8-bit A and 16-bit index. Clobbers A, X, Y, DB, $D8-$DB
 84:9C9B head and in what it calls more of the direct page.
 84:9CD4 head Loads another background when viewerBackground has changed. Called with jsl. Needs 8-bit A and 16-bit index.
@@ -742,7 +757,7 @@
 84:9D2C head Shows one enemy. In: viewerEnemy, by the table 84:9E4D. Called with jsl. Needs 8-bit A and 16-bit index.
 84:9D2C head Clobbers A, X, Y, $B2-$B3, $CA and in what it calls more of the direct page.
 84:9E1C head One line of 32 tiles. In: A (16 bits) = the tile, X = place in the map (DB = $7E). Called with jsr. Needs 16-bit
-84:9E1C head A. Keeps A, X, Y.
+84:9E1C head A and index. Keeps A, X, Y.
 84:9E4D head For the numbers that the picture viewer counts through: the enemy whose picture is shown.
 85:8850 head Called every frame in a fight: when the sign over a hero has run through its pictures, the sign of the next
 85:8850 head status the hero has comes up. In: the marks at 7E:1479. Out: the sprite records of the signs (7E:1434). Called
@@ -756,11 +771,12 @@
 85:89E5 head keeps X.
 85:8A03 head The sprite records of the party and the capsule monster (7E:1399, 13 bytes each) from the table 97:CA1D, and who
 85:8A03 head of the party is there. Called with jsl. Needs 8-bit A and 16-bit index. Clobbers A, X, Y.
-85:8A2F head Puts the fighters into the lists of sprites, by the mode of the enemies: 1 in the map of layer 3, 2 as sprites,
-85:8A2F head else nothing. Called with jsl. Needs 8-bit A. Clobbers A; keeps X, Y.
+85:8A2F head Puts the fighters into the lists of sprites, by the mode of the enemies: 1 in the map of layer 2, 2 as sprites,
+85:8A2F head else nothing. Called with jsl. Needs 8-bit A and 16-bit index. Clobbers A, X, Y, $00, $02-$09, $0B-$0D, $11,
+85:8A2F head $13-$1A, $1C-$1D.
 85:8A39 head After the mode of the enemies has changed: colors, an empty map, and all fighters drawn. An enemy that is drawn
 85:8A39 head as the background makes mode 1 of it. Called with jsl. Needs 8-bit A and 16-bit index. Clobbers A, X, Y, $00,
-85:8A39 head $02-$09, $0D, $11, $13-$1A, $1C-$1D.
+85:8A39 head $02-$09, $0B-$0D, $11, $13-$1A, $1C-$1D.
 85:8A6C head The part of mode 1 behind the colors: heroes, capsule monster, signs as sprites, enemies into the map.
 85:8A96 head The part of mode 2 of Fighters_SetMode. Called with jsl. Needs 8-bit A and 16-bit index. Clobbers A, X, Y, $00,
 85:8A96 head $02-$09, $0B-$0D, $11, $13, $15-$18, $1C-$1D.
@@ -779,11 +795,11 @@
 85:8C27 head Y, $00, $02-$09, $0D, $11, $13, $15-$18, $1C-$1D.
 85:8C98 head The enemies as a list of sprites, and how many each has. Called with jsl. Needs 8-bit A and 16-bit index.
 85:8C98 head Clobbers A, X, Y, $00, $02-$09, $0B-$0D, $11, $13, $15-$18, $1C-$1D.
-85:8D2E head The enemies into the map of layer 3 (7E:2800). Called with jsl. Needs 8-bit A and 16-bit index. Clobbers A, X,
+85:8D2E head The enemies into the map of layer 2 (7E:2800). Called with jsl. Needs 8-bit A and 16-bit index. Clobbers A, X,
 85:8D2E head Y, $00, $02-$05, $08-$09, $11, $13-$14, $19-$1A.
 85:8DC5 head The NMI of a fight: transfers, HDMA, scroll, windows and light from their copies, and the clocks of the light
-85:8DC5 head effects. In: as every NMI program, from the vector in RAM, which Battle_Setup sets. Needs 8-bit A; returns with
-85:8DC5 head 16-bit index. Clobbers A, X, Y, $D8-$DA.
+85:8DC5 head effects. In: as every NMI program, from the vector in RAM, which Battle_SetupScreen sets. Needs 8-bit A; returns
+85:8DC5 head with 16-bit index. Clobbers A, X, Y, $D8-$DA.
 85:8E98 head Sends all that Transfer_Find has places for: 16 places of 6 bytes from 7E:1A8F: length, address in bank $7E,
 85:8E98 head address in the video memory. Called with jsr. Needs 8-bit A and 16-bit index. Clobbers A, X, Y.
 85:8ED2 head Sets up the HDMA channels that have become new ($DA) and switches on those in $D9. Called with jsr. Needs 8-bit
@@ -794,11 +810,12 @@
 85:8F4A head A random bit from a shift register of its own (7E:122F and 7E:1230-1239), so that the shaking does not use up
 85:8F4A head the random numbers of the fight. Out: A (8 bits) = 0 or 1. Called with jsr. Needs 8-bit A. Clobbers A; keeps X,
 85:8F4A head Y.
-85:8F67 head The end of a round: everybody asleep, confused or paralyzed wakes up with a chance of 1/7 for each status, and
-85:8F67 head it is said. Called with jsl. Needs 8-bit A and 16-bit index. Clobbers A, X, Y, $00-$02 and in what it calls more
-85:8F67 head of the direct page.
-85:8F8A head In: $00 the side, $01 the bit of the fighter. Called with jsr. Needs 8-bit A and 16-bit index. Clobbers A, X, Y,
-85:8F8A head $03 and in what it calls more of the direct page.
+85:8F67 head The end of a round: everybody asleep, confused or paralyzed gets rid of it with a chance of 1/7, and it is said;
+85:8F67 head of several statuses only the first in this order has its chance. Called with jsl. Needs 8-bit A and 16-bit
+85:8F67 head index. Clobbers A, X, Y, $00-$02 and in what it calls more of the direct page.
+85:8F8A head One fighter. The statuses are tested in A, which the first chance overwrites, so a second status is not looked
+85:8F8A head at. In: $00 the side, $01 the bit of the fighter. Called with jsr. Needs 8-bit A and 16-bit index. Clobbers A,
+85:8F8A head X, Y, $03 and in what it calls more of the direct page.
 85:903F head Shows the message, the new pose and the values, 45 frames long. Keeps X. Called with jsr. Needs 8-bit A and
 85:903F head 16-bit index. Clobbers A, Y and in what it calls more of the direct page.
 85:9099 head The end of a round: the mirror against magic of everybody lasts one round less; it is said when it is over.
@@ -838,7 +855,7 @@
 85:937D head Takes a fighter out of the list of turns. In: A (8 bits) = the bit mask. Called with jsl. Needs 8-bit A and
 85:937D head 16-bit index. Clobbers A, X; keeps Y.
 85:93B7 head Is a side down? Out: carry set, roundSides bit 7 and battleResult when it is: 1 the party, 0 the enemies. When
-85:93B7 head both are, the party has lost. Called with jsl. Needs 8-bit A and 16-bit index. Clobbers A, X, Y, $11-$12.
+85:93B7 head both are, the party has won. Called with jsl. Needs 8-bit A and 16-bit index. Clobbers A, X, Y, $11-$12.
 85:9419 head The party stands the other way round, because the enemies strike first: the front row is behind. Called with
 85:9419 head jsl. Needs 8-bit A and 16-bit index. Clobbers A, X, Y.
 85:9422 head The turn of the heroes round the middle, by the number of heroes.
@@ -870,19 +887,19 @@
 85:96BE head The bag as it was, without what the first of the party have ordered. In: X = how many have their order. Keeps X.
 85:96BE head Called with jsl. Needs 8-bit A and 16-bit index. Clobbers A, Y, $54-$55.
 85:972D head Nothing. Nothing calls it. Any widths. Keeps A, X, Y.
-85:972E head The enemy that is drawn as the background: 15 rows of 16 tiles, upwards from tile $310, into the map of layer 3.
+85:972E head The enemy that is drawn as the background: 15 rows of 16 tiles, upwards from tile $310, into the map of layer 2.
 85:972E head Called with jsl. Needs 16-bit index; returns with 8-bit A. Clobbers A, X; keeps Y.
 85:9790 head 16 tiles, one after the other. In: A = the first, X = place in the map. Out: A = the one behind the last. Called
-85:9790 head with jsr. Needs 16-bit A. Clobbers A; keeps X, Y.
+85:9790 head with jsr. Needs 16-bit A and index. Clobbers A; keeps X, Y.
 85:97D1 head Only for an enemy that is drawn as the background: its colors, and sprites for the part that the window of the
 85:97D1 head orders would hide. Called with jsl. Needs 8-bit A and 16-bit index. Clobbers A, X, Y, $00, $02-$09, $0B-$0D,
 85:97D1 head $11, $13, $15-$18, $1C-$1D.
 85:9884 head As Sprites_Make, one row of tiles further down. Called with jsl. Needs 8-bit A and 16-bit index. Clobbers A, X,
 85:9884 head Y, $03, $08-$09, $11, $13, $15-$18, $1C-$1D.
 85:9905 head Nothing. Nothing calls it. Any widths. Keeps A, X, Y.
-85:9906 head While the button is held: a window with the name and the description of the item, spell or IP skill under the
-85:9906 head pointer. In: $1B = which list, $12 = place in the list. Called with jsl. Needs 8-bit A and 16-bit index.
-85:9906 head Clobbers A, X, Y, $22, $4A-$4B, $54-$55, $58-$5B, $5D-$5F, $72, $D9, $DD-$DE.
+85:9906 head Until B or X is pressed again: a window with the name and the description of the item, spell or IP skill under
+85:9906 head the pointer. In: $1B = which list, $12 = place in the list. Called with jsl. Needs 8-bit A and 16-bit index.
+85:9906 head Clobbers A, X, Y, $22, $4A-$4B, $54-$5B, $5D-$62, $72, $DD-$DE.
 85:9A71 head Clears 64 bytes of the window. In: X. Out: X further on. Needs DB = $7E. Called with jsr. Needs 16-bit A and
 85:9A71 head index. Clobbers X, Y; keeps A.
 85:9A7D head Takes the spaces at the end off. Out: $22 = the length. Called with jsl. Needs 8-bit A and 16-bit index.
@@ -902,7 +919,7 @@
 85:9B39 head Clobbers A, X, Y.
 85:9B50 head 7E:6000, $2000 bytes to video $7000: the pictures of the enemies. Called with jsl. Needs 16-bit A and index.
 85:9B50 head Clobbers A, X, Y.
-85:9B67 head 7E:2800, $800 bytes to video $5C00: the map of layer 3. Called with jsl. Needs 16-bit A and index. Clobbers A,
+85:9B67 head 7E:2800, $800 bytes to video $5C00: the map of layer 2. Called with jsl. Needs 16-bit A and index. Clobbers A,
 85:9B67 head X, Y.
 85:9B7E head 7E:3000, $400 bytes to video $800. Called with jsl. Needs 16-bit A and index. Clobbers A, X, Y.
 85:9B95 head 7E:3400, $400 bytes to video $C00. Called with jsl. Needs 16-bit A and index. Clobbers A, X, Y.
@@ -957,7 +974,7 @@
 85:9F04 head Offset in the action (struct Action) for each value that a script changes with `change` and `percent`.
 85:9F0F head For each status that `cure` and `inflict` name the offset of its two words in the action
 85:9F0F head (Action::statusChances), one byte.
-85:9F17 head HDMA table, indirect, both scroll values of layer 1: 14 times 16 lines from the same 32 bytes at 7E:4400.
+85:9F17 head HDMA table, indirect, the sideways scroll of layer 1: 14 times 16 lines from the same 32 bytes at 7E:4400.
 85:9F42 head A wave of one dot to add to a scroll value: 31 words.
 85:9F80 head HDMA table for layer 1 (copied to 7E:4408, where the first and the last number of lines follow the scroll): what
 85:9F80 head is above the horizon stands still, four strips behind it move at speeds of their own.
@@ -986,7 +1003,7 @@
 85:A0BE head A third table of this form, for 7E:1254; nothing uses it.
 85:A0CE head HDMA table, indirect: the scroll values of layer 2 from 7E:1256 while a line of text is shown.
 85:A0DE head First value of 7E:1254 for the lines of text.
-85:A0DF head HDMA table, indirect: two parts of 112 lines, both scroll values of layer 3 to the side from 7E:4000.
+85:A0DF head HDMA table, indirect: two parts of 112 lines, the sideways scroll of layer 3 from 7E:4000.
 85:A0E6 head And up and down, from 7E:4200.
 85:A0ED head What a step of the ripple adds to the scroll of the lines, 16 words with sign.
 85:A10D head HDMA table, indirect: 129 lines with values of their own from 7E:4200 on.
@@ -1018,7 +1035,7 @@
 85:A972 head As OrderEffect_Start with other lines: channels 1, 2, 4 and 5 for the scroll of layer 3, the second picture, the
 85:A972 head color arithmetic and the layers. Called with jsl. Needs 16-bit index; returns with 8-bit A. Clobbers A, X, Y,
 85:A972 head $33, $DA-$DB.
-85:AA3D head A step of it. Reached through a table. Needs 8-bit A. Clobbers A, Y, $33; keeps X.
+85:AA3D head A step of it. Reached through a table. Needs 8-bit A and 16-bit index. Clobbers A, Y, $33; keeps X.
 85:AA7F head HDMA channel 1 writes window 2 line by line, closed at first; sets layers and color arithmetic for it. Nothing
 85:AA7F head calls it. Needs 8-bit A and 16-bit index. Clobbers A, X, $DA; keeps Y.
 85:AAC3 head Sets the same layers and color arithmetic and switches channel 1 off. Nothing calls it. Needs 8-bit A. Clobbers
@@ -1091,7 +1108,7 @@
 85:B452 head Runs a script of the fights to its end. Called by ItemScript_Run (81:FAC9). In: scriptAt ($BB, 3 bytes) = where,
 85:B452 head scriptBase ($0A42, 3 bytes) = start of its record, from which its jumps count; the action. Out: scriptResult =
 85:B452 head $FF if the script said `cancel`, else 0. All registers are kept. Called with jsl. Any widths. Clobbers $BB-$BC,
-85:B452 head $BE-$BF, $C1-$C2.
+85:B452 head $BE-$BF, $C1-$C2 and in what it calls more of the direct page.
 85:B45E head The next command, by the table 85:B483. Commands come back here with a jump. The records of actor and target are
 85:B45E head looked up before each one.
 85:B473 head 00 end. Reached through a table. Needs 8-bit A; returns with 16-bit A and 16-bit index. Clobbers A, X, Y, DB.
@@ -1099,208 +1116,201 @@
 85:B476 head 16-bit index. Clobbers A, X, Y, DB.
 85:B483 head The routines of the commands of the fight scripts, by the number of the command (docs/formats/stats.md).
 85:B53D head 01 act: carries out the action, then begins an empty one. The place in the script lies on a stack of its own
-85:B53D head (7F:F986). Reached through a table. Needs 8-bit A and 16-bit index; returns with 16-bit A. Clobbers A, X, Y, DB,
-85:B53D head $22-$25, $BB-$BF, $C1-$C2.
+85:B53D head (7F:F986). Reached through a table; ends with a jump to Script_Next. Needs 8-bit A and 16-bit index. Clobbers A,
+85:B53D head X, Y, DB and in what it calls more of the direct page.
 85:B550 head 02: BRK. Reached through a table. Any widths.
-85:B551 head 03 goto L. Reached through a table. Any widths; returns with 16-bit A and 16-bit index. Clobbers A, X, Y, DB,
-85:B551 head $BB-$BC, $BE-$BF, $C1-$C2.
-85:B560 head 04 ifFailed L: jumps when `result` is not 0. Reached through a table. Any widths; returns with 16-bit A and
-85:B560 head 16-bit index. Clobbers A, X, Y, DB, $BB-$BC, $BE-$BF, $C1-$C2.
-85:B56E head A value and L: jumps when `result` is this value. No command has it. Any widths; returns with 16-bit A and
-85:B56E head 16-bit index. Clobbers A, X, Y, DB, $BB-$BC, $BE-$BF, $C1-$C2.
-85:B582 head 05 chance n, L: jumps when a random number from 0 to 254 is below n. Reached through a table. Needs 8-bit A;
-85:B582 head returns with 16-bit A and 16-bit index. Clobbers A, X, Y, DB, $54, $BB-$BC, $BE-$BF, $C1-$C2.
-85:B598 head 06 ifEqual v, V, L. Reached through a table. Needs 16-bit index; returns with 16-bit A. Clobbers A, X, Y, DB,
-85:B598 head $54-$55, $BB-$BC, $BE-$BF, $C1-$C2.
-85:B5AD head 07 ifNotEqual v, V, L. Reached through a table. Needs 16-bit index; returns with 16-bit A. Clobbers A, X, Y, DB,
-85:B5AD head $54-$55, $BB-$BC, $BE-$BF, $C1-$C2.
-85:B5C2 head 08 ifGreater v, V, L, with sign. Reached through a table. Needs 16-bit index; returns with 16-bit A. Clobbers A,
-85:B5C2 head X, Y, DB, $54-$55, $BB-$BC, $BE-$BF, $C1-$C2.
-85:B5E7 head 09 ifLess v, V, L, with sign. Reached through a table. Needs 16-bit index; returns with 16-bit A. Clobbers A, X,
-85:B5E7 head Y, DB, $54-$55, $BB-$BC, $BE-$BF, $C1-$C2.
-85:B60A head 0A ifAtLeast v, V, L, with sign. Reached through a table. Needs 16-bit index; returns with 16-bit A. Clobbers A,
-85:B60A head X, Y, DB, $54-$55, $BB-$BC, $BE-$BF, $C1-$C2.
-85:B62D head 0B ifAtMost v, V, L, with sign. Reached through a table. Needs 16-bit index; returns with 16-bit A. Clobbers A,
-85:B62D head X, Y, DB, $54-$55, $BB-$BC, $BE-$BF, $C1-$C2.
+85:B551 head 03 goto L. Reached through a table; ends with a jump to Script_Next. Needs 16-bit index. Clobbers A, X, $BB-$BC;
+85:B551 head keeps Y.
+85:B560 head 04 ifFailed L: jumps when `result` is not 0. Reached through a table; ends with a jump to Script_Next. Needs
+85:B560 head 16-bit index. Clobbers A, X, $BB-$BC; keeps Y.
+85:B56E head A value and L: jumps when `result` is this value. No command has it. Needs 16-bit index. Clobbers A, X, $BB-$BC;
+85:B56E head keeps Y.
+85:B582 head 05 chance n, L: jumps when a random number from 0 to 254 is below n. Reached through a table; ends with a jump
+85:B582 head to Script_Next. Needs 8-bit A and 16-bit index. Clobbers A, X, $54, $BB-$BC; keeps Y.
+85:B598 head 06 ifEqual v, V, L. Reached through a table; ends with a jump to Script_Next. Needs 16-bit index. Clobbers A, X,
+85:B598 head $54-$55, $BB-$BC; keeps Y.
+85:B5AD head 07 ifNotEqual v, V, L. Reached through a table; ends with a jump to Script_Next. Needs 16-bit index. Clobbers A,
+85:B5AD head X, $54-$55, $BB-$BC; keeps Y.
+85:B5C2 head 08 ifGreater v, V, L, with sign. Reached through a table; ends with a jump to Script_Next. Needs 16-bit index.
+85:B5C2 head Clobbers A, X, $54-$55, $BB-$BC; keeps Y.
+85:B5E7 head 09 ifLess v, V, L, with sign. Reached through a table; ends with a jump to Script_Next. Needs 16-bit index.
+85:B5E7 head Clobbers A, X, $54-$55, $BB-$BC; keeps Y.
+85:B60A head 0A ifAtLeast v, V, L, with sign. Reached through a table; ends with a jump to Script_Next. Needs 16-bit index.
+85:B60A head Clobbers A, X, $54-$55, $BB-$BC; keeps Y.
+85:B62D head 0B ifAtMost v, V, L, with sign. Reached through a table; ends with a jump to Script_Next. Needs 16-bit index.
+85:B62D head Clobbers A, X, $54-$55, $BB-$BC; keeps Y.
 85:B652 head 3F ifKnown n, L: jumps when the capsule monster has learned skill n (from 1) of its stage. Reached through a
-85:B652 head table. Needs 8-bit A and 16-bit index; returns with 16-bit A. Clobbers A, X, Y, DB, $55, $BB-$BC, $BE-$BF,
-85:B652 head $C1-$C2.
-85:B670 head 0C set v, V. Reached through a table. Any widths; returns with 16-bit A and 16-bit index. Clobbers A, X, Y, DB,
-85:B670 head $BB-$BC, $BE-$BF, $C1-$C2.
-85:B67C head 0D add v, V. Reached through a table. Needs 16-bit index; returns with 16-bit A. Clobbers A, X, Y, DB, $54-$55,
-85:B67C head $BB-$BC, $BE-$BF, $C1-$C2.
-85:B698 head 0E subtract v, V. Reached through a table. Needs 16-bit index; returns with 16-bit A. Clobbers A, X, Y, DB,
-85:B698 head $54-$55, $BB-$BC, $BE-$BF, $C1-$C2.
-85:B6B7 head 0F multiply v, V: the low 16 bits of the product. Reached through a table. Needs 16-bit index; returns with
-85:B6B7 head 16-bit A. Clobbers A, X, Y, DB, $54-$57, $63-$67, $BB-$BC, $BE-$BF, $C1-$C2.
-85:B6D2 head 10 divide v, V: with the sign of v; the divisor is a byte. Reached through a table. Needs 16-bit index; returns
-85:B6D2 head with 16-bit A. Clobbers A, X, Y, DB, $54, $5D-$5F, $BB-$BC, $BE-$BF, $C1-$C2.
-85:B71D head 55 divideUnsigned v, V: the divisor is a byte. Reached through a table. Needs 8-bit A and 16-bit index; returns
-85:B71D head with 16-bit A. Clobbers A, X, Y, DB, $54, $5D-$5F, $BB-$BC, $BE-$BF, $C1-$C2.
-85:B73B head 11 random v: a random number from 0 up to v. Reached through a table. Needs 16-bit index; returns with 16-bit A.
-85:B73B head Clobbers A, X, Y, DB, $54-$57, $63-$67, $BB-$BC, $BE-$BF, $C1-$C2.
-85:B753 head 12 quotient v, w: v becomes the low byte of w / v. Reached through a table. Needs 16-bit index; returns with
-85:B753 head 16-bit A. Clobbers A, X, Y, DB, $58-$59, $63-$66, $BB-$BC, $BE-$BF, $C1-$C2.
-85:B77B head 13 getTarget v, A: a value of the target; of several the mean. Reached through a table. Needs 16-bit index;
-85:B77B head returns with 16-bit A. Clobbers A, X, Y, DB, $00-$07, $54, $5D-$5F, $BB-$BC, $BE-$BF, $C1-$C2.
-85:B7A8 head 14 putTarget v, A: v becomes the value A of all targets. Reached through a table. Needs 16-bit index; returns
-85:B7A8 head with 16-bit A. Clobbers A, X, Y, DB, $00-$07, $BB-$BC, $BE-$BF, $C1-$C2.
+85:B652 head table; ends with a jump to Script_Next. Needs 8-bit A and 16-bit index. Clobbers A, X, $55, $BB-$BC; keeps Y.
+85:B670 head 0C set v, V. Reached through a table; ends with a jump to Script_Next. Any widths. Clobbers A, X, $BB-$BC; keeps
+85:B670 head Y.
+85:B67C head 0D add v, V. Reached through a table; ends with a jump to Script_Next. Needs 8-bit A and 16-bit index. Clobbers
+85:B67C head A, X, $54-$55, $BB-$BC; keeps Y.
+85:B698 head 0E subtract v, V. Reached through a table; ends with a jump to Script_Next. Needs 8-bit A and 16-bit index.
+85:B698 head Clobbers A, X, $54-$55, $BB-$BC; keeps Y.
+85:B6B7 head 0F multiply v, V: the low 16 bits of the product. Reached through a table; ends with a jump to Script_Next.
+85:B6B7 head Needs 16-bit index. Clobbers A, X, $54-$57, $63-$67, $BB-$BC; keeps Y.
+85:B6D2 head 10 divide v, V: with the sign of v; the divisor is a byte. Reached through a table; ends with a jump to
+85:B6D2 head Script_Next. Needs 8-bit A and 16-bit index. Clobbers A, X, Y, $54, $5D-$5F, $BB-$BC.
+85:B71D head 55 divideUnsigned v, V: the divisor is a byte. Reached through a table; ends with a jump to Script_Next. Needs
+85:B71D head 8-bit A and 16-bit index. Clobbers A, X, Y, $54, $5D-$5F, $BB-$BC.
+85:B73B head 11 random v: a random number from 0 to v - 1. Reached through a table; ends with a jump to Script_Next. Needs
+85:B73B head 8-bit A and 16-bit index. Clobbers A, X, $54-$57, $63-$67, $BB-$BC; keeps Y.
+85:B753 head 12 quotient v, w: v becomes the low byte of w / v. Reached through a table; ends with a jump to Script_Next.
+85:B753 head Needs 8-bit A and 16-bit index. Clobbers A, X, $58-$59, $63-$66, $BB-$BC; keeps Y.
+85:B77B head 13 getTarget v, A: a value of the target; of several the mean. Reached through a table; ends with a jump to
+85:B77B head Script_Next. Needs 8-bit A and 16-bit index. Clobbers A, X, Y, $00-$07, $54, $5D-$5F, $BB-$BC.
+85:B7A8 head 14 putTarget v, A: v becomes the value A of all targets. Reached through a table; ends with a jump to
+85:B7A8 head Script_Next. Needs 16-bit index. Clobbers A, X, $00-$07, $BB-$BC; keeps Y.
 85:B7CF head 15 getOwn v, A: the value of the one whose script it is: the actor, or in a script `struck` the target. Reached
-85:B7CF head through a table. Needs 8-bit A and 16-bit index; returns with 16-bit A. Clobbers A, X, Y, DB, $00-$07, $54,
-85:B7CF head $5D-$5F, $BB-$BC, $BE-$BF, $C1-$C2.
-85:B81C head 4E getActor v, A: always the actor. Reached through a table. Needs 16-bit index; returns with 16-bit A. Clobbers
-85:B81C head A, X, Y, DB, $00-$07, $54, $5D-$5F, $BB-$BC, $BE-$BF, $C1-$C2.
-85:B849 head 16 and v, V. Reached through a table. Needs 16-bit index; returns with 16-bit A. Clobbers A, X, Y, DB, $54-$55,
-85:B849 head $BB-$BC, $BE-$BF, $C1-$C2.
-85:B864 head 17 or v, V. Reached through a table. Needs 16-bit index; returns with 16-bit A. Clobbers A, X, Y, DB, $54-$55,
-85:B864 head $BB-$BC, $BE-$BF, $C1-$C2.
-85:B87F head 18 xor v, V. Reached through a table. Needs 16-bit index; returns with 16-bit A. Clobbers A, X, Y, DB, $54-$55,
-85:B87F head $BB-$BC, $BE-$BF, $C1-$C2.
-85:B89A head 19 absolute v. Reached through a table. Needs 16-bit index; returns with 16-bit A. Clobbers A, X, Y, DB,
-85:B89A head $BB-$BC, $BE-$BF, $C1-$C2.
-85:B8B4 head 1A negate v. Reached through a table. Needs 16-bit index; returns with 16-bit A. Clobbers A, X, Y, DB, $BB-$BC,
-85:B8B4 head $BE-$BF, $C1-$C2.
-85:B8CC head 1B sign v: -1, 0 or 1. Reached through a table. Needs 16-bit index; returns with 16-bit A. Clobbers A, X, Y, DB,
-85:B8CC head $BB-$BC, $BE-$BF, $C1-$C2.
-85:B8EB head 1C getRound v: roundNumber. Reached through a table. Needs 16-bit index; returns with 16-bit A. Clobbers A, X,
-85:B8EB head Y, DB, $BB-$BC, $BE-$BF, $C1-$C2.
-85:B8F7 head 40 getKnown v: three bits, the skills the capsule monster has learned in this stage. Reached through a table.
-85:B8F7 head Needs 16-bit index; returns with 16-bit A. Clobbers A, X, Y, DB, $BB-$BC, $BE-$BF, $C1-$C2.
-85:B904 head 1D clear: begins the action anew; actor and targets stay. Reached through a table. Any widths; returns with
-85:B904 head 16-bit A and 16-bit index. Clobbers A, X, Y, DB, $BB-$BC, $BE-$BF, $C1-$C2.
-85:B90B head 1E special n: the name of the action, at once. Reached through a table. Needs 8-bit A and 16-bit index; returns
-85:B90B head with 16-bit A. Clobbers A, X, Y, DB, $BB-$BC, $BE-$BF, $C1-$C2.
-85:B91F head 1F element e. Reached through a table. Any widths; returns with 16-bit A and 16-bit index. Clobbers A, X, Y, DB,
-85:B91F head $BB-$BC, $BE-$BF, $C1-$C2.
-85:B92C head 20 critical n, m: chance in 100, factor in sixteenths. Reached through a table. Needs 8-bit A; returns with
-85:B92C head 16-bit A and 16-bit index. Clobbers A, X, Y, DB, $BB-$BC, $BE-$BF, $C1-$C2.
-85:B93D head 21 strike e, V, x: kind 5, physical, damage V with a range of $20/256. Reached through a table. Any widths;
-85:B93D head returns with 16-bit A and 16-bit index. Clobbers A, X, Y, DB, $BB-$BC, $BE-$BF, $C1-$C2.
+85:B7CF head through a table; ends with a jump to Script_Next. Needs 8-bit A and 16-bit index. Clobbers A, X, Y, $00-$07,
+85:B7CF head $54, $5D-$5F, $BB-$BC.
+85:B81C head 4E getActor v, A: always the actor. Reached through a table; ends with a jump to Script_Next. Needs 8-bit A and
+85:B81C head 16-bit index. Clobbers A, X, Y, $00-$07, $54, $5D-$5F, $BB-$BC.
+85:B849 head 16 and v, V. Reached through a table; ends with a jump to Script_Next. Needs 8-bit A and 16-bit index. Clobbers
+85:B849 head A, X, $54-$55, $BB-$BC; keeps Y.
+85:B864 head 17 or v, V. Reached through a table; ends with a jump to Script_Next. Needs 8-bit A and 16-bit index. Clobbers
+85:B864 head A, X, $54-$55, $BB-$BC; keeps Y.
+85:B87F head 18 xor v, V. Reached through a table; ends with a jump to Script_Next. Needs 8-bit A and 16-bit index. Clobbers
+85:B87F head A, X, $54-$55, $BB-$BC; keeps Y.
+85:B89A head 19 absolute v. Reached through a table; ends with a jump to Script_Next. Needs 8-bit A and 16-bit index.
+85:B89A head Clobbers A, X, $BB-$BC; keeps Y.
+85:B8B4 head 1A negate v. Reached through a table; ends with a jump to Script_Next. Needs 8-bit A and 16-bit index. Clobbers
+85:B8B4 head A, X, $BB-$BC; keeps Y.
+85:B8CC head 1B sign v: -1, 0 or 1. Reached through a table; ends with a jump to Script_Next. Needs 8-bit A and 16-bit index.
+85:B8CC head Clobbers A, X, $BB-$BC; keeps Y.
+85:B8EB head 1C getRound v: roundNumber. Reached through a table; ends with a jump to Script_Next. Needs 16-bit index.
+85:B8EB head Clobbers A, X, $BB-$BC; keeps Y.
+85:B8F7 head 40 getKnown v: three bits, the skills the capsule monster has learned in this stage. Reached through a table;
+85:B8F7 head ends with a jump to Script_Next. Needs 16-bit index. Clobbers A, X, $BB-$BC; keeps Y.
+85:B904 head 1D clear: begins the action anew; actor and targets stay. Reached through a table; ends with a jump to
+85:B904 head Script_Next. Any widths. Keeps A, X, Y.
+85:B90B head 1E special n: the name of the action, at once. Reached through a table; ends with a jump to Script_Next. Needs
+85:B90B head 8-bit A and 16-bit index. Clobbers A, X, $BB-$BC; keeps Y.
+85:B91F head 1F element e. Reached through a table; ends with a jump to Script_Next. Needs 16-bit index. Clobbers A, X,
+85:B91F head $BB-$BC; keeps Y.
+85:B92C head 20 critical n, m: chance in 100, factor in sixteenths. Reached through a table; ends with a jump to Script_Next.
+85:B92C head Needs 8-bit A. Clobbers A, $BB-$BC; keeps X, Y.
+85:B93D head 21 strike e, V, x: kind 5, physical, damage V with a range of $20/256. Reached through a table; ends with a jump
+85:B93D head to Script_Next. Needs 16-bit index. Clobbers A, X, $BB-$BC; keeps Y.
 85:B96E head 22 magic e, V, x: kind $A, flags $01DC, damage V + intelligence with its change, range $20/256. Reached through
-85:B96E head a table. Needs 16-bit index; returns with 16-bit A. Clobbers A, X, Y, DB, $BB-$BC, $BE-$BF, $C1-$C2, $CA-$CB.
-85:B9B8 head 23 hurt V: damage V, physical, without kind and element. Reached through a table. Any widths; returns with
-85:B9B8 head 16-bit A and 16-bit index. Clobbers A, X, Y, DB, $BB-$BC, $BE-$BF, $C1-$C2.
-85:B9DA head 24 change A, V, r: what is added to a value, and its range. Reached through a table. Needs 16-bit index; returns
-85:B9DA head with 16-bit A. Clobbers A, X, Y, DB, $BB-$BC, $BE-$BF, $C1-$C2.
+85:B96E head a table; ends with a jump to Script_Next. Needs 16-bit index. Clobbers A, X, $BB-$BC, $CA-$CB; keeps Y.
+85:B9B8 head 23 hurt V: damage V, physical, without kind and element. Reached through a table; ends with a jump to
+85:B9B8 head Script_Next. Needs 16-bit index. Clobbers A, X, $BB-$BC; keeps Y.
+85:B9DA head 24 change A, V, r: what is added to a value, and its range. Reached through a table; ends with a jump to
+85:B9DA head Script_Next. Needs 16-bit index. Clobbers A, X, $BB-$BC; keeps Y.
 85:BA02 head 25 percent A, p: a change in percent (below 128: more, else 256 - p less) in place of the number. Reached
-85:BA02 head through a table. Needs 16-bit index; returns with 16-bit A. Clobbers A, X, Y, DB, $BB-$BC, $BE-$BF, $C1-$C2.
-85:BA28 head 26 cure s, n. Reached through a table. Needs 16-bit index; returns with 16-bit A. Clobbers A, X, Y, DB, $BB-$BC,
-85:BA28 head $BE-$BF, $C1-$C2.
-85:BA47 head 27 inflict s, n. Reached through a table. Needs 16-bit index; returns with 16-bit A. Clobbers A, X, Y, DB,
-85:BA47 head $BB-$BC, $BE-$BF, $C1-$C2.
-85:BA64 head 28 attack: kind 1 without a weapon. Reached through a table. Any widths; returns with 16-bit A and 16-bit index.
-85:BA64 head Clobbers A, X, Y, DB, $BB-$BC, $BE-$BF, $C1-$C2.
-85:BA81 head 29 defend: kind 4. Reached through a table. Needs 8-bit A; returns with 16-bit A and 16-bit index. Clobbers A,
-85:BA81 head X, Y, DB, $BB-$BC, $BE-$BF, $C1-$C2.
-85:BA8A head 2A escape: kind 6. Reached through a table. Needs 8-bit A; returns with 16-bit A and 16-bit index. Clobbers A,
-85:BA8A head X, Y, DB, $BB-$BC, $BE-$BF, $C1-$C2.
-85:BA93 head 2B useItem n: kind 3. Reached through a table. Needs 8-bit A; returns with 16-bit A and 16-bit index. Clobbers
-85:BA93 head A, X, Y, DB, $BB-$BC, $BE-$BF, $C1-$C2.
-85:BAA6 head 2C cast n: kind $12 and result 0; without the MP or sealed kind 2 and result 2. Reached through a table. Needs
-85:BAA6 head 8-bit A and 16-bit index; returns with 16-bit A. Clobbers A, X, Y, DB, $00-$01, $BB-$BC, $BE-$BF, $C1-$C2.
-85:BB15 head 2D call n: kind 7 and result 0, if there is room for the enemy; else result 2. Reached through a table. Needs
-85:BB15 head 8-bit A; returns with 16-bit A and 16-bit index. Clobbers A, X, Y, DB, $00, $11, $13-$14, $54, $BB-$BC, $BE-$BF,
-85:BB15 head $C1-$C2.
-85:BB46 head 2E kind0D: kind $D. Reached through a table. Needs 8-bit A; returns with 16-bit A and 16-bit index. Clobbers A,
-85:BB46 head X, Y, DB, $BB-$BC, $BE-$BF, $C1-$C2.
-85:BB4F head 2F countDead v: how many of the party are dead; 0 when the targets are enemies. Reached through a table. Needs
-85:BB4F head 8-bit A and 16-bit index; returns with 16-bit A. Clobbers A, X, Y, DB, $54, $BB-$BC, $BE-$BF, $C1-$C2.
-85:BB7E head 30 countSide v: how many were on the side of the actor at the start. Reached through a table. Needs 8-bit A and
-85:BB7E head 16-bit index; returns with 16-bit A. Clobbers A, X, Y, DB, $BB-$BC, $BE-$BF, $C1-$C2.
+85:BA02 head through a table; ends with a jump to Script_Next. Needs 16-bit index. Clobbers A, X, $BB-$BC; keeps Y.
+85:BA28 head 26 cure s, n. Reached through a table; ends with a jump to Script_Next. Needs 16-bit index. Clobbers A, X,
+85:BA28 head $BB-$BC; keeps Y.
+85:BA47 head 27 inflict s, n. Reached through a table; ends with a jump to Script_Next. Needs 16-bit index. Clobbers A, X,
+85:BA47 head $BB-$BC; keeps Y.
+85:BA64 head 28 attack: kind 1 without a weapon. Reached through a table; ends with a jump to Script_Next. Any widths.
+85:BA64 head Clobbers A; keeps X, Y.
+85:BA81 head 29 defend: kind 4. Reached through a table; ends with a jump to Script_Next. Needs 8-bit A. Clobbers A; keeps X,
+85:BA81 head Y.
+85:BA8A head 2A escape: kind 6. Reached through a table; ends with a jump to Script_Next. Needs 8-bit A. Clobbers A; keeps X,
+85:BA8A head Y.
+85:BA93 head 2B useItem n: kind 3. Reached through a table; ends with a jump to Script_Next. Needs 8-bit A and 16-bit index.
+85:BA93 head Clobbers A, X, $BB-$BC; keeps Y.
+85:BAA6 head 2C cast n: kind $12 and result 0; without the MP or sealed kind 2 and result 2. Reached through a table; ends
+85:BAA6 head with a jump to Script_Next. Needs 8-bit A and 16-bit index. Clobbers A, X, Y, $00-$01, $BB-$BC.
+85:BB15 head 2D call n: kind 7 and result 0, if there is room for the enemy; else result 2. Reached through a table; ends
+85:BB15 head with a jump to Script_Next. Needs 8-bit A. Clobbers A, $00, $11, $13-$14, $54, $BB-$BC; keeps X, Y.
+85:BB46 head 2E kind0D: kind $D. Reached through a table; ends with a jump to Script_Next. Needs 8-bit A. Clobbers A; keeps
+85:BB46 head X, Y.
+85:BB4F head 2F countDead v: how many of the party are dead; 0 when the targets are enemies. Reached through a table; ends
+85:BB4F head with a jump to Script_Next. Needs 8-bit A and 16-bit index. Clobbers A, X, Y, $54, $BB-$BC.
+85:BB7E head 30 countSide v: how many were on the side of the actor at the start. Reached through a table; ends with a jump
+85:BB7E head to Script_Next. Needs 8-bit A and 16-bit index. Clobbers A, X, $BB-$BC; keeps Y.
 85:BBA1 head 31: BRK. Reached through a table. Any widths.
-85:BBA2 head 32 target t: by the table 85:BBB6. Reached through a table. Needs 16-bit index. Clobbers A, X, Y, DB, $BB-$BC.
+85:BBA2 head 32 target t: by the table 85:BBB6. Reached through a table; ends with a jump to Script_Next. Needs 16-bit index.
+85:BBA2 head Clobbers A, X, Y and in what it calls more of the direct page.
 85:BBB6 head How the command `target` of the fight scripts chooses, by its number.
-85:BBCA head target same. Reached through a table. Any widths; returns with 16-bit A and 16-bit index. Clobbers A, X, Y, DB,
-85:BBCA head $BB-$BC, $BE-$BF, $C1-$C2.
-85:BBCD head target oneOpponent: one of the living of the other side, by chance. Reached through a table. Needs 8-bit A and
-85:BBCD head 16-bit index; returns with 16-bit A. Clobbers A, X, Y, DB, $54, $BB-$BC, $BE-$BF, $C1-$C2.
-85:BBF8 head target lowest A, n, m: the values are negated and sorted as for `highest`. Reached through a table. Needs 8-bit
-85:BBF8 head A and 16-bit index; returns with 16-bit A. Clobbers A, X, Y, DB and in what it calls more of the direct page.
-85:BC26 head target highest A, n, m: from place n of the order on, m of them. Reached through a table. Needs 8-bit A and
-85:BC26 head 16-bit index; returns with 16-bit A. Clobbers A, X, Y, DB and in what it calls more of the direct page.
+85:BBCA head target same. Reached through a table; ends with a jump to Script_Next. Any widths. Keeps A, X, Y.
+85:BBCD head target oneOpponent: one of the living of the other side, by chance. Reached through a table; ends with a jump to
+85:BBCD head Script_Next. Needs 8-bit A and 16-bit index. Clobbers A, X, Y, $54.
+85:BBF8 head target lowest A, n, m: the values are negated and sorted as for `highest`. Reached through a table; ends with a
+85:BBF8 head jump to Script_Next. Needs 8-bit A and 16-bit index. Clobbers A, X, Y and in what it calls more of the direct
+85:BBF8 head page.
+85:BC26 head target highest A, n, m: from place n of the order on, m of them. Reached through a table; ends with a jump to
+85:BC26 head Script_Next. Needs 8-bit A and 16-bit index. Clobbers A, X, Y and in what it calls more of the direct page.
 85:BC39 head target side: the four places of the party, and the capsule monster if it lives. For the enemies it takes off bit
-85:BC39 head 7 of the mask and so names the party. Reached through a table. Needs 8-bit A and 16-bit index; returns with
-85:BC39 head 16-bit A. Clobbers A, X, Y, DB, $BB-$BC, $BE-$BF, $C1-$C2.
-85:BC56 head target allLiving: all the living of the side of the targets. Reached through a table. Needs 8-bit A and 16-bit
-85:BC56 head index; returns with 16-bit A. Clobbers A, X, Y, DB, $BB-$BC, $BE-$BF, $C1-$C2.
-85:BC66 head target self. Reached through a table. Any widths; returns with 16-bit A and 16-bit index. Clobbers A, X, Y, DB,
-85:BC66 head $BB-$BC, $BE-$BF, $C1-$C2.
-85:BC73 head target oneOwn: one of the living of the actor's side, by chance. Reached through a table. Needs 8-bit A and
-85:BC73 head 16-bit index; returns with 16-bit A. Clobbers A, X, Y, DB, $54, $BB-$BC, $BE-$BF, $C1-$C2.
+85:BC39 head 7 of the mask and so names the party. Reached through a table; ends with a jump to Script_Next. Needs 8-bit A
+85:BC39 head and 16-bit index. Clobbers A, X, Y.
+85:BC56 head target allLiving: all the living of the side of the targets. Reached through a table; ends with a jump to
+85:BC56 head Script_Next. Needs 8-bit A and 16-bit index. Clobbers A, X, Y.
+85:BC66 head target self. Reached through a table; ends with a jump to Script_Next. Any widths. Clobbers A; keeps X, Y.
+85:BC73 head target oneOwn: one of the living of the actor's side, by chance. Reached through a table; ends with a jump to
+85:BC73 head Script_Next. Needs 8-bit A and 16-bit index. Clobbers A, X, Y, $54.
 85:BC9C head target oneHero: one of the living of the party, not the capsule monster; result $FF if there is none. Reached
-85:BC9C head through a table. Needs 8-bit A and 16-bit index; returns with 16-bit A. Clobbers A, X, Y, DB, $54, $BB-$BC,
-85:BC9C head $BE-$BF, $C1-$C2.
+85:BC9C head through a table; ends with a jump to Script_Next. Needs 8-bit A and 16-bit index. Clobbers A, X, Y, $54.
 85:BCCD head 33, and target number 9: BRK. Reached through a table. Any widths.
 85:BCCE head 34: BRK. Reached through a table. Any widths.
-85:BCCF head 35 message n: actionMessage. Reached through a table. Needs 8-bit A; returns with 16-bit A and 16-bit index.
-85:BCCF head Clobbers A, X, Y, DB, $BB-$BC, $BE-$BF, $C1-$C2.
-85:BCD8 head 36 messageIfFailed n. Reached through a table. Needs 8-bit A; returns with 16-bit A and 16-bit index. Clobbers
-85:BCD8 head A, X, Y, DB, $54, $BB-$BC, $BE-$BF, $C1-$C2.
+85:BCCF head 35 message n: actionMessage. Reached through a table; ends with a jump to Script_Next. Needs 8-bit A. Clobbers
+85:BCCF head A, $BB-$BC; keeps X, Y.
+85:BCD8 head 36 messageIfFailed n. Reached through a table; ends with a jump to Script_Next. Needs 8-bit A. Clobbers A, $54,
+85:BCD8 head $BB-$BC; keeps X, Y.
 85:BCED head 37 weapon: kind 1, damage = attack with its change + extraAttack, range $40/256; a damage that is there stays.
-85:BCED head Reached through a table. Any widths; returns with 16-bit A and 16-bit index. Clobbers A, X, Y, DB, $BB-$BC,
-85:BCED head $BE-$BF, $C1-$C2.
+85:BCED head Reached through a table; ends with a jump to Script_Next. Needs 16-bit index. Clobbers A, X; keeps Y.
 85:BD2B head 38 to 3B: BRK. Reached through a table. Any widths.
-85:BD2C head 3C addIntelligence: makes `hp` larger by the intelligence, away from 0; 0 stays. Reached through a table. Needs
-85:BD2C head 8-bit A and 16-bit index; returns with 16-bit A. Clobbers A, X, Y, DB, $BB-$BC, $BE-$BF, $C1-$C2, $CA-$CB.
-85:BD54 head 3D animation n: plays it at once. Reached through a table. Needs 16-bit index; returns with 16-bit A. Clobbers
-85:BD54 head A, X, Y, DB and in what it calls more of the direct page.
-85:BD5E head 3E capsuleSkill n: kind $B. Reached through a table. Needs 8-bit A; returns with 16-bit A and 16-bit index.
-85:BD5E head Clobbers A, X, Y, DB, $BB-$BC, $BE-$BF, $C1-$C2.
-85:BD6E head 41 announce: kind $C. Reached through a table. Needs 8-bit A; returns with 16-bit A and 16-bit index. Clobbers
-85:BD6E head A, X, Y, DB, $BB-$BC, $BE-$BF, $C1-$C2.
-85:BD77 head 42 library n: goes on in the script n of the library (96:FADD) until `return`. Reached through a table. Needs
-85:BD77 head 16-bit index; returns with 16-bit A. Clobbers A, X, Y, DB, $BB-$BF, $C1-$C2, $CA-$CB.
-85:BDB2 head 43 return. Reached through a table. Needs 8-bit A and 16-bit index; returns with 16-bit A. Clobbers A, X, Y, DB,
-85:BDB2 head $BB-$BF, $C1-$C2.
-85:BDCB head 44 setTimer t, n. Reached through a table. Needs 8-bit A and 16-bit index; returns with 16-bit A. Clobbers A, X,
-85:BDCB head Y, DB, $BB-$BC, $BE-$BF, $C1-$C2.
-85:BDDA head 45 getTimer v, t. Reached through a table. Needs 8-bit A and 16-bit index; returns with 16-bit A. Clobbers A, X,
-85:BDDA head Y, DB, $BB-$BC, $BE-$BF, $C1-$C2.
-85:BDF3 head 46 ifTimerOver t, L: jumps when the clock is 0. Reached through a table. Needs 8-bit A and 16-bit index; returns
-85:BDF3 head with 16-bit A. Clobbers A, X, Y, DB, $BB-$BC, $BE-$BF, $C1-$C2.
-85:BE06 head 47 text V: messageTime, and shows the message. Reached through a table. Needs 16-bit index; returns with 16-bit
-85:BE06 head A. Clobbers A, X, Y, DB and in what it calls more of the direct page.
-85:BE13 head 48 endText. Reached through a table. Any widths; returns with 16-bit A and 16-bit index. Clobbers A, X, Y, DB,
-85:BE13 head $BB-$BC, $BE-$BF, $C1-$C2.
-85:BE1A head 49 waitText: until messageTime is 0. Reached through a table. Needs 16-bit index; returns with 16-bit A.
-85:BE1A head Clobbers A, X, Y, DB, $BB-$BC, $BE-$BF, $C1-$C2.
-85:BE22 head 56 textTime V: messageTime. Reached through a table. Needs 16-bit index; returns with 16-bit A. Clobbers A, X,
-85:BE22 head Y, DB, $BB-$BC, $BE-$BF, $C1-$C2.
-85:BE2B head 4A wait n: frames. Reached through a table. Needs 8-bit A and 16-bit index; returns with 16-bit A. Clobbers A,
-85:BE2B head X, Y, DB, $4A-$4B, $54-$55, $58-$5B, $5D-$5F, $72, $BB-$BC, $BE-$BF, $C1-$C2, $D9, $DD-$DE.
-85:BE43 head 4B resultsDrained: makes the list of what was drained. Reached through a table. Needs 8-bit A; returns with
-85:BE43 head 16-bit A and 16-bit index. Clobbers A, X, Y, DB, $00-$01, $11-$1D, $BB-$BC, $BE-$BF, $C1-$C2.
-85:BE4C head 4C results n: makes the list of one kind (81:C35F). Reached through a table. Any widths; returns with 16-bit A
-85:BE4C head and 16-bit index. Clobbers A, X, Y, DB, $00-$01, $11-$1D, $BB-$BC, $BE-$BF, $C1-$C2.
-85:BE56 head 4D dropDead: takes the dead out of the targets. Reached through a table. Needs 8-bit A and 16-bit index; returns
-85:BE56 head with 16-bit A. Clobbers A, X, Y, DB, $BB-$BC, $BE-$BF, $C1-$C2.
+85:BD2C head 3C addIntelligence: makes `hp` larger by the intelligence, away from 0; 0 stays. Reached through a table; ends
+85:BD2C head with a jump to Script_Next. Needs 8-bit A and 16-bit index. Clobbers A, X, $CA-$CB; keeps Y.
+85:BD54 head 3D animation n: plays it at once. Reached through a table; ends with a jump to Script_Next. Needs 8-bit A and
+85:BD54 head 16-bit index. Clobbers A, X, Y and in what it calls more of the direct page.
+85:BD5E head 3E capsuleSkill n: kind $B. Reached through a table; ends with a jump to Script_Next. Needs 8-bit A. Clobbers A,
+85:BD5E head $BB-$BC; keeps X, Y.
+85:BD6E head 41 announce: kind $C. Reached through a table; ends with a jump to Script_Next. Needs 8-bit A. Clobbers A; keeps
+85:BD6E head X, Y.
+85:BD77 head 42 library n: goes on in the script n of the library (96:FADD) until `return`. Reached through a table; ends
+85:BD77 head with a jump to Script_Next. Needs 16-bit index. Clobbers A, X, Y, $BB-$BD, $CA-$CB.
+85:BDB2 head 43 return. Reached through a table; ends with a jump to Script_Next. Needs 8-bit A and 16-bit index. Clobbers A,
+85:BDB2 head Y, $BB-$BD; keeps X.
+85:BDCB head 44 setTimer t, n. Reached through a table; ends with a jump to Script_Next. Needs 8-bit A and 16-bit index.
+85:BDCB head Clobbers A, X, $BB-$BC; keeps Y.
+85:BDDA head 45 getTimer v, t. Reached through a table; ends with a jump to Script_Next. Needs 8-bit A and 16-bit index.
+85:BDDA head Clobbers A, X, $BB-$BC; keeps Y.
+85:BDF3 head 46 ifTimerOver t, L: jumps when the clock is 0. Reached through a table; ends with a jump to Script_Next. Needs
+85:BDF3 head 8-bit A and 16-bit index. Clobbers A, X, $BB-$BC; keeps Y.
+85:BE06 head 47 text V: messageTime, and shows the message. Reached through a table; ends with a jump to Script_Next. Needs
+85:BE06 head 16-bit index. Clobbers X and in what it calls more of the direct page; keeps A, Y.
+85:BE13 head 48 endText. Reached through a table; ends with a jump to Script_Next. Any widths. Keeps A, X, Y.
+85:BE1A head 49 waitText: until messageTime is 0. Reached through a table; ends with a jump to Script_Next. Needs 16-bit
+85:BE1A head index. Clobbers X; keeps A, Y.
+85:BE22 head 56 textTime V: messageTime. Reached through a table; ends with a jump to Script_Next. Needs 16-bit index.
+85:BE22 head Clobbers X, $BB-$BC; keeps A, Y.
+85:BE2B head 4A wait n: frames. Reached through a table; ends with a jump to Script_Next. Needs 8-bit A and 16-bit index.
+85:BE2B head Clobbers A, X, Y and in what it calls more of the direct page.
+85:BE43 head 4B resultsDrained: makes the list of what was drained. Reached through a table; ends with a jump to Script_Next.
+85:BE43 head Needs 8-bit A. Clobbers A, $00-$01, $11-$1D; keeps X, Y.
+85:BE4C head 4C results n: makes the list of one kind (81:C35F). Reached through a table; ends with a jump to Script_Next.
+85:BE4C head Any widths. Clobbers A, $00-$01, $11-$1D, $BB-$BC; keeps X, Y.
+85:BE56 head 4D dropDead: takes the dead out of the targets. Reached through a table; ends with a jump to Script_Next. Needs
+85:BE56 head 8-bit A and 16-bit index. Clobbers A, X, Y.
 85:BE68 head 50 sameTargets: only those of the targets that were asked for, if these are of the party. Reached through a
-85:BE68 head table. Needs 8-bit A; returns with 16-bit A and 16-bit index. Clobbers A, X, Y, DB, $BB-$BC, $BE-$BF, $C1-$C2.
-85:BE7D head 51 nullify: sets mark 1 of the action, unless its flag 0 is set. Reached through a table. Any widths; returns
-85:BE7D head with 16-bit A and 16-bit index. Clobbers A, X, Y, DB, $BB-$BC, $BE-$BF, $C1-$C2.
-85:BE96 head 52 mark52: sets mark 2, which nothing reads. Reached through a table. Any widths; returns with 16-bit A and
-85:BE96 head 16-bit index. Clobbers A, X, Y, DB, $BB-$BC, $BE-$BF, $C1-$C2.
-85:BEA6 head Sets mark 5. No command has it. Any widths; returns with 16-bit A and 16-bit index. Clobbers A, X, Y, DB,
-85:BEA6 head $BB-$BC, $BE-$BF, $C1-$C2.
-85:BEBF head 53 castFree n: kind 9. Reached through a table. Any widths; returns with 16-bit A and 16-bit index. Clobbers A,
-85:BEBF head X, Y, DB, $BB-$BC, $BE-$BF, $C1-$C2.
-85:BEDA head 54 castSilent n: kind $19. Reached through a table. Any widths; returns with 16-bit A and 16-bit index. Clobbers
-85:BEDA head A, X, Y, DB, $BB-$BC, $BE-$BF, $C1-$C2.
+85:BE68 head table; ends with a jump to Script_Next. Needs 8-bit A. Clobbers A; keeps X, Y.
+85:BE7D head 51 throwBack: sets mark 1 of the action, unless its flag 0 is set: Action_Hit then throws it back on the actor,
+85:BE7D head as a mirror does. Reached through a table; ends with a jump to Script_Next. Any widths. Clobbers A; keeps X, Y.
+85:BE96 head 52 mark52: sets mark 2, which nothing reads. Reached through a table; ends with a jump to Script_Next. Any
+85:BE96 head widths. Clobbers A; keeps X, Y.
+85:BEA6 head Sets mark 5. No command has it. Any widths. Clobbers A; keeps X, Y.
+85:BEBF head 53 castFree n: kind 9. Reached through a table; ends with a jump to Script_Next. Any widths. Clobbers A,
+85:BEBF head $BB-$BC; keeps X, Y.
+85:BEDA head 54 castSilent n: kind $19. Reached through a table; ends with a jump to Script_Next. Any widths. Clobbers A,
+85:BEDA head $BB-$BC; keeps X, Y.
 85:BEF5 head 57 ifWearing n, f: when the actor wears the ring n, `hp` and the changes of attack and agility in percent become
-85:BEF5 head f/64 of what they were, the last two at most 100. Reached through a table. Needs 8-bit A and 16-bit index;
-85:BEF5 head returns with 16-bit A. Clobbers A, X, Y, DB, $4E-$53, $BB-$BC, $BE-$BF, $C1-$C2.
+85:BEF5 head f/64 of what they were, the last two at most 100. Reached through a table; ends with a jump to Script_Next.
+85:BEF5 head Needs 8-bit A and 16-bit index. Clobbers A, X, $4E-$53, $BB-$BC; keeps Y.
 85:BF73 head In: A = number, $09FA = f. Out: A = A * f / 64, at most $7FFF. Called with jsr. Needs 16-bit A. Clobbers A,
 85:BF73 head $4E-$53; keeps X, Y.
-85:BF97 head 58 clearParty: the changes of the party's values are taken back. Reached through a table. Needs 16-bit index;
-85:BF97 head returns with 16-bit A. Clobbers A, X, Y, DB, $BB-$BC, $BE-$BF, $C1-$C2.
-85:BF9E head 59 clearEnemies. Reached through a table. Needs 16-bit index; returns with 16-bit A. Clobbers A, X, Y, DB,
-85:BF9E head $BB-$BC, $BE-$BF, $C1-$C2.
-85:BFA5 head 5A effect n: the picture of the action. Reached through a table. Needs 8-bit A; returns with 16-bit A and 16-bit
-85:BFA5 head index. Clobbers A, X, Y, DB, $BB-$BC, $BE-$BF, $C1-$C2.
-85:BFAE head 5B noVictory: victoryCount becomes 0. Reached through a table. Needs 8-bit A; returns with 16-bit A and 16-bit
-85:BFAE head index. Clobbers A, X, Y, DB, $BB-$BC, $BE-$BF, $C1-$C2.
-85:BFB6 head 5C lastBreath: the action goes on although the actor is dead. Reached through a table. Needs 8-bit A; returns
-85:BFB6 head with 16-bit A and 16-bit index. Clobbers A, X, Y, DB, $BB-$BC, $BE-$BF, $C1-$C2.
+85:BF97 head 58 clearParty: the changes of the party's values are taken back. Reached through a table; ends with a jump to
+85:BF97 head Script_Next. Needs 16-bit index. Clobbers A, X, Y.
+85:BF9E head 59 clearEnemies. Reached through a table; ends with a jump to Script_Next. Needs 16-bit index. Clobbers A, X, Y.
+85:BFA5 head 5A effect n: the picture of the action. Reached through a table; ends with a jump to Script_Next. Needs 8-bit A.
+85:BFA5 head Clobbers A, $BB-$BC; keeps X, Y.
+85:BFAE head 5B noVictory: victoryCount becomes 0. Reached through a table; ends with a jump to Script_Next. Needs 8-bit A.
+85:BFAE head Clobbers A; keeps X, Y.
+85:BFB6 head 5C lastBreath: the action goes on although the actor is dead. Reached through a table; ends with a jump to
+85:BFB6 head Script_Next. Needs 8-bit A. Clobbers A; keeps X, Y.
 85:BFBF head The next byte of the script. Out: A (8 bits). Called with jsr. Any widths. Clobbers A, $BB-$BC; keeps X, Y.
 85:BFCA head The next word of the script. Out: X. Keeps A. Called with jsr. Any widths. Clobbers X, $BB-$BC; keeps Y.
 85:BFD8 head The next word: a number, or with bit 15 a variable, whose value it gives. Out: X. Keeps A. Called with jsr. Any
@@ -1309,7 +1319,7 @@
 85:BFED head script it is. Out: X. Keeps A. In: $BE = the record of the owner, $C1 = that of the target, which counts instead
 85:BFED head while scriptOfTarget is set. Called with jsr. Any widths. Clobbers X; keeps Y.
 85:C023 head In: A (8 bits) = number of a variable, X = the value. Keeps A and Y. In: $BE = the record of the owner, $C1 =
-85:C023 head that of the target, which counts instead while scriptOfTarget is set. Called with jsr. Any widths. Clobbers X.
+85:C023 head that of the target, which counts instead while scriptOfTarget is set. Called with jsr. Any widths.
 85:C05F head In: A (8 bits) = number of a value (table 85:9E47). Out: X = that of the actor; IP and level as bytes. Keeps A
 85:C05F head and Y. Called with jsr. Any widths. Clobbers X.
 85:C07C head The same of the target. Nothing calls it. Any widths. Clobbers X; keeps A, Y.
@@ -1319,8 +1329,9 @@
 85:C0AA head index. Clobbers A; keeps Y.
 85:C0B3 head In: A (8 bits) = number of a clock, X = the value. Keeps X. Called with jsr. Needs 8-bit A and 16-bit index.
 85:C0B3 head Clobbers A; keeps Y.
-85:C0BE head The clock of the enemy whose script it is, 6 for each. In: A = number. Out: X = place from 7E:14E6. BRK for one
-85:C0BE head of the party. Called with jsr. Needs 16-bit index. Clobbers X; keeps A, Y.
+85:C0BE head The clock of one of the party, 6 for each: of the target, or while scriptOfTarget is set of the actor. In: A =
+85:C0BE head number. Out: X = place from 7E:14E6. BRK for an enemy. Called with jsr. Needs 16-bit index. Clobbers X; keeps A,
+85:C0BE head Y.
 85:C0F8 head In: A (8 bits), bit 7: the enemies. Out: A = the mask of all who are there; of the enemies the living. Called
 85:C0F8 head with jsr. Needs 8-bit A and 16-bit index. Clobbers A, X, Y.
 85:C117 head In: A (8 bits), bit 7: the enemies. Out: A = the mask of the living, with bit 7. Called with jsr. Needs 8-bit A
@@ -1341,9 +1352,10 @@
 85:C2C9 head $C1-$C2.
 85:C300 head A byte from it. In: X = place. Out: A, X. Called with jsr. Needs 16-bit A and index. Clobbers A, X; keeps Y.
 85:C306 head For `lowest` and `highest`: a list of 3 bytes for each on the side of the targets, the bit and the value
-85:C306 head (7E:11EB). Of the party the dead are in it as well. Reads the number of the value from the script. Out: $22 =
-85:C306 head the number of the value. Called with jsr. Needs 8-bit A and 16-bit index. Clobbers A, X, Y, $22-$27, $2A-$2B and
-85:C306 head in what it calls more of the direct page.
+85:C306 head (7E:11EB). Of the party the dead are in it as well. Of the enemies only the first is looked at as an enemy: the
+85:C306 head loop then goes on in that for the party, and the places of the party say who is there. No script of the game
+85:C306 head comes here. Reads the number of the value from the script. Out: $22 = the number of the value. Called with jsr.
+85:C306 head Needs 8-bit A and 16-bit index. Clobbers A, X, Y, $22-$27, $2A-$2B and in what it calls more of the direct page.
 85:C3B2 head One value for the list; $80 to $83 are what is missing of HP or MP, as a number or a share in 1/256 (table
 85:C3B2 head 85:9E71). In: $09F2 = number of the value, 7F:FAAA = the bit. Out: 7F:FAA6. Called with jsr. Needs 8-bit A and
 85:C3B2 head 16-bit index. Clobbers A, X, Y, $00-$07, $54, $58-$59, $5D-$5F, $63-$66.
@@ -1380,8 +1392,8 @@
 85:CE6F head calls more of the direct page.
 85:CF68 head For an action that drains (flag 1): what the targets have lost is what the actor gets. Called with jsr. Needs
 85:CF68 head 8-bit A and 16-bit index. Clobbers A, X; keeps Y.
-85:CFAB head Adds the values of a result record to the action. In: X = the record, DB = $7F. Called with jsr. Needs 16-bit A.
-85:CFAB head Clobbers A; keeps X, Y.
+85:CFAB head Adds the values of a result record to the action. In: X = the record, DB = $7F. Called with jsr. Needs 16-bit A
+85:CFAB head and index. Clobbers A; keeps X, Y.
 85:D025 head What row and defence take off, in 1/256: 64 if the actor is behind, 64 if the target is, unless flag 6; $60 more
 85:D025 head if the target defends, unless flag 7. Outside a fight there are no rows. Called with jsr. Needs 8-bit A and
 85:D025 head 16-bit index. Clobbers A, X, Y.
@@ -1389,7 +1401,7 @@
 85:D080 head the enemies those without the mark in front, but only while one in front lives. Called with jsr. Needs 8-bit A
 85:D080 head and 16-bit index. Clobbers A, X, Y.
 85:D0CD head One target. A mirror throws the blow back; else the scripts `struck` of the target run, damage, healing, changes
-85:D0CD head and statuses are reckoned (docs/battle.md, "Damage") and applied. Out: carry set if a mirror or `nullify` has
+85:D0CD head and statuses are reckoned (docs/battle.md, "Damage") and applied. Out: carry set if a mirror or `throwBack` has
 85:D0CD head met it; the statuses that are new and gone in $0A35 and $0A36. Called with jsr. Needs 8-bit A and 16-bit index.
 85:D0CD head Clobbers A, X, Y, $4E-$5B, $5D-$5F, $63-$66, $CA-$CB and in what it calls more of the direct page.
 85:D711 head Would the action do anything for one of its targets? Nothing is applied. Out: carry set: yes. Called with jsl.
@@ -1400,9 +1412,9 @@
 85:D82C head Which changes of the action are above and below 0, which statuses it cures and inflicts, as bits. Out: $09FA,
 85:D82C head $09FB, $0A00, $0A01. Called with jsr. Needs 8-bit A and 16-bit index. Clobbers A, Y; keeps X.
 85:D8A1 head One change. In: Y = its place in the action, $09F8 = the bit. Out: bits in $09F4 (above 0) or $09F6 (below).
-85:D8A1 head Called with jsr. Needs 16-bit A. Clobbers A; keeps X, Y.
+85:D8A1 head Called with jsr. Needs 16-bit A and index. Clobbers A; keeps X, Y.
 85:D8B9 head Which values of a fighter can go down or up, which statuses are there and not there, as bits. In: X = record.
-85:D8B9 head Out: $09FC to $09FF. Called with jsr. Any widths; returns with 8-bit A. Clobbers A; keeps X, Y.
+85:D8B9 head Out: $09FC to $09FF. Called with jsr. Needs 16-bit index; returns with 8-bit A. Clobbers A; keeps X, Y.
 85:D94F head The result record of the target: how it went, message, eleven changes, new and cured statuses. Called with jsr.
 85:D94F head Needs 8-bit A and 16-bit index. Clobbers A, X, Y.
 85:D9C9 head In: A (8 bits) = the bit mask of a fighter. Out: X = its result record in bank $7F, 30 bytes each. Called with
@@ -1410,16 +1422,17 @@
 85:D9F0 head Whoever has died does not act any more: the entry becomes $FF. In: $09FA = the bit mask. Keeps A and Y. Called
 85:D9F0 head with jsl. Needs 8-bit A and 16-bit index. Keeps X.
 85:DA11 head Runs the script `struck` of what the target wears, in this order: ring, jewel, armor, shield, helmet, weapon.
-85:DA11 head Nothing outside a fight. In: X = record. Called with jsl. Needs 8-bit A and 16-bit index. Clobbers A, Y,
-85:DA11 head $BB-$BF, $C1-$C2; keeps X.
-85:DA43 head In: Y = the item. Keeps X. Called with jsr. Needs 8-bit A and 16-bit index. Clobbers A, Y, $BB-$BF, $C1-$C2.
+85:DA11 head Nothing outside a fight. In: X = record. Called with jsl. Needs 8-bit A and 16-bit index. Clobbers A, Y and in
+85:DA11 head what it calls more of the direct page; keeps X.
+85:DA43 head In: Y = the item. Keeps X. Called with jsr. Needs 8-bit A and 16-bit index. Clobbers A, Y and in what it calls
+85:DA43 head more of the direct page; keeps X.
 85:DA5F head In: A (8 bits) = bit mask of one of the party. Out: A = number of the hero. Keeps X and Y. Nothing uses the
-85:DA5F head answer. Called with jsl. Needs 8-bit A. Clobbers A.
+85:DA5F head answer. Called with jsl. Needs 8-bit A and 16-bit index. Clobbers A.
 85:DA71 head The changes of the party's values during the fight become 0. Called with jsl. Needs 16-bit index; returns with
 85:DA71 head 8-bit A. Clobbers A, X, Y.
 85:DA9C head The same for the enemies. Called with jsl. Needs 16-bit index; returns with 8-bit A. Clobbers A, X, Y.
 85:DAC7 head In: $56 = x, $58 = y. Out: $54 = the angle, 256 to a turn: 0 down, $40 right. Called with jsl. Needs 16-bit
-85:DAC7 head index. Clobbers A, X, $54-$5B, $63-$66; keeps Y.
+85:DAC7 head index; returns with 8-bit A if x or y is 0, else with 16-bit A. Clobbers A, X, $54-$5B, $63-$66; keeps Y.
 85:DB6D head In: $64 (24 bits) = dividend, $58 = divisor. Out: $63 = 16 bits of the quotient. With the word $65 as v and $64
 85:DB6D head = 0: 256 * v / divisor. Called with jsl. Any widths. Clobbers A, X, $63-$66; keeps Y.
 85:DC6F head In: $5D (24 bits) = dividend, $54 (8 bits) = divisor. Out: $5D = the quotient. Called with jsl. Needs 8-bit A
@@ -1432,8 +1445,8 @@
 85:DD19 head Called with jsl. Needs 8-bit A and 16-bit index. Clobbers A, X, $4E-$5B, $63-$67; keeps Y.
 85:DD63 head In: $54 = the angle, $5A = the distance. Out: $56 = x, $58 = y. Keeps Y. Called with jsl. Needs 8-bit A and
 85:DD63 head 16-bit index. Clobbers A, X, $4E-$53, $55-$59, $63-$64.
-85:DE1E head In: $54 = the angle. Out: $63 = cosine in 1/256, bit 15 is the sign. Called with jsl. Any widths; returns with
-85:DE1E head 8-bit A and 8-bit index. Clobbers A, X, Y, $55, $63-$64.
+85:DE1E head In: $54 = the angle. Out: $63 = cosine in 1/256, bit 15 is the sign. Called with jsl. Any widths. Clobbers A, X,
+85:DE1E head Y, $55, $63-$64.
 85:DE2A head In: $54 = the angle. Out: $63 = sine in 1/256, bit 15 is the sign. Called with jsl. Any widths. Clobbers A, X,
 85:DE2A head Y, $55, $63-$64.
 85:DE6C head In: $2A (3 bytes) = where, $26 = how many bytes. Out: $22. All registers are kept. Called with jsl. Any widths.
@@ -1448,47 +1461,47 @@
 85:DF35 head jsl. Needs 8-bit A and 16-bit index. Clobbers X; keeps A, Y.
 85:DF44 head Which pictures the enemies need, at most three, with colors, size and motion. BRK for a fourth. Called with jsl.
 85:DF44 head Needs 8-bit A and 16-bit index. Clobbers A, X, Y, $22, $CA.
-85:DFB9 head Empties the records of the enemies that are dead, their clocks and places, and forgets pictures that nobody
-85:DFB9 head needs any more. Called with jsl. Needs 16-bit index; returns with 8-bit A. Clobbers A, X, Y.
+85:DFB9 head Empties the records of the enemies that are dead, their places, and forgets pictures that nobody needs any more.
+85:DFB9 head The clock of the mirror should be cleared as well, but the address lacks its base: a byte of 7E:0006-0029 is
+85:DFB9 head cleared instead. Called with jsl. Needs 16-bit index; returns with 8-bit A. Clobbers A, X, Y.
 85:E02D head Looks for a gap in the row of enemies. In: A (8 bits) = number of a monster. Out: A = the place in units of 8
 85:E02D head pixels, $FF for none. Called with jsl. Needs 8-bit A and 16-bit index. Clobbers A, X, Y, $11, $13-$14.
 85:E0E1 head A = $FF: the way out of EnemyPlace_FindGap when there is no gap. Needs 8-bit A. Clobbers A; keeps X, Y.
 85:E0E4 head Can this enemy come? A record, a picture, memory for the picture and a gap must be free. In: A (8 bits) = number
-85:E0E4 head of a monster. Out: carry clear: yes. All registers are kept. Called with jsl. Any widths; returns with 8-bit A.
-85:E0E4 head Clobbers $00, $11, $13-$14.
+85:E0E4 head of a monster. Out: carry clear: yes. All registers are kept. Called with jsl. Any widths; returns with 8-bit A
+85:E0E4 head and 16-bit index. Clobbers $00, $11, $13-$14.
 85:E174 head Puts the enemies in the order from left to right again: records, places, clocks, orders, list of turns and the
 85:E174 head masks in them. Called with jsl. Needs 8-bit A; returns with 16-bit index. Clobbers A, X, Y, $11, $13-$15.
 85:E3F9 head In: A (8 bits) = a bit mask. Out: A = the same enemies after the sorting. Called with jsr. Needs 8-bit A and
 85:E3F9 head 16-bit index. Clobbers A, Y, $13; keeps X.
 85:E412 head An enemy comes into the fight: record, row, place and picture. In: A (8 bits) = number of the monster. The
 85:E412 head chance for the row is read the wrong way round here. All registers are kept. Called with jsl. Any widths;
-85:E412 head returns with 8-bit A. Clobbers $00-$07, $B2-$B3 and in what it calls more of the direct page.
-85:E4E5 head Draws the enemies into the map of layer 3 while their sprites are loaded anew. Called with jsl. Needs 16-bit
+85:E412 head returns with 8-bit A and 16-bit index. Clobbers $00-$07, $B2-$B3 and in what it calls more of the direct page.
+85:E4E5 head Draws the enemies into the map of layer 2 while their sprites are loaded anew. Called with jsl. Needs 16-bit
 85:E4E5 head index; returns with 8-bit A. Clobbers A, X, Y, $00, $02-$05, $08-$09 and in what it calls more of the direct
 85:E4E5 head page.
 85:E5C2 head The actor flashes: an enemy and a hero in turned colors, an enemy that is the background and the capsule monster
 85:E5C2 head with the whole row of colors. In: A (8 bits) = the bit mask. All registers are kept. Called with jsl. Any
 85:E5C2 head widths. Clobbers $11, $22-$24, $2A-$2B and in what it calls more of the direct page.
 85:E665 head Five frames with these colors. In: $24 = the row, $2A = the sprite record. Called with jsr. Needs 8-bit A and
-85:E665 head 16-bit index. Clobbers A, X, Y, $4A-$4B, $54-$55, $58-$5B, $5D-$5F, $72, $D9, $DD-$DE.
+85:E665 head 16-bit index. Clobbers A, X, Y and in what it calls more of the direct page.
 85:E670 head One frame. In: $2A = its record in enemySprites, $24 = the palette. Called with jsr. Needs 8-bit A and 16-bit
-85:E670 head index. Clobbers A, X, Y, $4A-$4B, $54-$55, $58-$5B, $5D-$5F, $72, $D9, $DD-$DE.
+85:E670 head index. Clobbers A, X, Y and in what it calls more of the direct page.
 85:E686 head An enemy that is drawn as the background: row 5 turned, back, turned, back. Reached by a jump. Needs 8-bit A and
-85:E686 head 16-bit index. Clobbers A, X, Y, DB, $11, $13-$18, $24, $4A-$4B, $54-$55, $58-$5B, $5D-$5F, $72-$73, $D9,
-85:E686 head $DD-$DE.
+85:E686 head 16-bit index. Clobbers A, X, Y, DB, $11, $24 and in what it calls more of the direct page.
 85:E6C2 head The capsule monster: row 15 in the same way.
 85:E6FE head Five frames. Called with jsr. Needs 8-bit A and 16-bit index. Clobbers A, X, Y, $4A-$4B, $54-$55, $58-$5B,
-85:E6FE head $5D-$5F, $72, $D9, $DD-$DE.
+85:E6FE head $5D-$5F, $72, $DD-$DE.
 85:E709 head One frame. Called with jsr. Needs 8-bit A and 16-bit index. Clobbers A, X, Y, $4A-$4B, $54-$55, $58-$5B,
-85:E709 head $5D-$5F, $72, $D9, $DD-$DE.
+85:E709 head $5D-$5F, $72, $DD-$DE.
 85:E70E head One of the party. In: $22 = the mask of the hero. Reached by a jump. Needs 8-bit A and 16-bit index. Clobbers A,
 85:E70E head X, Y, DB, $11, $23-$24, $2A-$2B and in what it calls more of the direct page.
 85:E79B head Five frames with these colors. In: $24 = the row, $2A = the sprite record. Called with jsr. Needs 8-bit A and
-85:E79B head 16-bit index. Clobbers A, X, Y, $4A-$4B, $54-$55, $58-$5B, $5D-$5F, $72, $D9, $DD-$DE.
+85:E79B head 16-bit index. Clobbers A, X, Y and in what it calls more of the direct page.
 85:E7A6 head One frame. In: $2A = the record in heroSprites, $24 = the palette. Called with jsr. Needs 8-bit A and 16-bit
-85:E7A6 head index. Clobbers A, X, Y, $4A-$4B, $54-$55, $58-$5B, $5D-$5F, $72, $D9, $DD-$DE.
+85:E7A6 head index. Clobbers A, X, Y and in what it calls more of the direct page.
 85:E7BC head After a victory: an enemy that is drawn as the background dissolves; else nothing. Called with jsl. Needs 8-bit
-85:E7BC head A and 16-bit index. Clobbers A, X, Y and in what it calls more of the direct page.
+85:E7BC head A and 16-bit index. Clobbers A, X, Y, $4A-$4B, $54-$55, $58-$5B, $5D-$5F, $72, $DA, $DD-$DE.
 85:E7C5 head An older way to dissolve the pictures, dot by dot. Nothing calls it. Needs 8-bit A and 16-bit index. Clobbers A,
 85:E7C5 head X, Y, $00, $02-$05, $11-$16, $19-$1A, $1C-$1D, $1F-$20 and in what it calls more of the direct page.
 85:E85F head Takes one dot out. Called with jsr. Needs 8-bit A and 16-bit index. Clobbers A, X, Y, $1C-$1D, $22-$25, $28-$29.
@@ -1498,25 +1511,26 @@
 85:E91F head Lines of the enemy that is drawn as the background vanish and come back by chance, more and more of them stay
 85:E91F head away, while it shakes.
 85:EAE4 head One frame. Called with jsr. Needs 8-bit A and 16-bit index. Clobbers A, X, Y, $4A-$4B, $54-$55, $58-$5B,
-85:EAE4 head $5D-$5F, $72, $D9, $DD-$DE.
+85:EAE4 head $5D-$5F, $72, $DD-$DE.
 85:EAEF head The party has lost: message, the music fades, the picture turns brown and dark. Called with jsl. Needs 8-bit A
 85:EAEF head and 16-bit index. Clobbers A, X, Y, $11, $13, $73 and in what it calls more of the direct page.
 85:EB5F head Looks for a number among three. Nothing calls it. Needs 8-bit A and 16-bit index. Clobbers X, $00; keeps A, Y.
 85:EB91 head Unpacks the pictures of the (at most three) kinds of enemies and lays them out as sprites. Called with jsl.
 85:EB91 head Needs 8-bit A and 16-bit index. Clobbers A, X, Y, $54-$55, $60-$62 and in what it calls more of the direct page.
-85:EBE0 head In: A (8 bits) = number of the picture. Out: A = its first place in the tiles. Called with jsr. Needs 8-bit A.
+85:EBE0 head In: A (8 bits) = number of the picture. Out: A = its first place in the tiles. It looks for a picture that is
+85:EBE0 head there already, but kindsCounted stays 0 and none is found. Called with jsr. Needs 8-bit A and 16-bit index.
 85:EBE0 head Clobbers A, Y, $00-$04, $08-$09, $0B-$0C, $12-$17; keeps X.
 85:EC4D head In: A (8 bits) = the palette; the colors stand behind the picture. Out: A = number of the row. Called with jsr.
 85:EC4D head Needs 8-bit A and 16-bit index. Clobbers A, Y, $00-$01; keeps X.
 85:EC81 head Waits for the next frame: the signs of the statuses go on, the sprites are built if spritesDirty is set; Start
 85:EC81 head holds the fight until it is pressed again, if 7E:057C is not 0. Out: $DD (word) = the buttons that are new.
-85:EC81 head Called with jsl. Needs 8-bit A and 16-bit index. Clobbers A, X, Y, $4A-$4B, $54-$55, $58-$5B, $5D-$5F, $72, $D9,
+85:EC81 head Called with jsl. Needs 8-bit A and 16-bit index. Clobbers A, X, Y, $4A-$4B, $54-$55, $58-$5B, $5D-$5F, $72,
 85:EC81 head $DD-$DE.
 85:ECDB head Looks for a free place in the list of transfers (16 of 6 bytes from 7E:1A8F). Out: Y. BRK when none is free.
 85:ECDB head Called with jsl. Needs 16-bit index. Clobbers X, Y; keeps A.
 85:ECF0 head A new round: values of the party, empty orders and list of turns, roundNumber + 1, nobody defends any more, each
-85:ECF0 head of the clocks of the scripts less 1. Called with jsl. Needs 16-bit index; returns with 8-bit A. Clobbers A, X,
-85:ECF0 head Y.
+85:ECF0 head of partyTimers less 1. Called with jsl. Needs 16-bit index; returns with 8-bit A. Clobbers A, X, Y, $00,
+85:ECF0 head $02-$09, $0B-$0D, $11, $13-$1A, $1C-$1D.
 85:ED51 head The statuses of all eleven fighters in a row (7E:1C01). Called with jsl. Needs 8-bit A and 16-bit index.
 85:ED51 head Clobbers A, X; keeps Y.
 85:EDB2 head The changes of all values become 0. Called with jsl. Needs 16-bit index; returns with 8-bit A. Clobbers A, X, Y.
@@ -1529,7 +1543,8 @@
 85:EE3E head Packs them again. Called with jsl. Needs 8-bit A; returns with 16-bit index. Clobbers A, X, Y, $00.
 85:EE82 head The party has lost: no status at all, not even death. Called with jsl. Needs 8-bit A and 16-bit index. Clobbers
 85:EE82 head X; keeps A, Y.
-85:EE9B head In: X = record, and the zero flag set for nobody. Called with jsr. Needs 8-bit A. Keeps A, X, Y.
+85:EE9B head In: X = record, and the zero flag set for nobody. Called with jsr. Needs 8-bit A and 16-bit index. Keeps A, X,
+85:EE9B head Y.
 85:EEA1 head After a fight with the enemies of a map: those who live are written back to their record, so they are there
 85:EEA1 head again after an escape. Called with jsl. Needs 8-bit A and 16-bit index. Clobbers A, X, Y, $00.
 85:EF20 head Fight script (docs/formats/stats.md) of an enemy or capsule monster without one for its turn: it attacks.

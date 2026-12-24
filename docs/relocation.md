@@ -54,7 +54,6 @@ python tools/emu/audit.py --inputs inputs/power_on.inp --moved build/x-lab
 |---|---|
 | B9, BA, BC, BD, BE, C0, C1 | the packed blocks lie one behind the other through 41 banks. Those of a bank change places, but a block that goes on in the next bank stays; in these banks nothing else is left to move |
 | 87:8000-8E:AFFF, 8F:8000-90:BFFF | the scripts and texts of the maps, in one piece through the banks; the code adds `$8000` to a distance as a number, so each begins at the start of a bank |
-| 95:8000-F1EE | the scripts of the battle animations hold addresses of each other inside the commands, and these are not typed. Commands with an address: `$03` jump, `$04` call, `$06` jump on a condition, `$08 $09 $0A $0C $0D $0E` start of another script, `$0F` jump by a table, `$10-$13 $18-$1B` loops |
 
 ## What is not proved
 
