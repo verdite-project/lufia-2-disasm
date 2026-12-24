@@ -7,7 +7,7 @@ The cells and tables with a name, from `db/modules/*/ram.txt`. A place may have 
 | Area | Names | Bytes with a name |
 |---|---|---|
 | direct page, from 7E:0000 | 159 | 172 |
-| low work RAM, from 7E:0100 | 626 | 7,454 |
+| low work RAM, from 7E:0100 | 628 | 7,454 |
 | 7E, from 7E:2000 | 207 | 46,293 |
 | 7F, from 7F:0000 | 261 | 63,500 |
 | save RAM, from 70:0000 | 1 | 8,192 |

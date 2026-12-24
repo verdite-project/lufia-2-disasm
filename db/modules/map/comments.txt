@@ -10,18 +10,18 @@
 80:EBAA head $7F and 8-bit A. Called with jsl. Needs 8-bit A and 16-bit index. Clobbers A, X, Y, DB, $58-$59, $5D-$5E.
 80:EC18 head Keeps bits 12 and 13 of every cell of the main layer in roomBits, four cells in a byte. In: DB = $7F. Called with
 80:EC18 head jsl. Needs 8-bit A and 16-bit index. Clobbers A, X, Y, $54, $58-$59.
-80:EC78 head mapWidth and mapHeight = size of the main layer. In: DB = $7F. Returns with 8-bit A. Called with jsl. Needs 16-bit
-80:EC78 head index. Clobbers A, X; keeps Y.
+80:EC78 head mapWidth and mapHeight = size of the main layer. In: DB = $7F. Called with jsl. Needs 16-bit index; returns with
+80:EC78 head 8-bit A. Clobbers A, X; keeps Y.
 80:EC98 head Unpacks a set of metatiles behind the layers. In: A (16 bits) = its block, $2D = free place in bank $7F, high byte
 80:EC98 head of $28 = the second byte of MapPairs: its low half is the block of a second set, less $166. Out: metatileSet,
 80:EC98 head metatileTiles, metatileKinds, metatileTiles2. Called with jsl. Needs 16-bit A and index; returns with 8-bit A.
 80:EC98 head Clobbers A, X, Y, $54-$55, $60-$62 and in what it calls more of the direct page.
-80:ECF2 head $2D goes on by the size of the block just unpacked ($58). Called with jsr. Any widths. Clobbers A, $2D-$2E; keeps
-80:ECF2 head X, Y.
+80:ECF2 head $2D goes on by the size of the block just unpacked ($58). Called with jsr. Any widths; returns with 8-bit A.
+80:ECF2 head Clobbers A, $2D-$2E; keeps X, Y.
 80:ECFE head Address of a part of the metatile set. In: A (16 bits) = offset of the word in its head. Out: A = that word +
 80:ECFE head metatileSet. Called with jsr. Needs 16-bit A and index. Clobbers A, X; keeps Y.
-80:ED0E head Puts the bits of roomBits back into the cells of the main layer. Keeps DB; 8-bit A and 16-bit index at the end.
-80:ED0E head Called with jsl. Any widths. Clobbers A, X, Y, $54-$55, $58-$59.
+80:ED0E head Puts the bits of roomBits back into the cells of the main layer. Keeps DB.
+80:ED0E head Called with jsl. Any widths; returns with 8-bit A and 16-bit index. Clobbers A, X, Y, $54-$55, $58-$59.
 80:ED9C head Makes attributeMap, one byte for each cell of a layer: $01 somebody or a chest, $02 metatile of kind 8, $04 a place
 80:ED9C head of table $1E, $08 a thing, $10 closed at the top, $20 closed at the left, $40 upper half of a thing two squares
 80:ED9C head high, $80 metatile of kind 9. In: A = 2 * layer; mapWidth and mapHeight become those of the layer. Keeps A, X, Y,
@@ -39,9 +39,9 @@
 80:EF8E head more of the direct page.
 80:F2F3 head Sets TM, TS, CGWSEL, CGADSUB and COLDATA from the head of the unpacked map; with 0 in the byte for TM all
 80:F2F3 head backgrounds and sprites are on and nothing is added. Called with jsl. Needs 8-bit A. Clobbers A; keeps X, Y.
-80:F338 head Copies the palette at paletteSource in bank $9B to the colours from paletteStart (a number of bytes) up to the end
-80:F338 head of the backgrounds' half, and clears colour 0. Returns with 8-bit A. Called with jsl. Needs 16-bit index. Clobbers
-80:F338 head A, X, Y.
+80:F338 head Copies the palette at paletteSource in bank $9B to the colours from paletteStart (a number of bytes) up to the
+80:F338 head end of the backgrounds' half, and clears colour 0. Called with jsl. Needs 16-bit index; returns with 8-bit A.
+80:F338 head Clobbers A, X, Y.
 80:F35B head Copies the four tiles of a metatile to a buffer in the order of a sprite, mirrored as its words say. In: X = its
 80:F35B head words in bank $7F, $54 = place in ThingTileOrder. The tiles come from 7E:4000. Returns with 16-bit A, $54 moved on.
 80:F35B head Called with jsr. Needs 16-bit A and index. Clobbers A, X, Y, $4E-$4F, $54-$55, $58-$59, $5D-$5E, $65-$66, $91-$92.
@@ -80,7 +80,7 @@
 80:F64E head Writes A metatiles side by side into the tile map. In: X = the first cell, Y = place in the tile map, $2A = the
 80:F64E head tile map. Out: X = the next cell. Called with jsr. Needs 16-bit A and index. Clobbers A, X, Y, $26-$27, $87-$88.
 80:F6AA head Out: X = address of the cell in column $87, row $89 of the layer: $8D + 2 * ($89 * $83 + $87). Called with jsr.
-80:F6AA head Needs 16-bit index. Clobbers A, X; keeps Y.
+80:F6AA head Needs 16-bit index; returns with 16-bit A. Clobbers A, X; keeps Y.
 80:F6C6 head Writes 16 metatiles side by side, and goes on at the start of the row behind its end. In: X = the first cell, Y =
 80:F6C6 head place in the tile map. Called with jsr. Needs 16-bit A and index. Clobbers A, X, Y, $26-$27, $5D-$5E, $60-$61,
 80:F6C6 head $87-$88.
@@ -90,7 +90,7 @@
 80:F734 head $85 = width and height, $87 and $89 = the cell, $8D = the cells, $65 = the words of the metatiles: the second set
 80:F734 head for layers 2 and 3. Called with jsr. Needs 16-bit A and index. Clobbers A, $22-$2E, $30-$31, $65-$66, $83-$8A,
 80:F734 head $8D-$8E; keeps X, Y.
-80:F81C head Waits until a division is done, and returns with 16-bit A. Called with jsr. Needs 8-bit A. Clobbers A; keeps X, Y.
+80:F81C head Waits until a division is done. Called with jsr. Needs 8-bit A; returns with 16-bit A. Clobbers A; keeps X, Y.
 80:F821 head Shows the room in which the party stands and hides the others. Bits 12 and 13 of the cells hold the plan: 0 floor,
 80:F821 head 1 or 3 wall, 2 passage. It takes the plan from roomBits, goes from the party down (or up) to a wall and then along
 80:F821 head the walls round the room, which get both bits, and at last Rooms_Fill gives every cell its state. Keeps DB and the
@@ -107,8 +107,8 @@
 80:FB0D head Along a wall to the left. Reached by a jump.
 80:FB44 head Along a wall to the right. Reached by a jump.
 80:FBCE head For the debug menu. Takes bits 12 and 13 out of as many cells as the main layer has, but from the first cell of
-80:FBCE head layer 0 on, and draws the map with the picture off for so long. Returns with 8-bit A. Called with jsl. Needs 8-bit A
-80:FBCE head and 16-bit index. Clobbers A, X, Y and in what it calls more of the direct page.
+80:FBCE head layer 0 on, and draws the map with the picture off for so long. Called with jsl. Any widths; returns with 8-bit
+80:FBCE head A and 16-bit index. Clobbers A, X, Y and in what it calls more of the direct page.
 80:FC1A head Nothing reads these bytes; they fill the bank up to the header.
 91:B8B5 head Treasure chests: a word for each map, the place of its list from here on; then the lists, three bytes for each
 91:B8B5 head chest: its number and flags, the number of its bit in openChests, the item. $FF ends a list. The word of map 0 is

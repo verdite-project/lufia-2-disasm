@@ -24,6 +24,8 @@
 7E:0B52 1 textSpeed      note=frames between two letters
 7E:120A 1 placeX         note=answer of the readers of the map's tables
 7E:120B 1 placeY
+7E:1216 2 placePixelX    in=80:9C72-80:C1DF note=placeX in pixels (Place_ToPixels); the two words behind placePixelY are never read
+7E:1218 2 placePixelY    in=80:9C72-80:C1DF
 7E:1252 3 wordReturn     note=place behind a word of the dictionary; bank 0: not in one
 7E:1257 3 copyReturn     note=place behind a copy; bank 0: not in one
 7E:125A 1 copyLettersLeft

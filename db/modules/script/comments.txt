@@ -1,11 +1,13 @@
 80:9C72 head The script's share of a frame. Called with jsl; 8-bit A, 16-bit index, D = 0. Counts the time of a window that
 80:9C72 head closes by itself, then: a script that waits for a button (bits 1 and 3 of scriptState) looks for button A or L
-80:9C72 head (Pad_TakeLow), or, when autoPageTime is not 0, counts it up and goes on by itself; for bit 3, the text behind which
-80:9C72 head the script ended, the window closes and all persons may move again. Any other script goes on if bit 7 of scriptState
-80:9C72 head is set. Clobbers A, X, Y; Script_Main puts DB and the flags back.
-80:9CB8 head Runs the script from scriptPos on until a command leaves for the frame. Called with jsl; 8-bit A, 16-bit index, D =
-80:9CB8 head 0. While textDelay (7F:D0FF) is 1 or 2 it only counts it down; 3 and more count as 0. The next text gets its place
-80:9CB8 head from its speaker (windowPlace = 0). Keeps DB and the flags; clobbers A, X, Y.
+80:9C72 head (Pad_TakeLow), or, when autoPageTime is not 0, counts it up and goes on by itself; for bit 3, the text behind
+80:9C72 head which the script ended, the window closes and all persons may move again. Any other script goes on if bit 7 of
+80:9C72 head scriptState is set. Clobbers A, X, Y and in what it calls more of the direct page; Script_Main puts DB and the
+80:9C72 head flags back.
+80:9CB8 head Runs the script from scriptPos on until a command leaves for the frame. Called with jsl; 8-bit A, 16-bit index,
+80:9CB8 head D = 0. While textDelay (7F:D0FF) is 1 or 2 it only counts it down; 3 and more count as 0. The next text gets its
+80:9CB8 head place from its speaker (windowPlace = 0). Keeps DB and the flags; clobbers A, X, Y and in what it calls more of
+80:9CB8 head the direct page.
 80:9CD9 pre Takes DB and Y from scriptPos. Inside of a copied piece of text (copyReturn has a bank) it counts the letters and
 80:9CD9 pre goes back behind the copy when they are used up.
 80:9D00 head The main loop: runs the command at Y. Not called: the handlers come back with brl. In: Y = place in the script, DB =
@@ -47,8 +49,8 @@
 80:9F10 head from. The text follows, `choose` ends it.
 80:9F37 head Script command $0B `choose`, waits. Behind the text of a `choice`: wait until a line is chosen, and jump to its
 80:9F37 head label. With the cancel button the window closes and the script goes on here.
-80:9FE7 head Draws the four tiles $DC to $DF in front of line choiceRow of the open window, and asks for the text background to
-80:9FE7 head be sent. 8-bit A, 16-bit index, D = 0. Clobbers A, X.
+80:9FE7 head Draws the four tiles $DC to $DF in front of line choiceRow of the open window, and asks for the text background
+80:9FE7 head to be sent. 8-bit A, 16-bit index, D = 0. Clobbers A, X, $74; keeps Y.
 80:A019 head Puts the frame ($DA) and the empty tile ($D7) back in front of line choiceRow. 8-bit A, 16-bit index, D = 0.
 80:A019 head Clobbers A, X.
 80:A041 head Script command $12 `by_visits ...`, jumps. Jump by a variable that counts: the first time to the first label, then
@@ -75,8 +77,8 @@
 80:A2E1 head `price` gold is taken.
 80:A32B head Script command $18 `shop shop:x`, ends the script. Open shop `shop` (82:D69C). The map is made anew when it is
 80:A32B head closed, and with it the script ends.
-80:A350 head Builds the map with its picture anew after a page of its own, and makes the script fresh (Script_ClearState). 8-bit
-80:A350 head A, 16-bit index. Sets DB to $80; clobbers A, X, Y.
+80:A350 head Builds the map with its picture anew after a page of its own, and makes the script fresh (Script_ClearState).
+80:A350 head 8-bit A, 16-bit index. Sets DB to $80; clobbers A, X, Y and in what it calls more of the direct page.
 80:A368 head Out of words and copies of a text, scriptState = 0. Needs 8-bit A; clobbers nothing.
 80:A372 head Script command $19 `priest`, ends the script. The page of the priest: save, cure, take a curse away. The map is made
 80:A372 head anew behind it, and with it the script ends.
@@ -89,15 +91,15 @@
 80:A414 head Script command $20 `give_item item:item count:n`, waits. The party gets `count` pieces of an item 0 to 255, each
 80:A414 head with the window that names it.
 80:A41F head Script command $21 `give_item_high item:itemh count:n`, waits. The same for items 256 to 511.
-80:A42B head Reads the number of an item (lower byte; its upper byte stands in 7F:D4F0) and how many, and puts them into the bag
-80:A42B head one by one, each with its window. Bit 7 of scriptState is set again. 8-bit A, 16-bit index; clobbers A, X, advances
-80:A42B head Y.
+80:A42B head Reads the number of an item (lower byte; its upper byte stands in 7F:D4F0) and how many, and puts them into the
+80:A42B head bag one by one, each with its window. Bit 7 of scriptState is set again. 8-bit A, 16-bit index; clobbers A, X
+80:A42B head and in what it calls more of the direct page, advances Y.
 80:A480 head Script command $22 `give_gold gold:w`, goes on. The party gets gold (at most 9,999,999 in all).
 80:A489 head Script command $23 `learn_spell hero:hero spell:x`, goes on. The hero learns a spell.
 80:A49D head Script command $24 `take_item item:item count:n`, goes on. The party loses `count` pieces of an item 0 to 255.
 80:A4A6 head Script command $25 `take_item_high item:itemh count:n`, goes on. The same for items 256 to 511.
-80:A4B1 head Reads the number of an item (lower byte; 7E:09D0 holds the upper one) and how many, and takes them out of the bag
-80:A4B1 head (82:FA57). 8-bit A, 16-bit index; clobbers A, X, advances Y.
+80:A4B1 head Reads the number of an item (lower byte; 7E:09D0 holds the upper one) and how many, and takes them out of the
+80:A4B1 head bag (82:FA57). 8-bit A, 16-bit index; clobbers A, X, $54-$57, advances Y.
 80:A4CB head Script command $26 `take_gold gold:w`, goes on. The party loses gold.
 80:A4D4 head Script command $27 `skip_27 n:a`, goes on. Does nothing.
 80:A4DD head Script command $28 `heal`, goes on. HP, MP and states of the party are made good.
@@ -122,7 +124,8 @@
 80:A71B head Script command $2F `put_xy who:who x:n y:n`, goes on. Put a person at a tile of the map; it stops.
 80:A72E head Script command $30 `put who:who place:place`, goes on. Put a person at a place of the map; it stops.
 80:A74D head Puts person slot $A7 at the tile $54, $56 (x, y), in front of nothing (bit 7 of 7F:E316 off), and stops it; from
-80:A74D head slot 8 on its behaviour is 9. Called with jsl; 8-bit A, 16-bit index, D = 0. Clobbers A, X; keeps Y.
+80:A74D head slot 8 on its behaviour is 9. Called with jsl; 8-bit A, 16-bit index, D = 0. Clobbers A, X, $54-$55, $9E; keeps
+80:A74D head Y.
 80:A794 head Script command $31 `face who:who dir:dir`, goes on. The person looks in a direction.
 80:A7B7 head The value for each of the four directions from 1 on; the code reads from the byte before.
 80:A7BB head Script command $32 `behave who:who n:x`, goes on. Give the person behaviour `n` (7E:070A) and let it move. `all`:
@@ -134,9 +137,9 @@
 80:A936 head it (83:C1A5). The direction is that in which the party looks, not the person.
 80:A94E head Script command $A3 `act who:who n:x`, goes on. The person makes movement n.
 80:A95C head Script command $BF `act_with n:x who:who other:who`, goes on. Movement n of `other`, which uses `who`.
-80:A986 head Reads a person and a byte. Out: slot of the person in $A7, the byte in $54; the person is no longer stopped. 8-bit
-80:A986 head A, 16-bit index; clobbers A, X, advances Y. A person who is not there is not noticed: then the slot found last
-80:A986 head counts.
+80:A986 head Reads a person and a byte. Out: slot of the person in $A7, the byte in $54; the person is no longer stopped.
+80:A986 head 8-bit A, 16-bit index; clobbers A, X, $A8-$AD, advances Y. A person who is not there is not noticed: then the
+80:A986 head slot found last counts.
 80:A99D head Script command $8C `aim who:who a:x b:x`, goes on. Two values for the movement of a person (7F:E5CE, 7F:E5A6).
 80:A9B7 head Script command $A0 `ring_person id:x who:who n:x size:x tilt:x turn:x`, goes on. As `ring`, around a person.
 80:A9BE head Script command $8D `ring id:x place:place n:x size:x tilt:x turn:x`, goes on. Ring of n sprites ($3C) around a
@@ -149,16 +152,16 @@
 80:A9D3 head any effect.
 80:A9DB head Script command $C9 `ring_of_person id:x who:who effect:x n:x size:x tilt:x turn:x`, goes on. As `ring_person` with
 80:A9DB head sprites of any effect.
-80:A9E3 head Reads the number of a ring to $01 and a person. Out: middle of the ring in $02 and $04 = the place of the person in
-80:A9E3 head pixels. 8-bit A, 16-bit index; clobbers A, X, advances Y.
+80:A9E3 head Reads the number of a ring to $01 and a person. Out: middle of the ring in $02 and $04 = the place of the person
+80:A9E3 head in pixels. 8-bit A, 16-bit index; clobbers A, X, $54, $A7-$AD, advances Y.
 80:AA02 head The same with a place of the map.
 80:AA20 head Reads the four values of a ring and starts it (83:C729) with the sprite effect in A; the number and the middle stand
 80:AA20 head in $01 to $05. Goes on to the next command.
 80:AA43 head Script command $8E `ring_radius id:x end:x speed:x`, goes on. The ring changes its radius to `end` / 2. Upper half
 80:AA43 head of `speed`: step with a sign, lower half: frames between two steps.
 80:AA49 head Script command $9F `ring_close id:x end:x speed:x`, goes on. As `ring_radius`; the ring ends when it is there.
-80:AA67 head Reads the number of a ring, an end value and a speed and lets its radius go there (83:C6AA). 8-bit A, 16-bit index;
-80:AA67 head clobbers A, advances Y.
+80:AA67 head Reads the number of a ring, an end value and a speed and lets its radius go there (83:C6AA). 8-bit A, 16-bit
+80:AA67 head index; clobbers A, X, $54, $58-$59, $5D-$5E, $60-$61, $65-$66, advances Y.
 80:AA83 head Script command $8F `ring_tilt id:x end:x speed:x`, goes on. The ring tilts until its tilt is `end`; `speed` as in
 80:AA83 head `ring_radius`.
 80:AAA1 head Script command $90 `ring_turn id:x end:x speed:x`, goes on. The ring turns faster or slower until its turn for each
@@ -189,11 +192,11 @@
 80:AD02 head Script command $B1 `look_at who:who other:who`, goes on. The person looks at another one.
 80:AD12 head Script command $B2 `look_each who:who other:who`, goes on. Two persons look at each other.
 80:AD2F head Script command $B3 `party_look_at who:who`, goes on. All of the party look at a person.
-80:AD39 head Lets every hero who is on the map look at person A. Called with jsl; 8-bit A, 16-bit index, D = 0. Clobbers A, X,
-80:AD39 head $54-$5A, $8F, $91, $A7-$AD.
-80:AD57 head Lets person $56 look at person $57: down, up, left or right, whichever of the two distances is longer; when both are
-80:AD57 head the same, up or down if the other one looks up or down. Nothing happens when one of them is not there. 8-bit A,
-80:AD57 head 16-bit index, D = 0. Clobbers A, X, $54-$5A, $8F, $91, $A7-$AD.
+80:AD39 head Lets every hero who is on the map look at person A. Called with jsl; 8-bit A, 16-bit index, D = 0. Clobbers A,
+80:AD39 head X, $54-$5B, $8F, $91, $A7-$AD; keeps Y.
+80:AD57 head Lets person $56 look at person $57: down, up, left or right, whichever of the two distances is longer; when both
+80:AD57 head are the same, up or down if the other one looks up or down. Nothing happens when one of them is not there. 8-bit
+80:AD57 head A, 16-bit index, D = 0. Clobbers A, X, $54-$55, $58-$5B, $8F, $91, $A7-$AD; keeps Y.
 80:ADD1 head Script command $B5 `forget_capsule`, goes on. The capsule monster stands on no map any more.
 80:ADDC head Script command $B8 `stay_open`, goes on. The text that follows needs no button: the script ends at once and the
 80:ADDC head window closes by itself after $F0 frames. If such a window is still open, this command ends the script instead.
@@ -205,7 +208,7 @@
 80:AE42 head Script command $93 `tint colours:x amount:s frames:n`, goes on. The picture goes to a colour step by step; bits 0-2
 80:AE42 head of `colours`: red, green, blue. A negative amount comes back from it.
 80:AEC3 head In: $54 = bits for red, green, blue; $55 = amount, 0 to 31. Out: $56, $58, $5A = the amount in the place of each
-80:AEC3 head colour, or 0. D = 0; leaves 16-bit A. Clobbers A, $5F-$60.
+80:AEC3 head colour, or 0. D = 0; leaves 16-bit A. Clobbers A, $56-$5B, $5F-$60; keeps X, Y.
 80:AEF2 head Script command $9B `tint_from start:colour step:colour n:x`, goes on. Colour effect that begins at `start` and grows
 80:AEF2 head by `step` in each of 20 frames; `n` counts for nothing.
 80:AF33 head Reads a colour (word). Out: $56 its red, $58 its green, A its blue, each in its place. Leaves 16-bit A; needs 8-bit
@@ -232,8 +235,8 @@
 80:B0BD head Script command $8B `nudge who:who x:s y:s`, goes on. Move the person's picture by pixels.
 80:B0C3 head Script command $C0 `nudge_place who:who x:s y:s`, goes on. As `nudge`, and the person belongs to the tile below it
 80:B0C3 head from then on.
-80:B0EB head Reads a person and two distances with sign and adds them to its place in pixels (7F:DDAE, 7F:DE3E). 8-bit A, 16-bit
-80:B0EB head index; clobbers A, X, advances Y.
+80:B0EB head Reads a person and two distances with sign and adds them to its place in pixels (7F:DDAE, 7F:DE3E). 8-bit A,
+80:B0EB head 16-bit index; clobbers A, X, $A7-$AD, advances Y.
 80:B117 head Script command $C1 `party_bytes a:x b:x`, goes on. 7F:D4F3 and 7F:D4F4, which behaviour programs read (83:E445).
 80:B128 head Script command $6D `big_text ...`, goes on. Large letters on a cleared picture; see "Large letters".
 80:B15E head Tile of the large letters for each code from $20 to $7F; the code reads from $20 before it.
@@ -255,8 +258,8 @@
 80:B374 head A, 16-bit index; clobbers A.
 80:B397 head Script command $3C `gather`, waits. The party walks to its first figure and becomes one.
 80:B404 head Writes a path of one step to the first figure for each hero from slot Y on, at 7E:E000, and starts them on it.
-80:B404 head Called with jsl; 8-bit A, 16-bit index, D = 0. In: Y = first slot (up to 4), $8F, $91, $97 = the three values of the
-80:B404 head step. Clobbers A, X, Y, $A7.
+80:B404 head Called with jsl; 8-bit A, 16-bit index, D = 0. In: Y = first slot (up to 4), $8F, $91, $97 = the three values of
+80:B404 head the step. Clobbers A, X, Y, $A7-$AD.
 80:B46B head Script command $3D `spread n:x`, goes on. The figures of the party are made anew, all at the place of the first; `n`
 80:B46B head counts for nothing.
 80:B484 head Script command $3E `screen_off`, goes on. Picture off.
@@ -292,9 +295,9 @@
 80:B721 head Script command $88 `draw_walls_88`, goes on. The same as `draw_walls`.
 80:B72D head Script command $43 `change_area to:area from:area`, waits. Copy the area `from` of the map to the first corner of
 80:B72D head `to`, with a new picture, and make the map's data of where one can walk anew.
-80:B76A head Reads the numbers of two areas and hands the first corner of the first, the target, and the corner and the size of
-80:B76A head the second to the copier (7F:D046, 7F:D04A, 7F:D04C); all layers ($33 in 7F:D05F). 8-bit A, 16-bit index; clobbers
-80:B76A head A, X, advances Y.
+80:B76A head Reads the numbers of two areas and hands the first corner of the first, the target, and the corner and the size
+80:B76A head of the second to the copier (7F:D046, 7F:D04A, 7F:D04C); all layers ($33 in 7F:D05F). 8-bit A, 16-bit index;
+80:B76A head clobbers A, X, $54, $5A, advances Y.
 80:B7A6 head Script command $44 `colour_add n:x colour:colour`, goes on. Add a value to colour `n` of the palette.
 80:B7B4 head Script command $45 `colour_sub n:x colour:colour`, goes on. Subtract a value from colour `n` of the palette.
 80:B7C2 head Script command $46 `colour_set n:x colour:colour`, goes on. Set colour `n` of the palette.
@@ -340,22 +343,25 @@
 80:BA39 head Script command $5B `scene ...`, waits. Scenes with a program of their own; see "Scenes".
 80:BA55 head Command `scene`, by its first byte
 80:BA67 head `scene stop`: stands still for good, with the interrupts on.
-80:BA69 head `scene world`: reads a number, shows the scene of that number on the map of the world (86:AEB1) and brings the map
-80:BA69 head back. 8-bit A, 16-bit index; keeps DB, advances Y, clobbers A, X.
+80:BA69 head `scene world`: reads a number, shows the scene of that number on the map of the world (86:AEB1) and brings the
+80:BA69 head map back. 8-bit A, 16-bit index; keeps DB, advances Y, clobbers A, X and in what it calls more of the direct
+80:BA69 head page.
 80:BA97 head `scene picture`: reads a byte that counts for nothing and sends tiles to the picture memory (84:82E7).
 80:BAA2 head `scene dark`: reads a byte that counts for nothing; picture off, the text background empty, the letters and the
 80:BAA2 head frame of the windows sent anew.
-80:BAC9 head `scene staff`: reads a byte that counts for nothing, shows the people who made the game (8E:B2EE) and brings the map
-80:BAC9 head back. 8-bit A, 16-bit index; keeps DB, advances Y, clobbers A, X.
+80:BAC9 head `scene staff`: reads a byte that counts for nothing, shows the people who made the game (8E:B2EE) and brings the
+80:BAC9 head map back. 8-bit A, 16-bit index; keeps DB, advances Y, clobbers A, X and in what it calls more of the direct
+80:BAC9 head page.
 80:BAED head `scene reset`: jumps to the start of the game's program.
-80:BAF1 head `scene light`: reads a byte. Not 0: colours and window lines by HDMA on channels 4 and 5; 0: off, and the picture
-80:BAF1 head dark. 8-bit A, 16-bit index; clobbers A, X, advances Y.
+80:BAF1 head `scene light`: reads a byte. Not 0: colours and window lines by HDMA on channels 4 and 5; 0: off, and the
+80:BAF1 head picture dark. 8-bit A, 16-bit index; clobbers A, X, $75, $79-$7A, $81, advances Y.
 80:BB5F head Table of an indirect HDMA for COLDATA: lines, address of the value (whiteLevel, then LightLowerColour); up to 0
 80:BB67 head HDMA table for TM (register $2C); up to 0
-80:BB70 head `scene white`: reads a byte. Not 0: the picture turns white, one of 32 steps for each frame that is due; 0: it comes
-80:BB70 head back. 8-bit A; clobbers A, advances Y.
-80:BB94 head `scene special`: reads a number, plays 86:92DF for 2 and 86:8000 for any other and brings the map back; carry set by
-80:BB94 head them is kept as bit 6 of 7E:05B5. 8-bit A, 16-bit index; keeps DB, advances Y, clobbers A, X.
+80:BB70 head `scene white`: reads a byte. Not 0: the picture turns white, one of 32 steps for each frame that is due; 0: it
+80:BB70 head comes back. 8-bit A, 16-bit index; clobbers A, advances Y.
+80:BB94 head `scene special`: reads a number, plays 86:92DF for 2 and 86:8000 for any other and brings the map back; carry
+80:BB94 head set by them is kept as bit 6 of 7E:05B5. 8-bit A, 16-bit index; keeps DB, advances Y, clobbers A, X and in what
+80:BB94 head it calls more of the direct page.
 80:BBEB head Script command $5E `exit n:n`, ends the script. Leave the map through its exit n.
 80:BC05 head Script command $5F `skip_5f n:x`, goes on. Does nothing.
 80:BC0B head Script command $60 `ppu register:x value:x`, goes on. Write a register of the picture unit, $2100 + register.
@@ -373,7 +379,7 @@
 80:BC55 head game goes on, those that are there keep their place and get a new group, and the others stay away; when the map
 80:BC55 head starts over, they are made anew.
 80:BC98 head Reads number and figure of a new person into slot $A7, and puts it at the place number - $4F of the map's table
-80:BC98 head (`MapTable_GetPersonPlace`). 8-bit A, 16-bit index; clobbers A, X, advances Y.
+80:BC98 head (`MapTable_GetPersonPlace`). 8-bit A, 16-bit index; clobbers A, X, $54, $5A, $A8-$AD, advances Y.
 80:BCBC head Script command $69 `text_style n:x`, goes on. 7E:09A7. Bit 1: texts without window over the whole picture, with the
 80:BCBC head palette A6:BFE0.
 80:BD6C head Script command $7C `world_1 n:x`, goes on. World map: 7E:09DF, what the party can do with the ship.
@@ -390,25 +396,28 @@
 80:BDF1 head Script command $85 `return_to place:place facing:x`, goes on. Where the party stands on the next map, and in which
 80:BDF1 head direction it looks (0 down, 2 left, 4 up, 6 right).
 80:BE1A head Script_TestFlag for jsl.
-80:BE1E head In: A = number of a flag. Out: Z clear when it is set. 8-bit A; any index width; clobbers A, X, $54-$57; keeps Y.
+80:BE1E head In: A = number of a flag. Out: Z clear when it is set. 8-bit A; any index width; clobbers A, X, $54, $56-$57;
+80:BE1E head keeps Y.
 80:BE30 head In: A = number of a flag. Out: $56 = its byte in flags, $57 = its bit. D = 0. Leaves 8-bit A and 8-bit index, so Y
 80:BE30 head loses its upper byte; clobbers A, X, $54.
 80:BE4D head Runs script 0 of the table `ready` of this map: every time the map is there. Called with jsl; keeps everything.
 80:BE61 head Script 2 of the table `ready`. Called with jsl; keeps everything.
 80:BE75 head Script 1 of the table `ready`. Called with jsl; keeps everything.
-80:BE89 head In: A = number in the table `ready`. If the map has it, the script runs once, up to the first command that leaves
-80:BE89 head for the frame; scriptState and textState are 0 then. 8-bit A, 16-bit index. Sets DB to $80; clobbers A, X, Y.
-80:BEAF head Runs the enter script of map 7E:05AC once, up to the first command that leaves for the frame. Its places count from
-80:BEAF head the start of the file, not from the map: eventBase is $8000 meanwhile, but its bank stays that of the map. A jump
-80:BEAF head puts that bank into scriptPos and still reads on in bank $87, because DB is not touched. Called with jsl; any
-80:BEAF head widths; leaves 8-bit A, 16-bit index; keeps DB, clobbers A, X, Y.
+80:BE89 head In: A = number in the table `ready`. If the map has it, the script runs once, up to the first command that
+80:BE89 head leaves for the frame; scriptState and textState are 0 then. 8-bit A, 16-bit index. Sets DB to $80; clobbers A,
+80:BE89 head X, Y and in what it calls more of the direct page.
+80:BEAF head Runs the enter script of map 7E:05AC once, up to the first command that leaves for the frame. Its places count
+80:BEAF head from the start of the file, not from the map: eventBase is $8000 meanwhile, but its bank stays that of the map.
+80:BEAF head A jump puts that bank into scriptPos and still reads on in bank $87, because DB is not touched. Called with jsl;
+80:BEAF head any widths; leaves 8-bit A, 16-bit index; keeps DB, clobbers A, X, Y and in what it calls more of the direct
+80:BEAF head page.
 80:BF08 head Script command $5C `trap_5c`, ends the script. Stops the machine (`brk`); no script uses it.
 80:BF09 head Script command $5D `trap_5d`, ends the script. Stops the machine (`brk`); no script uses it.
 80:BF0A head Script command $11 `trap_11`, ends the script. Stops the machine (`brk`); no script uses it.
 80:BF0B head Waits for the next change of the frame counter 7E:0040. 8-bit A, D = 0; clobbers A.
 80:BF12 head In: 16-bit A = gold to add; at most 9,999,999 in all. D = 0. Keeps the flags; clobbers A.
 80:BF43 head In: 16-bit A = gold to take; when there is less than that, nothing is taken. D = 0. Keeps the flags; clobbers A,
-80:BF43 head $54.
+80:BF43 head $54-$55.
 80:BF6F head In: A = number of a person. Looks for it among the slots that are not hidden. Out: carry clear, $A7 = slot, $A9 and
 80:BF6F head $AB = 2 and 3 times it; carry set: not there. Called with jsl; 8-bit A, 16-bit index, D = 0. Clobbers A, X, $54,
 80:BF6F head $A7-$AD.
@@ -418,34 +427,34 @@
 80:BFAA head with jsl; 8-bit A, 16-bit index, D = 0. Keeps DB; clobbers A, $54, $5A.
 80:BFD9 head In: A = number of a path. Out: X = offset of its row of 6 bytes (table $12). Otherwise as MapTable_Find; carry is
 80:BFD9 head not looked at.
-80:BFE7 head In: $54 = number of a person. scriptPos = its script in the table `person`, or $FFFF. Called with jsl; any widths;
-80:BFE7 head keeps the flags, clobbers A, X, Y.
-80:BFFA head placeX, placeY and the two bytes behind them * 16 -> the four words from 7E:1216 on. Any widths; clobbers A.
+80:BFE7 head In: $54 = number of a person. scriptPos = its script in the table `person`, or $FFFF. Called with jsl; any
+80:BFE7 head widths; keeps the flags, clobbers A, X, Y, $56-$57.
+80:BFFA head placeX, placeY and the two bytes behind them * 16 -> the four words from placePixelX on. Any widths; clobbers A.
 80:C01D head In: A = number in table $10. Copies the bytes +1 and +2 of the row to placeX and placeY, +3 to +7 to 7E:120E on.
-80:C01D head Out: carry set when it is not there; then placeX, placeY and the byte behind them are 0. Called with jsl; 8-bit A,
-80:C01D head 16-bit index; clobbers A, X.
-80:C05C head In: A = number of a place (table $0E). Out: placeX, placeY; carry set and 0 when it is not there. Called with jsl;
-80:C05C head 8-bit A; clobbers A, X.
-80:C093 head In: A = number of an area (table $14). Out: its two corners in placeX to placeX + 3; carry set when it is not there.
-80:C093 head 8-bit A, 16-bit index; clobbers A, X.
+80:C01D head Out: carry set when it is not there; then placeX, placeY and the byte behind them are 0. Called with jsl; 8-bit
+80:C01D head A, 16-bit index; clobbers A, X, $54, $5A.
+80:C05C head In: A = number of a place (table $0E). Out: placeX, placeY; carry set and 0 when it is not there. Called with
+80:C05C head jsl; 8-bit A; clobbers A, X, $54, $5A.
+80:C093 head In: A = number of an area (table $14). Out: its two corners in placeX to placeX + 3; carry set when it is not
+80:C093 head there. 8-bit A, 16-bit index; clobbers A, X, $54, $5A.
 80:C0B7 head Out: A = the byte at Y; N and Z tell nothing about it. Y goes on; behind the end of the bank it goes on at $8000 of
 80:C0B7 head the next, in scriptPos and in DB. 8-bit A, 16-bit index.
 80:C0D0 head Out: A, B = the lower and the upper byte at Y. 8-bit A, 16-bit index; Y goes on.
-80:C0DA head In: A = a byte. Out: 16-bit A = the same with sign; leaves 16-bit A. Clobbers nothing else.
+80:C0DA head In: A = a byte. Out: 16-bit A = the same with sign; leaves 16-bit A. Clobbers A; keeps X, Y.
 80:C0EC head Y - 1, over the edge of a bank as well. 16-bit index; keeps A.
-80:C102 head In: 16-bit A = an address, or what is left of a sum that went over the end of the bank. Out: Y = the address; below
-80:C102 head $8000 it becomes one of the next bank, in scriptPos and in DB. When it does not, DB is not set. Clobbers A; keeps
-80:C102 head the widths.
-80:C11C head Bit 0 of all 40 personFlags off: they move again. 8-bit A; clobbers A, X.
-80:C12E head Looks for a number in one of the six tables of the map's scripts. In: X = 2 * table + 2 (ready, story, person, zone,
-80:C12E head table5, table6), A = number. Out: carry clear, Y = address of its script and scriptPos+2 its bank; carry set, Y =
-80:C12E head $FFFF: not there. Called with jsl; 8-bit A, 16-bit index, D = 0. Keeps DB; clobbers A, $54-$57. When the edge of a
-80:C12E head bank lies in front of the word in the header, the bank comes out one too high.
+80:C102 head In: 16-bit A, 16-bit index; A = an address, or what is left of a sum that went over the end of the bank. Out: Y
+80:C102 head = the address; below $8000 it becomes one of the next bank, in scriptPos and in DB. When it does not, DB is not
+80:C102 head set. Clobbers A, Y, DB; keeps X.
+80:C11C head Bit 0 of all 40 personFlags off: they move again. 8-bit A; clobbers A, X; Y loses its upper byte.
+80:C12E head Looks for a number in one of the six tables of the map's scripts. In: X = 2 * table + 2 (ready, story, person,
+80:C12E head zone, table5, table6), A = number. Out: carry clear, Y = address of its script and scriptPos+2 its bank; carry
+80:C12E head set, Y = $FFFF: not there. Called with jsl; 8-bit A, 16-bit index, D = 0. Keeps DB; clobbers A, $54, $56-$57.
+80:C12E head When the edge of a bank lies in front of the word in the header, the bank comes out one too high.
 80:C195 head Bit 0 of personFlags on for all slots from 5 on. Called with jsl; 8-bit A, 16-bit index; clobbers A, X.
 80:C1A7 head Person slot $A7 is at the tile placeX, placeY and is not hidden; 7E:0736 = 0. Called with jsl; 8-bit A, 16-bit
 80:C1A7 head index, D = 0; clobbers A, X.
-80:C1C3 head Out: carry clear, $A7 = first slot without a figure; carry set: none. Nothing calls it. 8-bit A, 16-bit index, D =
-80:C1C3 head 0; clobbers A, X, $54.
+80:C1C3 head Out: carry clear, $A7 = first slot without a figure; carry set: none. Nothing calls it. 8-bit A, 16-bit index, D
+80:C1C3 head = 0; clobbers A, X, $54, $A8-$AD.
 80:CA14 head The handlers of the 205 commands, $00 to $CC (docs/script-commands.md)
 84:8000 head A frame of the effects of the scripts, by effectFlags: bit 2 shaking, 1 the picture comes, 0 it goes, 4 it
 84:8000 head comes back from white, 5 it turns white, 7 the fixed colour, and bit 0 of the second byte the ramp of the

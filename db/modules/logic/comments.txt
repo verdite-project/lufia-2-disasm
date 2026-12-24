@@ -69,10 +69,10 @@
 80:D087 head Command $1F `put_xy x y piece`: As `put`, with the place in numbers.
 80:D0AC head A = a piece: its record becomes the patch, moved up when $AE is not 0. Keeps Y. Called with jsr. Needs 8-bit A and
 80:D0AC head 16-bit index. Clobbers A, X, $54, $5A; keeps Y.
-80:D0BA head Copies the patch (patchFromX to patchLayers) to patchX, patchY, sets the attributes anew when the main layer (bit 1
-80:D0BA head or 5) is among the layers, and draws it. Things that lie there are taken off before and put back behind it, so that
-80:D0BA head the cells below them are the new ones. Keeps Y. Called with jsr. Needs 16-bit index. Clobbers A, X and in what it
-80:D0BA head calls more of the direct page; keeps Y.
+80:D0BA head Copies the patch (patchFromX to patchLayers) to patchX, patchY, sets the attributes anew when the main layer
+80:D0BA head (bit 1 or 5) is among the layers, and draws it. Things that lie there are taken off before and put back behind
+80:D0BA head it, so that the cells below them are the new ones. Keeps Y. Called with jsr. Needs 16-bit index; returns with
+80:D0BA head 8-bit A. Clobbers A, X and in what it calls more of the direct page; keeps Y.
 80:D112 head The same without things and without drawing; $AE not 0 moves the target up first. Called with jsr. Needs 8-bit A
 80:D112 head and 16-bit index. Clobbers A, X and in what it calls more of the direct page; keeps Y.
 80:D136 head Keeps the patch in savedPatchFrom and what follows. Called with jsr. Any widths; 8-bit A at the end. Clobbers A;
@@ -97,8 +97,8 @@
 80:D2D3 head Command $71 `goto_if_not_facing facing to`: Jump if the party does not look this way.
 80:D2E1 head Command $0F `goto_if_hole at to`: Jump if the metatile there has bit 0 of its first kind byte (7F:D296).
 80:D2EE head Command $6C `goto_if_not_hole at to`: The opposite of `goto_if_hole`.
-80:D2FB head Reads a place. Out: A = the first kind byte of the metatile there (Tile_GetTraitsLow). Keeps Y. Called with jsr.
-80:D2FB head Needs 8-bit A and 16-bit index. Clobbers A, X, Y, DB, $54-$55, $5A, $5D-$5F, $8F, $91.
+80:D2FB head Reads a place. Out: A = the first kind byte of the metatile there (Tile_GetTraitsLow). Y goes on behind it.
+80:D2FB head Called with jsr. Needs 8-bit A and 16-bit index. Clobbers A, X, Y, DB, $54-$55, $5A, $5D-$5F, $8F, $91.
 80:D30D head Command $10 `redraw`: Draw the whole picture anew.
 80:D319 head Command $11 `wait frames`: Go on after so many frames, 1 to 127. With 0 the thread never goes on.
 80:D31C head A = frames: the thread sleeps so long and goes on at DB:Y. Ends the thread's run for this frame. Reached by a jump.
@@ -122,11 +122,11 @@
 80:D4EC head Command $25 `effect at n`: An effect of the picture at the place.
 80:D4F7 head Reads the number of an effect and starts it at the tile $8F, $91. Reached by a jump.
 80:D516 head Command $78 `effects where count n`: So many effects at chance places of the area.
-80:D533 head Starts $00 effects of kind $01 at chance pixels of the area $9F-$A2; the last column and row are left out. Called
-80:D533 head with jsl. Needs 8-bit A and 16-bit index. Clobbers A, X, $00, $8F-$92, $A1-$A2, $A7 and in what it calls more of
-80:D533 head the direct page; keeps Y.
-80:D583 head In: low byte of A = first tile, high byte = number of tiles. Out: A (16 bits) = a chance pixel, tile * 16 + 0-15.
-80:D583 head Returns with 16-bit A. Called with jsr. Needs 8-bit A. Clobbers A, $54-$57; keeps X, Y.
+80:D533 head Starts $00 effects of kind $01 at chance pixels of the area $9F-$A2; the last column and row are left out.
+80:D533 head Called with jsl. Needs 8-bit A and 16-bit index. Clobbers A, X, $00, $54-$57, $8F-$92, $A1-$A2, $A8-$AD; keeps
+80:D533 head Y.
+80:D583 head In: low byte of A = first tile, high byte = number of tiles. Out: A (16 bits) = a chance pixel, tile * 16 +
+80:D583 head 0-15. Called with jsr. Needs 8-bit A; returns with 16-bit A. Clobbers A, $54-$57; keeps X, Y.
 80:D5A5 head Command $79 `party_height n`: Height at which the first figure of the party is drawn (7F:E316): bits 4 and 5 the
 80:D5A5 head priority of its sprites, bit 0 behind all others, bit 1 in front of all.
 80:D5AF head Command $7B `layers_step`: One frame of the movement of the layers (8E:BD77).
@@ -197,8 +197,8 @@
 80:DB6A head Command $B4 `camera_move x y speed`: The camera moves by x and y pixels.
 80:DB9D head Command $BE `camera_party x y`: The camera looks at the party's place + x, y squares.
 80:DBCA head Command $B5 `camera_end`: End of the camera's movement.
-80:DBD2 head A = a byte with a sign, high byte 0. Out: A (16 bits) = the same as a word; returns with 16-bit A. Called with jsr.
-80:DBD2 head Needs 8-bit A. Clobbers A; keeps X, Y.
+80:DBD2 head A = a byte with a sign, high byte 0. Out: A (16 bits) = the same as a word. Called with jsr. Needs 8-bit A;
+80:DBD2 head returns with 16-bit A. Clobbers A; keeps X, Y.
 80:DBDD head Command $B6 `party_hide`: The party is not seen.
 80:DBF5 head Command $B7 `party_show`: The party is seen again.
 80:DC0D head Command $59 `layer_free`: Take the layers from the camera, or give them back to it.
@@ -353,26 +353,26 @@
 80:E78D head 16-bit index. Clobbers A, Y, $56-$57; keeps X.
 80:E7DF head Starts event 3 with $8F, $91 as the place. Called with jsl. Needs 8-bit A and 16-bit index. Clobbers A, X, Y,
 80:E7DF head $54-$57, $5D-$5E.
-80:E7FA head Starts the program that belongs to the place $8F, $91. In: X = offset of a table of places in the map's record, Y =
-80:E7FA head offset of the table of the logic with the same numbers. Sets bits 2 and 4 of mapEvents then. Called with jsl. Needs
-80:E7FA head 8-bit A and 16-bit index. Clobbers A, X, Y, $54-$57, $5D-$5E.
+80:E7FA head Starts the program that belongs to the place $8F, $91. In: X = offset of a table of places in the map's record,
+80:E7FA head Y = offset of the table of the logic with the same numbers. Sets bits 2 and 4 of mapEvents then. Called with
+80:E7FA head jsl. Needs 16-bit index; returns with 8-bit A. Clobbers A, X, Y, $54-$57, $5D-$5E.
 80:E817 head Starts the program for the square in front of the party (table $20 of the map's record, table 1 of the logic). Out:
 80:E817 head carry set: there is one. Called with jsl. Needs 8-bit A and 16-bit index. Clobbers A, X, Y, $54-$57, $5D-$5E, $8F,
 80:E817 head $91.
 80:E844 head Makes the logic of the map that begins ready: call stack empty, chestList and logicBase from the tables by map
-80:E844 head number; logicBank $FF: this map has no logic. Returns with 8-bit A and 16-bit index. Called with jsl. Needs 16-bit
-80:E844 head index. Clobbers A, X; keeps Y.
+80:E844 head number; logicBank $FF: this map has no logic. Called with jsl. Needs 16-bit index; returns with 8-bit A.
+80:E844 head Clobbers A, X; keeps Y.
 80:E898 head A = number of a flag. Out: A = its bit, X = its byte, for logicFlags. Called with jsl. Needs 8-bit A and 16-bit
 80:E898 head index. Clobbers A, X, $54-$55; keeps Y.
-80:E8AD head Reads a word of the program. Returns with 16-bit A. Called with jsr. Needs 8-bit A and 16-bit index. Clobbers A, Y,
-80:E8AD head DB; keeps X.
+80:E8AD head Reads a word of the program. Called with jsr. Needs 8-bit A and 16-bit index; returns with 16-bit A. Clobbers A,
+80:E8AD head Y, DB; keeps X.
 80:E8B9 head Reads a byte of the program at DB:Y and goes one on, over the end of a bank as well. Out: A. Called with jsr. Needs
 80:E8B9 head 8-bit A and 16-bit index. Clobbers A, Y, DB; keeps X.
 80:E8D0 head Goes one byte back, over the start of a bank as well. Called with jsr. Needs 8-bit A and 16-bit index. Clobbers A,
 80:E8D0 head Y, DB; keeps X.
-80:E8E2 head Keeps DB:Y in logicPlace. Keeps A. Called with jsr. Needs 16-bit A. Keeps A, X, Y.
+80:E8E2 head Keeps DB:Y in logicPlace. Keeps A. Called with jsr. Needs 16-bit A and index. Keeps A, X, Y.
 80:E8F4 head Sets DB:Y to a place of the logic. In: A (16 bits) = its offset + logicBase; without bit 15 it lies in the next
-80:E8F4 head bank. Called with jsr. Needs 16-bit index. Clobbers A, Y, DB; keeps X.
+80:E8F4 head bank. Called with jsr. Needs 16-bit index; returns with 16-bit A. Clobbers A, Y, DB; keeps X.
 80:E912 head A = number of a place, less $20. Out: X = its row in table $22 of the map's record, the first row when it is not
 80:E912 head there; carry clear. Called with jsr. Needs 8-bit A and 16-bit index. Clobbers A, X, $54, $5A; keeps Y.
 80:E92A head A = a place, area, area in RAM or $FB. Out: $9F left, $A0 top, $A1 right, $A2 bottom, the last two one more than
