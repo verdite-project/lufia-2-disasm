@@ -1,0 +1,282 @@
+# Data of the world map and its scenes that the code takes by address
+ptrimm 86:92FE bank=86
+ptrimm 86:9301 bank=86
+ptrimm 86:93C1 bank=86
+ptrimm 86:9409 bank=86
+ptrimm 86:95B2 bank=86
+ptrimm 86:9DFE bank=86
+ptrimm 86:9FBA bank=86
+ptrimm 86:A126 bank=86
+ptrimm 86:AEEA bank=86
+ptrimm 86:AF3A bank=86
+ptrimm 86:AF3D bank=86
+ptrimm 86:AF66 bank=86
+ptrimm 86:AF88 bank=86
+ptrimm 86:AF8B bank=86
+ptrimm 86:AF90 bank=86
+ptrimm 86:AF93 bank=86
+ptrimm 86:AF98 bank=86
+ptrimm 86:AF9B bank=86
+ptrimm 86:AFA0 bank=86
+ptrimm 86:AFA3 bank=86
+ptrimm 86:AFA8 bank=86
+ptrimm 86:AFAB bank=86
+ptrimm 86:AFB2 bank=86
+ptrimm 86:AFB5 bank=86
+ptrimm 86:AFD6 bank=86
+ptrimm 86:AFE3 bank=86
+ptrimm 86:AFE6 bank=86
+ptrimm 86:B019 bank=86
+ptrimm 86:B0BA bank=86
+ptrimm 86:B162 bank=86
+ptrimm 86:B165 bank=86
+ptrimm 86:B193 bank=86
+ptrimm 86:B29C bank=86
+ptrimm 86:B2CF bank=86
+ptrimm 86:B2FA bank=86
+ptrimm 86:B59E bank=86
+ptrimm 86:B5A1 bank=86
+ptrimm 86:B5CB bank=86
+ptrimm 86:B643 bank=86
+ptrimm 86:B646 bank=86
+ptrimm 86:B66A bank=86
+ptrimm 86:B692 bank=86
+ptrimm 86:B6C1 bank=86
+ptrimm 86:B6C4 bank=86
+ptrimm 86:B72B bank=86
+ptrimm 86:B7DF bank=86
+ptrimm 86:B903 bank=86 minus1
+ptrimm 86:B971 bank=86
+ptrimm 86:B997 bank=86
+ptrimm 86:B9D6 bank=86
+ptrimm 86:B9FC bank=86
+ptrimm 86:BA26 bank=86
+ptrimm 86:BAEC bank=86
+ptrimm 86:BB62 bank=86
+ptrimm 86:BB65 bank=86
+ptrimm 86:BB85 bank=86
+ptrimm 86:BC97 bank=86
+ptrimm 86:BE33 bank=86
+ptrimm 86:BE36 bank=86
+ptrimm 86:BE6B bank=86
+ptrimm 86:BF34 bank=86
+ptrimm 86:BF70 bank=86
+ptrimm 86:BF74 bank=86
+ptrimm 86:BF77 bank=86
+ptrimm 86:BFF5 bank=86
+ptrimm 86:BFF9 bank=86
+ptrimm 86:BFFC bank=86
+ptrimm 86:C002 bank=86
+ptrimm 86:C006 bank=86
+ptrimm 86:C009 bank=86
+ptrimm 86:C00F bank=86
+ptrimm 86:C013 bank=86
+ptrimm 86:C016 bank=86
+ptrimm 86:C041 bank=86
+ptrimm 86:C045 bank=86
+ptrimm 86:C048 bank=86
+ptrimm 86:C051 bank=86
+ptrimm 86:C054 bank=86
+ptrimm 86:C085 bank=86
+ptrimm 86:C26B bank=86 minus1
+ptrimm 86:C27C bank=86 minus1
+ptrimm 86:D1B3 bank=86
+ptrimm 86:D323 bank=86
+# Colours that the ship's start and landing go towards: 86:A03B takes the bank in A
+ptrimm 86:9FFC bank=@86:9FFF
+ptrimm 86:A15B bank=@86:A15E
+# Tracks, the animations of the sprites with their variants, steps and frames, and what the world maps are made of
+ptrfield 86:DC59 ptr16 bank=86 stride=2 count=5
+ptrfield 86:DC6D ptr16 bank=86 stride=2 count=5
+ptrfield 86:DC8F ptr16 bank=86 stride=2 count=5
+ptrfield 86:DD07 ptr16 bank=86 stride=2 count=5
+ptrfield 86:DD31 ptr16 bank=86 stride=2 count=5
+ptrfield 86:DD55 ptr16 bank=86 stride=2 count=5
+ptrfield 86:DDA3 ptr16 bank=86 stride=2 count=5
+ptrfield 86:DDE3 ptr16 bank=86 stride=2 count=5
+ptrfield 86:DE39 ptr16 bank=86 stride=2 count=5
+ptrfield 86:DE81 ptr16 bank=86 stride=2 count=5
+ptrfield 86:DECF ptr16 bank=86 stride=2 count=5
+ptrfield 86:DF1D ptr16 bank=86 stride=2 count=5
+ptrfield 86:DF4F ptr16 bank=86 stride=2 count=5
+ptrfield 86:DF71 ptr16 bank=86 stride=2 count=5
+ptrfield 86:DF93 ptr16 bank=86 stride=2 count=5
+ptrfield 86:DFDF ptr16 bank=86 stride=2 count=5
+ptrfield 86:E001 ptr16 bank=86 stride=2 count=5
+ptrfield 86:E01D ptr16 bank=86 stride=2 count=5
+ptrfield 86:E04F ptr16 bank=86 stride=2 count=5
+ptrfield 86:E0A3 ptr16 bank=86 stride=2 count=5
+ptrfield 86:EBA7 ptr16 bank=86 stride=2 count=47
+ptrfield 86:EC05 ptr16 bank=86 stride=2 count=4
+ptrfield 86:EC0D ptr16 bank=86 stride=2 count=4
+ptrfield 86:EC15 ptr16 bank=86 stride=2 count=4
+ptrfield 86:EC1D ptr16 bank=86 stride=2 count=4
+ptrfield 86:EC25 ptr16 bank=86 stride=2 count=4
+ptrfield 86:EC2D ptr16 bank=86 stride=2 count=4
+ptrfield 86:EC35 ptr16 bank=86 stride=2 count=4
+ptrfield 86:EC3D ptr16 bank=86 stride=2 count=4
+ptrfield 86:EC45 ptr16 bank=86 stride=2 count=1
+ptrfield 86:EC47 ptr16 bank=86 stride=2 count=1
+ptrfield 86:EC49 ptr16 bank=86 stride=2 count=1
+ptrfield 86:EC4B ptr16 bank=86 stride=2 count=1
+ptrfield 86:EC4D ptr16 bank=86 stride=2 count=1
+ptrfield 86:EC4F ptr16 bank=86 stride=2 count=1
+ptrfield 86:EC51 ptr16 bank=86 stride=2 count=1
+ptrfield 86:EC53 ptr16 bank=86 stride=2 count=1
+ptrfield 86:EC55 ptr16 bank=86 stride=2 count=1
+ptrfield 86:EC57 ptr16 bank=86 stride=2 count=1
+ptrfield 86:EC59 ptr16 bank=86 stride=2 count=1
+ptrfield 86:EC5B ptr16 bank=86 stride=2 count=1
+ptrfield 86:EC5D ptr16 bank=86 stride=2 count=1
+ptrfield 86:EC5F ptr16 bank=86 stride=2 count=1
+ptrfield 86:EC61 ptr16 bank=86 stride=2 count=1
+ptrfield 86:EC63 ptr16 bank=86 stride=2 count=1
+ptrfield 86:EC65 ptr16 bank=86 stride=2 count=1
+ptrfield 86:EC67 ptr16 bank=86 stride=2 count=1
+ptrfield 86:EC69 ptr16 bank=86 stride=2 count=1
+ptrfield 86:EC6B ptr16 bank=86 stride=2 count=1
+ptrfield 86:EC6D ptr16 bank=86 stride=2 count=4
+ptrfield 86:EC75 ptr16 bank=86 stride=2 count=1
+ptrfield 86:EC77 ptr16 bank=86 stride=2 count=1
+ptrfield 86:EC79 ptr16 bank=86 stride=2 count=1
+ptrfield 86:EC7B ptr16 bank=86 stride=2 count=1
+ptrfield 86:EC7D ptr16 bank=86 stride=2 count=1
+ptrfield 86:EC7F ptr16 bank=86 stride=2 count=1
+ptrfield 86:EC81 ptr16 bank=86 stride=2 count=1
+ptrfield 86:EC83 ptr16 bank=86 stride=2 count=1
+ptrfield 86:EC85 ptr16 bank=86 stride=2 count=1
+ptrfield 86:EC87 ptr16 bank=86 stride=2 count=1
+ptrfield 86:EC89 ptr16 bank=86 stride=2 count=1
+ptrfield 86:EC8B ptr16 bank=86 stride=2 count=1
+ptrfield 86:EC8D ptr16 bank=86 stride=2 count=1
+ptrfield 86:EC8F ptr16 bank=86 stride=2 count=1
+ptrfield 86:EC91 ptr16 bank=86 stride=2 count=1
+ptrfield 86:EC93 ptr16 bank=86 stride=2 count=1
+ptrfield 86:EC95 ptr16 bank=86 stride=2 count=4
+ptrfield 86:EC9D ptr16 bank=86 stride=2 count=4
+ptrfield 86:ECA8 ptr16 bank=86 stride=5 count=2
+ptrfield 86:ECB5 ptr16 bank=86 stride=5 count=2
+ptrfield 86:ECC2 ptr16 bank=86 stride=5 count=2
+ptrfield 86:ECCF ptr16 bank=86 stride=5 count=2
+ptrfield 86:ECDC ptr16 bank=86 stride=5 count=2
+ptrfield 86:ECE9 ptr16 bank=86 stride=5 count=2
+ptrfield 86:ECF6 ptr16 bank=86 stride=5 count=2
+ptrfield 86:ED03 ptr16 bank=86 stride=5 count=2
+ptrfield 86:ED10 ptr16 bank=86 stride=5 count=2
+ptrfield 86:ED1D ptr16 bank=86 stride=5 count=2
+ptrfield 86:ED2A ptr16 bank=86 stride=5 count=2
+ptrfield 86:ED37 ptr16 bank=86 stride=5 count=2
+ptrfield 86:ED44 ptr16 bank=86 stride=5 count=4
+ptrfield 86:ED5B ptr16 bank=86 stride=5 count=5
+ptrfield 86:ED77 ptr16 bank=86 stride=5 count=4
+ptrfield 86:ED8E ptr16 bank=86 stride=5 count=4
+ptrfield 86:EDA5 ptr16 bank=86 stride=5 count=1
+ptrfield 86:EDAD ptr16 bank=86 stride=5 count=1
+ptrfield 86:EDB5 ptr16 bank=86 stride=5 count=1
+ptrfield 86:EDBD ptr16 bank=86 stride=5 count=1
+ptrfield 86:EDC5 ptr16 bank=86 stride=5 count=1
+ptrfield 86:EDCD ptr16 bank=86 stride=5 count=1
+ptrfield 86:EDD5 ptr16 bank=86 stride=5 count=1
+ptrfield 86:EDDD ptr16 bank=86 stride=5 count=1
+ptrfield 86:EDE5 ptr16 bank=86 stride=5 count=1
+ptrfield 86:EDED ptr16 bank=86 stride=5 count=1
+ptrfield 86:EDF5 ptr16 bank=86 stride=5 count=5
+ptrfield 86:EE11 ptr16 bank=86 stride=5 count=2
+ptrfield 86:EE1E ptr16 bank=86 stride=5 count=3
+ptrfield 86:EE30 ptr16 bank=86 stride=5 count=1
+ptrfield 86:EE38 ptr16 bank=86 stride=5 count=2
+ptrfield 86:EE45 ptr16 bank=86 stride=5 count=2
+ptrfield 86:EE52 ptr16 bank=86 stride=5 count=2
+ptrfield 86:EE5F ptr16 bank=86 stride=5 count=2
+ptrfield 86:EE6C ptr16 bank=86 stride=5 count=2
+ptrfield 86:EE79 ptr16 bank=86 stride=5 count=5
+ptrfield 86:EE95 ptr16 bank=86 stride=5 count=2
+ptrfield 86:EEA2 ptr16 bank=86 stride=5 count=2
+ptrfield 86:EEAF ptr16 bank=86 stride=5 count=2
+ptrfield 86:EEBC ptr16 bank=86 stride=5 count=5
+ptrfield 86:EED8 ptr16 bank=86 stride=5 count=5
+ptrfield 86:EEF4 ptr16 bank=86 stride=5 count=9
+ptrfield 86:EF24 ptr16 bank=86 stride=5 count=4
+ptrfield 86:EF3B ptr16 bank=86 stride=5 count=9
+ptrfield 86:EF6B ptr16 bank=86 stride=5 count=4
+ptrfield 86:EF82 ptr16 bank=86 stride=5 count=4
+ptrfield 86:EF99 ptr16 bank=86 stride=5 count=7
+ptrfield 86:EFBF ptr16 bank=86 stride=5 count=2
+ptrfield 86:EFCC ptr16 bank=86 stride=5 count=2
+ptrfield 86:EFD9 ptr16 bank=86 stride=5 count=2
+ptrfield 86:EFE6 ptr16 bank=86 stride=5 count=1
+ptrfield 86:EFEE ptr16 bank=86 stride=5 count=2
+ptrfield 86:EFFB ptr16 bank=86 stride=5 count=2
+ptrfield 86:F008 ptr16 bank=86 stride=5 count=2
+ptrfield 86:F015 ptr16 bank=86 stride=5 count=1
+ptrfield 86:F01D ptr16 bank=86 stride=5 count=3
+ptrfield 86:F02F ptr16 bank=86 stride=5 count=3
+ptrfield 86:F041 ptr16 bank=86 stride=5 count=3
+ptrfield 86:F053 ptr16 bank=86 stride=5 count=3
+ptrfield 86:F065 ptr16 bank=86 stride=5 count=3
+ptrfield 86:F077 ptr16 bank=86 stride=5 count=3
+ptrfield 86:F089 ptr24
+ptrfield 86:F08F ptr24
+ptrfield 86:F095 ptr24
+ptrfield 86:F09B ptr24
+ptrfield 86:F0A1 ptr24
+ptrfield 86:F0A7 ptr24
+ptrfield 86:F0AD ptr24
+ptrfield 86:F0B3 ptr24
+ptrfield 86:F0B9 ptr24
+ptrfield 86:F0BF ptr24
+ptrfield 86:F0C5 ptr24
+ptrfield 86:F0CB ptr24
+ptrfield 86:F0D1 ptr24
+ptrfield 86:F0D7 ptr24
+ptrfield 86:F0DD ptr24
+ptrfield 86:F0E3 ptr24
+ptrfield 86:F0E9 ptr24
+ptrfield 86:F0EF ptr24
+ptrfield 86:F0F5 ptr24
+ptrfield 86:F0FB ptr24
+ptrfield 86:F101 ptr24
+ptrfield 86:F107 ptr24
+ptrfield 86:F10D ptr24
+ptrfield 86:F113 ptr24
+ptrfield 86:F119 ptr24
+ptrfield 86:F11F ptr24
+ptrfield 86:F125 ptr24
+ptrfield 86:F12B ptr24
+ptrfield 86:F131 ptr24
+ptrfield 86:F137 ptr24
+ptrfield 86:F13D ptr24
+ptrfield 86:F143 ptr24
+ptrfield 86:F149 ptr24
+ptrfield 86:F14F ptr24
+ptrfield 86:F155 ptr24
+ptrfield 86:F15B ptr24
+ptrfield 86:F161 ptr24
+ptrfield 86:F167 ptr24
+ptrfield 86:F16D ptr24
+ptrfield 86:F173 ptr24
+ptrfield 86:F179 ptr24
+ptrfield 86:F17F ptr24
+ptrfield 86:F185 ptr24
+ptrfield 86:F18B ptr24
+ptrfield 86:F191 ptr24
+ptrfield 86:F197 ptr24
+ptrfield 86:F19D ptr24
+ptrfield 86:F1A3 ptr24
+ptrfield 86:F1A9 ptr24
+ptrfield 86:F1AF ptr24
+ptrfield 86:F1B5 ptr24
+ptrfield 86:F1BB ptr24
+ptrfield 86:F1C1 ptr24
+ptrfield 86:CE38 ptr24
+ptrfield 86:CE3B ptr24
+ptrfield 86:CE3E ptr24
+ptrfield 86:CE41 ptr24
+ptrfield 86:CE4A ptr24
+ptrfield 86:CE4D ptr24
+ptrfield 86:CE50 ptr24
+ptrfield 86:CE53 ptr24
+ptrfield 86:CE5C ptr24
+ptrfield 86:CE5F ptr24
+ptrfield 86:CE62 ptr24
+ptrfield 86:CE65 ptr24

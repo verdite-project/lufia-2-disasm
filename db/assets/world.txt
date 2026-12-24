@@ -1,0 +1,14 @@
+# db/assets/world.txt -- the world map, rebuilt by tools/formats/world/cli.py from assets/world/ (docs/map.md).
+# Written by `python tools/formats/world/cli.py manifest`. The packed blocks go through the hook packed_blocks.
+!build {python} tools/formats/world/cli.py build --build-dir {build}
+
+9A:8000  +$7970  {build}/assets/world/World_Blocks.bin  label=World_Blocks
+9B:8000  +$3C08  {build}/assets/world/World_SeaBlocks.bin  label=World_SeaBlocks
+9E:B000  +$17E8  {build}/assets/world/World_Squares.bin  label=World_Squares
+A1:A8F2  +$730  {build}/assets/world/World_SeaSquares.bin  label=World_SeaSquares
+A6:B200  +$100  {build}/assets/world/World_Colors.bin  label=World_Colors
+A6:B400  +$100  {build}/assets/world/World_FlyingColors.bin  label=World_FlyingColors
+A6:B800  +$100  {build}/assets/world/World_OpeningColors.bin  label=World_OpeningColors
+A6:BA00  +$100  {build}/assets/world/World_SeaColors.bin  label=World_SeaColors
+A6:EA20  +$100  {build}/assets/world/World_TitleColors.bin  label=World_TitleColors
+A6:EB20  +$100  {build}/assets/world/World_SceneColors.bin  label=World_SceneColors

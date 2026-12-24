@@ -1,0 +1,113 @@
+# The map that is there
+7E:05AA 2 mainLayer          note=2 * the layer on which the persons stand, mostly 2
+7E:05AC 2 currentMap
+7E:05AE 2 nextMap
+7E:05B0 1 nextX              note=where the party arrives on it
+7E:05B1 1 nextY
+7E:05B2 1 arrival            note=upper half: facing, $F as it walks; lower half: how it comes
+7E:05B5 1 mapEvents          note=bit 1 the logic has threads, 5 show the rooms anew, 7 go to nextMap
+7E:05B6 1 mapIsBuilt         note=bit 0: the floor was put together at run time
+7E:05B9 2 mapWidth           note=of the main layer, in metatiles
+7E:05BB 2 mapHeight
+7E:05BD 1 restartX           note=where the party stands when the map starts over
+7E:05BE 1 restartY
+7E:05BF 1 restartFacing
+7E:0594 16 bgScroll          note=x and y for BG1 to BG4, for the NMI
+7E:0736 40 personState       note=bit 5: beaten
+7E:093B 32 openChests        note=one bit for each treasure chest of the game
+7E:121E 8 layerX             note=position of each layer, in pixels
+7E:1226 8 layerY
+7E:122E 8 rowPlace           note=row for the NMI: address in the tile map; 0: none
+7E:1236 8 columnBuffer
+7E:123E 8 rowPlace2
+7E:1246 8 columnPlace
+7E:1273 2 dirtyLayers        note=bits 0 to 3: the tile map of the layer has changed; bits 4 to 7 come from the masks of the pieces
+7E:4000 $4000 attributeMap   note=one byte for each cell of the main layer (Map_BuildAttributes)
+7E:F000 $800 mapRecord       note=copy of the record of the map: a word, 21 offsets of tables, the tables (docs/map.md)
+7F:C000 $1000 roomBits       note=bits 12 and 13 of the cells of the main layer as the map has them
+7F:D000 8 layerData          note=for each layer: its place in the unpacked map
+7F:D008 8 layerCells
+7F:D010 8 layerWidth
+7F:D018 8 layerHeight
+7F:D020 8 layerMode          note=$FF: not there; the upper byte has the speeds of a layer that moves by itself
+7F:D028 8 layerTileX
+7F:D030 8 layerTileY
+7F:D038 2 layerCount         note=twice the number
+7F:D03A 2 metatileSet
+7F:D03C 2 metatileTiles      note=four words of a tile map for each metatile
+7F:D03E 2 metatileKinds      note=one byte for each
+7F:D040 2 metatileTiles2     note=the same words for the layers 2 and 3
+7F:D046 1 patchX             note=a rectangle of cells that is copied within the map: target, source, size, layers
+7F:D047 1 patchY
+7F:D048 1 patchPiece
+7F:D049 1 patchHasThings     note=bit 7
+7F:D04A 1 patchFromX
+7F:D04B 1 patchFromY
+7F:D04C 1 patchWidth
+7F:D04D 1 patchHeight
+7F:D04E 1 patchDoor
+7F:D05F 1 patchLayers        note=bits 0-3 the metatiles of layers 0-3, bits 4-7 their walls; both: height too
+7F:D071 2 savedPatchFrom
+7F:D073 2 savedPatchSize
+7F:D075 1 savedPatchLayers
+7F:D078 2 savedPatchTarget
+7F:D07E 1 shakeKind
+7F:D07F 1 shakeX
+7F:D080 1 shakeY
+7F:D08B 2 cameraAimX
+7F:D08D 2 cameraAimY
+7F:D0A1 1 partyHold          note=bit 0: holds a thing, 1: pushes one, 2: hangs or climbs
+7F:D0A2 1 heldFigure         note=slot of the thing the party holds
+7F:D09F 1 pushedPiece
+7F:D0BE 1 thingNumber
+7F:D0BF 1 currentDoor        note=$FF: none
+7F:D0C6 3 animatedTiles      note=place of the pictures of the animated tiles
+7F:D0C9 2 animatedTilesList  note=place of the next step; $FFFF: none
+7F:D0CE 8 layerAimX          note=where LogicCmd_LayerMove sends the layers, and how fast
+7F:D0D6 8 layerAimY
+7F:D0DE 8 layerSpeedX
+7F:D0E6 8 layerSpeedY
+7F:D0EE 2 startLayerX
+7F:D0F0 2 startLayerY
+7F:D0F4 1 heldKind           note=number of the piece of the thing the party holds
+7F:D0F5 2 paletteAnimation   note=its place in bank $A1
+7F:D0F7 1 paletteTracks      note=how many colour changes run; 0: none
+7F:D0F8 2 paletteSource      note=in bank $9B
+7F:D0FA 2 paletteStart       note=$30; $20 when the map has a further layer with tiles of its own
+7F:EC00 $80 paletteTrackPlace
+7F:ED00 $80 paletteTrackTime
+7F:D5DC 192 thingCells       note=the cells that a thing covers, two words for each
+7F:D69C 48 thingX            note=things that lie on the map, up to 48; $FF: none
+7F:D6CC 48 thingY
+7F:D6FC 48 thingKind         note=number of its piece + $10
+7F:D72C 48 thingFigure       note=slot of the person that moves in its place
+7F:D75C 48 thingFlags        note=bit 7: there is one, bit 0: lifted while the map under it changes
+7F:D78C $80 pieceTile        note=first sprite tile of a piece that can move
+7F:D80C $80 pieceShape       note=2 * (width - 1) + height - 1
+7F:D88C $80 piecePalette
+7F:DDAE $90 personPixelX     note=words; the 32 effects follow on the 40 persons
+7F:DE3E $90 personPixelY
+7F:E216 40 personWidth       note=2: two squares wide
+7F:E316 40 figureHeight
+7F:E33E 32 effectState
+7F:E4DE 40 personSpeed
+7F:E5A6 40 personAimX        note=of a figure: its piece
+7F:E5CE 40 personAimY
+7F:E69D 2 builtTiles         note=of a floor put together at run time: block of its tiles, palette, palette animation
+7F:E69F 2 builtPalette
+7F:E6A2 2 builtAnimation
+7E:002D 2 freePlace          in=80:EAE7-80:ED0E note=first free byte in bank $7F
+7E:005D 3 blockPlace         in=80:EBAA-80:EC18
+7E:0022 2 rowOffset          in=80:F47A-80:F821 note=place of the column in a row of the tile map
+7E:0024 2 rowStart           in=80:F47A-80:F821 note=place of the row in the tile map
+7E:002A 3 tileMap            in=80:F47A-80:F821
+7E:002D 2 tileMapPlace       in=80:F47A-80:F821
+7E:0030 2 cellPlace          in=80:F47A-80:F821
+7E:0065 2 metatileWords      in=80:F47A-80:F821
+7E:0083 2 layerColumns       in=80:F47A-80:F821
+7E:0085 2 layerRows          in=80:F47A-80:F821
+7E:0087 2 cellColumn         in=80:F47A-80:F821
+7E:0089 2 cellRow            in=80:F47A-80:F821
+7E:008B 2 rowBytes           in=80:F47A-80:F821
+7E:008D 2 cellsStart         in=80:F47A-80:F821
+7E:0094 2 wallDirection      in=80:F821-80:FBCE note=0 down, 2 left, 4 up, 6 right
