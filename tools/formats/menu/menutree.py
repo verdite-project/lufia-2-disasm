@@ -28,7 +28,7 @@ RANGES = [
     M.Sprites(0x8ED9A9, 0x8EE28B, "Sprite_Kinds", "sprites", "The sprites of the menus. A picture: how many frames it stays, 1 for pieces of the large size, and its pieces: x, y, the word for the hardware."),
     M.Frame(0x82827E, 0x8282E2, "Window_Shapes", "frame", "The tiles of the frame of a window as words of the map."),
     One(0x8ED8E3, 0x8ED911, "HeroPlaces_Main", "hero_places", "Where the heroes stand, x and y in points; of a file: from the place of the file.", "places",
-        [("main", b % 8), ("shop", b % 8), ("found", b % 8), ("file", b % 8), ("picturePage", b % 14)]),
+        [("main", b % 8), ("shop", b % 8), ("found", b % 8), ("file", b % 8), ("reportPage", b % 14)]),
     One(0x8EE447, 0x8EE458, "Hdma_InfoSprites", "bands", "HDMA tables of channel 5: a number of lines and two registers, 0 at the end.", "bands", [("infoSprites", m % 7), ("capsuleScreens", m % 10)]),
     One(0x8EE458, 0x8EE4CB, "Capsule_MarkPlaces", "capsule_rules", "The numbers of the capsule monsters by kind, class of the food or form.", "rules",
         [("markPlaces", b % 14), ("foodPrices", w % 16), ("wishStart", b % 4), ("growthForm1", b % 4), ("growthForm2", b % 4), ("growthForm3", b % 4), ("growthForm4", b % 4),

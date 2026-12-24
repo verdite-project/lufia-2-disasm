@@ -646,7 +646,7 @@
 82:EDDF routine Priest_Help
 82:EE28 routine ErasePage_Run
 82:EEC2 routine ErasePage_DrawText
-82:EEF2 routine PicturePage_Call
+82:EEF2 routine ReportPage_Call
 82:EEF7 routine FilePage_OpenCursors
 82:EF25 routine FilePage_Open
 82:EFAF data FilePage_NewGameSizes
@@ -802,7 +802,7 @@
 8E:D8EB data HeroPlaces_Shop
 8E:D8F3 data HeroPlaces_Found
 8E:D8FB data HeroPlaces_File
-8E:D903 data HeroPlaces_Picture
+8E:D903 data HeroPlaces_Report
 8E:D911 data Title_Lights
 8E:D9A9 table Sprite_Kinds
 8E:E28B data TextRows_Main
@@ -841,10 +841,10 @@
 8E:E5A0 table Menu_TextRows
 8E:E5C2 data Hero_Pictures
 8E:E5D7 table CursorPlaces_Slots
-8E:E5EF routine PicturePage_Run
-8E:E642 routine PicturePage_Draw
-8E:E688 routine PicturePage_Clear
-8E:E6A7 routine PicturePage_PlaceHeroes
+8E:E5EF routine ReportPage_Run
+8E:E642 routine ReportPage_Draw
+8E:E688 routine ReportPage_Clear
+8E:E6A7 routine ReportPage_PlaceHeroes
 8E:E6EA routine CursorPlaces_ClearMenu
 8E:E700 routine CursorPlaces_ClearShop
 8E:E710 routine CursorPlaces_Keep

@@ -277,4 +277,4 @@
 86:8D8B List_Layouts+ListLayout::columns
 86:8F88 Hero_Pictures+2
 86:902E Hero_SmallPictures+2
-8E:E6C4 HeroPlaces_Picture+1
+8E:E6C4 HeroPlaces_Report+1

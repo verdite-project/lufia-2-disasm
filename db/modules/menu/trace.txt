@@ -14,3 +14,19 @@ ptrfield 82:827E ptr16 bank=82 stride=2 count=10
 ptrfield 86:90AB ptr24 stride=3 count=7
 ptrfield 8E:E5C2 ptr24 stride=3 count=7
 ptrfield 8E:E5A0 ptr16 bank=8E stride=2 count=17
+# texts of the lists, for Text_Draw (80:8878) with the bank set far before
+ptrimm 82:850E bank=8E
+ptrimm 82:8519 bank=8E
+ptrimm 82:8562 bank=8E
+ptrimm 82:856B bank=8E
+ptrimm 82:85BA bank=8E
+ptrimm 82:85C5 bank=8E
+ptrimm 82:85F5 bank=8E
+ptrimm 82:864D bank=8E
+ptrimm 82:86F8 bank=8E
+ptrimm 82:B2A8 bank=8E
+ptrimm 85:8080 bank=85
+# the texts of the menus that go on in those of the shops
+ptrfield 8E:C9FE ptr16 bank=8E
+ptrfield 8E:CA0A ptr16 bank=8E
+ptrfield 8E:CA31 ptr16 bank=8E

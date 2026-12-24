@@ -994,9 +994,9 @@
 82:E729 head Clobbers A, X, Y, $08-$0A.
 82:E746 head The pages that are called from outside with a number, from the start of the game and from event scripts. In:
 82:E746 head serviceNumber: 0 the files of the title, 1 a name for a hero, 2 the priest, 3 a capsule monster joins, 4
-82:E746 head something was found and the bag is full, 5 save, 6 clear the save RAM, 7 the picture page, 8 only the values
-82:E746 head of the party new. Called with jsl. Needs 8-bit A and 16-bit index. Clobbers A, X, Y, DB, $5D-$61 and in what
-82:E746 head it calls more of the direct page.
+82:E746 head something was found and the bag is full, 5 save, 6 clear the save RAM, 7 the report, 8 only the values of
+82:E746 head the party new. Called with jsl. Needs 8-bit A and 16-bit index. Clobbers A, X, Y, DB, $5D-$61 and in what it
+82:E746 head calls more of the direct page.
 82:E74B head By serviceNumber.
 82:E75D head The page of the files, from the title. A case of Menu_Switch. Needs 8-bit A and 16-bit index. Clobbers A, X,
 82:E75D head Y, DB and in what it calls more of the direct page.
@@ -1013,8 +1013,8 @@
 82:E80C head page.
 82:E861 head The page to save. A case of Menu_Switch. Needs 8-bit A and 16-bit index. Clobbers A, X, Y, DB and in what it
 82:E861 head calls more of the direct page.
-82:E87B head Clears the save RAM or shows the picture page. A case of Menu_Switch. Needs 8-bit A and 16-bit index.
-82:E87B head Clobbers A, X, Y, DB and in what it calls more of the direct page.
+82:E87B head Clears the save RAM or shows the report. A case of Menu_Switch. Needs 8-bit A and 16-bit index. Clobbers A,
+82:E87B head X, Y, DB and in what it calls more of the direct page.
 82:E893 head The values of all heroes of the party. A case of Menu_Switch. Needs 16-bit index. Clobbers A, X, Y, $22-$23
 82:E893 head and in what it calls more of the direct page.
 82:E8B2 head Keeps the present game, lets the page run and makes the screen dark. Called with jsr. Needs 8-bit A and
@@ -1064,8 +1064,8 @@
 82:EE28 head Clobbers A, X, Y, DB and in what it calls more of the direct page.
 82:EEC2 head The question by secondAsked, or that it is done. Called with jsr. Needs 16-bit index. Clobbers A, X, Y, DB,
 82:EEC2 head $5F, $74 and in what it calls more of the direct page.
-82:EEF2 head The page with the pictures of the heroes. A case of Menu_Switch. Needs 8-bit A and 16-bit index. Clobbers A,
-82:EEF2 head X, Y, DB and in what it calls more of the direct page.
+82:EEF2 head The report of the game. A case of Menu_Switch. Needs 8-bit A and 16-bit index. Clobbers A, X, Y, DB and in
+82:EEF2 head what it calls more of the direct page.
 82:EEF7 head The cursors on the new game and on the files, and the pictures of the heroes. Called with jsr. Needs 8-bit A
 82:EEF7 head and 16-bit index. Clobbers A, X, Y and in what it calls more of the direct page.
 82:EF25 head Draws the page of the files. In: X = the sprite of the cursor that starts. Called with jsr. Needs 8-bit A
@@ -1363,7 +1363,7 @@
 8E:D8EB head Place of each hero in a shop, x and y.
 8E:D8F3 head Place of each hero on the page for a found thing, x and y.
 8E:D8FB head Distance of each hero from the place of the file, x and y.
-8E:D903 head Place of each hero on the picture page, x and y.
+8E:D903 head Place of each hero on the first page of the report, x and y.
 8E:D911 head Eight records (TitleLight) for the lights of the title.
 8E:D9A9 head Nine sets of animations: addresses of lists of addresses of animations; an animation is a list of addresses
 8E:D9A9 head of pictures. A picture: its time, the size of its pieces, for each piece two bytes for the place and a word
@@ -1408,10 +1408,11 @@
 8E:E5A0 head end.
 8E:E5C2 head Address of the pictures of each hero, three bytes.
 8E:E5D7 head Address in bank $7F where the cursors of each page are kept.
-8E:E5EF head The picture page: three pages with the values of all seven heroes; A goes on. In: serviceArgument, a mask of
+8E:E5EF head The report of the game, three pages: how often each hero fell; time, nights, battles, escapes, chests,
+8E:E5EF head resets, eggs; the Ancient Cave. A goes on, and after the last to the first. In: serviceArgument, a mask of
 8E:E5EF head the buttons in padLow that end it. Called with jsl. Needs 8-bit A and 16-bit index. Clobbers A, X, Y, DB,
 8E:E5EF head $73, $DF and in what it calls more of the direct page.
-8E:E642 head Draws the values for page $DF and fades in. Called with jsr. Needs 16-bit index. Clobbers A, X, Y, DB,
+8E:E642 head Draws page $DF of the report and fades in. Called with jsr. Needs 16-bit index. Clobbers A, X, Y, DB,
 8E:E642 head $00-$07, $11-$16, $5F, $74, $E1-$E2 and in what it calls more of the direct page.
 8E:E688 head Clears the maps of windows and text. Called with jsr. Needs 16-bit index. Clobbers A, X; keeps Y.
 8E:E6A7 head The seven heroes with their small pictures. Called with jsr. Needs 8-bit A and 16-bit index. Clobbers A, X,

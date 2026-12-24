@@ -98,6 +98,9 @@
 8E:C8A9 +$2 ptr16 bank=8E  # text: menu
 8E:C9C9 +$2 ptr16 bank=8E  # text: menu
 8E:C9D1 +$2 ptr16 bank=8E  # text: menu
+8E:C9FE +$2 ptr16 bank=8E  # ptrfield, trace.txt:30
+8E:CA0A +$2 ptr16 bank=8E  # ptrfield, trace.txt:31
+8E:CA31 +$2 ptr16 bank=8E  # ptrfield, trace.txt:32
 8E:CA53 +$2 ptr16 bank=8E  # text: menu
 8E:CA7B +$2 ptr16 bank=8E  # text: menu
 8E:CA84 +$2 ptr16 bank=8E  # text: menu
