@@ -1,0 +1,100 @@
+# Operand expressions derived by tools/dis/reloc.py (toolkit/snesdis/model/ptrs.py) -- do not edit.
+# A hand-written operands.txt line for the same address always wins. After `#`: the evidence.
+86:92FE .loword(Tracks_Opening)  # ptrimm, trace.txt:2
+86:9301 .loword(TrackStart_Opening)  # ptrimm, trace.txt:3
+86:93C1 .loword(Title_Blocks)  # ptrimm, trace.txt:4
+86:9409 .loword(Tracks_Opening2)  # ptrimm, trace.txt:5
+86:95B2 .loword(Tracks_14a)  # ptrimm, trace.txt:6
+86:9DFE .loword(Tracks_Fight)  # ptrimm, trace.txt:7
+86:9FBA .loword(Tracks_TakeOff)  # ptrimm, trace.txt:8
+86:9FFC .loword(World_FlyingColors)  # ptrimm, trace.txt:86
+86:9FFF ^World_FlyingColors  # ptrimm bank, trace.txt:86
+86:A126 .loword(Tracks_Landing)  # ptrimm, trace.txt:9
+86:A15B .loword(World_Colors)  # ptrimm, trace.txt:87
+86:A15E ^World_Colors  # ptrimm bank, trace.txt:87
+86:AEEA .loword(Scene_Nothing)  # ptrimm, trace.txt:10
+86:AF3A .loword(Tracks_02)  # ptrimm, trace.txt:11
+86:AF3D .loword(TrackStart_02)  # ptrimm, trace.txt:12
+86:AF66 .loword(SceneRecord_Ship)  # ptrimm, trace.txt:13
+86:AF88 .loword(Tracks_03)  # ptrimm, trace.txt:14
+86:AF8B .loword(TrackStart_03)  # ptrimm, trace.txt:15
+86:AF90 .loword(Tracks_04)  # ptrimm, trace.txt:16
+86:AF93 .loword(TrackStart_02)  # ptrimm, trace.txt:17
+86:AF98 .loword(Tracks_05)  # ptrimm, trace.txt:18
+86:AF9B .loword(TrackStart_05)  # ptrimm, trace.txt:19
+86:AFA0 .loword(Tracks_06)  # ptrimm, trace.txt:20
+86:AFA3 .loword(TrackStart_03)  # ptrimm, trace.txt:21
+86:AFA8 .loword(Tracks_07)  # ptrimm, trace.txt:22
+86:AFAB .loword(TrackStart_07)  # ptrimm, trace.txt:23
+86:AFB2 .loword(Tracks_10)  # ptrimm, trace.txt:24
+86:AFB5 .loword(TrackStart_10)  # ptrimm, trace.txt:25
+86:AFD6 .loword(SceneRecord_10)  # ptrimm, trace.txt:26
+86:AFE3 .loword(Tracks_11)  # ptrimm, trace.txt:27
+86:AFE6 .loword(TrackStart_11)  # ptrimm, trace.txt:28
+86:B019 .loword(SceneRecord_11)  # ptrimm, trace.txt:29
+86:B0BA .loword(Scene11_Rings)  # ptrimm, trace.txt:30
+86:B162 .loword(Tracks_12)  # ptrimm, trace.txt:31
+86:B165 .loword(TrackStart_12)  # ptrimm, trace.txt:32
+86:B193 .loword(SceneRecord_12)  # ptrimm, trace.txt:33
+86:B29C .loword(Scene12_Rings)  # ptrimm, trace.txt:34
+86:B2CF .loword(Scene12_Rings)  # ptrimm, trace.txt:35
+86:B2FA .loword(Scene12_Circle)  # ptrimm, trace.txt:36
+86:B315 World_FlyingColorsFrom16,$7E0000  # mvn bank of 86:B315
+86:B318 .loword(World_SceneColors)  # mvn source of 86:B321
+86:B321 World_SceneColors,$7E0000  # mvn bank of 86:B321
+86:B59E .loword(Tracks_13)  # ptrimm, trace.txt:37
+86:B5A1 .loword(TrackStart_13)  # ptrimm, trace.txt:38
+86:B5CB .loword(SceneRecord_13)  # ptrimm, trace.txt:39
+86:B643 .loword(Tracks_14a)  # ptrimm, trace.txt:40
+86:B646 .loword(TrackStart_14a)  # ptrimm, trace.txt:41
+86:B66A .loword(Scene14_Circle)  # ptrimm, trace.txt:42
+86:B692 .loword(SceneRecord_14a)  # ptrimm, trace.txt:43
+86:B6C1 .loword(Tracks_14b)  # ptrimm, trace.txt:44
+86:B6C4 .loword(TrackStart_14b)  # ptrimm, trace.txt:45
+86:B6DC World_ColorsFrom16,$7E0000  # mvn bank of 86:B6DC
+86:B72B .loword(SceneRecord_14b)  # ptrimm, trace.txt:46
+86:B7DF .loword(Scene14_RingsA)  # ptrimm, trace.txt:47
+86:B903 .loword(Scene14_AddSparks-1)  # ptrimm, trace.txt:48
+86:B971 .loword(Scene14_Fall)  # ptrimm, trace.txt:49
+86:B997 .loword(Scene14_FlyAway)  # ptrimm, trace.txt:50
+86:B9D6 .loword(Scene14_Bounce)  # ptrimm, trace.txt:51
+86:B9FC .loword(Scene14_StartWaves)  # ptrimm, trace.txt:52
+86:BA26 .loword(Scene14_MoveWaves)  # ptrimm, trace.txt:53
+86:BAEC .loword(Scene14_RingsB)  # ptrimm, trace.txt:54
+86:BB62 .loword(Tracks_15)  # ptrimm, trace.txt:55
+86:BB65 .loword(TrackStart_15)  # ptrimm, trace.txt:56
+86:BB85 .loword(SceneRecord_15)  # ptrimm, trace.txt:57
+86:BC97 .loword(Scene15_Circle)  # ptrimm, trace.txt:58
+86:BE33 .loword(Tracks_Still)  # ptrimm, trace.txt:59
+86:BE36 .loword(TrackStart_16)  # ptrimm, trace.txt:60
+86:BE6B .loword(SceneRecord_16)  # ptrimm, trace.txt:61
+86:BF34 .loword(Scene16_Circle)  # ptrimm, trace.txt:62
+86:BF70 .loword(SceneRecord_17)  # ptrimm, trace.txt:63
+86:BF74 .loword(Tracks_Still)  # ptrimm, trace.txt:64
+86:BF77 .loword(TrackStart_17)  # ptrimm, trace.txt:65
+86:BFF5 .loword(SceneRecord_17)  # ptrimm, trace.txt:66
+86:BFF9 .loword(Tracks_Still)  # ptrimm, trace.txt:67
+86:BFFC .loword(TrackStart_18)  # ptrimm, trace.txt:68
+86:C002 .loword(SceneRecord_17)  # ptrimm, trace.txt:69
+86:C006 .loword(Tracks_Still)  # ptrimm, trace.txt:70
+86:C009 .loword(TrackStart_19)  # ptrimm, trace.txt:71
+86:C00F .loword(SceneRecord_20)  # ptrimm, trace.txt:72
+86:C013 .loword(Tracks_Still)  # ptrimm, trace.txt:73
+86:C016 .loword(TrackStart_20)  # ptrimm, trace.txt:74
+86:C041 .loword(SceneRecord_17)  # ptrimm, trace.txt:75
+86:C045 .loword(Tracks_Still)  # ptrimm, trace.txt:76
+86:C048 .loword(TrackStart_21)  # ptrimm, trace.txt:77
+86:C051 .loword(Tracks_22)  # ptrimm, trace.txt:78
+86:C054 .loword(TrackStart_22)  # ptrimm, trace.txt:79
+86:C085 .loword(SceneRecord_22)  # ptrimm, trace.txt:80
+86:C26B .loword(loc_86C272-1)  # ptrimm, trace.txt:81
+86:C27C .loword(loc_86C283-1)  # ptrimm, trace.txt:82
+86:CDDE .loword(data_A6C000)  # ptr24 low word to 86:CDDE, used by [$4372]
+86:CDE4 ^data_A6C000  # ptr24 bank byte of the pointer at 86:CDDE
+86:CEB8 .loword(World_OpeningColors)  # ptr24 low word to 86:CEB8, used by [$4372]
+86:CEBE ^World_OpeningColors  # ptr24 bank byte of the pointer at 86:CEB8
+86:CECE .loword(World_TitleColors)  # ptr24 low word to 86:CECE, used by [$4372]
+86:CED4 ^World_TitleColors  # ptr24 bank byte of the pointer at 86:CECE
+86:D1B3 .loword(World_ZeroByte)  # ptrimm, trace.txt:83
+86:D1B9 ^World_ZeroByte  # ptr24 bank byte of the pointer at 86:D1B3
+86:D323 .loword(World_Nmi)  # ptrimm, trace.txt:84

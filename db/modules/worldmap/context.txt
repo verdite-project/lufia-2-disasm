@@ -1,0 +1,121 @@
+# What the index registers point at (structs.txt of this module), read from the code.
+# The direct page is never moved here
+86:919E-86:F3A4 D=$0000
+86:91E5-86:91FE X=WorldSprite
+86:989B-86:98A5 X=WorldSprite
+86:9934-86:994C X=WorldSprite
+86:9B7E-86:9B8A X=WorldSprite
+86:9B98-86:9BA3 X=WorldSprite
+86:9BAC-86:9BB5 X=WorldSprite
+86:9BBD-86:9BBE X=WorldSprite
+86:9BC4-86:9BCA X=WorldSprite
+86:9E84-86:9E8A X=WorldSprite
+86:9F6C-86:9F7D X=WorldSprite
+86:9F86-86:9F8F X=WorldSprite
+86:9F97-86:9FBD X=WorldSprite
+86:A11B-86:A129 X=WorldSprite
+86:A18F-86:A1A0 X=WorldSprite
+86:A1A9-86:A1B2 X=WorldSprite
+86:A1BA-86:A1C4 X=WorldSprite
+86:A1CB-86:A1E2 X=WorldSprite
+86:A1F5-86:A218 X=WorldSprite
+86:A21E-86:A22D X=WorldSprite
+86:A236-86:A247 X=WorldSprite
+86:A278-86:A2AE X=WorldSprite
+86:A33B-86:A367 X=WorldSprite
+86:A3B1-86:A3C0 X=WorldSprite
+86:A3C9-86:A3D2 X=WorldSprite
+86:A3E0-86:A3E4 X=WorldSprite
+86:AF4E-86:AF69 X=WorldSprite
+86:AF74-86:AF88 X=WorldSprite
+86:B042-86:B078 X=Ring
+86:B1E7-86:B1F0 X=Ring
+86:B1F0-86:B1F1 X=Ring Y=Ring
+86:B1F1-86:B1F4 Y=Ring
+86:B201-86:B20A X=Circle
+86:B20A-86:B20B X=Circle Y=Circle
+86:B20B-86:B20E Y=Circle
+86:B454-86:B455 Y=Ring
+86:B455-86:B47D X=Ring Y=Ring
+86:B47E-86:B47F Y=Ring
+86:B47F-86:B4BD X=Ring Y=Ring
+86:B4BE-86:B4BF Y=Ring
+86:B4BF-86:B4F1 X=Ring Y=Ring
+86:B4F2-86:B4F3 Y=Circle
+86:B4F3-86:B507 X=Circle Y=Circle
+86:B508-86:B509 Y=Circle
+86:B509-86:B51B X=Circle Y=Circle
+86:B52F-86:B548 X=WorldSprite
+86:B54B-86:B59E X=WorldSprite
+86:B5AD-86:B5C3 X=WorldSprite
+86:B5E2-86:B60D X=WorldSprite
+86:B610-86:B637 X=WorldSprite
+86:B6E8-86:B71E X=WorldSprite
+86:B789-86:B7C7 X=Ring
+86:B85A-86:B8B2 X=WorldSprite
+86:B8B7-86:B8FF X=Ring
+86:B932-86:B954 X=WorldSprite
+86:B95E-86:B969 X=WorldSprite
+86:B96C-86:B974 X=WorldSprite
+86:B981-86:B991 X=WorldSprite
+86:B9A6-86:B9E5 X=WorldSprite
+86:B9E8-86:BA16 X=WorldSprite
+86:BA19-86:BAAE X=WorldSprite
+86:BAAE-86:BAB2 X=Ring
+86:BAB2-86:BAEB X=WorldSprite
+86:BB8F-86:BB94 X=WorldSprite
+86:BC39-86:BC9D X=WorldSprite
+86:BD8A-86:BDC5 X=WorldSprite
+86:BE4B-86:BE63 X=WorldSprite
+86:BE72-86:BE7A X=WorldSprite
+86:BEA0-86:BED9 X=WorldSprite
+86:BF0E-86:BF3A X=WorldSprite
+86:BF44-86:BF6A X=WorldSprite
+86:C063-86:C088 X=WorldSprite
+86:C157-86:C17C X=WorldSprite
+86:C17F-86:C1B4 X=WorldSprite
+86:C1B9-86:C1CC X=WorldSprite
+86:C287-86:C2B3 X=WorldSprite
+86:C2DC-86:C315 X=Circle
+86:C336-86:C339 Y=Circle
+86:C339-86:C358 X=Circle Y=Circle
+86:C358-86:C371 X=Circle
+86:C4A8-86:C4B1 X=Circle
+86:C4E3-86:C52A X=Ring
+86:C54B-86:C54E Y=Ring
+86:C54E-86:C582 X=Ring Y=Ring
+86:C5F8-86:C62A X=Ring
+86:CC0E-86:CC3C X=ColorCycle
+86:CC76-86:CCD6 X=WorldSprite
+86:CFC8-86:D032 X=ColorCycle
+86:D1E8-86:D26B Y=SpriteFrame
+86:D271-86:D2D0 Y=SpriteFrame
+86:E0B9-86:E0D1 X=WorldSprite
+86:E0D1-86:E10E X=WorldSprite Y=SpriteSteps
+86:E10E-86:E112 X=WorldSprite
+86:E116-86:E11F X=WorldSprite
+86:E122-86:E1A1 X=WorldSprite
+86:E1A1-86:E1A8 X=WorldSprite Y=SpriteSteps
+86:E1A8-86:E1B0 Y=SpriteSteps
+86:E1B0-86:E1B5 X=WorldSprite Y=SpriteSteps
+86:E1B5-86:E1B9 Y=SpriteSteps
+86:E1D2-86:E1F8 X=WorldSprite
+86:E1FA-86:E1FF X=WorldSprite
+86:E287-86:E2E2 X=WorldSprite
+86:E3C6-86:E3CD X=WorldSprite
+86:E425-86:E430 X=WorldSprite
+86:E432-86:E438 X=WorldSprite
+86:E47B-86:E4D0 X=WorldSprite
+86:E4E9-86:E53E X=WorldSprite
+86:E557-86:E5B7 X=WorldSprite
+86:E6C7-86:E6F3 X=WorldSprite
+86:E75E-86:E761 X=Spark
+86:E764-86:E767 X=Spark
+86:E76A-86:E76D X=Spark
+86:E770-86:E773 X=Spark
+86:E798-86:E79B X=Spark
+86:E79E-86:E7A1 X=Spark
+86:E7A2-86:E84F X=Spark
+86:E88C-86:E88F X=Spark
+86:E892-86:E895 X=Spark
+86:E8B5-86:E8CE X=Spark

@@ -1,0 +1,4 @@
+# The programs of the map logic are one file: their words count from 8F:8000 or from the start of a map, and one lies over the edge of the bank.
+unit 8F:8000-90:C000
+# Text in bank $86 that the handler gives to 85:8415
+ptrimm 80:D620 bank=86
