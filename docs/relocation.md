@@ -30,6 +30,8 @@ python tools/emu/audit.py --inputs inputs/power_on.inp --moved build/x-lab
 | all lists but `saved.jsonl`: 1,958 jobs, with the packed blocks left in place (944,000 bytes moved) | 1,767,100 | `lab` | 1,021 identical in every channel; in 891 more the picture is equal in every frame; 46 differ in the picture, by names of maps (29), the page CONFIG (2), jobs that could not run as they were (12, the capsule monsters among them, which have a level now) and timing (3) |
 | `rooms.py`, 242 rooms | 1,772 each | `lab` | 126 `same`, 99 `timing`, 17 `DIFFERS`, all below |
 
+The lists have changed since these runs: they hold 1,951 jobs now, 1,949 without `saved.jsonl` ([emulator-runs.md](emulator-runs.md)).
+
 `lab` is the strictest layout: it cuts at every label, not only where a routine or a typed table begins.
 
 ## Differences that are no fault of the build
@@ -41,7 +43,7 @@ python tools/emu/audit.py --inputs inputs/power_on.inp --moved build/x-lab
 | the names of the maps `$D2-$D7`, `$D9`, `$EF` | they are packed wrongly in the ROM ([script.md](script.md)). One of the letters that come out is `$F2`; the font ends at `$88`, so 80:C7F8 takes its picture from behind the end of the bank, in work RAM. Where the font has moved it lies elsewhere |
 | room `$F0`, channel `ppu` only | the last 8 bytes of its palette (9B:FF38, 208 bytes) lie behind the end of the bank, in work RAM (80:F338); no picture shows them |
 | the sound CPU, one byte | samples are sent in pairs of bytes (80:9971). One of odd length takes the byte behind it along, and that is another one when another block lies there. The next sample is written over it (`command_31`, `command_54`) |
-| jobs `command_0B`, `command_0Eb` | they begin with a command that cannot stand first: `choose` without its `choice`, and a sign of a text, behind which the letters are taken for commands |
+| jobs `command_0B`, `command_0Eb`, as they were in these runs | they began with a command that cannot stand first: `choose` without its `choice`, and a sign of a text, behind which the letters are taken for commands. They have been corrected since: such a job begins with the command that opens the text |
 | rooms `$00`, `$26`, `$9E`, `$A7`, `$B6`, `$D9`, `$E8` in `rooms.py` | the place in the saved game is outside of the map. In the original too the pass over the tiles at 80:FB44 then runs on into the table of the figures (7F:E52F becomes `$B1` from `$91`), and the game takes scripts from bank `$B1` |
 | `timing`; the start of `group_084`, `monster_023`, `monster_093` | the main processor takes some clocks more or less for the same instructions, as an indexed read over a page costs one more. A loop that waits then goes round once more or less, and the memory of the sound CPU is looked at another moment. A fight can begin a frame earlier: its first 19-27 pictures are then those of the next frame |
 | rooms `$44` (all but `r256`), `$37` and `$DD` (`lab`) | the same: up to the difference both ROMs run the same instructions but for interrupts and waiting loops (`diverge.py`), and then the vertical blank comes before a read of the frame counter `$40` and not behind it (85:EC96), or the sound CPU is asked a round later |

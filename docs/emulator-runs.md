@@ -125,9 +125,10 @@ What the jobs met:
     python tools/emu/joblists/coderun.py build/cmp/LIST ...          share of the bytes in the code map; --missing: what ran and is not in the map; --routines FILE: what never ran
     python tools/emu/joblists/unmapped.py                             the same from traced runs (batch.py), with the instruction that led there
 
-All lists together run 157,440 of the 201,933 bytes in the code map (78.0 %): battle 81.1 %, script 88.9 %, stats 87.0 %, system 85.5 %, text 93.0 %, unsorted 74.5 %.
-Nothing ran that the code map does not have. 393 of 2,093 routines, 18,619 bytes, never ran; the longest are 82:D3AC, 86:B857, 85:8045, 86:BC4F, 85:E923 and 82:FDF6.
-What stands at 86:B1DE-BF50 and in the other places of that list is not known. The makers' viewer of enemies (84:9B3E) is among them.
+All lists together run 156,554 of the 201,933 bytes in the code map (77.5 %), the most of `map` (98.0 %) and `text` (94.7 %), the least of `worldmap` (55.2 %) and
+`item` (59.9 %). Nothing ran that the code map does not have. Of 1,004 routines, 33,372 bytes, nothing ran. The longest are the makers' menu (`Debug_Menu`, 85:8045),
+85:E923 (behind `Unused_DissolveCount`, 85:E8E8), the opening on the world map (`World_RunOpening`, 86:92DF; the lists press Start before it begins), `OrderList_Describe` (85:9906), the makers' viewer
+of enemies (`BattleViewer_Run`, 84:9B3E) and `Bag_Sort` (82:A9B5). `coderun.py` counts every label at the outer level as a routine.
 
 ## Proof that a changed file is seen
 
